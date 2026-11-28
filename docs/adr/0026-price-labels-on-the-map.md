@@ -105,3 +105,11 @@ decisions".
 ADR 0035 adds a third source for a label: the rate the visitor typed in under "Your own
 rates" for a network's AC or DC chargers. It is drawn like a ticked plan's price and said
 to be the visitor's own; on a full tie the operator's own price is kept, then a plan's.
+
+## Amended 28 November 2026: plans for some chargers
+
+A ticked plan whose price is for some of a network's chargers only, and that names those
+chargers' tariffs (`charger_tariffs`, ADR 0016 as amended on 28 November 2026), counts
+for a label at the connectors that list one of those tariffs, and nowhere else. The map
+file names it on those connectors (`cons[].plans`). Lidl Plus gives 59p at Lidl's rapid
+machines and 40p at its fast chargers.

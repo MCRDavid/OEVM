@@ -92,7 +92,35 @@ they already have, and for a calculator showing when a paid plan pays for itself
   plan with a fee is never the starting point, as that is what the calculator weighs up.
   The form is built in `site/assets/js/calculator.js`; the sums stay in `plans.js`.
 
+- **A price for some chargers, where the feed tells them apart (amended 28 November 2026,
+  at the owner's request).** The owner ticked both Lidl Plus plans and asked why the map
+  still showed 74p at a Lidl site. The decision of 1 November above had kept such prices
+  off the map. Lidl's feed has exactly two tariffs: COM309, 55p per kWh once 20% VAT is
+  added, and COM311, 74p, which are the page's prices without Lidl Plus for fast and for
+  rapid chargers. On 28 November 2026 every DC connector listed COM311, as did the 22 kW
+  and 43 kW Type 2 sockets at sites with DC connectors (at 374 of the 417 Lidl sites on
+  the map), while COM309 was listed only by AC Type 2 sockets of 7.36 kW and 22 kW. So:
+  - A provider file may name, for a plan marked `only_at_some_chargers` with a fixed
+    price, the exact OCPI ids of its chargers' tariffs in the networks' own feeds
+    (`charger_tariffs`: the ids, the basis and the date checked). Tariffs are never
+    matched by name.
+  - Such a plan gets a price in `data/plans.json`, and the map file names it on each
+    connector that lists one of those tariffs (`cons[].plans`, left out where there is
+    none). When ticked, its price counts for a label and the cheapest line only at those
+    connectors, like any other price there, and the label and line say "with your plan".
+    A site's details list it, and offer it in the calculator, only where a connector
+    lists one of its tariffs. A plan for some chargers that names no tariffs stays as
+    before: shown in details, never compared (Polestar Charge's DC discounts).
+  - Lidl Plus fast names COM309 and Lidl Plus rapid COM311. A Type 2 socket on a rapid
+    machine therefore gets the rapid Lidl Plus price (59p), not the fast one (40p): the
+    page gives the rapid price for paying on the rapid charging machines, and the feed
+    prices those sockets with the rapid tariff. That reading is inferred from the feed.
+  - If the feed's tariff ids change, the plan simply stops matching and its price leaves
+    the map until the provider file is updated; it is never applied by guesswork.
+
 ## Needs testing
 
 - The figures where a provider's own pages disagree (marked in the provider files).
 - Which networks each roaming plan covers, where the provider's page does not say.
+- Whether Lidl Plus charges its rapid price at the Type 2 socket of a rapid machine, as
+  the feed's tariffs suggest (amendment of 28 November 2026).
