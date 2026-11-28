@@ -58,6 +58,11 @@ export function whenText(minute) {
   return `${DAY_NAMES[Math.floor(minute / MINUTES_IN_DAY)]} at ${clock(minute % MINUTES_IN_DAY)}`;
 }
 
+// "Sat 18:30", for the list.
+export function shortWhen(minute) {
+  return `${SHORT_DAYS[Math.floor(minute / MINUTES_IN_DAY)]} ${clock(minute % MINUTES_IN_DAY)}`;
+}
+
 function bandIndex(bands, minute) {
   let found = 0;
   for (let i = 0; i < bands.length && bands[i][0] <= minute; i += 1) found = i;

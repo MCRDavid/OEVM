@@ -20,6 +20,7 @@ import {
   clock,
   connectorAt,
   minutesToNextChange,
+  shortWhen,
   ukMinuteOfWeek,
 } from "./times.js";
 
@@ -269,7 +270,8 @@ function ownFor(op) {
 // Each matching location's price label (labels.js) for the map and the list: lab is the
 // text, labk orders labels cheapest first, labplan marks a price from a ticked plan or the
 // visitor's own rate or card, labrate one from their own rate or card, and labcard the
-// name of the card it came from. They follow the filters, the plans the visitor ticked
+// name of the card it came from; labtimed says the price is for this time only (times.js).
+// They follow the filters, the time under "Prices at", the plans the visitor ticked
 // and their own rates and cards, so they are worked out again whenever any of these change.
 function labelPrices() {
   const plans = labelPlans(app.plans, app.mine);
@@ -282,6 +284,7 @@ function labelPrices() {
       properties.labk = label.key;
       properties.labplan = Boolean(label.plan || label.rate);
       properties.labrate = Boolean(label.rate);
+      properties.labtimed = Boolean(label.timed);
       if (label.rate?.card) properties.labcard = label.rate.card;
       else delete properties.labcard;
     } else {
@@ -289,6 +292,7 @@ function labelPrices() {
       delete properties.labk;
       delete properties.labplan;
       delete properties.labrate;
+      delete properties.labtimed;
       delete properties.labcard;
     }
   }
@@ -608,7 +612,7 @@ function renderList() {
           ? h(
               "span",
               { className: "meta cheapest-here" },
-              "Cheapest here: ",
+              `Cheapest here${app.state.at !== null ? ` on ${shortWhen(app.state.at)}` : p.labtimed ? " now" : ""}: `,
               h("span", { className: `price-tag${p.labplan ? " with-plan" : ""}`, text: p.lab }),
               p.labcard ? ` with your card “${p.labcard}”` : p.labrate ? " with your own rate" : p.labplan ? " with your plan" : "",
             )
