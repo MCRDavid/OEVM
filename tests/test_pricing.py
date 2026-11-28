@@ -22,6 +22,7 @@ from pipeline.pricing import (
     plan_label,
     pounds,
     varies_with,
+    vat_footnote,
 )
 from pipeline.registry import load_registry
 from pipeline.tariffs import ConnectorPrice
@@ -135,14 +136,16 @@ def test_minimum_charge_is_shown_after_the_vat_note():
 
 
 # VAT the owner decided to add where a feed gives none (vat_not_stated, ADR 0003 as
-# amended on 22 October 2026)
+# amended on 22 October 2026). The price is marked with an asterisk, and one footnote says
+# what it means (owner, 28 November 2026).
 
-ADDED = "including VAT (20% added by this project)"
+ADDED = "including VAT*"
 
 
 def test_vat_is_added_at_the_owners_rate_and_the_price_says_so():
     shown = describe_tariff(tariff(components=[energy(0.325)]), added_vat=20)
     assert shown.text == f"39p per kWh {ADDED}"
+    assert shown.vat_added == 20
     assert energy_range(tariff(components=[energy(0.4167)]), 20) == (
         Decimal("0.50"),
         Decimal("0.50"),
@@ -156,6 +159,7 @@ def test_a_rate_the_feed_gives_is_kept_and_only_missing_ones_are_added():
     # When every price gives its own rate, nothing is added, so nothing is said.
     stated = describe_tariff(tariff(components=[energy(0.45, vat=20)]), added_vat=20)
     assert stated.text == "54p per kWh including VAT"
+    assert stated.vat_added is None
 
 
 def test_added_vat_covers_other_charges_and_the_minimum_charge():
@@ -167,9 +171,25 @@ def test_added_vat_covers_other_charges_and_the_minimum_charge():
         added_vat=20,
     )
     assert shown.text == (
-        f"60p per kWh, plus £1.20 per session {ADDED}; "
-        "minimum charge £2.40 including VAT (20% added by this project)"
+        f"60p per kWh, plus £1.20 per session {ADDED}; minimum charge £2.40 {ADDED}"
     )
+    assert shown.vat_added == 20
+
+
+def test_one_footnote_says_what_the_asterisk_means():
+    assert vat_footnote([20, None, 20]) == (
+        "* 20% VAT added by this project: the feed does not state VAT."
+    )
+    assert vat_footnote([5, 20]) == (
+        "* 5% or 20% VAT added by this project: the feed does not state VAT."
+    )
+    assert vat_footnote([None]) is None
+    assert vat_footnote([]) is None
+    # Prices read with their VAT already in them, or with no decision, are not marked.
+    read = describe_tariff(tariff(components=[energy(0.59, vat=20)]), added_vat=VAT_IN_PRICE)
+    plain = describe_tariff(tariff(components=[energy(0.325)]))
+    assert read.vat_added is None and plain.vat_added is None
+    assert "*" not in read.text + plain.text
 
 
 IN_PRICE = "including VAT (read as already in the feed's price)"

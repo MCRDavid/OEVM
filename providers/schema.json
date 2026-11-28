@@ -1,6 +1,40 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "ChargerTariffs": {
+      "additionalProperties": false,
+      "description": "Which of a network's chargers a plan for some chargers only is for, named by the\nexact OCPI ids of the tariffs those chargers list in the network's own feed (owner's\nrequest, 28 November 2026; ADR 0016). Tariffs are never matched by name.",
+      "properties": {
+        "tariff_ids": {
+          "description": "Each tariff's OCPI id exactly as the feed of a network in operator_ids sends it (CiString(36)).",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tariff Ids",
+          "type": "array"
+        },
+        "basis": {
+          "description": "How the provider's page and the feed show that the chargers listing these tariffs are the ones the plan's price is for.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "checked": {
+          "description": "When the feed's tariffs were compared with the page.",
+          "format": "date",
+          "title": "Checked",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tariff_ids",
+        "basis",
+        "checked"
+      ],
+      "title": "ChargerTariffs",
+      "type": "object"
+    },
     "CheaperDirect": {
       "additionalProperties": false,
       "description": "A way of paying an operator directly that its own pages show is cheaper than paying\nat the charger, said in this project's words without the price (ADR 0034). Only for an\noperator whose terms keep its prices off the map; where they allow reuse, its plans\nare listed instead.",
@@ -242,9 +276,21 @@
         },
         "only_at_some_chargers": {
           "default": false,
-          "description": "True when the plan's price applies only to some of a network's chargers (rapid or fast ones, for example), as conditions says. The map cannot tell which chargers it covers, so the price is shown in site details but never used for a map label or as the cheapest price at a site (ADR 0016).",
+          "description": "True when the plan's price applies only to some of a network's chargers (rapid or fast ones, for example), as conditions says. Unless charger_tariffs names those chargers' tariffs, the map cannot tell which chargers it covers, so the price is shown in site details but never used for a map label or as the cheapest price at a site (ADR 0016).",
           "title": "Only At Some Chargers",
           "type": "boolean"
+        },
+        "charger_tariffs": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChargerTariffs"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For a plan only_at_some_chargers with a fixed price per kWh: the tariffs, in the networks' own feeds, that the chargers it is for list. The map then uses its price at connectors that list one of them, and nowhere else (ADR 0016, amended 28 November 2026). Null when the feed does not tell those chargers apart."
         },
         "needs_testing": {
           "anyOf": [

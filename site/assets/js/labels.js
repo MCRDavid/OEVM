@@ -9,7 +9,10 @@
 // - the fixed price per kWh, including VAT, of a charging plan the visitor ticked under
 //   "Your charging plans" that covers this network. Discounts are never turned into
 //   prices (ADR 0016), and plans nobody ticked are left out, because many are limited (to
-//   taxis, off-peak hours or one council area, for example);
+//   taxis, off-peak hours or one council area, for example). A plan whose price is for
+//   some of a network's chargers only (charger_tariffs, such as Lidl Plus's fast and
+//   rapid prices) counts only at connectors that list one of its tariffs: the map file
+//   names it in that connector's plans;
 // - the visitor's own rate for this network (rates.js, ADR 0035), typed in under "Your own
 //   rates", and what each of their own cards that works on this network charges there
 //   (cards.js), typed in under "Your own cards": AC figures for AC connectors and DC
@@ -37,19 +40,43 @@ function fromPlan(plan) {
   return { free: false, value: plan.ppk, text: plan.label, lvat: true, lvar, plan };
 }
 
-// For each network, the ticked plan with the lowest fixed price including VAT, and on a
-// tie one that applies all the time. Plans that give a discount, no price, or a price
-// whose VAT is not stated are skipped.
+// Whether a plan's price is for some of a network's chargers only: those that list one of
+// the tariffs it names (charger_tariffs in data/plans.json, ADR 0016).
+export function forSomeChargers(plan) {
+  return (plan?.charger_tariffs ?? []).length > 0;
+}
+
+function usable(plan, mine) {
+  return Boolean(mine?.has(plan.id) && finite(plan.ppk) && plan.label);
+}
+
+// For each network, the ticked plan for all its chargers with the lowest fixed price
+// including VAT, and on a tie one that applies all the time. Plans that give a discount,
+// no price, or a price whose VAT is not stated are skipped, as are plans for some of its
+// chargers only (see labelPlans).
 export function bestPlans(plans, mine) {
   const best = new Map();
   for (const plan of plans ?? []) {
-    if (!mine?.has(plan.id) || !finite(plan.ppk) || !plan.label) continue;
+    if (!usable(plan, mine) || forSomeChargers(plan)) continue;
     for (const op of plan.operator_ids ?? []) {
       const current = best.get(op);
       if (!current || lower(fromPlan(plan), fromPlan(current)) < 0) best.set(op, plan);
     }
   }
   return best;
+}
+
+// For each network, the ticked plans that can give its labels: the best one for all its
+// chargers (bestPlans), then every ticked one for some of its chargers only, which
+// priceLabel counts only at the connectors the map file names it on.
+export function labelPlans(plans, mine) {
+  const found = new Map();
+  for (const [op, plan] of bestPlans(plans, mine)) found.set(op, [plan]);
+  for (const plan of plans ?? []) {
+    if (!usable(plan, mine) || !forSomeChargers(plan)) continue;
+    for (const op of plan.operator_ids ?? []) found.set(op, [...(found.get(op) ?? []), plan]);
+  }
+  return found;
 }
 
 // The visitor's own price for one connector, by whether it is AC or DC. own is either
@@ -107,15 +134,20 @@ function sortKey(best) {
 }
 
 // The label for one location, as { text, key, low, lvat, plan, rate }, or null when no
-// price can be shown. key orders labels cheapest first; plan is the ticked plan the price
-// comes from, if it does, and rate the visitor's own figure, if it does: { op, value,
-// cur ("ac" or "dc"), card (the card's name, or null for their own rate for the
-// network), note, pct (the percentage off, or null for a price typed in) }. A plan or rate counts only where a connector matches the filters, and only when
-// it comes first in the order above: on a full tie the operator's own price is kept, as
-// it needs nothing more, and then a ticked plan's.
-export function priceLabel(props, state, plan = null, rate = null) {
+// price can be shown. plans is what labelPlans gives for its network (a single plan is
+// read as a list of one). key orders labels cheapest first; plan is the ticked plan the
+// price comes from, if it does, and rate the visitor's own figure, if it does: { op,
+// value, cur ("ac" or "dc"), card (the card's name, or null for their own rate for the
+// network), note, pct (the percentage off, or null for a price typed in) }. A plan or
+// rate counts only where a connector matches the filters, a plan for some chargers only
+// where such a connector lists its tariff, and only when it comes first in the order
+// above: on a full tie the operator's own price is kept, as it needs nothing more, and
+// then a ticked plan's.
+export function priceLabel(props, state, plans = null, rate = null) {
   let best = null;
   let matched = false;
+  const ticked = (Array.isArray(plans) ? plans : [plans]).filter((p) => p && finite(p.ppk) && p.label);
+  const fromPlans = new Set();
   const own = [];
   const consider = (found) => {
     if (found && underLimit(found, state) && (!best || lower(found, best) < 0)) best = found;
@@ -124,9 +156,12 @@ export function priceLabel(props, state, plan = null, rate = null) {
     if (!connectorMatches(connector, state)) continue;
     matched = true;
     consider(candidate(connector));
+    for (const plan of ticked) {
+      if (!forSomeChargers(plan) || (connector.plans ?? []).includes(plan.id)) fromPlans.add(plan);
+    }
     if (rate) own.push(fromRate(rate, connector));
   }
-  if (matched && plan && finite(plan.ppk) && plan.label) consider(fromPlan(plan));
+  fromPlans.forEach((plan) => consider(fromPlan(plan)));
   own.forEach(consider);
   if (!best) return null;
   return {

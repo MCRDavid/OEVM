@@ -323,6 +323,20 @@ of an hour, weekdays only or a limit on energy, is said as before. In the fixtur
 Zero's prices change; a sample of 42 published locations from the 13 networks with "from"
 labels on 20 November 2026 showed no change. The tariffs are published unchanged.
 
+### Amendment, 28 November 2026: an asterisk for VAT this project added
+
+The owner said "(20% added by this project)" cluttered each price line and gave too much
+detail, and asked for an asterisk or similar instead. A price with VAT added under
+`vat_not_stated` now says "including VAT*", and so does its minimum charge. A charger's
+details give one footnote under its charge points: "* 20% VAT added by this project: the
+feed does not state VAT." The footnote is worded by `pipeline/pricing.py`
+(`vat_footnote`) and published with the location (`vat_note`), only where a price there
+carries the asterisk; if two rates were ever added at one location it names both. The
+price still says VAT was added, as this record requires, with the reason one line away;
+why the rate was added stays on the transparency page and in the operator file. The
+other notes, "(read as already in the feed's price)" and "(excluding VAT, VAT not
+stated)", are unchanged.
+
 ## Security
 
 - `SECURITY.md` asks for private reports through GitHub's private vulnerability

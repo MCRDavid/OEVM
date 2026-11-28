@@ -44,7 +44,8 @@ decisions are in docs/adr/.
 - providers/*.yaml: charging plans from providers' own pages (schema/provider.py, pipeline/plans.py,
   ADR 0016, providers/README.md). Plans only where the provider's terms allow reuse; never
   estimate a price. Permission requests to the others are tracked in providers/README.md;
-  their own_networks' site details say their plans cannot be shown (ADR 0016).
+  their own_networks' site details say their plans cannot be shown (ADR 0016). A plan for some
+  chargers only reaches the map only through charger_tariffs (exact feed tariff ids, cons[].plans).
 - pipeline/transparency.py: site/transparency/. pipeline/publish.py: map files; schema/published.py.
 - pipeline/geography.py and pipeline/data/: whether a point is in the UK (Natural Earth outlines).
 - pipeline/access.py: names that mark a location private or restricted, hidden unless asked (ADR 0023).
@@ -102,7 +103,8 @@ decisions are in docs/adr/.
 - Show a price including VAT to the whole penny, half pennies up (owner, 14 November 2026,
   ADR 0003); a price whose VAT is not stated keeps its tenth of a penny.
 - Add VAT to a price whose feed gives no VAT rate only where the operator file records the
-  owner's decision in vat_not_stated, at its rate, saying so in the price (ADR 0003); never add one yourself.
+  owner's decision in vat_not_stated, at its rate, saying so in the price ("including VAT*" with
+  one footnote, ADR 0003); never add one yourself.
   Read a stated VAT rate as already in the price only where the owner recorded vat_in_price.
 - Never go below 1 second between requests to a host, or below any limit in an operator's
   rate_limit.limits plus a 1 second margin. Record each published limit with its publisher, an

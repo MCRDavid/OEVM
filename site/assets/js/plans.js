@@ -7,12 +7,40 @@
 
 import { bestOffer } from "./cards.js";
 
+// The network and OCPI id of a tariff id the pipeline made ("lidl:GB:LDL:COM311"), or null.
+function tariffParts(recordId) {
+  const parts = String(recordId).split(":");
+  return parts.length >= 4 ? { op: parts[0], ocpi: parts.slice(3).join(":") } : null;
+}
+
+// Whether a plan can apply at this location (the details' location record). A plan whose
+// price is for some of a network's chargers only, naming their tariffs in charger_tariffs
+// (ADR 0016), applies only where a connector here lists one of those tariffs in the
+// network's own feed, matched by exact id. Every other plan for the network applies.
+export function appliesHere(plan, location) {
+  const wanted = plan.charger_tariffs ?? [];
+  if (!wanted.length) return true;
+  const networks = plan.operator_ids ?? [];
+  return (location?.evses ?? []).some((evse) =>
+    (evse.connectors ?? []).some((connector) =>
+      (connector.tariff_ids ?? []).some((id) => {
+        const parts = tariffParts(id);
+        return parts !== null && networks.includes(parts.op) && wanted.includes(parts.ocpi);
+      }),
+    ),
+  );
+}
+
 // Plans that apply to an operator's locations, cheapest first: fixed prices per kWh from
 // lowest to highest (the lower monthly fee first on a tie), then discounts from largest to
 // smallest (the price they come off is not published, so they cannot be placed among the
 // fixed prices), then plans with no price published, each in the file's order otherwise.
-export function plansFor(operatorId, plans) {
-  const matching = (plans ?? []).filter((plan) => (plan.operator_ids ?? []).includes(operatorId));
+// Given a location, a plan for some chargers only is left out where none of them is
+// (appliesHere).
+export function plansFor(operatorId, plans, location = null) {
+  const matching = (plans ?? []).filter(
+    (plan) => (plan.operator_ids ?? []).includes(operatorId) && (location === null || appliesHere(plan, location)),
+  );
   const rank = (plan) => {
     const fee = finite(plan.monthly_fee) ? plan.monthly_fee : Number.POSITIVE_INFINITY;
     if (finite(plan.ppk)) return [0, plan.ppk, fee];

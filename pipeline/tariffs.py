@@ -173,7 +173,7 @@ def withheld_free_tariffs(tariffs: list[Tariff], ocpi_ids: list[str]) -> frozens
         tariff.id
         for tariff in tariffs
         if tariff.price_state == "free_confirmed"
-        and (parts := _parts(tariff.id)) is not None
+        and (parts := tariff_parts(tariff.id)) is not None
         and parts[2] in wanted
     )
 
@@ -281,6 +281,8 @@ class TariffOption:
     energy_low: Decimal | None = None
     energy_high: Decimal | None = None
     includes_vat: bool | None = None
+    # The VAT rate this project added to its prices under vat_not_stated, if any.
+    vat_added: float | None = None
 
 
 @dataclass(frozen=True)
@@ -311,6 +313,7 @@ def _option(
         energy_low=energy[0] if energy else None,
         energy_high=energy[1] if energy else None,
         includes_vat=energy[2] if energy else None,
+        vat_added=shown.vat_added,
     )
 
 
@@ -363,7 +366,7 @@ def site_tariffs(
 UUID = re.compile(r"^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$")
 
 
-def _parts(record_id: str) -> tuple[str, str, str] | None:
+def tariff_parts(record_id: str) -> tuple[str, str, str] | None:
     """(country code, party id, OCPI id) of an id made by the OCPI adapter, else None."""
     parts = record_id.split(":", 3)
     return (parts[1], parts[2], parts[3]) if len(parts) == 4 else None
@@ -381,11 +384,11 @@ def related_tariffs(
     one tariff among all the related operators' responses has it, with the same country
     code. Anything else stays unresolved. Names and descriptions are never compared.
     """
-    own_ids = {parts[2] for parts in map(_parts, (t.id for t in own)) if parts}
+    own_ids = {parts[2] for parts in map(tariff_parts, (t.id for t in own)) if parts}
     by_id: dict[str, list[Tariff]] = defaultdict(list)
     for tariffs in related.values():
         for tariff in tariffs:
-            parts = _parts(tariff.id)
+            parts = tariff_parts(tariff.id)
             if parts:
                 by_id[parts[2]].append(tariff)
     found: dict[str, Tariff] = {}
@@ -393,11 +396,11 @@ def related_tariffs(
         for evse in location.evses:
             for connector in evse.connectors:
                 for tariff_id in connector.tariff_ids:
-                    parts = _parts(tariff_id)
+                    parts = tariff_parts(tariff_id)
                     if parts is None or parts[2] in own_ids or not UUID.match(parts[2]):
                         continue
                     matches = by_id.get(parts[2], [])
-                    if len(matches) == 1 and _parts(matches[0].id)[0] == parts[0]:
+                    if len(matches) == 1 and tariff_parts(matches[0].id)[0] == parts[0]:
                         found[tariff_id] = matches[0]
     return found
 

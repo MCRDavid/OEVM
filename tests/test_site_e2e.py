@@ -730,6 +730,41 @@ def test_ticking_a_plan_redraws_open_details_and_a_failed_list_keeps_saved_plans
     assert json.loads(v.stored()["oevm.settings.v1"])["plans"] == saved
 
 
+def test_a_ticked_plan_for_some_chargers_prices_only_the_chargers_it_is_for(visit):
+    """Lidl Plus gives 40p at fast chargers and 59p at rapid ones; each plan names its
+    chargers' tariff in Lidl's feed (ADR 0016, amended 28 November 2026). Chippenham has
+    only rapid machines, whose Type 2 sockets the feed prices as rapid."""
+    v = visit(WIDE)
+    page = v.open("#15/51.46527/-2.13717")
+    item = _item(page, "Chippenham - Hungerdown Lane")
+    expect(item).to_contain_text("Cheapest here: 74p")
+    open_filters(page)
+    page.click("#my-plans details.plan-group summary:has-text('Lidl GB')")
+    page.check("#my-plans input[value='lidl.lidl_plus_fast']")
+    page.check("#my-plans input[value='lidl.lidl_plus_rapid']")
+    page.click("#done")
+    expect(item).to_contain_text("Cheapest here: 59p with your plan")
+    item.locator("button").click()
+    body = page.locator("#detail-body")
+    expect(body.locator(".map-label")).to_contain_text(
+        "Cheapest here: 59p per kWh with your plan Lidl Plus app (rapid chargers) from Lidl GB"
+    )
+    # Only the plan for the chargers here is listed with them.
+    plans = " ".join(body.locator("ul.plans").all_text_contents())
+    assert "Lidl Plus app (rapid chargers)" in plans
+    assert "Lidl Plus app (fast chargers)" not in plans
+    # VAT this project added is marked with an asterisk and explained once.
+    expect(body.locator(".charge-point-groups .price").first).to_have_text(
+        "74p per kWh including VAT*"
+    )
+    expect(body.locator(".vat-note")).to_have_count(1)
+    expect(body.locator(".vat-note")).to_have_text(
+        "* 20% VAT added by this project: the feed does not state VAT."
+    )
+    assert "added by this project)" not in body.text_content()
+    assert v.errors == [] and v.outside == []
+
+
 def test_details_say_when_coordinates_were_swapped_back(visit):
     page = visit().open("?view=list", map_ready=False)
     expect(page.locator("#list-items li")).to_have_count(SHOWN)

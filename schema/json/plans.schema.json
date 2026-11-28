@@ -104,7 +104,7 @@
             }
           ],
           "default": null,
-          "description": "Fixed price in pence per kWh including VAT. Null for discounts, prices not published, or prices that exclude VAT.",
+          "description": "Fixed price in pence per kWh including VAT. Null for discounts, prices not published, prices that exclude VAT, and prices for some of a network's chargers only whose tariffs are not named in charger_tariffs.",
           "title": "Ppk"
         },
         "label": {
@@ -125,6 +125,14 @@
           "description": "True when the plan's price applies only at some times of day or on some days, as conditions says.",
           "title": "Only At Some Times",
           "type": "boolean"
+        },
+        "charger_tariffs": {
+          "description": "For a plan whose price is for some of a network's chargers only: the OCPI ids of the tariffs those chargers list in the feeds of operator_ids (ADR 0016). Its price then counts only at connectors that list one of them (cons[].plans in the map file). Empty when the plan is for all of the networks' chargers, or when the feed does not tell its chargers apart, and then ppk is null.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Charger Tariffs",
+          "type": "array"
         },
         "discount_percent": {
           "anyOf": [
@@ -225,6 +233,7 @@
         "ppk",
         "label",
         "only_at_some_times",
+        "charger_tariffs",
         "discount_percent",
         "networks",
         "operator_ids",

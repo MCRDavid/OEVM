@@ -280,7 +280,7 @@ def test_the_fixtures_hold_no_token(operator_id):
 
 def test_vat_is_added_where_the_owner_decided_the_prices_give_none(tmp_path):
     shown = prices_shown("allego", tmp_path)
-    added = "including VAT (20% added by this project)"
+    added = "including VAT*"
     assert any(text.startswith(f"63p per kWh {added}") for text in shown)
     assert all(added in text for text in shown)
 
@@ -289,7 +289,7 @@ def test_bp_pulses_prices_have_vat_added_and_its_newer_sites_name_no_tariff(tmp_
     shown = prices_shown("bp_pulse", tmp_path)
     # Each tariff starts on 23 October 2025, which had passed when it was read, so the
     # date is left out (owner, 15 November 2026).
-    added = "including VAT (20% added by this project)"
+    added = "including VAT*"
     assert sorted(set(shown)) == [f"65p per kWh {added}", f"89p per kWh {added}"]
     layer = json.loads((tmp_path / "data" / "locations.geojson").read_text())
     states = {f["properties"]["name"]: f["properties"]["price"] for f in layer["features"]}

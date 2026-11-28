@@ -24,13 +24,21 @@ plans:
     networks: [Lidl]
     operator_ids: [lidl]
     conditions: >-
-      Fast (AC) chargers only. Rapid chargers have their own Lidl Plus price. Paying
-      through the third-party website costs £0.55 per kWh on fast chargers. Lidl's page
-      does not say whether these prices include VAT; this project shows them as including
-      VAT, because the page's other prices match Lidl's open data feed once 20% VAT is
-      added.
+      Fast chargers only. Rapid chargers have their own Lidl Plus price; the feed prices
+      the Type 2 sockets on rapid charging machines as rapid. Paying through the
+      third-party website costs £0.55 per kWh on fast chargers. Lidl's page does not say
+      whether these prices include VAT; this project shows them as including VAT, because
+      the page's other prices match Lidl's open data feed once 20% VAT is added.
     only_at_some_times: false
     only_at_some_chargers: true
+    charger_tariffs:
+      tariff_ids: [COM309]
+      basis: >-
+        Lidl's feed has two tariffs. COM309 charges 0.4583 pounds per kWh with no VAT
+        figure, 55p once 20% VAT is added (operators/lidl.yaml, vat_not_stated), which is
+        the page's fast charger price without Lidl Plus. On 28 November 2026 every
+        connector listing COM309 was an AC Type 2 socket of 7.36 kW or 22 kW.
+      checked: 2026-11-28
     needs_testing: null
     source:
       url: https://www.lidl.co.uk/c/electric-vehicle-charging/s10049808
@@ -48,13 +56,25 @@ plans:
     networks: [Lidl]
     operator_ids: [lidl]
     conditions: >-
-      Rapid (DC) chargers only. Fast chargers have their own Lidl Plus price. Paying
-      through the third-party website or by contactless card on the rapid charger costs
-      £0.74 per kWh. Lidl's page does not say whether these prices include VAT; this
+      Rapid chargers only. The feed prices the Type 2 sockets on rapid charging machines
+      as rapid, so this price is shown for them too. Fast chargers have their own Lidl
+      Plus price. Paying through the third-party website or by contactless card on the
+      rapid charger costs £0.74 per kWh. Lidl's page does not say whether these prices include VAT; this
       project shows them as including VAT, because the page's other prices match Lidl's
       open data feed once 20% VAT is added.
     only_at_some_times: false
     only_at_some_chargers: true
+    charger_tariffs:
+      tariff_ids: [COM311]
+      basis: >-
+        COM311 charges 0.6167 pounds per kWh with no VAT figure, 74p once 20% VAT is added
+        (operators/lidl.yaml, vat_not_stated), which is the page's rapid charger price
+        without Lidl Plus. On 28 November 2026 every DC connector in the feed listed
+        COM311, as did Type 2 sockets of 22 kW and 43 kW, all at sites with DC
+        connectors. The page gives the rapid price for paying on the rapid charging
+        machines, so this project reads those Type 2 sockets as part of the rapid
+        machines, which the feed prices the same.
+      checked: 2026-11-28
     needs_testing: null
     source:
       url: https://www.lidl.co.uk/c/electric-vehicle-charging/s10049808
@@ -68,6 +88,8 @@ notes: >-
   because the page's prices for paying without Lidl Plus (55p and 74p per kWh) equal the
   energy prices in Lidl's open data feed once 20% VAT is added (0.4583 and 0.6167 pounds
   per kWh; operators/lidl.yaml, vat_not_stated). Each Lidl Plus price is for one kind of
-  charger only (only_at_some_chargers), so neither is used for map labels. Lidl's press
+  charger only (only_at_some_chargers). Since 28 November 2026, at the owner's request, each
+  names the feed tariff of its chargers (charger_tariffs), so a visitor who ticks it sees
+  its price on the map at the connectors that list that tariff, and nowhere else. Lidl's press
   release of 8 September 2026 gives the same rapid prices (59p with Lidl Plus, otherwise 74p):
   https://corporate.lidl.co.uk/media-centre/pressreleases/2026/ev-chargers-lidl-plus

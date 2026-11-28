@@ -14,8 +14,9 @@ regulations describe the price in reference data as "the price in pence per kilo
   published (OCPI prices exclude VAT) and marked "excluding VAT, VAT not stated".
 - Where the owner has recorded vat_not_stated in the operator file (ADR 0003, amended 22
   October 2026), its rate is added to each component that gives no VAT figure
-  (`added_vat`), and the price says this project added it: "including VAT (20% added by
-  this project)" (shorter wording, owner, 15 November 2026).
+  (`added_vat`), and the price says this project added it: "including VAT*", the
+  asterisk pointing to one footnote with the prices, "* 20% VAT added by this project:
+  the feed does not state VAT." (vat_footnote; owner, 28 November 2026, ADR 0003).
 - Where the owner has recorded vat_in_price in the operator file (ADR 0003, amended 23
   October 2026), `added_vat` is VAT_IN_PRICE: a component's stated VAT is read as already
   in its price, so nothing is added, and the price says it was read that way.
@@ -54,7 +55,7 @@ regulations describe the price in reference data as "the price in pence per kilo
 
 import html
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
@@ -82,6 +83,9 @@ UNSTATED_KIND = "How to pay is not stated"
 VAT_IN_PRICE: Literal["in_price"] = "in_price"
 VatReading = float | Literal["in_price"] | None
 IN_PRICE_NOTE = "including VAT (read as already in the feed's price)"
+# Marks a price with VAT this project added under vat_not_stated; vat_footnote explains it.
+ADDED_MARK = "*"
+ADDED_NOTE = f"including VAT{ADDED_MARK}"
 PENNY = Decimal("0.01")
 UK = ZoneInfo("Europe/London")
 WEEK = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
@@ -92,6 +96,8 @@ class PriceDisplay:
     state: Literal["priced", "free", "unknown"]
     text: str
     reason: str | None = None
+    # The VAT rate this project added under vat_not_stated, where text carries ADDED_MARK.
+    vat_added: float | None = None
 
 
 def _decimal(amount: float | Decimal) -> Decimal:
@@ -397,8 +403,9 @@ def describe_tariff(
         return PriceDisplay("unknown", "Price unknown", "No charging price could be shown.")
 
     vat_note = "including VAT" if vat_stated else "(excluding VAT, VAT not stated)"
+    marked = False
     if vat_added:
-        vat_note = added_note(added_vat)
+        vat_note, marked = ADDED_NOTE, True
     elif vat_stated and added_vat == VAT_IN_PRICE:
         vat_note = IN_PRICE_NOTE
     # Semicolons separate kinds of charge when a list of conditional prices uses commas.
@@ -408,16 +415,24 @@ def describe_tariff(
         text += f"; minimum charge {pounds(tariff.min_price)} {IN_PRICE_NOTE}"
     elif tariff.min_price and added_vat is not None:
         minimum = _decimal(tariff.min_price) * (1 + _decimal(added_vat) / 100)
-        text += f"; minimum charge {pounds(minimum)} {added_note(added_vat)}"
+        text += f"; minimum charge {pounds(minimum)} {ADDED_NOTE}"
+        marked = True
     elif tariff.min_price:
         text += f"; minimum charge {pounds(tariff.min_price)} excluding VAT"
-    return PriceDisplay("priced", text)
+    rate = added_vat if marked and added_vat != VAT_IN_PRICE else None
+    return PriceDisplay("priced", text, vat_added=rate)
 
 
-def added_note(rate: float) -> str:
-    """How a price with VAT this project added says so (ADR 0003): "including VAT (20%
-    added by this project)"."""
-    return f"including VAT ({rate:g}% added by this project)"
+def vat_footnote(rates: Iterable[float | None]) -> str | None:
+    """The one footnote for prices marked "including VAT*" (ADR 0003, amended 28 November
+    2026): "* 20% VAT added by this project: the feed does not state VAT." rates are the
+    rates added to the prices shown together (PriceDisplay.vat_added); None when none was
+    added."""
+    found = sorted({rate for rate in rates if rate is not None})
+    if not found:
+        return None
+    figures = " or ".join(f"{rate:g}%" for rate in found)
+    return f"{ADDED_MARK} {figures} VAT added by this project: the feed does not state VAT."
 
 
 class ConnectorPriceLike(Protocol):
