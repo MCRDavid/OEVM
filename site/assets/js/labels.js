@@ -19,6 +19,9 @@
 //   figures for DC connectors, from the feed's power_type. A connector whose feed gives
 //   no power_type gets neither. A card's percentage off is taken off the connector's own
 //   published price including VAT, and gives nothing where there is none.
+// A connector whose price changes with the time (times.js, ADR 0026) is read as it is
+// priced now, or at the day and time the visitor picked under "Prices at": main.js gives
+// connectors here already set to that time.
 // Only connectors that match the visitor's filters count, so a rapid charger's label is
 // never a slow connector's price, and no price above the visitor's maximum price per kWh
 // is shown (a price whose VAT is not stated could only be higher with VAT). Free comes
@@ -93,9 +96,12 @@ function fromRate(own, connector) {
   const published = connector.price === "priced" && connector.lvat && finite(connector.low) ? connector.low : null;
   const best = bestOffer(list, cur, published);
   if (!best) return null;
-  // A percentage off a price that applies only in some cases applies only in those too.
+  // A percentage off a price that applies only in some cases applies only in those too,
+  // and off a price for this time only, only until that price changes.
   const lvar = best.pct !== null && Boolean(connector.lvar);
-  return { free: false, value: best.value, text: `${best.value}p`, lvat: true, lvar, rate: { op: own.op, ...best } };
+  const timed = best.pct !== null && Boolean(connector.timed);
+  const until = timed ? (connector.until ?? null) : null;
+  return { free: false, value: best.value, text: `${best.value}p`, lvat: true, lvar, timed, until, rate: { op: own.op, ...best } };
 }
 
 function underLimit(found, state) {
@@ -112,6 +118,8 @@ function candidate(connector) {
     text: connector.lt,
     lvat: Boolean(connector.lvat),
     lvar: Boolean(connector.lvar),
+    timed: Boolean(connector.timed),
+    until: connector.timed ? (connector.until ?? null) : null,
   };
 }
 
@@ -133,7 +141,7 @@ function sortKey(best) {
   return 1 + Math.round(best.value * 10) * 4 + (best.lvat ? 0 : 2) + (best.lvar ? 1 : 0);
 }
 
-// The label for one location, as { text, key, low, lvat, plan, rate }, or null when no
+// The label for one location, as { text, key, low, lvat, plan, rate, timed, until }, or null when no
 // price can be shown. plans is what labelPlans gives for its network (a single plan is
 // read as a list of one). key orders labels cheapest first; plan is the ticked plan the
 // price comes from, if it does, and rate the visitor's own figure, if it does: { op,
@@ -142,7 +150,8 @@ function sortKey(best) {
 // rate counts only where a connector matches the filters, a plan for some chargers only
 // where such a connector lists its tariff, and only when it comes first in the order
 // above: on a full tie the operator's own price is kept, as it needs nothing more, and
-// then a ticked plan's.
+// then a ticked plan's. timed is true when the price is the operator's for this time only
+// (times.js), and until is when it next changes (a minute of the week, or null).
 export function priceLabel(props, state, plans = null, rate = null) {
   let best = null;
   let matched = false;
@@ -171,5 +180,7 @@ export function priceLabel(props, state, plans = null, rate = null) {
     lvat: best.free ? null : best.lvat,
     plan: best.plan ?? null,
     rate: best.rate ?? null,
+    timed: Boolean(best.timed),
+    until: best.timed ? best.until : null,
   };
 }

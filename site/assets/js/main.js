@@ -13,6 +13,15 @@ import { labelPlans, priceLabel } from "./labels.js";
 import { liveEntry, liveUrl, withLiveStatuses } from "./live.js";
 import { CURRENTS, cleanRates, ratePence, rateSummary } from "./rates.js";
 import { createSettings } from "./settings.js";
+import {
+  DAYS,
+  MINUTES_IN_DAY,
+  bandsAt,
+  clock,
+  connectorAt,
+  minutesToNextChange,
+  ukMinuteOfWeek,
+} from "./times.js";
 
 const LIST_LIMIT = 200;
 // Point colours by power band (format.js, POWER_BANDS), matching app.css. AC points are
@@ -94,6 +103,10 @@ const app = {
   cardForm: null, // "Your own cards" (cardform.js), once built
   plansCalc: null, // the calculator under "Your charging plans"
   detail: null, // the open location's detail file, so the panel can be redrawn
+  schedules: {}, // data/locations.geojson: connectors' prices through the week (times.js)
+  timed: [], // { properties, base }: locations with a connector that names such prices
+  bandsKey: "", // which band holds in each schedule for the labels shown (bandsAt)
+  tick: null, // the timer that moves "now" prices on when a band changes
 };
 
 async function loadJson(url) {
@@ -111,7 +124,7 @@ function notice(text) {
 // Filters and the page address
 
 function hasFilterParams() {
-  const keys = ["minkw", "cur", "plug", "free", "maxp", "unknown", "ok", "priv", "op", "group", "view"];
+  const keys = ["minkw", "cur", "plug", "free", "maxp", "unknown", "ok", "priv", "op", "group", "view", "at"];
   const params = new URLSearchParams(window.location.search);
   return keys.some((key) => params.has(key));
 }
@@ -142,11 +155,15 @@ function stateToForm() {
   $("working").checked = app.state.working;
   $("private").checked = app.state.priv;
   $("group").checked = app.state.group;
+  $("at-day").value = app.state.at === null ? "" : DAYS[Math.floor(app.state.at / MINUTES_IN_DAY)];
   showActiveFilters();
 }
 
 // The quick filters in the header and the count on the Filters button follow the form.
 function showActiveFilters() {
+  // "Prices at": the time box is used only with a day, and shows the time picked.
+  if (app.state.at !== null) $("at-time").value = clock(app.state.at % MINUTES_IN_DAY);
+  $("at-time").disabled = app.state.at === null;
   const count = activeCount(app.state);
   $("filter-count").textContent = count ? ` (${count})` : "";
   $("quick-rapid").setAttribute("aria-pressed", String(app.state.minkw >= 50));
@@ -180,6 +197,12 @@ function formToState() {
   if ($("private").checked) query.set("priv", "1");
   if (!$("group").checked) query.set("group", "0");
   if (app.state.view === "list") query.set("view", "list");
+  // A day with no time yet starts at the time it is now in the UK.
+  const day = $("at-day").value;
+  if (day) {
+    const time = /^\d{2}:\d{2}$/.test($("at-time").value) ? $("at-time").value : clock(ukMinuteOfWeek() % MINUTES_IN_DAY);
+    query.set("at", `${day}-${time.replace(":", "")}`);
+  }
   return parse(query.toString());
 }
 
@@ -193,7 +216,41 @@ function stateChanged() {
 
 // Data
 
+// Connectors whose prices change with the time are set to the prices for now, or for the
+// day and time picked under "Prices at" (times.js, ADR 0026), before the filters and
+// labels read them. Each location keeps its connectors as published in app.timed.
+function applyTime() {
+  const minute = app.state.at ?? ukMinuteOfWeek();
+  for (const { properties, base } of app.timed) {
+    properties.cons = base.map((connector) => connectorAt(connector, app.schedules, minute));
+  }
+  app.bandsKey = bandsAt(app.schedules, minute);
+  scheduleTick(minute);
+}
+
+// While prices are for now, a timer moves them on when the next band starts (checked at
+// least every 30 minutes, as timers can run late), and again when the page comes back
+// into view.
+function scheduleTick(minute) {
+  clearTimeout(app.tick);
+  app.tick = null;
+  if (app.state.at !== null) return;
+  const ahead = minutesToNextChange(app.schedules, minute);
+  if (ahead === null) return;
+  const now = new Date();
+  const wait = ahead * 60000 - now.getSeconds() * 1000 - now.getMilliseconds() + 1000;
+  app.tick = setTimeout(timeMoved, Math.min(Math.max(wait, 1000), 30 * 60000));
+}
+
+function timeMoved() {
+  if (app.state.at !== null) return;
+  const minute = ukMinuteOfWeek();
+  if (bandsAt(app.schedules, minute) === app.bandsKey) scheduleTick(minute);
+  else applyFilters();
+}
+
 function applyFilters() {
+  applyTime();
   app.filtered = app.features.filter((f) => matches(f.properties, app.state));
   labelPrices();
   redrawDetailLabel();
@@ -620,6 +677,7 @@ function detailOptions() {
     cards: props ? cardsFor(props.op, app.cards) : [],
     onEditCards: props ? () => editCards(props.op) : null,
     filtered: connectorFiltersOn(app.state),
+    at: app.state.at,
     hideOut: app.state.working,
     onHideOut: toggleHideOut,
     privateNote: hidden
@@ -640,8 +698,8 @@ function redrawDetail() {
 // focus stays where it is, for example on the "out of service" button in the panel.
 function redrawDetailLabel() {
   if ($("detail").hidden || !app.detail) return;
-  const { label, filtered } = detailOptions();
-  $("detail-label")?.replaceChildren(...[mapLabelLine(app.detail, label, filtered)].filter(Boolean));
+  const { label, filtered, at } = detailOptions();
+  $("detail-label")?.replaceChildren(...[mapLabelLine(app.detail, label, filtered, at)].filter(Boolean));
 }
 
 // Statuses a refresh read since the daily fetch, from a status file on this site (ADR
@@ -1173,6 +1231,9 @@ function wireUp() {
     stateChanged();
   });
   $("filters").addEventListener("submit", (event) => event.preventDefault());
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) timeMoved();
+  });
   $("toggle-theme").addEventListener("click", () => {
     app.theme = effectiveTheme() === "dark" ? "light" : "dark";
     applyTheme();
@@ -1260,10 +1321,12 @@ async function start() {
     app.config = await loadJson("assets/config.json");
     const layer = await loadJson("data/locations.geojson");
     app.features = layer.features ?? [];
+    app.schedules = layer.schedules ?? {};
     for (const { properties } of app.features) {
       properties.band = powerBand(properties.cons);
       properties.down = allOut(properties);
       app.byKey.set(properties.key, properties);
+      if ((properties.cons ?? []).some((c) => c.sch)) app.timed.push({ properties, base: properties.cons });
     }
     try {
       const manifest = await loadJson("data/manifest.json");

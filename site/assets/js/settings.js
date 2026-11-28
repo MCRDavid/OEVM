@@ -72,7 +72,8 @@ export function createSettings(storage) {
     // saved only when the visitor picked one; otherwise the page follows the device. plans,
     // rates and cards are saved only when the visitor ticked or typed in at least one.
     save(state, theme = null, plans = [], rates = new Map(), cards = new Map()) {
-      const saved = { version: 1, filters: serialise(state) };
+      // A chosen time for prices is never saved: a later visit starts at now.
+      const saved = { version: 1, filters: serialise({ ...state, at: null }) };
       if (THEMES.includes(theme)) saved.theme = theme;
       if (plans.length) saved.plans = [...plans];
       const own = rateList(rates);

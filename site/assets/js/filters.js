@@ -2,6 +2,7 @@
 // slim properties in data/locations.geojson. Nothing here touches storage.
 
 import { PLUG_GROUPS, plugGroup } from "./format.js";
+import { atValue, parseAt } from "./times.js";
 
 export const POWER_STEPS = [0, 7, 11, 22, 50, 100, 150, 300];
 export const CURRENTS = ["ac", "dc"];
@@ -13,6 +14,10 @@ export const MAX_PRICE_PENCE = 500;
 // (hidden unless asked for, ADR 0023).
 // group: draw nearby chargers as numbered circles on the map. It changes how the map
 // looks, not which chargers match, so it is not counted as a filter.
+// at: the minute of the week, in UK time, whose prices the labels and the maximum price
+// use (times.js, ADR 0026), or null for now. It is counted as a filter, as it changes
+// prices, and is never saved with "Remember my settings" (settings.js), so a later visit
+// starts at now.
 export function defaults() {
   return {
     minkw: 0,
@@ -26,6 +31,7 @@ export function defaults() {
     ops: [],
     group: true,
     view: "map",
+    at: null,
   };
 }
 
@@ -55,6 +61,7 @@ export function parse(search) {
   state.group = params.get("group") !== "0";
   state.ops = list(params.get("op"), (op) => /^[a-z0-9_]{1,40}$/.test(op));
   state.view = params.get("view") === "list" ? "list" : "map";
+  state.at = parseAt(params.get("at"));
   return state;
 }
 
@@ -72,6 +79,7 @@ export function serialise(state) {
   if (state.ops.length) params.set("op", [...state.ops].sort().join(","));
   if (!state.group) params.set("group", "0");
   if (state.view === "list") params.set("view", "list");
+  if (state.at !== null && state.at !== undefined) params.set("at", atValue(state.at));
   return params.toString();
 }
 
@@ -121,6 +129,7 @@ export function activeCount(state) {
     state.working,
     state.priv,
     state.ops.length,
+    state.at !== null && state.at !== undefined,
   ].filter(Boolean).length;
 }
 
