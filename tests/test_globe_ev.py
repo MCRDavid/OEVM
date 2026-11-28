@@ -65,7 +65,7 @@ def test_prices_without_vat_have_the_owners_rate_added_and_say_so():
     result, _ = replay()
     shown = [describe_tariff(tariff, added_vat=20) for tariff in result.tariffs]
     assert all(d.state == "priced" for d in shown)
-    assert all("added by this project" in d.text for d in shown)
+    assert all("including VAT*" in d.text and d.vat_added == 20 for d in shown)
     assert any("per session" in d.text for d in shown)
     assert not any(d.text == "Free" for d in shown)
     as_published = [describe_tariff(tariff) for tariff in result.tariffs]

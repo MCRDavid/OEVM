@@ -88,6 +88,7 @@ from pipeline.pricing import (
     plan_fee_text,
     plan_label,
     plan_price_text,
+    vat_footnote,
 )
 from pipeline.registry import ROOT
 from pipeline.tariffs import (
@@ -809,6 +810,7 @@ def publish(
                     _option_out(o, published_by.get(o.tariff_id)) for o in site.options
                 ],
                 tariff_comparison=site.comparison,
+                vat_note=vat_footnote(o.vat_added for o in site.options),
                 tariff_sources=_tariff_sources(result.operator_id, elsewhere, operators, fetched),
                 attribution=attribution[-1],
                 licence=config.licence.name,

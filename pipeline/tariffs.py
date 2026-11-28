@@ -281,6 +281,8 @@ class TariffOption:
     energy_low: Decimal | None = None
     energy_high: Decimal | None = None
     includes_vat: bool | None = None
+    # The VAT rate this project added to its prices under vat_not_stated, if any.
+    vat_added: float | None = None
 
 
 @dataclass(frozen=True)
@@ -311,6 +313,7 @@ def _option(
         energy_low=energy[0] if energy else None,
         energy_high=energy[1] if energy else None,
         includes_vat=energy[2] if energy else None,
+        vat_added=shown.vat_added,
     )
 
 

@@ -234,6 +234,12 @@ class LocationDetail(_Model):
         description="Which listed tariff has the lowest energy price, worded by "
         "pipeline/pricing.py; null when they cannot be compared fairly.",
     )
+    vat_note: str | None = Field(
+        default=None,
+        description="The footnote for prices here marked 'including VAT*', worded by "
+        "pipeline/pricing.py: '* 20% VAT added by this project: the feed does not state "
+        "VAT.' (vat_not_stated, ADR 0003). Null when no price here has VAT added.",
+    )
     tariff_sources: list[TariffSource] = Field(
         default_factory=list,
         description="Related operators' feeds that some listed tariffs were found in, by the "

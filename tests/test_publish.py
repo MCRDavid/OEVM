@@ -626,8 +626,11 @@ def test_vat_is_added_only_where_the_owner_decided_and_the_tariffs_stay_as_publi
     }
     for properties, detail in _layer_and_details(results, tmp_path):
         texts = [o["text"] for o in detail["tariff_options"] if o["state"] == "priced"]
-        added = [t for t in texts if "added by this project" in t]
+        added = [t for t in texts if "including VAT*" in t]
         assert bool(added) == (properties["op"] in decided and bool(texts))
+        # One footnote says what the asterisk means, only where a price carries it.
+        note = "* 20% VAT added by this project: the feed does not state VAT."
+        assert detail["vat_note"] == (note if added else None)
         if properties["op"] in decided:
             assert "VAT not stated" not in properties["pt"]
             for tariff in detail["tariffs"]:

@@ -659,7 +659,7 @@ def test_vat_is_added_only_to_tariffs_from_an_operator_with_the_decision():
     )
     assert (added.label, added.lowest_vat, added.includes_vat) == ("39p", True, True)
     assert added.energy_low == Decimal("0.39")
-    assert "added by this project" in added.text
+    assert "including VAT*" in added.text
     # Another operator's decision never changes this operator's prices.
     other = price_connector(
         named, {night.id: night}, location_id="L", evse_uid="E", added_vat={"sister": 20}

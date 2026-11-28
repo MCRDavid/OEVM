@@ -729,6 +729,9 @@ export function renderDetail(
     groups.length
       ? h("ul", { className: "charge-point-groups", "aria-label": "Charge points" }, groups.map((group) => groupItem(group, detail)))
       : h("p", { text: "No charge points listed." }),
+    // Prices with VAT this project added say "including VAT*"; one footnote says why
+    // (worded by the pipeline, ADR 0003).
+    detail.vat_note ? h("p", { className: "hint vat-note", text: detail.vat_note }) : null,
     ...sources.map((source) =>
       h("p", { className: "hint related-note", text: `Prices here use ${source.name}'s tariff data: see "More about this data".` }),
     ),

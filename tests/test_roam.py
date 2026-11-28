@@ -153,7 +153,7 @@ def test_prices_show_with_vat_added_only_under_the_owners_decision():
     assert describe_tariff(tariff).text == "45p per kWh (excluding VAT, VAT not stated)"
     shown = describe_tariff(tariff, added_vat=config().vat_not_stated.add_percent)
     assert shown.state == "priced"
-    assert shown.text.startswith("54p per kWh including VAT (20% added by this project)")
+    assert shown.text.startswith("54p per kWh including VAT*")
 
 
 def test_the_test_charger_is_left_off_and_the_rest_of_its_site_stays():
@@ -199,7 +199,12 @@ def test_published_files_carry_the_attribution_and_prices_with_vat(tmp_path):
     assert "VAT not stated" not in site["pt"]
     details = [json.loads(p.read_text(encoding="utf-8")) for p in (data / "loc").rglob("*.json")]
     texts = [o["text"] for d in details for o in d["tariff_options"] if o["state"] == "priced"]
-    assert texts and all("added by this project" in text for text in texts)
+    assert texts and all("including VAT*" in text for text in texts)
+    # One footnote says what the asterisk means wherever a price carries it.
+    for detail in details:
+        marked = any("*" in o["text"] for o in detail["tariff_options"])
+        note = "* 20% VAT added by this project: the feed does not state VAT."
+        assert detail["vat_note"] == (note if marked else None)
 
 
 def test_the_adapter_renames_only_what_is_missing():
