@@ -524,7 +524,8 @@ export function ownRateSection(rate, { cards = [], op = null, cheaper = false, o
   ];
 }
 
-// Plans from providers' own pages that cover this location's network, opened when asked
+// Plans from providers' own pages that cover this location's network (one for some of its
+// chargers only where a connector here lists their tariff), opened when asked
 // for, with the calculator. A plan that beats every tariff listed here is said in one
 // line above them. Where the operator's own plans cannot be shown because of its terms,
 // a note says so. rate is the visitor's own figures for this network with no monthly fee,
@@ -533,7 +534,7 @@ export function ownRateSection(rate, { cards = [], op = null, cheaper = false, o
 // the calculator offers too, after the listed plans.
 export function plansSection(detail, allPlans, mine = new Set(), withheld = [], rate = null, ownPlans = []) {
   const operatorId = detail.location?.provenance?.source_id;
-  const plans = plansFor(operatorId, allPlans);
+  const plans = plansFor(operatorId, allPlans, detail.location ?? null);
   // An operator said to be cheaper to pay directly has that note under the cheapest price.
   const held = withheldFor(operatorId, withheld)
     .filter((entry) => !cheaperFor(entry, detail.location).length)

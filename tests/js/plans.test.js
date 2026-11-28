@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  appliesHere,
   breakEven,
   breakEvenText,
   cheaperFor,
@@ -38,6 +39,31 @@ test("plans for an operator: fixed prices cheapest first, then discounts largest
   );
   assert.deepEqual(plansFor("nobody", PLANS), []);
   assert.deepEqual(plansFor("jolt", undefined), []);
+});
+
+test("a plan for some chargers applies only where a connector lists one of its tariffs", () => {
+  const fast = { id: "lidl.fast", operator_ids: ["lidl"], ppk: 40, monthly_fee: 0, charger_tariffs: ["COM309"] };
+  const rapid = { id: "lidl.rapid", operator_ids: ["lidl"], ppk: 59, monthly_fee: 0, charger_tariffs: ["COM311"] };
+  const every = { id: "x.every", operator_ids: ["lidl"], ppk: 70, monthly_fee: 0 };
+  const site = (...ids) => ({ evses: [{ connectors: ids.map((id) => ({ tariff_ids: [id] })) }] });
+  const worsley = site("lidl:GB:LDL:COM311", "lidl:GB:LDL:COM311");
+  assert.equal(appliesHere(rapid, worsley), true);
+  assert.equal(appliesHere(fast, worsley), false);
+  assert.equal(appliesHere(every, worsley), true);
+  // Matched by exact id, and only in the network's own feed.
+  assert.equal(appliesHere(fast, site("lidl:GB:LDL:COM3090")), false);
+  assert.equal(appliesHere(fast, site("other:GB:LDL:COM309")), false);
+  assert.equal(appliesHere(fast, site("lidl:GB:LDL:COM309")), true);
+  assert.equal(appliesHere(fast, {}), false);
+  // The details list only the plans that apply; without a location, every plan.
+  assert.deepEqual(
+    plansFor("lidl", [fast, rapid, every], worsley).map((p) => p.id),
+    ["lidl.rapid", "x.every"],
+  );
+  assert.deepEqual(
+    plansFor("lidl", [fast, rapid, every]).map((p) => p.id),
+    ["lidl.fast", "lidl.rapid", "x.every"],
+  );
 });
 
 test("a plan with a monthly fee, or an unpublished one, needs a paid subscription", () => {

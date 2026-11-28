@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { cleanCards, ownOffers } from "../../site/assets/js/cards.js";
 import { defaults } from "../../site/assets/js/filters.js";
-import { bestPlans, priceLabel } from "../../site/assets/js/labels.js";
+import { bestPlans, labelPlans, priceLabel } from "../../site/assets/js/labels.js";
 
 const CCS = "IEC_62196_T2_COMBO";
 const TYPE2 = "IEC_62196_T2";
@@ -153,6 +153,50 @@ test("of two ticked plans at the same price, the one that applies all the time i
   const always = plan("b.always", 40);
   assert.equal(bestPlans([night, always], new Set(["a.night", "b.always"])).get("geniepoint").id, "b.always");
   assert.equal(bestPlans([always, night], new Set(["a.night", "b.always"])).get("geniepoint").id, "b.always");
+});
+
+// Lidl's feed prices a rapid machine's Type 2 socket at the rapid tariff, and its fast
+// chargers at another; Lidl Plus gives a price for each (ADR 0016, amended 28 November
+// 2026). The map file names each plan on the connectors that list its tariff.
+const lidlFast = { ...plan("lidl.fast", 40), operator_ids: ["lidl"], charger_tariffs: ["COM309"] };
+const lidlRapid = { ...plan("lidl.rapid", 59), operator_ids: ["lidl"], charger_tariffs: ["COM311"] };
+const onRapid = (con) => ({ ...con, low: 74, lt: "74p", plans: ["lidl.rapid"] });
+const onFast = (con) => ({ ...con, low: 55, lt: "55p", plans: ["lidl.fast"] });
+const lidl = (...cons) => ({ op: "lidl", cons });
+
+test("a ticked plan for some chargers counts only at connectors that list its tariff", () => {
+  const ticked = new Set(["lidl.fast", "lidl.rapid"]);
+  const plans = labelPlans([lidlFast, lidlRapid], ticked).get("lidl");
+  assert.deepEqual(
+    plans.map((p) => p.id),
+    ["lidl.fast", "lidl.rapid"],
+  );
+  // A rapid-only site, AC socket included: the rapid price, not the fast one.
+  const worsley = lidl(onRapid({ ...rapid, std: "CHADEMO" }), onRapid(rapid), onRapid({ ...slow, kw: 22 }));
+  const label = priceLabel(worsley, defaults(), plans);
+  assert.equal(label.text, "59p");
+  assert.equal(label.plan, lidlRapid);
+  // A site with fast chargers too: the fast price, unless the filters ask for rapid ones.
+  const both = lidl(onRapid(rapid), onFast(slow));
+  assert.equal(priceLabel(both, defaults(), plans).text, "40p");
+  assert.equal(priceLabel(both, { ...defaults(), minkw: 50 }, plans).text, "59p");
+  // Not ticked, or on no connector: the operator's own price.
+  assert.equal(priceLabel(worsley, defaults(), labelPlans([lidlFast, lidlRapid], new Set(["lidl.fast"])).get("lidl")).text, "74p");
+  assert.equal(priceLabel(lidl({ ...rapid, low: 74, lt: "74p" }), defaults(), plans).text, "74p");
+});
+
+test("a plan for some chargers is never the best plan for a whole network", () => {
+  const all = { ...plan("lidl.all", 70), operator_ids: ["lidl"] };
+  const ticked = new Set(["lidl.fast", "lidl.all"]);
+  assert.equal(bestPlans([lidlFast, all], ticked).get("lidl").id, "lidl.all");
+  assert.deepEqual(
+    labelPlans([lidlFast, all], ticked)
+      .get("lidl")
+      .map((p) => p.id),
+    ["lidl.all", "lidl.fast"],
+  );
+  // The plan for all chargers still counts at a connector the other is not named on.
+  assert.equal(priceLabel(lidl(onRapid(rapid)), defaults(), labelPlans([lidlFast, all], ticked).get("lidl")).text, "70p");
 });
 
 const dc = { ...rapid, cur: "dc", low: 85, lt: "85p" };

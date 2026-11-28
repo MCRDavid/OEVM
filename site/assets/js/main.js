@@ -9,7 +9,7 @@ import { mapLabelLine, renderDetail, detailUrl } from "./detail.js";
 import { activeCount, connectorFilters as connectorFiltersOn, defaults, matches, parse, serialise } from "./filters.js";
 import { h } from "./dom.js";
 import { allOut, formatKw, plugsSummary, powerBand } from "./format.js";
-import { bestPlans, priceLabel } from "./labels.js";
+import { labelPlans, priceLabel } from "./labels.js";
 import { liveEntry, liveUrl, withLiveStatuses } from "./live.js";
 import { CURRENTS, cleanRates, ratePence, rateSummary } from "./rates.js";
 import { createSettings } from "./settings.js";
@@ -215,7 +215,7 @@ function ownFor(op) {
 // name of the card it came from. They follow the filters, the plans the visitor ticked
 // and their own rates and cards, so they are worked out again whenever any of these change.
 function labelPrices() {
-  const plans = bestPlans(app.plans, app.mine);
+  const plans = labelPlans(app.plans, app.mine);
   const own = new Map();
   for (const { properties } of app.filtered) {
     if (!own.has(properties.op)) own.set(properties.op, ownFor(properties.op));
@@ -614,7 +614,7 @@ function detailOptions() {
     plans: app.plans,
     mine: app.mine,
     withheld: app.withheld,
-    label: props ? priceLabel(props, app.state, bestPlans(app.plans, app.mine).get(props.op), ownFor(props.op)) : null,
+    label: props ? priceLabel(props, app.state, labelPlans(app.plans, app.mine).get(props.op), ownFor(props.op)) : null,
     rate: props ? (app.rates.get(props.op) ?? null) : null,
     onEditRate: props ? () => editRate(props.op) : null,
     cards: props ? cardsFor(props.op, app.cards) : [],
