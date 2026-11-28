@@ -23,6 +23,7 @@ from pipeline.pricing import (
     pounds,
     varies_with,
     vat_footnote,
+    week_prices,
 )
 from pipeline.registry import load_registry
 from pipeline.tariffs import ConnectorPrice
@@ -530,3 +531,146 @@ def test_one_price_never_reads_a_reservation_or_leaves_out_the_stated_times():
         ]
     )
     assert not energy_always(odd)
+
+
+# A tariff's prices through the week, so labels can give the price for a time (owner, 28
+# November 2026, ADR 0026). Minutes of the week in UK time, Monday 00:00 being 0.
+
+MON, SAT = 0, 5 * 1440
+
+
+def bands(shown, added_vat=None):
+    found = week_prices(shown, added_vat)
+    return (
+        None
+        if found is None
+        else ([(m, None if p is None else str(p)) for m, p in found[0]], found[1])
+    )
+
+
+def test_the_first_element_that_applies_gives_the_price_at_each_time():
+    # ubitricity's shape, as read on 28 November 2026: a peak listed before the day rate.
+    shown = split_tariff(
+        [
+            {"price_components": kwh(0.5583), "restrictions": at("16:00", "20:00", WEEK_DAYS)},
+            {"price_components": kwh(0.4667), "restrictions": at("07:00", "00:00", WEEK_DAYS)},
+            {"price_components": kwh(0.375), "restrictions": at("00:00", "07:00", WEEK_DAYS)},
+        ]
+    )
+    found, vat = bands(shown)
+    assert vat is True
+    day = [("0.45", 0), ("0.56", 420), ("0.67", 960), ("0.56", 1200)]
+    assert found == [(d * 1440 + m, p) for d in range(7) for p, m in day]
+
+
+def test_a_minute_no_element_covers_has_no_price():
+    # Times that end at :59 leave a minute uncovered; OCPI's end time is not included.
+    shown = split_tariff(
+        [
+            {"price_components": kwh(0.5), "restrictions": at("07:00", "23:59")},
+            {"price_components": kwh(0.4), "restrictions": at("00:00", "06:59")},
+        ]
+    )
+    found, _ = bands(shown)
+    assert found[:4] == [(0, "0.48"), (419, None), (420, "0.60"), (1439, None)]
+
+
+def test_weekend_prices_and_times_that_run_past_midnight_every_day():
+    shown = split_tariff(
+        [
+            {"price_components": kwh(0.3), "restrictions": at(None, None, ["saturday", "sunday"])},
+            {"price_components": kwh(0.2), "restrictions": at("22:00", "06:00", WEEK_DAYS)},
+            {"price_components": kwh(0.5), "restrictions": None},
+        ]
+    )
+    found, _ = bands(shown)
+    assert found[:3] == [(MON, "0.24"), (MON + 360, "0.60"), (MON + 1320, "0.24")]
+    assert found[-3:] == [(4 * 1440 + 360, "0.60"), (4 * 1440 + 1320, "0.24"), (SAT, "0.36")]
+
+
+def test_a_time_that_ends_at_midnight_on_named_days_ends_with_its_own_day():
+    shown = split_tariff(
+        [
+            {"price_components": kwh(0.6), "restrictions": at("19:00", "00:00", WEEK_DAYS[:5])},
+            {"price_components": kwh(0.4), "restrictions": None},
+        ]
+    )
+    found, _ = bands(shown)
+    assert found[:3] == [(MON, "0.48"), (MON + 1140, "0.72"), (1440, "0.48")]
+
+
+def test_prices_without_vat_stay_as_published():
+    shown = split_tariff(
+        [
+            {"price_components": kwh(0.206, vat=None), "restrictions": at("00:00", "07:00")},
+            {"price_components": kwh(0.273, vat=None), "restrictions": None},
+        ]
+    )
+    assert bands(shown)[1] is False
+    assert bands(shown)[0][:2] == [(0, "0.206"), (420, "0.273")]
+    added = bands(shown, 20.0)
+    assert added[1] is True
+    assert added[0][:2] == [(0, "0.25"), (420, "0.33")]
+
+
+@pytest.mark.parametrize(
+    "restrictions",
+    [
+        # The length of the session, the energy or the speed.
+        at("00:00", "07:00", max_duration=3600),
+        at("00:00", "07:00", min_kwh=0.1),
+        at("00:00", "07:00", max_power=50),
+        # A date still to come.
+        at("00:00", "07:00", start_date="2099-01-01"),
+        # Past midnight on some days only: which day it belongs to is unclear.
+        at("22:00", "06:00", ["friday"]),
+        # A start that equals its end.
+        at("07:00", "07:00"),
+    ],
+)
+def test_prices_that_depend_on_more_than_the_time_have_no_week(restrictions):
+    shown = split_tariff(
+        [
+            {"price_components": kwh(0.3), "restrictions": restrictions},
+            {"price_components": kwh(0.5), "restrictions": None},
+        ]
+    )
+    assert week_prices(shown) is None
+
+
+def test_a_minimum_of_zero_is_no_condition():
+    shown = split_tariff(
+        [
+            {"price_components": kwh(0.3), "restrictions": at("00:00", "07:00", min_duration=0)},
+            {"price_components": kwh(0.5), "restrictions": None},
+        ]
+    )
+    assert bands(shown)[0][:2] == [(0, "0.36"), (420, "0.60")]
+
+
+def test_an_element_with_another_price_that_never_applies_gives_no_week():
+    # Pod's shape, as read on 28 November 2026: a peak listed after a day rate that covers
+    # it, so OCPI's first match never reaches it and which price is meant is unclear.
+    shown = split_tariff(
+        [
+            {"price_components": kwh(0.3), "restrictions": at("07:00", "00:00")},
+            {"price_components": kwh(0.24), "restrictions": at("00:00", "07:00")},
+            {"price_components": kwh(0.31), "restrictions": at("16:00", "19:00", WEEK_DAYS[:5])},
+        ]
+    )
+    assert week_prices(shown) is None
+    # One with the same price as the element that covers it changes nothing.
+    same = split_tariff(
+        [
+            {"price_components": kwh(0.3), "restrictions": at("07:00", "00:00")},
+            {"price_components": kwh(0.24), "restrictions": at("00:00", "07:00")},
+            {"price_components": kwh(0.3), "restrictions": at("16:00", "19:00", ["monday"])},
+        ]
+    )
+    assert bands(same)[0][:2] == [(0, "0.29"), (420, "0.36")]
+
+
+def test_other_currencies_and_tariffs_with_no_price_per_kwh_have_no_week():
+    assert week_prices(tariff(currency="EUR")) is None
+    assert week_prices(tariff(components=[{"type": "time", "price": 2, "vat": 20}])) is None
+    assert bands(tariff()) == ([(0, "0.45")], False)

@@ -25,6 +25,10 @@ Blueprint task 6. For each connector:
 - The label above a point on the map (ADR 0026) uses the lowest price per kWh among every
   tariff the connector lists, not only the preferred ones, because people can pay with
   the operator's app or account as well as at the charger (see lowest_energy).
+- Where that lowest price changes only with the time of day or the day of the week, the
+  connector also gets its price bands through the week (week_bands, owner's request of 28
+  November 2026, ADR 0026), so the map can show the price that applies now or at a time
+  the visitor picks. Prices that depend on anything else keep "from".
 
 For a site's details, site_tariffs lists every tariff its connectors refer to, not only
 the preferred ones, so people can compare them: each with how it is paid for, its price,
@@ -51,6 +55,7 @@ from typing import Literal
 from pipeline.pricing import (
     UNSTATED_KIND,
     VatReading,
+    WeekPrices,
     comparison,
     describe_tariff,
     energy_always,
@@ -61,8 +66,29 @@ from pipeline.pricing import (
     tariff_kind,
     varies_text,
     varies_with,
+    week_prices,
 )
 from schema.models import Connector, Location, PriceState, Tariff
+
+
+@dataclass(frozen=True)
+class WeekBand:
+    """A time of the week from which a connector's prices hold until the next band starts
+    (or the week ends): start is the minute of the week in UK time, Monday 00:00 being 0.
+    lowest is the lowest price per kWh its listed tariffs give then, to the tenth of a
+    penny, lowest_vat whether it includes VAT; both None when none of them gives a price
+    per kWh then. highest is the highest price per kWh including VAT that its pay at the
+    charger tariffs give then, None when one of them states no VAT or gives none."""
+
+    start: int
+    lowest: Decimal | None
+    lowest_vat: bool | None
+    highest: Decimal | None
+
+    @property
+    def label(self) -> str | None:
+        """The map's label for this band (ADR 0026), or None when lowest is None."""
+        return map_label("priced", self.lowest, self.lowest_vat, False)
 
 
 @dataclass(frozen=True)
@@ -82,6 +108,8 @@ class ConnectorPrice:
     lowest: Decimal | None = None
     lowest_vat: bool | None = None
     lowest_varies: bool = False
+    # From week_bands: set only when the lowest price changes with the time of the week.
+    week: tuple[WeekBand, ...] | None = None
 
     @property
     def label(self) -> str | None:
@@ -159,6 +187,77 @@ def lowest_energy(
     return low, with_vat, varies
 
 
+Weeks = dict[str, tuple[WeekPrices, bool] | None]
+
+
+def _week(tariff: Tariff, added_vat: Mapping[str, VatReading], weeks: Weeks):
+    # week_prices for the tariff, worked out once per tariff id in `weeks`.
+    if tariff.id not in weeks:
+        weeks[tariff.id] = week_prices(tariff, _added(tariff, added_vat))
+    return weeks[tariff.id]
+
+
+def _price_at(prices: WeekPrices, minute: int) -> Decimal | None:
+    return next(price for start, price in reversed(prices) if start <= minute)
+
+
+def week_bands(
+    listed: list[Tariff],
+    chosen: list[Tariff],
+    added_vat: Mapping[str, VatReading] = NO_VAT_ADDED,
+    weeks: Weeks | None = None,
+) -> tuple[WeekBand, ...] | None:
+    """A connector's prices through the week, in UK time, when they change only with the
+    time of day or the day of the week (owner's request, 28 November 2026; ADR 0026).
+    `listed` are the tariffs lowest_energy reads (every listed tariff, none withheld) and
+    `chosen` the pay at the charger tariffs the price filter reads (none withheld). The
+    lowest price is chosen as lowest_energy chooses it, at each time of the week. None when
+    lowest_energy gives no price, when any tariff it reads charges per kWh by anything but
+    the time (week_prices), or when nothing changes through the week."""
+    weeks = {} if weeks is None else weeks
+    if lowest_energy(listed, added_vat) is None:
+        return None
+    low_weeks = []
+    for tariff in listed:
+        if not _in_force(tariff) or tariff.price_state != "priced":
+            continue
+        found = energy_range(tariff, _added(tariff, added_vat))
+        if found is None or _as_shown(found[1]) == 0:
+            continue
+        week = _week(tariff, added_vat, weeks)
+        if week is None:
+            return None
+        low_weeks.append(week)
+    if not low_weeks:
+        return None
+    high_weeks = []
+    for tariff in chosen:
+        if energy_range(tariff, _added(tariff, added_vat)) is None:
+            continue
+        week = _week(tariff, added_vat, weeks)
+        if week is None or not week[1]:
+            high_weeks = None
+            break
+        high_weeks.append(week)
+    starts = sorted({start for prices, _ in low_weeks + (high_weeks or []) for start, _ in prices})
+    bands: list[WeekBand] = []
+    for minute in starts:
+        at = [(_price_at(p, minute), vat) for p, vat in low_weeks]
+        at = [(_as_shown(price), vat) for price, vat in at if price is not None]
+        lowest = min((price for price, _ in at), default=None)
+        with_vat = None if lowest is None else any(v for price, v in at if price == lowest)
+        highs = [_price_at(p, minute) for p, _ in high_weeks or []]
+        highest = None if not highs or None in highs else max(highs)
+        band = WeekBand(minute, lowest, with_vat, highest)
+        if not bands or (bands[-1].lowest, bands[-1].lowest_vat, bands[-1].highest) != (
+            band.lowest,
+            band.lowest_vat,
+            band.highest,
+        ):
+            bands.append(band)
+    return tuple(bands) if len(bands) > 1 else None
+
+
 def _candidates(tariffs: list[Tariff]) -> list[Tariff]:
     ad_hoc = [t for t in tariffs if t.type == "ad_hoc_payment"]
     return ad_hoc or tariffs
@@ -186,10 +285,12 @@ def price_connector(
     evse_uid: str,
     withheld: frozenset[str] = frozenset(),
     added_vat: Mapping[str, VatReading] = NO_VAT_ADDED,
+    weeks: Weeks | None = None,
 ) -> ConnectorPrice:
     """The price for one connector, using a dictionary of the operator's tariffs by id.
     `withheld` holds the ids from withheld_free_tariffs; `added_vat` the VAT rates from
-    vat_not_stated decisions, by operator id."""
+    vat_not_stated decisions, by operator id; `weeks` keeps week_prices by tariff id so
+    each tariff is read once."""
     where = {"location_id": location_id, "evse_uid": evse_uid, "connector_id": connector.id}
     if not connector.tariff_ids:
         return ConnectorPrice(
@@ -206,7 +307,8 @@ def price_connector(
             unresolved_ids=unresolved,
         )
 
-    cheapest = lowest_energy([t for t in found if t.id not in withheld], added_vat)
+    listed = [t for t in found if t.id not in withheld]
+    cheapest = lowest_energy(listed, added_vat)
     lowest = {}
     if cheapest:
         lowest = dict(zip(("lowest", "lowest_vat", "lowest_varies"), cheapest, strict=True))
@@ -253,6 +355,7 @@ def price_connector(
     texts = list(dict.fromkeys(d.text for d in priced))
     text = texts[0] if len(texts) == 1 else f"{len(texts)} tariffs: " + " | ".join(texts)
     reason = "Some listed tariffs could not be read." if unresolved else None
+    week = week_bands(listed, priceable, added_vat, weeks) if cheapest else None
     return ConnectorPrice(
         **where,
         state="priced",
@@ -260,6 +363,7 @@ def price_connector(
         reason=reason,
         tariff_ids=ids,
         unresolved_ids=unresolved,
+        week=week,
         **energy,
         **lowest,
     )
@@ -417,6 +521,7 @@ def price_locations(
     from withheld_free_tariffs; `added_vat` the VAT rates from vat_not_stated decisions,
     by operator id."""
     index = {tariff.id: tariff for tariff in tariffs} | (related or {})
+    weeks: Weeks = {}
     return [
         price_connector(
             connector,
@@ -425,6 +530,7 @@ def price_locations(
             evse_uid=evse.uid,
             withheld=withheld,
             added_vat=added_vat,
+            weeks=weeks,
         )
         for location in locations
         for evse in location.evses

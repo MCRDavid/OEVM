@@ -680,3 +680,67 @@ def test_a_related_operators_tariff_follows_its_own_operators_decision():
     assert unchanged.label == "50p excl. VAT"
     options = site_tariffs(location, found, added_vat={"sister": 20}).options
     assert [(o.energy_low, o.includes_vat) for o in options] == [(Decimal("0.60"), True)]
+
+
+# The lowest price at each time of the week, for labels at a time (owner, 28 November
+# 2026, ADR 0026). Minutes of the week in UK time, Monday 00:00 being 0.
+
+
+def week(shown):
+    if shown.week is None:
+        return None
+    return [(b.start, b.label, None if b.highest is None else str(b.highest)) for b in shown.week]
+
+
+def test_a_connector_gets_the_lowest_price_at_each_time_of_the_week():
+    night = tariff("N", [energy(0.25, start_time="00:00", end_time="07:00"), energy(0.5)])
+    shown = price(connector("N"), night)
+    assert shown.label == "from 30p"
+    assert week(shown)[:3] == [(0, "30p", "0.30"), (420, "60p", "0.60"), (1440, "30p", "0.30")]
+    assert len(shown.week) == 14
+
+
+def test_the_cheapest_listed_tariff_gives_the_label_and_the_charger_price_the_filter():
+    contactless = tariff(
+        "A",
+        [energy(0.6, start_time="16:00", end_time="19:00"), energy(0.5)],
+        type_="ad_hoc_payment",
+    )
+    app = tariff("R", [energy(0.4, day_of_week=["saturday", "sunday"]), energy(0.45)])
+    shown = price(connector("A", "R"), contactless, app)
+    assert week(shown)[:3] == [(0, "54p", "0.60"), (960, "54p", "0.72"), (1140, "54p", "0.60")]
+    # Sunday from 19:00.
+    assert week(shown)[-1] == (6 * 1440 + 1140, "48p", "0.60")
+
+
+def test_no_week_when_a_listed_tariff_depends_on_more_than_the_time():
+    night = tariff("N", [energy(0.25, start_time="00:00", end_time="07:00"), energy(0.5)])
+    longer = tariff("L", [energy(0.3, max_duration=3600), energy(0.6)])
+    assert price(connector("N", "L"), night, longer).week is None
+    # Nor when nothing changes through the week, or there is no label.
+    assert price(connector("F"), tariff("F", [energy(0.25)])).week is None
+    night_free = tariff("C", [energy(0, start_time="00:00", end_time="07:00"), energy(0.50)])
+    assert price(connector("C"), night_free).week is None
+
+
+def test_the_filter_price_is_left_out_when_the_charger_price_states_no_vat():
+    night = tariff(
+        "N",
+        [energy(0.25, None, start_time="00:00", end_time="07:00"), energy(0.5, None)],
+        type_="ad_hoc_payment",
+    )
+    shown = price(connector("N"), night)
+    assert week(shown)[:2] == [(0, "25p excl. VAT", None), (420, "50p excl. VAT", None)]
+
+
+def test_a_withheld_tariff_is_left_out_of_the_week():
+    night = tariff("N", [energy(0.25, start_time="00:00", end_time="07:00"), energy(0.5)])
+    zero = _zero("Z")
+    shown = price_connector(
+        connector("N", "Z"),
+        {t.id: t for t in (night, zero)},
+        location_id="L",
+        evse_uid="E",
+        withheld=frozenset({zero.id}),
+    )
+    assert week(shown)[:2] == [(0, "30p", "0.30"), (420, "60p", "0.60")]

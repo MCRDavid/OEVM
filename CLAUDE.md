@@ -61,6 +61,8 @@ decisions are in docs/adr/.
   read one only at the top of the host. site/assets/share.png is the link preview picture.
 - site/index.html, site/assets/: the map page. pipeline/build_site.py: build folder with MapLibre.
   site/assets/js/labels.js: the cheapest price drawn above each map point (ADR 0026).
+  site/assets/js/times.js: prices for now or a picked time, from the weeks that
+  pricing.week_prices and tariffs.week_bands work out (schedules in the map file, ADR 0026).
   site/assets/js/plans.js and calculator.js: plans, the cheapest way to pay and the subscription
   calculator (ADR 0016); rates.js: a visitor's own rates; cards.js and cardform.js: a
   visitor's own cards, with prices or a percentage off per network (both ADR 0035).

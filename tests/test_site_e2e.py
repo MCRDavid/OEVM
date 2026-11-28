@@ -1593,8 +1593,78 @@ def _item(page, name):
     return page.locator("#list-items li", has_text=name)
 
 
+def test_labels_show_the_price_for_now_and_move_on_when_it_changes(visit):
+    """char.gy charges 39p on weekday nights and 59p on weekday days (32.5p and 49.17p in
+    its feed, with VAT added): the labels give the price for the UK time now and change
+    when it does (owner's request, 28 November 2026; ADR 0026)."""
+    v = visit(WIDE)
+    # Monday 30 November 2026 at 06:50 UK time (GMT).
+    v.context.clock.install(time=datetime(2026, 11, 30, 6, 50, tzinfo=UTC))
+    page = v.open("?view=list", map_ready=False)
+    item = _item(page, "141 - 143 Seaford Road")
+    expect(item.locator(".cheapest-here")).to_have_text("Cheapest here now: 39p")
+    item.locator("button").click()
+    expect(page.locator("#detail-body .map-label")).to_contain_text(
+        "Cheapest here now: 39p per kWh until 07:00."
+    )
+    page.clock.run_for("15:00")
+    expect(item.locator(".cheapest-here")).to_have_text("Cheapest here now: 59p")
+    expect(page.locator("#detail-body .map-label")).to_contain_text(
+        "Cheapest here now: 59p per kWh until midnight."
+    )
+    # A price that does not change with the time says neither.
+    expect(_item(page, "Premier Inn Alnwick").locator(".cheapest-here")).to_have_text(
+        "Cheapest here: 58p"
+    )
+    assert v.errors == []
+
+
+def test_prices_at_a_day_and_time_picked_in_the_filters(visit):
+    v = visit(WIDE)
+    v.context.clock.set_fixed_time(datetime(2026, 11, 30, 12, 0, tzinfo=UTC))
+    page = v.open("?view=list", map_ready=False)
+    item = _item(page, "141 - 143 Seaford Road")
+    expect(item.locator(".cheapest-here")).to_have_text("Cheapest here now: 59p")
+    open_filters(page)
+    assert page.is_disabled("#at-time")
+    page.select_option("#at-day", "sat")
+    # The time starts at the time it is now in the UK, and can be changed.
+    expect(page.locator("#at-time")).to_have_value("12:00")
+    expect(page).to_have_url(re.compile(r"at=sat-1200"))
+    expect(item.locator(".cheapest-here")).to_have_text("Cheapest here on Sat 12:00: 54p")
+    page.fill("#at-time", "03:30")
+    page.dispatch_event("#at-time", "change")
+    expect(page).to_have_url(re.compile(r"at=sat-0330"))
+    expect(page.locator("#filter-count")).to_have_text(" (1)")
+    # The maximum price uses the price at that time: 54p is over 50p on Saturday...
+    page.fill("#maxp", "50")
+    page.dispatch_event("#maxp", "change")
+    expect(item).to_have_count(0)
+    # ...and 39p on a weekday night is not.
+    page.select_option("#at-day", "tue")
+    expect(item.locator(".cheapest-here")).to_have_text("Cheapest here on Tue 03:30: 39p")
+    page.click("#done")
+    item.locator("button").click()
+    expect(page.locator("#detail-body .map-label")).to_contain_text(
+        "Cheapest for your filters on Tuesday at 03:30: 39p per kWh until 07:00."
+    )
+    # A link keeps the time; "Now" goes back to the price for now.
+    page.goto(page.url)
+    expect(page.locator("#at-day")).to_have_value("tue")
+    open_filters(page)
+    page.fill("#maxp", "")
+    page.dispatch_event("#maxp", "change")
+    page.select_option("#at-day", "")
+    expect(page.locator("#at-time")).to_be_disabled()
+    expect(item.locator(".cheapest-here")).to_have_text("Cheapest here now: 59p")
+    assert "at=" not in page.url
+    assert v.errors == []
+
+
 def test_the_list_shows_the_cheapest_price_for_the_connectors_the_filters_allow(visit):
     v = visit()
+    # Monday 30 November 2026 at 03:00 UK time, a weekday night (ADR 0026).
+    v.context.clock.set_fixed_time(datetime(2026, 11, 30, 3, 0, tzinfo=UTC))
     page = v.open("?view=list", map_ready=False)
     expect(page.locator("#list-items li")).to_have_count(SHOWN)
     # GeniePoint's app price is lower than paying at the charger, which the summary shows.
@@ -1602,9 +1672,10 @@ def test_the_list_shows_the_cheapest_price_for_the_connectors_the_filters_allow(
     expect(dumbarton).to_contain_text("Cheapest here: 83p")
     expect(dumbarton).to_contain_text("Energy 92p per kWh including VAT")
     expect(_item(page, "Premier Inn Alnwick")).to_contain_text("Cheapest here: 58p")
-    # char.gy's feed gives 32.5p with no VAT; the owner decided to add 20% (vat_not_stated).
+    # char.gy's feed gives 32.5p with no VAT on weekday nights; the owner decided to add
+    # 20% (vat_not_stated).
     seaford = _item(page, "141 - 143 Seaford Road")
-    expect(seaford).to_contain_text("Cheapest here: from 39p")
+    expect(seaford).to_contain_text("Cheapest here now: 39p")
     expect(seaford).not_to_contain_text("excl. VAT")
     expect(_item(page, "Atlantic Quay")).to_contain_text("Cheapest here: Free")
     expect(_item(page, "Glengarry")).not_to_contain_text("Cheapest here")

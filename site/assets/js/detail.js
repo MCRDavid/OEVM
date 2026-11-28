@@ -24,6 +24,7 @@ import {
 } from "./plans.js";
 import { cardAsPlan, cardTextFor, ownOffers } from "./cards.js";
 import { rateSummary } from "./rates.js";
+import { ukMinuteOfWeek, untilText, whenText } from "./times.js";
 
 const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 // UNSTATED_KIND in pipeline/pricing.py: a tariff whose feed does not say how it is paid for.
@@ -575,11 +576,14 @@ export function plansSection(detail, allPlans, mine = new Set(), withheld = [], 
 // The price in the label above this location's point on the map, and next to it in the
 // list (labels.js, ADR 0026), and how it is paid for. label is what priceLabel returned
 // for this location; filtered says whether the visitor's filters leave out some
-// connectors. How it is paid for is given only when every listed tariff that gives that
-// price agrees on it and the feed states it.
-export function mapLabelLine(detail, label, filtered = false) {
+// connectors; at is the minute of the week picked under "Prices at", or null for now. How
+// it is paid for is given only when every listed tariff that gives that price agrees on it
+// and the feed states it. A price for this time only (times.js, ADR 0026) says "now" or
+// the time picked, and when it next changes instead.
+export function mapLabelLine(detail, label, filtered = false, at = null) {
   if (!label) return null;
   let source;
+  const until = label.timed ? untilText(label.until, at ?? ukMinuteOfWeek()) : "";
   if (label.rate) {
     const own = label.rate;
     const note = own.note ? ` (${own.note})` : "";
@@ -591,6 +595,8 @@ export function mapLabelLine(detail, label, filtered = false) {
     source = ` per kWh with your plan ${label.plan.name} from ${label.plan.provider} (${label.plan.fee_text.toLowerCase()}).`;
   } else if (label.low === null) {
     source = " on at least one connector, confirmed by the operator's tariff.";
+  } else if (label.timed) {
+    source = until ? ` per kWh ${until}.` : " per kWh at this time.";
   } else {
     const options = (detail.tariff_options ?? []).filter(
       (o) => o.state === "priced" && o.ppk_low === label.low && Boolean(o.includes_vat) === label.lvat,
@@ -606,7 +612,7 @@ export function mapLabelLine(detail, label, filtered = false) {
   return h(
     "p",
     { className: "map-label" },
-    filtered ? "Cheapest for your filters: " : "Cheapest here: ",
+    `${filtered ? "Cheapest for your filters" : "Cheapest here"}${at !== null ? ` on ${whenText(at)}` : label.timed ? " now" : ""}: `,
     h("span", { className: `price-tag${label.plan || label.rate ? " with-plan" : ""}`, text: label.text }),
     `${source} `,
     notes.length ? h("span", { className: "hint", text: notes.join(" ") }) : null,
@@ -674,6 +680,7 @@ export function renderDetail(
     privateNote = null,
     label = null,
     filtered = false,
+    at = null,
     rate = null,
     onEditRate = null,
     cards = [],
@@ -721,7 +728,7 @@ export function renderDetail(
     detail.sent_copy ? h("p", { className: "hint copy-note", text: sentCopyText(detail) }) : null,
     ...statusSection(detail, { hideOut, onHideOut }),
     // Kept even when empty, so the line can follow the filters while the panel is open.
-    h("div", { id: "detail-label" }, mapLabelLine(detail, label, filtered)),
+    h("div", { id: "detail-label" }, mapLabelLine(detail, label, filtered, at)),
     ...cheaper,
     ...ownRateSection(rate, { cards, op, cheaper: cheaper.length > 0, onEditRate, onEditCards }),
     ...notesSection(notes),
