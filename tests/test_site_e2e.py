@@ -1663,6 +1663,8 @@ def test_prices_at_a_day_and_time_picked_in_the_filters(visit):
 
 def test_the_list_shows_the_cheapest_price_for_the_connectors_the_filters_allow(visit):
     v = visit()
+    # Monday 30 November 2026 at 03:00 UK time, a weekday night (ADR 0026).
+    v.context.clock.set_fixed_time(datetime(2026, 11, 30, 3, 0, tzinfo=UTC))
     page = v.open("?view=list", map_ready=False)
     expect(page.locator("#list-items li")).to_have_count(SHOWN)
     # GeniePoint's app price is lower than paying at the charger, which the summary shows.
@@ -1670,9 +1672,10 @@ def test_the_list_shows_the_cheapest_price_for_the_connectors_the_filters_allow(
     expect(dumbarton).to_contain_text("Cheapest here: 83p")
     expect(dumbarton).to_contain_text("Energy 92p per kWh including VAT")
     expect(_item(page, "Premier Inn Alnwick")).to_contain_text("Cheapest here: 58p")
-    # char.gy's feed gives 32.5p with no VAT; the owner decided to add 20% (vat_not_stated).
+    # char.gy's feed gives 32.5p with no VAT on weekday nights; the owner decided to add
+    # 20% (vat_not_stated).
     seaford = _item(page, "141 - 143 Seaford Road")
-    expect(seaford).to_contain_text("Cheapest here: from 39p")
+    expect(seaford).to_contain_text("Cheapest here now: 39p")
     expect(seaford).not_to_contain_text("excl. VAT")
     expect(_item(page, "Atlantic Quay")).to_contain_text("Cheapest here: Free")
     expect(_item(page, "Glengarry")).not_to_contain_text("Cheapest here")
