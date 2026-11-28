@@ -345,6 +345,109 @@ def energy_range(
     return min(energy), max(energy), vat_stated
 
 
+MINUTES_IN_WEEK = 7 * MINUTES_IN_DAY
+# What a tariff charges per kWh through the week: (minute of the week the price starts,
+# Monday 00:00 UK time being 0, and the price, or None when no element gives one then),
+# in order from 0. Each price lasts until the next start, or the end of the week.
+WeekPrices = list[tuple[int, Decimal | None]]
+
+
+def _time_restricted_only(restrictions: TariffRestrictions | None) -> bool:
+    # No condition but a time of day and days of the week (a minimum of zero is no
+    # condition, as conditions() also reads it). A time that runs past midnight on named
+    # days is left out: which day it belongs to is not settled by OCPI 2.2.1. One that ends
+    # at midnight (00:00) ends with its own day.
+    if restrictions is None:
+        return True
+    rest = restrictions.model_copy(
+        update={
+            "start_time": None,
+            "end_time": None,
+            "day_of_week": [],
+            **{f: None for f in ZERO_IS_NONE if not getattr(restrictions, f)},
+        }
+    )
+    if rest != TariffRestrictions():
+        return False
+    start, end = restrictions.start_time, restrictions.end_time
+    if start and end and start == end:
+        return False
+    wraps = bool(start and end and 0 < _minutes(end) < _minutes(start))
+    some_days = bool(restrictions.day_of_week) and set(restrictions.day_of_week) != set(WEEK)
+    return not (wraps and some_days)
+
+
+# Minimums that, at zero, always hold.
+ZERO_IS_NONE = ("min_kwh", "min_duration", "min_power", "min_current")
+
+
+def _applies_at(restrictions: TariffRestrictions | None, minute: int) -> bool:
+    # Whether an element whose only conditions are a time of day and days of the week applies
+    # at this minute of the week (OCPI 2.2.1: the start time is included, the end time not, and
+    # an end before the start runs past midnight).
+    if restrictions is None:
+        return True
+    day, time = divmod(minute, MINUTES_IN_DAY)
+    if restrictions.day_of_week and WEEK[day] not in restrictions.day_of_week:
+        return False
+    start = _minutes(restrictions.start_time) if restrictions.start_time else 0
+    end = _minutes(restrictions.end_time) if restrictions.end_time else MINUTES_IN_DAY
+    return start <= time < end if start <= end else (time >= start or time < end)
+
+
+def week_prices(tariff: Tariff, added_vat: VatReading = None) -> tuple[WeekPrices, bool] | None:
+    """What the tariff charges per kWh at each time of the week, in UK time, and whether VAT
+    is included, worked out as energy_range does, so a label can give the price that
+    applies at a chosen time (owner, 28 November 2026; ADR 0026). At each minute the first
+    element that applies and gives a price per kWh is used, as OCPI 2.2.1 says; a minute
+    that no element covers has no price. None when the tariff is not in GBP, gives no price
+    per kWh, a price per kWh depends on anything but the time of day and the day of the
+    week (such as the length of the session, the energy, the charging speed or dates still
+    to come), or an element with another price is never the first to apply (then which
+    price the operator means at those times is unclear)."""
+    if tariff.currency != DISPLAY_CURRENCY:
+        return None
+    elements = _charging_elements(tariff)
+    priced: list[TariffElement] = []
+    for element in elements:
+        if not any(c.type == "energy" for c in element.price_components):
+            continue
+        if not _time_restricted_only(element.restrictions):
+            return None
+        priced.append(element)
+        if not conditions(element.restrictions):
+            break
+    if not priced:
+        return None
+    vat_stated = _vat_stated([c for e in elements for c in e.price_components], added_vat)
+    amounts = [
+        _amount(next(c for c in e.price_components if c.type == "energy"), vat_stated, added_vat)
+        for e in priced
+    ]
+    starts = {day * MINUTES_IN_DAY for day in range(7)}
+    for element in priced:
+        r = element.restrictions
+        for value in (r.start_time, r.end_time) if r else ():
+            if value:
+                starts |= {
+                    (d * MINUTES_IN_DAY + _minutes(value)) % MINUTES_IN_WEEK for d in range(7)
+                }
+    prices: WeekPrices = []
+    used: set[int] = set()
+    overruled: set[int] = set()
+    for minute in sorted(starts):
+        applying = [i for i, e in enumerate(priced) if _applies_at(e.restrictions, minute)]
+        energy = amounts[applying[0]] if applying else None
+        if applying:
+            used.add(applying[0])
+            overruled |= {i for i in applying[1:] if amounts[i] != energy}
+        if not prices or prices[-1][1] != energy:
+            prices.append((minute, energy))
+    if overruled - used:
+        return None
+    return prices, vat_stated
+
+
 def energy_always(tariff: Tariff) -> bool:
     """Whether the tariff gives a price per kWh whatever the time, speed or amount: an
     element with no conditions has one."""
