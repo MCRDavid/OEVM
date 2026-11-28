@@ -742,3 +742,33 @@ def test_each_kind_of_connector_carries_its_map_label(results, tmp_path):
     assert labels[("Atlantic Quay", 22.0)] == "Free"
     # ScottishPower's all-zero test tariff is withheld (ADR 0022), so it gives no label.
     assert labels[("Glengarry", 30.0)] is None
+
+
+def test_connectors_whose_price_changes_with_the_time_name_their_week(results, tmp_path):
+    # Owner's request, 28 November 2026 (ADR 0026): the map can show the price for now.
+    published(results, tmp_path)
+    layer = json.loads((tmp_path / "data" / "locations.geojson").read_text())
+    named = set()
+    for feature in layer["features"]:
+        for summary in feature["properties"]["cons"]:
+            if "sch" not in summary:
+                continue
+            named.add(summary["sch"])
+            bands = layer["schedules"][summary["sch"]]
+            assert bands[0][0] == 0
+            assert [b[0] for b in bands] == sorted({b[0] for b in bands})
+            # The label for each time is never below the lowest price overall.
+            assert min(b[1] for b in bands if b[1] is not None) == summary["low"]
+            assert summary["lt"].startswith("from ")
+    assert named == set(layer["schedules"])
+    seaford = next(
+        f["properties"]
+        for f in layer["features"]
+        if f["properties"]["name"] == "141 - 143 Seaford Road"
+    )
+    (summary,) = [c for c in seaford["cons"] if c["kw"] == 5.06]
+    # char.gy's weekday nights at 39p (32.5p in the feed, VAT added), its days at 59p.
+    assert layer["schedules"][summary["sch"]][:2] == [
+        [0, 39.0, True, "39p", 39.0],
+        [420, 59.0, True, "59p", 59.0],
+    ]

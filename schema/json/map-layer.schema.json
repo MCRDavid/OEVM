@@ -123,6 +123,20 @@
           "description": "The label drawn above the location's point on the map for this connector, worded by pipeline/pricing.py: 'Free' only when its price state is free_confirmed, otherwise low as a price, such as '56p', 'from 39p' or '49.2p excl. VAT'. Null when there is neither.",
           "title": "Lt"
         },
+        "sch": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{10}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Id of this connector's prices through the week in the layer's schedules, set only when its lowest price changes with nothing but the time of day or the day of the week (ADR 0026), so the map can show the price for now or a chosen time. Left out otherwise.",
+          "title": "Sch"
+        },
         "plans": {
           "anyOf": [
             {
@@ -363,6 +377,70 @@
       },
       "title": "Features",
       "type": "array"
+    },
+    "schedules": {
+      "description": "Connectors' prices through the week, by the id in their sch, each a list of bands [start, low, lvat, lt, high] in order of start, the first at 0 (owner's request, 28 November 2026; ADR 0026).",
+      "patternProperties": {
+        "^[0-9a-f]{10}$": {
+          "items": {
+            "maxItems": 5,
+            "minItems": 5,
+            "prefixItems": [
+              {
+                "exclusiveMaximum": 10080,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            ],
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Schedules",
+      "type": "object"
     }
   },
   "required": [
@@ -370,7 +448,8 @@
     "generated_at",
     "attribution",
     "licence_note",
-    "features"
+    "features",
+    "schedules"
   ],
   "title": "MapLayer",
   "type": "object"

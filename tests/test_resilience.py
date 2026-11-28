@@ -337,3 +337,26 @@ def test_a_kept_copy_is_checked_against_todays_private_phrases(monkeypatch, repl
     manifest = json.loads((after / "data" / "manifest.json").read_text())
     assert manifest["operators"]["evolt"]["kept_from_previous"] is True
     assert manifest["operators"]["evolt"]["private"] == 1
+
+
+def test_a_kept_copy_keeps_its_prices_through_the_week(monkeypatch, replayed, tmp_path):
+    # char.gy's prices change with the time of day (ADR 0026, 28 November 2026).
+    _, before, _ = live_run(monkeypatch, replayed, tmp_path, "before")
+    named = {
+        c["sch"]
+        for f in _layer(before)["features"]
+        if f["properties"]["op"] == "chargy"
+        for c in f["properties"]["cons"]
+        if "sch" in c
+    }
+    assert named
+    code, after, _ = live_run(monkeypatch, replayed, tmp_path, "after", {"chargy"}, before)
+    assert code == run.EXIT_KEPT_LAST_GOOD
+    assert _layer(after) == _layer(before)
+    # Previous files that name prices through the week they do not hold are not kept.
+    layer = _layer(before)
+    layer["schedules"] = {}
+    (before / "data" / "locations.geojson").write_text(json.dumps(layer))
+    config = load_registry()["chargy"]
+    copy, why = publish.last_good_copy(before, "chargy", config, replayed["chargy"].fetched_at)
+    assert copy is None and "prices through the week" in why

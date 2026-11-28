@@ -121,6 +121,7 @@ from schema.published import (
     SentCopyNote,
     TariffOptionOut,
     TariffSource,
+    WeekBand,
     WithheldOut,
 )
 
@@ -198,6 +199,10 @@ def sent_copy_note(config: OperatorConfig) -> SentCopyNote | None:
 MAX_KEPT_DAYS = 7
 
 
+# Connectors' prices through the week, by id (ADR 0026).
+Schedules = dict[str, list[WeekBand]]
+
+
 class PublishError(Exception):
     """The results cannot be published as they are."""
 
@@ -218,6 +223,8 @@ class KeptCopy:
     entry: OperatorEntry
     features: list[MapFeature]
     details: dict[str, bytes]
+    # The prices through the week its features name (ADR 0026).
+    schedules: Schedules = field(default_factory=dict)
 
 
 def last_good_copy(
@@ -251,9 +258,13 @@ def last_good_copy(
         return None, f"the previous files are not valid today: {str(exc).splitlines()[0]}"
     if len(features) != entry.mapped:
         return None, "the previous files do not match their manifest"
+    named = {c.sch for f in features for c in f.properties.cons if c.sch is not None}
+    if not named <= layer.schedules.keys():
+        return None, "the previous files name prices through the week they do not hold"
+    schedules = {i: layer.schedules[i] for i in sorted(named)}
     attribution = " ".join(str(config.attribution).split())
     entry = entry.model_copy(update={"kept_from_previous": True, "attribution": attribution})
-    return KeptCopy(operator_id, entry, features, details), ""
+    return KeptCopy(operator_id, entry, features, details, schedules), ""
 
 
 def location_key(location_id: str) -> str:
@@ -326,13 +337,37 @@ def _plans_for(connector: Connector, operator_id: str, plans: ChargerPlans) -> l
     return ids or None
 
 
+def week_schedule(price: ConnectorPrice) -> tuple[str, list[WeekBand]] | None:
+    """The connector's prices through the week as the layer's schedules hold them, and
+    their id: the start of a hash of the bands, so connectors with the same prices share
+    one entry. None when the connector has no week (tariffs.week_bands)."""
+    if price.week is None:
+        return None
+    bands: list[WeekBand] = [
+        (
+            band.start,
+            None if band.lowest is None else _pence(band.lowest),
+            band.lowest_vat,
+            band.label,
+            None if band.highest is None else _pence(band.highest),
+        )
+        for band in price.week
+    ]
+    digest = hashlib.sha256(json.dumps(bands, separators=(",", ":")).encode()).hexdigest()
+    return digest[:10], bands
+
+
 def _connector_summary(
     connector: Connector,
     price: ConnectorPrice,
     status: str,
     plans: list[str] | None = None,
+    schedules: Schedules | None = None,
 ) -> ConnectorSummary:
     with_vat = price.state == "priced" and price.includes_vat and price.energy_high is not None
+    schedule = week_schedule(price)
+    if schedule is not None and schedules is not None:
+        schedules[schedule[0]] = schedule[1]
     return ConnectorSummary(
         std=connector.standard,
         kw=connector.max_kw,
@@ -344,6 +379,7 @@ def _connector_summary(
         lvat=None if price.lowest is None else price.lowest_vat,
         lvar=None if price.lowest is None else price.lowest_varies,
         lt=price.label,
+        sch=None if schedule is None else schedule[0],
         plans=plans,
     )
 
@@ -353,9 +389,11 @@ def map_properties(
     prices: list[ConnectorPrice],
     key: str,
     plans: ChargerPlans = MappingProxyType({}),
+    schedules: Schedules | None = None,
 ) -> MapProperties:
     """The slim properties of one location. prices holds one entry per connector, in the
-    order price_locations gives them; plans comes from charger_plans."""
+    order price_locations gives them; plans comes from charger_plans. The connectors'
+    prices through the week are added to `schedules`, by the id each connector names."""
     connectors = [c for evse in location.evses for c in evse.connectors]
     statuses = [evse.status for evse in location.evses for _ in evse.connectors]
     if len(prices) != len(connectors):
@@ -372,10 +410,13 @@ def map_properties(
             s.out,
             _sortable(s.low),
             s.lt or "",
+            s.sch or "",
             tuple(s.plans or ()),
         ): s
         for s in (
-            _connector_summary(c, p, st, _plans_for(c, location.provenance.source_id, plans))
+            _connector_summary(
+                c, p, st, _plans_for(c, location.provenance.source_id, plans), schedules
+            )
             for c, p, st in zip(connectors, prices, statuses, strict=True)
         )
     }
@@ -749,6 +790,7 @@ def publish(
     added_vat |= {i: VAT_IN_PRICE for i, config in operators.items() if config.vat_in_price}
     providers = load_providers(operator_ids=set(operators))
     plans_by_tariff = charger_plans(providers)
+    schedules: Schedules = {}
     for copy in sorted(kept, key=lambda c: c.operator_id):
         config = operators.get(copy.operator_id)
         if config is None or not config.enabled or config.licence is None:
@@ -760,6 +802,7 @@ def publish(
                 raise PublishError(f"two locations share the detail file name {key}")
             details[key] = blob
         features.extend(copy.features)
+        schedules |= copy.schedules
         entries[copy.operator_id] = copy.entry
     for result in sorted(results, key=lambda r: r.operator_id):
         config = operators.get(result.operator_id)
@@ -826,7 +869,7 @@ def publish(
             features.append(
                 MapFeature(
                     geometry=PointGeometry(coordinates=coordinates),
-                    properties=map_properties(location, prices, key, plans_by_tariff),
+                    properties=map_properties(location, prices, key, plans_by_tariff, schedules),
                 )
             )
             mapped += 1
@@ -857,11 +900,13 @@ def publish(
         private[feature.properties.op] += bool(feature.properties.priv or feature.properties.taxi)
     entries = {i: e.model_copy(update={"private": private[i]}) for i, e in entries.items()}
     features.sort(key=lambda f: (f.properties.op, f.properties.id))
+    named = {c.sch for f in features for c in f.properties.cons if c.sch is not None}
     layer = MapLayer(
         generated_at=generated_at,
         attribution=[entries[i].attribution for i in sorted(entries)],
         licence_note=LICENCE_NOTE,
         features=features,
+        schedules={i: schedules[i] for i in sorted(named)},
     )
     layer_bytes = _validated(MapLayer, _dump(layer))
     files = [_size("data/locations.geojson", [layer_bytes])]

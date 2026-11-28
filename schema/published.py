@@ -85,6 +85,15 @@ class ConnectorSummary(_Model):
         "free_confirmed, otherwise low as a price, such as '56p', 'from 39p' or "
         "'49.2p excl. VAT'. Null when there is neither.",
     )
+    sch: str | None = Field(
+        default=None,
+        exclude_if=lambda value: value is None,
+        pattern=r"^[0-9a-f]{10}$",
+        description="Id of this connector's prices through the week in the layer's "
+        "schedules, set only when its lowest price changes with nothing but the time of day "
+        "or the day of the week (ADR 0026), so the map can show the price for now or a "
+        "chosen time. Left out otherwise.",
+    )
     plans: list[str] | None = Field(
         default=None,
         exclude_if=lambda value: not value,
@@ -129,12 +138,33 @@ class MapFeature(_Model):
     properties: MapProperties
 
 
+# One band of a connector's week: [start, low, lvat, lt, high]. start is the minute of the
+# week in UK time (Monday 00:00 is 0) from which the band holds until the next one starts or
+# the week ends; low, lvat and lt are as in ConnectorSummary for that time (null when no
+# listed tariff gives a price per kWh then, and the connector's own label applies); high is
+# the highest price per kWh including VAT its pay at the charger tariffs give then, as ppk
+# (null when not known for that time, and ppk applies).
+WeekBand = tuple[
+    Annotated[int, Field(ge=0, lt=7 * 24 * 60)],
+    Annotated[float, Field(ge=0)] | None,
+    bool | None,
+    str | None,
+    Annotated[float, Field(ge=0)] | None,
+]
+
+
 class MapLayer(_Model):
     type: Literal["FeatureCollection"] = "FeatureCollection"
     generated_at: AwareDatetime
     attribution: list[str] = Field(description="One attribution statement per operator.")
     licence_note: str
     features: list[MapFeature]
+    schedules: dict[Annotated[str, Field(pattern=r"^[0-9a-f]{10}$")], list[WeekBand]] = Field(
+        default_factory=dict,
+        description="Connectors' prices through the week, by the id in their sch, each a "
+        "list of bands [start, low, lvat, lt, high] in order of start, the first at 0 "
+        "(owner's request, 28 November 2026; ADR 0026).",
+    )
 
 
 class ConnectorPriceOut(_Model):
