@@ -183,7 +183,8 @@ def test_the_published_plan_list_matches_the_provider_files(tmp_path: Path):
         if not plan.charger_tariffs:
             continue
         source = load_providers()[plan.id.split(".")[0]]
-        assert next(p for p in source.plans if f"{source.id}.{p.id}" == plan.id).only_at_some_chargers
+        own = next(p for p in source.plans if f"{source.id}.{p.id}" == plan.id)
+        assert own.only_at_some_chargers
     # A plan for some chargers that does not name their tariffs stays out of the labels.
     polestar = next(plan for plan in plans if plan.id == "polestar_charge.polestar_charge_plus")
     assert (polestar.ppk, polestar.label, polestar.charger_tariffs) == (None, None, [])
@@ -192,7 +193,11 @@ def test_the_published_plan_list_matches_the_provider_files(tmp_path: Path):
 
 
 def test_charger_tariffs_are_only_for_a_fixed_price_at_some_chargers():
-    tariffs = {"tariff_ids": ["COM311"], "basis": "The feed's rapid tariff.", "checked": "2026-11-28"}
+    tariffs = {
+        "tariff_ids": ["COM311"],
+        "basis": "The feed's rapid tariff.",
+        "checked": "2026-11-28",
+    }
     fixed = {"price_per_kwh": 0.59, "discount_percent": None, "discount_of": None}
     ok = provider(plan={**fixed, "only_at_some_chargers": True, "charger_tariffs": tariffs})
     ProviderFile.model_validate(ok)
