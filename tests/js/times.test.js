@@ -25,7 +25,7 @@ for (let d = 0; d < 5; d += 1) {
   WEEK.push([d * DAY, 39, true, "39p", 39], [d * DAY + 420, 59, true, "59p", 59]);
 }
 WEEK.push([5 * DAY, 45, true, "45p", 45]);
-const SCHEDULES = { a1b2c3d4e5: WEEK };
+const SCHEDULES = { aaaaaaaaaa: WEEK };
 const chargy = {
   std: "IEC_62196_T2",
   kw: 5.06,
@@ -37,7 +37,7 @@ const chargy = {
   lvat: true,
   lvar: true,
   lt: "from 39p",
-  sch: "a1b2c3d4e5",
+  sch: "aaaaaaaaaa",
 };
 
 test("the UK minute of the week follows the UK clock, summer time included", () => {

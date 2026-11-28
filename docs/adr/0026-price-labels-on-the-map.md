@@ -1,6 +1,6 @@
 # 0026: Price labels on the map
 
-Date: 2026-10-17, VAT added 2026-10-22. Status: proposed.
+Date: 2026-10-17, VAT added 2026-10-22, the price for now added 2026-11-28. Status: proposed.
 
 The owner asked for the price of each charger to be shown above its point on the map, so
 people can see the cheapest place to charge nearby without opening every charger: the
@@ -113,3 +113,54 @@ chargers' tariffs (`charger_tariffs`, ADR 0016 as amended on 28 November 2026), 
 for a label at the connectors that list one of those tariffs, and nowhere else. The map
 file names it on those connectors (`cons[].plans`). Lidl Plus gives 59p at Lidl's rapid
 machines and 40p at its fast chargers.
+
+## Amended 28 November 2026: the price for now, or a time picked
+
+The owner asked whether labels could follow prices that change through the day or at
+weekends, and chose "Now, plus a time picker" on 28 November 2026.
+
+- **A connector whose lowest price changes only with the time of day or the day of the
+  week gets its prices through the week.** `pipeline/pricing.py` (`week_prices`) reads
+  each tariff's price per kWh at each minute of the week in UK time, Monday 00:00 being
+  0, with VAT as `energy_range` reads it. At each minute the first element that applies
+  and gives a price per kWh is used, as OCPI 2.2.1 says; a start time is included and an
+  end time is not, an end before the start runs past midnight, and an end of 00:00 ends
+  with its own day. A minimum of zero (such as `min_duration: 0`) is no condition.
+  `pipeline/tariffs.py` (`week_bands`) picks the lowest of a connector's tariffs at each
+  time as `lowest_energy` does, and the highest of its pay at the charger tariffs,
+  including VAT, for the maximum price filter.
+- **No week, so the label keeps "from", when a price per kWh depends on anything else**:
+  the length of the session, the energy, the speed or current, a date still to come, a
+  time past midnight on some days only (OCPI 2.2.1 does not settle which day it belongs
+  to), a start equal to its end, or an element with another price that is never the first
+  to apply (seen in one Pod tariff on 28 November 2026: a peak listed after a day rate
+  that covers it, so which price the operator means then is unclear). None either when
+  `lowest_energy` gives no label, or when nothing changes through the week.
+- **The map file holds each week once.** A connector names its week by `sch`, the start
+  of a hash of its bands, and `data/locations.geojson` holds `schedules`: bands of
+  `[start, low, lvat, lt, high]`, with the label `lt` worded by `pipeline/pricing.py`. A
+  minute no tariff covers gives a band with no price, and the connector's own label is
+  shown then. A kept copy (ADR 0018) keeps the weeks its connectors name.
+- **The page uses the price for now, in UK time, and moves on when a band changes**
+  (`site/assets/js/times.js`): labels, the list, "Cheapest here" and the maximum price
+  filter read each connector as it is priced then, a ticked plan or the visitor's own rate
+  is compared with that price, and a card's percentage off is taken off it. A timer moves
+  the prices on at the next change (checked at least every 30 minutes) and when the page
+  comes back into view. The list and the details say "now", and the details say when the
+  price next changes, such as "until 07:00".
+- **"Prices at" in Filters picks a day and a time instead.** It is kept in the address
+  (`at=sat-1830`) and counted as a filter, so a link can share it, but never saved with
+  "Remember my settings", so a later visit starts at now. The list and details then say
+  the time picked.
+
+### Needs testing
+
+- Some feeds end their times at 23:59 or 06:59 rather than 00:00 or 07:00 (ubitricity,
+  ChargePoint and RAW on 28 November 2026), which leaves one minute a day that no element
+  covers. Read as OCPI 2.2.1 says, the label is the connector's own "from" price for that
+  minute. Reading such ends as the next whole minute would need the owner's decision.
+- Times are read in UK time (Europe/London) for every location, as every mapped location
+  is in the UK (ADR 0017); no feed's `time_zone` is read.
+- Prices that change on dates (`start_date`, `end_date`) and tariffs that start or end on
+  a date (`start_date_time`, `end_date_time`) are read as on the day of the daily fetch,
+  as before; a week is the week as published that day.
