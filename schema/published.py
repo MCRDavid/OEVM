@@ -85,6 +85,14 @@ class ConnectorSummary(_Model):
         "free_confirmed, otherwise low as a price, such as '56p', 'from 39p' or "
         "'49.2p excl. VAT'. Null when there is neither.",
     )
+    plans: list[str] | None = Field(
+        default=None,
+        exclude_if=lambda value: not value,
+        description="Ids of the plans in data/plans.json whose price is for some of a "
+        "network's chargers only and that name a tariff this connector lists "
+        "(charger_tariffs, ADR 0016): a visitor who ticked one sees its price here. Left "
+        "out of the file when there are none.",
+    )
 
 
 class MapProperties(_Model):
@@ -262,7 +270,8 @@ class PlanOut(_Model):
         default=None,
         ge=0,
         description="Fixed price in pence per kWh including VAT. Null for discounts, prices "
-        "not published, or prices that exclude VAT.",
+        "not published, prices that exclude VAT, and prices for some of a network's "
+        "chargers only whose tariffs are not named in charger_tariffs.",
     )
     label: str | None = Field(
         default=None,
@@ -275,6 +284,14 @@ class PlanOut(_Model):
         default=False,
         description="True when the plan's price applies only at some times of day or on some "
         "days, as conditions says.",
+    )
+    charger_tariffs: list[str] = Field(
+        default_factory=list,
+        description="For a plan whose price is for some of a network's chargers only: the "
+        "OCPI ids of the tariffs those chargers list in the feeds of operator_ids (ADR "
+        "0016). Its price then counts only at connectors that list one of them (cons[].plans "
+        "in the map file). Empty when the plan is for all of the networks' chargers, or when "
+        "the feed does not tell its chargers apart, and then ppk is null.",
     )
     discount_percent: float | None = Field(default=None, gt=0, lt=100)
     networks: list[str]

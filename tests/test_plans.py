@@ -167,16 +167,46 @@ def test_the_published_plan_list_matches_the_provider_files(tmp_path: Path):
     off_peak = next(plan for plan in plans if plan.id == "be_ev.be_ev_members_off_peak")
     assert (off_peak.ppk, off_peak.label, off_peak.only_at_some_times) == (49.0, "from 49p", True)
     assert not fastned.only_at_some_times
-    # A price for some of a network's chargers only is shown, but never compared or used
-    # for a label, because the map cannot tell which chargers it covers (ADR 0016).
+    # A price for some of a network's chargers only is compared and used for a label only
+    # where the plan names those chargers' tariffs, as the map cannot tell them apart
+    # otherwise (ADR 0016, amended 28 November 2026).
     lidl = {plan.id: plan for plan in plans if plan.id.startswith("lidl.")}
     assert {plan.price_text for plan in lidl.values()} == {
         "40p per kWh including VAT",
         "59p per kWh including VAT",
     }
-    assert all(plan.ppk is None and plan.label is None for plan in lidl.values())
+    assert {i: (p.ppk, p.label, p.charger_tariffs) for i, p in lidl.items()} == {
+        "lidl.lidl_plus_fast": (40.0, "40p", ["COM309"]),
+        "lidl.lidl_plus_rapid": (59.0, "59p", ["COM311"]),
+    }
+    for plan in plans:
+        if not plan.charger_tariffs:
+            continue
+        source = load_providers()[plan.id.split(".")[0]]
+        assert next(p for p in source.plans if f"{source.id}.{p.id}" == plan.id).only_at_some_chargers
+    # A plan for some chargers that does not name their tariffs stays out of the labels.
+    polestar = next(plan for plan in plans if plan.id == "polestar_charge.polestar_charge_plus")
+    assert (polestar.ppk, polestar.label, polestar.charger_tariffs) == (None, None, [])
     manifest = json.loads((tmp_path / "data" / "manifest.json").read_text())
     assert "data/plans.json" in {f["path"] for f in manifest["files"]}
+
+
+def test_charger_tariffs_are_only_for_a_fixed_price_at_some_chargers():
+    tariffs = {"tariff_ids": ["COM311"], "basis": "The feed's rapid tariff.", "checked": "2026-11-28"}
+    fixed = {"price_per_kwh": 0.59, "discount_percent": None, "discount_of": None}
+    ok = provider(plan={**fixed, "only_at_some_chargers": True, "charger_tariffs": tariffs})
+    ProviderFile.model_validate(ok)
+    every = provider(plan={**fixed, "only_at_some_chargers": False, "charger_tariffs": tariffs})
+    with pytest.raises(ValidationError, match="only for a plan only_at_some_chargers"):
+        ProviderFile.model_validate(every)
+    discount = provider(plan={"only_at_some_chargers": True, "charger_tariffs": tariffs})
+    with pytest.raises(ValidationError, match="fixed price per kWh"):
+        ProviderFile.model_validate(discount)
+    for bad in (["COM 311"], ["COM311", "COM311"], []):
+        named = {**tariffs, "tariff_ids": bad}
+        data = provider(plan={**fixed, "only_at_some_chargers": True, "charger_tariffs": named})
+        with pytest.raises(ValidationError):
+            ProviderFile.model_validate(data)
 
 
 def test_a_plan_with_nothing_published_is_not_listed():

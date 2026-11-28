@@ -68,10 +68,12 @@ import hashlib
 import json
 import shutil
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+from types import MappingProxyType
 
 from adapters.ocpi_221 import AdapterResult
 from adapters.sent_copy import CHANNEL_WORDS, folder_url
@@ -94,11 +96,12 @@ from pipeline.tariffs import (
     price_locations,
     related_tariffs,
     site_tariffs,
+    tariff_parts,
     withheld_free_tariffs,
 )
 from schema.models import Connector, Coordinates, Location, Tariff
 from schema.operator import UK_POSTCODE, OperatorConfig
-from schema.provider import CheaperDirect
+from schema.provider import CheaperDirect, Plan, ProviderFile
 from schema.published import (
     CheaperOut,
     ConnectorPriceOut,
@@ -281,8 +284,52 @@ def _current(power_type: str) -> str | None:
     return "ac" if power_type.startswith("ac_") else None
 
 
+# For each operator id, the plans whose price is for some of its chargers only, as (plan
+# id, OCPI ids of those chargers' tariffs) (charger_tariffs, ADR 0016).
+ChargerPlans = Mapping[str, list[tuple[str, frozenset[str]]]]
+
+
+def _fixed_price(plan: Plan) -> bool:
+    """Whether a plan's price can be compared at a site: a fixed price per kWh including
+    VAT, for all of a network's chargers or for those whose tariffs charger_tariffs names."""
+    return (
+        plan.price_per_kwh is not None
+        and bool(plan.includes_vat)
+        and (not plan.only_at_some_chargers or plan.charger_tariffs is not None)
+    )
+
+
+def charger_plans(providers: Mapping[str, ProviderFile]) -> ChargerPlans:
+    """The plans for some chargers only that name their chargers' tariffs, by operator id
+    (owner's request, 28 November 2026; ADR 0016)."""
+    found: defaultdict[str, list[tuple[str, frozenset[str]]]] = defaultdict(list)
+    for provider in providers.values():
+        for plan in provider.plans:
+            if plan.charger_tariffs is None or not _fixed_price(plan):
+                continue
+            ids = frozenset(plan.charger_tariffs.tariff_ids)
+            for operator_id in plan.operator_ids:
+                found[operator_id].append((f"{provider.id}.{plan.id}", ids))
+    return MappingProxyType(dict(found))
+
+
+def _plans_for(connector: Connector, operator_id: str, plans: ChargerPlans) -> list[str] | None:
+    """Ids of the plans for some chargers only whose tariffs this connector lists in its
+    operator's own feed, matched by exact OCPI id. None when there are none."""
+    listed = {
+        parts[2]
+        for tariff_id in connector.tariff_ids
+        if tariff_id.startswith(f"{operator_id}:") and (parts := tariff_parts(tariff_id))
+    }
+    ids = sorted(plan_id for plan_id, tariffs in plans.get(operator_id, ()) if listed & tariffs)
+    return ids or None
+
+
 def _connector_summary(
-    connector: Connector, price: ConnectorPrice, status: str
+    connector: Connector,
+    price: ConnectorPrice,
+    status: str,
+    plans: list[str] | None = None,
 ) -> ConnectorSummary:
     with_vat = price.state == "priced" and price.includes_vat and price.energy_high is not None
     return ConnectorSummary(
@@ -296,12 +343,18 @@ def _connector_summary(
         lvat=None if price.lowest is None else price.lowest_vat,
         lvar=None if price.lowest is None else price.lowest_varies,
         lt=price.label,
+        plans=plans,
     )
 
 
-def map_properties(location: Location, prices: list[ConnectorPrice], key: str) -> MapProperties:
+def map_properties(
+    location: Location,
+    prices: list[ConnectorPrice],
+    key: str,
+    plans: ChargerPlans = MappingProxyType({}),
+) -> MapProperties:
     """The slim properties of one location. prices holds one entry per connector, in the
-    order price_locations gives them."""
+    order price_locations gives them; plans comes from charger_plans."""
     connectors = [c for evse in location.evses for c in evse.connectors]
     statuses = [evse.status for evse in location.evses for _ in evse.connectors]
     if len(prices) != len(connectors):
@@ -318,9 +371,10 @@ def map_properties(location: Location, prices: list[ConnectorPrice], key: str) -
             s.out,
             _sortable(s.low),
             s.lt or "",
+            tuple(s.plans or ()),
         ): s
         for s in (
-            _connector_summary(c, p, st)
+            _connector_summary(c, p, st, _plans_for(c, location.provenance.source_id, plans))
             for c, p, st in zip(connectors, prices, statuses, strict=True)
         )
     }
@@ -434,13 +488,19 @@ def cheaper_out(entry: CheaperDirect) -> CheaperOut:
     )
 
 
-def plans_file(operators: dict[str, OperatorConfig], generated_at: datetime) -> PlansFile:
+def plans_file(
+    operators: dict[str, OperatorConfig],
+    generated_at: datetime,
+    providers: Mapping[str, ProviderFile] | None = None,
+) -> PlansFile:
     """Every listed plan, for the map's plan list, details and calculator, and the
     operators whose terms keep their own plans off the map, so the details of their
     locations can say so (owner's request, 30 October 2026; ADR 0016)."""
     plans = []
     withheld = []
-    for provider in load_providers(operator_ids=set(operators)).values():
+    if providers is None:
+        providers = load_providers(operator_ids=set(operators))
+    for provider in providers.values():
         if provider.own_networks and provider.terms.reuse in ("forbidden", "personal_use_only"):
             withheld.append(
                 WithheldOut(
@@ -453,13 +513,10 @@ def plans_file(operators: dict[str, OperatorConfig], generated_at: datetime) -> 
             )
         attribution = provider.terms.attribution if provider.terms.reuse == "attribution" else None
         for plan in provider.plans:
-            # A price for some of a network's chargers only is never compared at a site,
-            # because the map cannot tell which of its chargers the price covers.
-            fixed = (
-                plan.price_per_kwh is not None
-                and plan.includes_vat
-                and not plan.only_at_some_chargers
-            )
+            # A price for some of a network's chargers only is compared at a site only where
+            # the plan names those chargers' tariffs, as the map cannot tell them apart
+            # otherwise.
+            fixed = _fixed_price(plan)
             plans.append(
                 PlanOut(
                     id=f"{provider.id}.{plan.id}",
@@ -480,6 +537,9 @@ def plans_file(operators: dict[str, OperatorConfig], generated_at: datetime) -> 
                     if fixed
                     else None,
                     only_at_some_times=plan.only_at_some_times,
+                    charger_tariffs=(
+                        plan.charger_tariffs.tariff_ids if plan.charger_tariffs and fixed else []
+                    ),
                     discount_percent=(
                         None if plan.discount_percent is None else float(plan.discount_percent)
                     ),
@@ -686,6 +746,8 @@ def publish(
         if config.vat_not_stated is not None
     }
     added_vat |= {i: VAT_IN_PRICE for i, config in operators.items() if config.vat_in_price}
+    providers = load_providers(operator_ids=set(operators))
+    plans_by_tariff = charger_plans(providers)
     for copy in sorted(kept, key=lambda c: c.operator_id):
         config = operators.get(copy.operator_id)
         if config is None or not config.enabled or config.licence is None:
@@ -762,7 +824,7 @@ def publish(
             features.append(
                 MapFeature(
                     geometry=PointGeometry(coordinates=coordinates),
-                    properties=map_properties(location, prices, key),
+                    properties=map_properties(location, prices, key, plans_by_tariff),
                 )
             )
             mapped += 1
@@ -803,7 +865,7 @@ def publish(
     files = [_size("data/locations.geojson", [layer_bytes])]
     if details:
         files.append(_size("data/loc/", list(details.values())))
-    plans_bytes = _validated(PlansFile, _dump(plans_file(operators, generated_at)))
+    plans_bytes = _validated(PlansFile, _dump(plans_file(operators, generated_at, providers)))
     files.append(_size("data/plans.json", [plans_bytes]))
     entries = dict(sorted(entries.items()))
     manifest = Manifest(generated_at=generated_at, operators=entries, files=files)

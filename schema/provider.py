@@ -16,6 +16,10 @@ Rules the model enforces:
   (null), never estimated.
 - A plan whose published figures disagree with another of the provider's own pages says
   so in needs_testing, and the map shows that note with it.
+- A plan whose price is for some of a network's chargers only says so
+  (only_at_some_chargers). Where the network's feed tells those chargers apart by tariff,
+  charger_tariffs names the tariffs by exact OCPI id, and the map uses the price only at
+  connectors that list one of them (owner's request, 28 November 2026; ADR 0016).
 - An operator's own provider file names its networks in own_networks. Where its terms keep
   its plans off the map, the details of those networks' locations say so and point to its
   website (owner's request, 30 October 2026; ADR 0016).
@@ -64,6 +68,32 @@ class ProviderTerms(_Model):
             raise ValueError("terms that ask for attribution need the attribution wording")
         if self.reuse in ("personal_use_only", "forbidden") and not self.quote:
             raise ValueError("a restriction needs the provider's own words in quote")
+        return self
+
+
+class ChargerTariffs(_Model):
+    """Which of a network's chargers a plan for some chargers only is for, named by the
+    exact OCPI ids of the tariffs those chargers list in the network's own feed (owner's
+    request, 28 November 2026; ADR 0016). Tariffs are never matched by name."""
+
+    tariff_ids: list[str] = Field(
+        min_length=1,
+        description="Each tariff's OCPI id exactly as the feed of a network in operator_ids "
+        "sends it (CiString(36)).",
+    )
+    basis: NeutralText = Field(
+        description="How the provider's page and the feed show that the chargers listing "
+        "these tariffs are the ones the plan's price is for."
+    )
+    checked: dt.date = Field(description="When the feed's tariffs were compared with the page.")
+
+    @model_validator(mode="after")
+    def _ids(self) -> "ChargerTariffs":
+        for item in self.tariff_ids:
+            if not re.fullmatch(r"[A-Za-z0-9._-]{1,36}", item):
+                raise ValueError(f"{item!r} is not an OCPI tariff id")
+        if len(set(self.tariff_ids)) != len(self.tariff_ids):
+            raise ValueError("tariff_ids lists a tariff twice")
         return self
 
 
@@ -189,9 +219,17 @@ class Plan(_Model):
     only_at_some_chargers: bool = Field(
         default=False,
         description="True when the plan's price applies only to some of a network's chargers "
-        "(rapid or fast ones, for example), as conditions says. The map cannot tell which "
-        "chargers it covers, so the price is shown in site details but never used for a map "
-        "label or as the cheapest price at a site (ADR 0016).",
+        "(rapid or fast ones, for example), as conditions says. Unless charger_tariffs names "
+        "those chargers' tariffs, the map cannot tell which chargers it covers, so the price "
+        "is shown in site details but never used for a map label or as the cheapest price at "
+        "a site (ADR 0016).",
+    )
+    charger_tariffs: ChargerTariffs | None = Field(
+        default=None,
+        description="For a plan only_at_some_chargers with a fixed price per kWh: the "
+        "tariffs, in the networks' own feeds, that the chargers it is for list. The map then "
+        "uses its price at connectors that list one of them, and nowhere else (ADR 0016, "
+        "amended 28 November 2026). Null when the feed does not tell those chargers apart.",
     )
     needs_testing: NeutralText | None = Field(
         default=None,
@@ -213,6 +251,10 @@ class Plan(_Model):
             raise ValueError("a discount needs discount_of: what it is taken off")
         if self.discount_percent is None and self.discount_of:
             raise ValueError("discount_of is only for discounts")
+        if self.charger_tariffs is not None and not self.only_at_some_chargers:
+            raise ValueError("charger_tariffs is only for a plan only_at_some_chargers")
+        if self.charger_tariffs is not None and self.price_per_kwh is None:
+            raise ValueError("charger_tariffs is only for a plan with a fixed price per kWh")
         return self
 
 

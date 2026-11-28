@@ -465,6 +465,51 @@ def test_each_kind_of_connector_is_listed_once_with_its_power_and_price(results,
         } == {(c["std"], c["kw"], c["cur"]) for c in properties["cons"]}
 
 
+def test_a_plan_for_some_chargers_is_named_only_on_connectors_listing_its_tariffs(
+    results, tmp_path
+):
+    """Lidl Plus gives one price for fast chargers and another for rapid ones; each names
+    its chargers' tariff in the feed (charger_tariffs, ADR 0016), and the map file names
+    the plan on the connectors that list it, whatever their current (owner's request, 28
+    November 2026)."""
+    wanted = {"COM309": ["lidl.lidl_plus_fast"], "COM311": ["lidl.lidl_plus_rapid"]}
+    seen = set()
+    for properties, detail in _layer_and_details(results, tmp_path):
+        if properties["op"] != "lidl":
+            assert all("plans" not in c for c in properties["cons"]), "left out when none"
+            continue
+        for evse in detail["location"]["evses"]:
+            for c in evse["connectors"]:
+                (tariff,) = c["tariff_ids"]
+                plans = wanted[tariff.split(":")[3]]
+                assert any(
+                    s["std"] == c["standard"] and s["kw"] == c["max_kw"] and s["plans"] == plans
+                    for s in properties["cons"]
+                )
+                seen.add((c["power_type"] == "dc", plans[0]))
+    # A Type 2 socket on a rapid machine lists the rapid tariff, so it gets the rapid price.
+    assert seen == {
+        (True, "lidl.lidl_plus_rapid"),
+        (False, "lidl.lidl_plus_rapid"),
+        (False, "lidl.lidl_plus_fast"),
+    }
+
+
+def test_a_plan_for_some_chargers_matches_the_exact_tariff_of_the_locations_operator(results):
+    location = next(loc for r in results for loc in r.locations if r.operator_id == "lidl")
+    connector = location.evses[0].connectors[0].model_copy()
+    plans = {"lidl": [("lidl.plus", frozenset({"COM311"}))]}
+    for listed, expected in (
+        (["lidl:GB:LDL:COM311"], ["lidl.plus"]),
+        (["lidl:GB:LDL:COM3110"], None),
+        (["lidl:GB:LDL:com311"], None),
+        (["other:GB:LDL:COM311"], None),
+        ([], None),
+    ):
+        connector.tariff_ids = listed
+        assert publish._plans_for(connector, "lidl", plans) == expected
+
+
 @pytest.mark.parametrize(
     ("power_type", "cur"),
     [
