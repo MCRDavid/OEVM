@@ -12787,14 +12787,24 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "requested_no_reply",
-        "label": "Requested, no reply",
-        "headline": "Requested, no reply (as of 2026-12-01)",
+        "status": "open_anonymous",
+        "label": "Open, no registration",
+        "headline": "Open, no registration (as of 2026-12-01)",
         "as_of": "2026-12-01",
         "last_request": "2026-12-01",
-        "last_response": null,
-        "last_response_text": "None recorded",
-        "evidence": [],
+        "last_response": {
+          "date": "2026-12-01",
+          "action": "reply_received"
+        },
+        "last_response_text": "2026-12-01 (Reply received)",
+        "evidence": [
+          {
+            "date": "2026-12-01",
+            "url": null,
+            "file": "evidence/qwello/2026-12-01-reply-email.md",
+            "note": "Qwello's reply email and the guide it attached, giving two public addresses that need no key, a rate limit, and a statement that no terms are placed on use of the data."
+          }
+        ],
         "log": [
           {
             "date": "2026-10-10",
@@ -12828,14 +12838,46 @@
             "quote": null,
             "evidence_url": "https://qwello.uk/en/contact",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "reply_received",
+            "action_label": "Reply received",
+            "channel": "email",
+            "channel_label": "Email",
+            "summary": "Qwello replied with a PDF guide to two public addresses that serve its UK data live with no key: one with every location, EVSE and connector, and one for a single EVSE. The guide gives a limit of 30 requests a minute and says no terms are placed on use of the data.",
+            "quote": null,
+            "evidence_url": null,
+            "evidence_file": "evidence/qwello/2026-12-01-reply-email.md"
+          },
+          {
+            "date": "2026-12-01",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "The full dataset address was read once and three single EVSE addresses once each, with no key. Qwello's tariff page, tariff.qwello.eu, and the one prices file it reads were also read once.",
+            "quote": null,
+            "evidence_url": "https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr",
+            "evidence_file": null
           }
         ]
       },
       "access_requested": "2026-12-01",
       "access_granted": null,
-      "feeds": [],
-      "licence": null,
-      "attribution": null,
+      "feeds": [
+        {
+          "kind": "locations",
+          "url": "https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr",
+          "status": "documented"
+        }
+      ],
+      "licence": {
+        "name": "OGL-3.0",
+        "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "checked": "2026-12-01"
+      },
+      "attribution": "Contains data from Qwello published under the Public Charge Point Regulations 2023, used in line with the Open Government Licence v3.0.",
       "missing_publish_flag": null,
       "swapped_coordinates": null,
       "line_to_line_voltage": null,
@@ -12854,18 +12896,67 @@
       "excluded_locations": null,
       "sent_copy": null,
       "rate_limit": {
-        "our_gap_seconds": 2.0,
-        "our_max_per_hour": 1800,
-        "ours": "At least 2 s between requests to the operator's host, measured from the end of the previous request (at most 1800 in any hour), retries included.",
-        "published": [],
-        "limits_checked": "unknown",
-        "comparison": "The operator's pages have not been checked for limits yet.",
-        "difference_from_regulations": "Not known yet.",
-        "notes": null,
+        "our_gap_seconds": 3.0,
+        "our_max_per_hour": 1200,
+        "ours": "At least 3 s between requests to the operator's host, measured from the end of the previous request (at most 1200 in any hour), retries included.",
+        "published": [
+          {
+            "text": "30 per 1 minute for all requests",
+            "publisher": "Qwello (guide attached to its reply email of 2026-12-01)",
+            "quote": "The public endpoints are rate-limited to 30 requests per minute per IP address to ensure service stability.",
+            "source_url": "https://github.com/MCRDavid/OEVM/blob/main/evidence/qwello/2026-12-01-reply-email.md",
+            "checked": "2026-12-01"
+          }
+        ],
+        "limits_checked": "2026-12-01",
+        "comparison": "Within every published limit. The strictest needs 2 s between requests; this project waits 3 s, which includes a safety margin.",
+        "difference_from_regulations": "The operator sets a limit; the regulations set none. DfT guidance allows such terms on access.",
+        "notes": "The guide sent on 2026-12-01 limits the public endpoints to 30 requests a minute for each IP address, so the gap is 3 seconds (60 / 30 plus a 1 second margin). The guide also asks users to request only the data they need, to cache it, and not to read every EVSE one by one. The responses read on 2026-12-01 sent no rate limit headers.",
         "per_key": null,
         "allowance": null
       },
-      "findings": []
+      "findings": [
+        {
+          "date": "2026-12-01",
+          "kind": "documentation",
+          "kind_label": "Documentation",
+          "summary": "The data addresses are given in a PDF guide sent by email on request; no page on qwello.uk or qwello.eu linked them when checked on 2026-11-20.",
+          "handling": "The addresses are recorded from the guide, which is described and quoted in evidence/qwello/2026-12-01-reply-email.md.",
+          "evidence_url": "https://qwello.uk/en/contact",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "spec_conformance",
+          "kind_label": "Differs from OCPI 2.2.1",
+          "summary": "The public data is in Qwello's own JSON format rather than OCPI 2.2.1. Sites hold charge posts that hold EVSEs; values carry prefixes such as EVSE_STATUS_ENUM_ and CONNECTOR_TYPE_ENUM_; prices are a significand and a power of ten; there is no publish flag, country code or party id. The guide says Qwello holds the data in OCPI 2.2.1 and shares it over OCPI with roaming partners.",
+          "handling": "Reading it needs an adapter of its own, so Qwello is not on the map yet.",
+          "evidence_url": "https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "spec_conformance",
+          "kind_label": "Differs from OCPI 2.2.1",
+          "summary": "Besides available (253 of 343 EVSEs on 2026-12-01) and charging (34), EVSEs give four statuses that are not OCPI 2.2.1 values: one whose name says the bay is blocked (36), OCCUPIED (13), OFFLINE (4) and OUT_OF_SERVICE (3).",
+          "handling": "Not on the map yet. Statuses that are not OCPI 2.2.1 values are shown as unknown unless the repository owner decides otherwise.",
+          "evidence_url": "https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "documentation",
+          "kind_label": "Documentation",
+          "summary": "The guide says both addresses return tariff data, but every site in the full dataset gives tariffId 0 and no prices on 2026-12-01. Prices are in each single EVSE answer and in the one file Qwello's tariff page reads. The guide and the tariff page do not say whether prices include VAT.",
+          "handling": "Not on the map yet. How prices are read waits for the repository owner's decision.",
+          "evidence_url": "https://tariff.qwello.eu/",
+          "status": "open",
+          "resolved_date": null
+        }
+      ]
     },
     {
       "id": "rontec_charge",
