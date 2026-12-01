@@ -51,7 +51,10 @@ auth:
   # One of: none, header, query_param, client_credentials, unknown. client_credentials
   # requests an access token once per run with a client id and secret (see
   # operators/monta.yaml): it also needs scheme, client_id_secret_name and an https
-  # token_url, and only works with an adapter that asks for the token.
+  # token_url, and only works with an adapter that asks for the token. ocpi_handshake
+  # reads an operator that connected through the project's OCPI handshake Worker (ADR
+  # 0025): secret_name is the Worker's pull token, the operator's own token and addresses
+  # come from the Worker once per run, and it needs the owner's ocpi_handshake decision.
   method: unknown
   # Header or query parameter that carries the key, or "unknown". Null if method is none.
   name: null

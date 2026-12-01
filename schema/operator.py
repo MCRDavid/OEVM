@@ -26,7 +26,9 @@ Support = Literal["supported", "not_supported", "needs_testing", "unknown"]
 AdapterName = Literal[
     "ocpi_221", "sent_copy", "eco_movement_pcpr", "gridserve", "static_file", "custom", "unknown"
 ]
-AuthMethod = Literal["none", "header", "query_param", "client_credentials", "unknown"]
+AuthMethod = Literal[
+    "none", "header", "query_param", "client_credentials", "ocpi_handshake", "unknown"
+]
 EndpointKind = Literal["versions", "locations", "tariffs", "statuses", "download"]
 EndpointStatus = Literal["documented", "needs_testing"]
 ResponseEnvelope = Literal["ocpi", "data_list", "by_module"]
@@ -235,12 +237,19 @@ class Auth(_Model):
 
     @model_validator(mode="after")
     def _check(self) -> "Auth":
-        if self.scheme is not None and self.method not in ("header", "client_credentials"):
-            raise ValueError("scheme only applies when method is 'header' or 'client_credentials'")
+        if self.scheme is not None and self.method not in (
+            "header",
+            "client_credentials",
+            "ocpi_handshake",
+        ):
+            raise ValueError(
+                "scheme only applies when method is 'header', 'client_credentials' or "
+                "'ocpi_handshake'"
+            )
         if self.method == "none":
             if self.name is not None or self.secret_name is not None:
                 raise ValueError("name and secret_name must be null when method is 'none'")
-        elif self.method in ("header", "query_param", "client_credentials"):
+        elif self.method in ("header", "query_param", "client_credentials", "ocpi_handshake"):
             if not self.name:
                 raise ValueError(f"name is required when method is {self.method!r}")
             if not self.secret_name:
@@ -858,6 +867,30 @@ class Relay(_Model):
     )
 
 
+class OcpiHandshake(_Model):
+    """The repository owner's recorded decision to read this operator through an OCPI 2.2.1
+    credentials handshake answered by the project's handshake Worker (ocpi/worker.js, ADR
+    0025).
+
+    The operator starts the handshake and sends the Worker its own token and the addresses
+    of its locations and tariffs modules. Once per run the client asks the Worker for them
+    (GET /oevm/connection, with the pull token from auth.secret_name in an X-Pull-Token
+    header), then reads the operator directly with that token in the header auth.name,
+    after auth.scheme, in the form the handshake found to work. The addresses always come
+    from the operator's latest handshake, never a fixed copy, so the file records no
+    base_url or endpoints (D8 in ADR 0025). The token is kept in memory only and removed,
+    with its Base64 form, from everything logged or saved.
+    """
+
+    decided: dt.date = Field(description="Date the owner made the decision (YYYY-MM-DD).")
+    basis: NeutralText = Field(description="Why the operator is read this way.")
+    evidence_url: SafeUrl = Field(description="Where the operator offers the connection.")
+    url_variable: SecretName = Field(
+        description="Environment variable (a GitHub Actions secret, so it is masked in logs) "
+        "holding the handshake Worker's https address."
+    )
+
+
 class TariffsFrom(_Model):
     """The repository owner's recorded decision that this operator's connectors may be priced
     from tariffs in a related operator's feed (ADR 0020).
@@ -1179,6 +1212,12 @@ class OperatorConfig(_Model):
         description="Only by the repository owner's decision: fetch through the project's "
         "relay. Null means requests go direct.",
     )
+    ocpi_handshake: OcpiHandshake | None = Field(
+        default=None,
+        description="Only by the repository owner's decision: read the operator with the "
+        "token and addresses it sent in an OCPI credentials handshake with the project's "
+        "handshake Worker. Goes with auth method ocpi_handshake.",
+    )
     tariffs_from: TariffsFrom | None = Field(
         default=None,
         description="Only by the repository owner's decision: price connectors that name a "
@@ -1307,7 +1346,12 @@ class OperatorConfig(_Model):
         if self.enabled:
             if self.adapter == "unknown":
                 problems.append("an enabled operator needs an adapter")
-            if self.base_url == "unknown" and not self.endpoints and self.sent_copy is None:
+            if (
+                self.base_url == "unknown"
+                and not self.endpoints
+                and self.sent_copy is None
+                and self.ocpi_handshake is None
+            ):
                 problems.append("an enabled operator needs a base_url or at least one endpoint")
             if self.auth.method == "unknown" or self.auth.name == "unknown":
                 problems.append("an enabled operator needs known auth details")
@@ -1358,6 +1402,20 @@ class OperatorConfig(_Model):
                 problems.append("only a feed that needs no key may be relayed")
             if self.relay.url_variable == self.relay.secret_name:
                 problems.append("relay url_variable and secret_name must differ")
+        if (self.auth.method == "ocpi_handshake") != (self.ocpi_handshake is not None):
+            problems.append("auth method ocpi_handshake and an ocpi_handshake decision go together")
+        if self.ocpi_handshake is not None:
+            if self.feed_urls():
+                problems.append(
+                    "an operator read through a handshake takes its addresses from the latest "
+                    "handshake, so it has no base_url, endpoints or more_endpoints"
+                )
+            if self.adapter not in ("ocpi_221", "unknown"):
+                problems.append("an operator read through a handshake uses the ocpi_221 adapter")
+            if self.relay is not None or self.expired_certificate is not None:
+                problems.append("an operator read through a handshake has no relay or certificate")
+            if self.ocpi_handshake.url_variable == self.auth.secret_name:
+                problems.append("ocpi_handshake url_variable and auth.secret_name must differ")
         if self.tariffs_from is not None and self.id in self.tariffs_from.operators:
             problems.append("tariffs_from cannot name the operator itself")
         if self.vat_in_price is not None and self.vat_not_stated is not None:

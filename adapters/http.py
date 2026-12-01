@@ -62,12 +62,14 @@ different hosts at the same time, but never two operators that share a host
 module keeps within their limits as above (pipeline.run.takes_turns).
 """
 
+import base64
 import hashlib
 import os
 import re
 import ssl
 import threading
 import time
+import uuid
 from collections.abc import Callable, Iterable
 from contextlib import ExitStack
 from dataclasses import dataclass, field
@@ -81,6 +83,7 @@ from pipeline.project import NAME, REPOSITORY_URL, VERSION
 from schema.operator import (
     LIMIT_MARGIN_SECONDS,
     MIN_SECONDS_BETWEEN_REQUESTS,
+    Endpoint,
     ExpiredCertificate,
     OperatorConfig,
     is_credential_param,
@@ -184,7 +187,8 @@ def credentials_for(
     PoliteClient.request_token has one.
     """
     value = secret_value(config, key)
-    if value is None or config.auth.method == "client_credentials":
+    # client_credentials and ocpi_handshake send a token received during the run instead.
+    if value is None or config.auth.method in ("client_credentials", "ocpi_handshake"):
         return {}, {}
     auth = config.auth
     if auth.method == "header":
@@ -374,6 +378,9 @@ def reset_host_timers() -> None:
 # Stands for the project's relay in operator_hosts: relayed operators all go through the
 # one relay Worker, so they are treated as sharing a host and fetched one at a time.
 RELAY_HOST = "relay"
+# Stands for an operator read through a handshake (OCPI_HANDSHAKE_HOST + its id): its
+# addresses are known only once the handshake Worker hands them over during the run.
+OCPI_HANDSHAKE_HOST = "handshake:"
 
 
 def operator_hosts(config: OperatorConfig) -> frozenset[str]:
@@ -388,10 +395,61 @@ def operator_hosts(config: OperatorConfig) -> frozenset[str]:
     hosts = {urlsplit(url).netloc.lower() for url in urls if url != "unknown"}
     if config.relay is not None:
         hosts.add(RELAY_HOST)
+    if config.ocpi_handshake is not None:
+        hosts.add(OCPI_HANDSHAKE_HOST + config.id)
     return frozenset(hosts or {""})
 
 
 RELAY_TOKEN_HEADER = "X-Relay-Token"
+# The handshake Worker's route that hands the daily run the operator's token and addresses,
+# and the header that carries the pull token (ocpi/worker.js, ADR 0025).
+HANDOUT_PATH = "/oevm/connection"
+PULL_TOKEN_HEADER = "X-Pull-Token"
+HANDSHAKE_IN_PROGRESS = 409
+TOKEN_ENCODINGS = frozenset({"base64", "plain"})
+
+
+@dataclass(frozen=True)
+class Handout:
+    """What the handshake Worker handed over: the operator's token, the form it is sent in,
+    and the addresses of the operator's locations and tariffs modules."""
+
+    token: str
+    encoding: str
+    locations_url: str
+    tariffs_url: str
+
+    @property
+    def sent_form(self) -> str:
+        """The token as sent after the scheme: Base64 encoded, as OCPI 2.2.1 asks, unless
+        the handshake found that the operator takes it plain."""
+        if self.encoding == "plain":
+            return self.token
+        return base64.b64encode(self.token.encode("utf-8")).decode("ascii")
+
+
+def handout_from(body: object, operator_id: str) -> Handout:
+    """The handout in the Worker's answer. Raises FeedError, naming no value, when the
+    connection is not registered or a field is missing or not usable."""
+    if not isinstance(body, dict):
+        raise FeedError(f"{operator_id}: the handshake Worker's answer is not a JSON object")
+    state = body.get("state")
+    if state != "registered":
+        shown = state if state in ("unregistered", "ended") else "not registered"
+        raise FeedError(
+            f"{operator_id}: the handshake Worker says the connection is {shown}, so there is "
+            "no token to read the operator with"
+        )
+    token, encoding = body.get("token"), body.get("token_encoding")
+    locations, tariffs = body.get("locations_url"), body.get("tariffs_url")
+    if not isinstance(token, str) or not token.strip():
+        raise FeedError(f"{operator_id}: the handshake Worker handed over no token")
+    if encoding not in TOKEN_ENCODINGS:
+        raise FeedError(f"{operator_id}: the handshake Worker gave no usable token form")
+    for name, url in (("locations_url", locations), ("tariffs_url", tariffs)):
+        if not isinstance(url, str) or urlsplit(url).scheme != "https" or not urlsplit(url).netloc:
+            raise FeedError(f"{operator_id}: the handshake gave no https {name}")
+    return Handout(token=token, encoding=encoding, locations_url=locations, tariffs_url=tariffs)
 
 
 @dataclass(frozen=True)
@@ -581,6 +639,8 @@ class PoliteClient:
         self._clock = clock
         self._wall_clock = wall_clock
         self.requests_made = 0
+        # OCPI 2.2.1 request ID headers, sent once the operator's own OCPI token is in use.
+        self._request_ids = False
         self._notice = notice
         # What the client did about refusals and limits, for the run's logged problems.
         self.events: list[str] = []
@@ -786,6 +846,11 @@ class PoliteClient:
     def _send(
         self, method: str, url: str, headers: dict[str, str], body: dict | None
     ) -> httpx.Response:
+        if self._request_ids:
+            # OCPI 2.2.1 section 4.1.1: a new request ID for every request, and a
+            # correlation ID; a plain GET starts its own chain, so the two are the same.
+            request_id = str(uuid.uuid4())
+            headers = {**headers, "X-Request-ID": request_id, "X-Correlation-ID": request_id}
         if self._expired_certificate is None:
             return self._client.request(method, url, headers=headers, json=body)
         with self._client.stream(method, url, headers=headers, json=body) as response:
@@ -800,6 +865,78 @@ class PoliteClient:
         adapter that handles that error itself.
         """
         return self._request("GET", url, return_at_once=return_at_once)
+
+    def connect_handshake(self, config: OperatorConfig) -> OperatorConfig:
+        """Ask the handshake Worker for the operator's token and addresses (ADR 0025).
+
+        One GET to the Worker's handout route with the pull token. The operator's token is
+        then sent, after auth.scheme, in the header auth.name with every later request,
+        with OCPI 2.2.1 request ID headers, and is removed in both its forms from anything
+        redacted. Returns config with the handed-over addresses as its endpoints, for this
+        run only; nothing is written back. Raises FeedError when there is no usable handout.
+        """
+        decision = config.ocpi_handshake
+        if decision is None or config.auth.method != "ocpi_handshake":
+            raise FeedError(f"{config.id}: this operator is not read through a handshake")
+        base = os.environ.get(decision.url_variable, "").strip().rstrip("/")
+        if not base:
+            raise FeedError(
+                f"{config.id}: the environment variable {decision.url_variable} is not set. "
+                "In GitHub Actions, add it as a repository secret with that name."
+            )
+        if urlsplit(base).scheme != "https" or not urlsplit(base).netloc:
+            raise FeedError(f"{config.id}: {decision.url_variable} must be an https address")
+        pull_token = secret_value(config)
+        # The Worker's address is a secret too: keep it out of every message.
+        self._secrets = (*self._secrets, base, urlsplit(base).netloc)
+        response = self._request(
+            "GET",
+            base + HANDOUT_PATH,
+            headers={PULL_TOKEN_HEADER: pull_token},
+            return_at_once=frozenset({REFUSAL_STATUS, HANDSHAKE_IN_PROGRESS}),
+            shown="the handshake Worker",
+        )
+        status = response.status_code
+        if status == REFUSAL_STATUS:
+            raise FeedError(
+                f"{config.id}: the handshake Worker refused the pull token "
+                f"({config.auth.secret_name})"
+            )
+        if status == HANDSHAKE_IN_PROGRESS:
+            raise FeedError(
+                f"{config.id}: the operator is part-way through a handshake with the Worker; "
+                "its data is read on the next run"
+            )
+        if status != 200:
+            raise FeedError(f"{config.id}: the handshake Worker answered HTTP {status}")
+        try:
+            body = response.json()
+        except ValueError:
+            body = None
+        handout = handout_from(body, config.id)
+        self._secrets = (*self._secrets, handout.token, handout.sent_form)
+        scheme = config.auth.scheme
+        form = handout.sent_form
+        self._client.headers[config.auth.name] = f"{scheme} {form}" if scheme else form
+        self._request_ids = True
+        endpoints = {
+            "locations": Endpoint(
+                url=handout.locations_url,
+                status="documented",
+                note="From the operator's latest credentials handshake.",
+            ),
+            "tariffs": Endpoint(
+                url=handout.tariffs_url,
+                status="documented",
+                note="From the operator's latest credentials handshake.",
+            ),
+        }
+        self._endpoints = sorted(
+            ((_place(endpoint.url), kind) for kind, endpoint in endpoints.items()),
+            key=lambda pair: len(pair[0]),
+            reverse=True,
+        )
+        return config.model_copy(update={"endpoints": endpoints})
 
     def request_token(self, *, id_field: str, secret_field: str, token_field: str) -> None:
         """Exchange the client id and secret for an access token (client_credentials).
@@ -834,6 +971,8 @@ class PoliteClient:
         *,
         body: dict | None = None,
         return_at_once: frozenset[int] = frozenset(),
+        headers: dict[str, str] | None = None,
+        shown: str | None = None,
     ) -> httpx.Response:
         if self._secrets and urlsplit(url).scheme != "https":
             raise FeedError(f"not sending a key over plain http: {redact_url(url)}")
@@ -850,11 +989,11 @@ class PoliteClient:
 
         request_url = with_params(url, self._auth_params) if self._auth_params else url
         relayed = self._relay is not None and urlsplit(url).netloc.lower() in self._relay.hosts
-        headers = {}
+        headers = dict(headers or {})
         if relayed:
             request_url = self._relay.url(request_url)
-            headers = {RELAY_TOKEN_HEADER: self._relay.token}
-        shown = redact_url(url) + (" (through the relay)" if relayed else "")
+            headers[RELAY_TOKEN_HEADER] = self._relay.token
+        shown = shown or redact_url(url) + (" (through the relay)" if relayed else "")
         attempt = refusals = 0
         while True:
             key_only = False
