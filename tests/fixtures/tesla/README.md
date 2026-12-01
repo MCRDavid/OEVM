@@ -12,10 +12,12 @@ What they cover:
 - `locations_page1.json`: two locations, named to sort last in the list, with Tesla's documented extra fields `access_type`
   and `evse_count` (not OCPI 2.2.1, ignored), country code US and party ID TSL as in
   Tesla's credentials, one DC site with two EVSEs and one AC site.
-- `tariffs_page1.json`: a DC tariff with an energy price and a congestion fee element
-  (`CONGESTION_TIME`, with `min_vehicle_soc` and `min_congestion_threshold`, Tesla's
-  extensions read under the owner's `congestion_fees` decision), and an AC tariff with an
-  energy price only.
+- `tariffs_page1.json`: a DC tariff in the shape Tesla sent on 1 December 2026: no VAT
+  figure, five time-of-day energy prices every day, then an energy price with no
+  conditions that never applies, and a congestion fee (`CONGESTION_TIME`, with
+  `min_vehicle_soc` and `min_congestion_threshold`, Tesla's extensions read under the
+  owner's `congestion_fees` decision) that is free for its first 5 minutes. Also an AC
+  tariff with an energy price only.
 
 `manifest.json` tells `python -m pipeline.run --fixtures` how to replay them; its
 `handshake` entry gives the addresses a replay uses in place of the Worker's handout.

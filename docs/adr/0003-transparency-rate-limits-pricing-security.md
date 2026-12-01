@@ -337,6 +337,27 @@ why the rate was added stays on the transparency page and in the operator file. 
 other notes, "(read as already in the feed's price)" and "(excluding VAT, VAT not
 stated)", are unchanged.
 
+### Amendment, 1 December 2026: prices by time laid out like opening hours
+
+The owner asked (1 December 2026, on Tesla's prices) for the map to show the price for now
+rather than the lowest, and for prices that change through the day to be set out like
+opening hours rather than in one long sentence.
+
+- An element with no conditions after elements that already give each of its kinds of
+  charge at every minute of the week, limited only by time of day and day of the week,
+  never applies under OCPI 2.2.1 (the first matching element is used). It is left out
+  rather than shown as the price "otherwise", so it no longer stops the label working out
+  the price for now (ADR 0026). Where the times leave any gap it is still shown.
+- When the energy price depends only on time of day and day of the week, covers every
+  minute of the week and has more than one price, it is set out one line per time: a line
+  for each run of days with the same prices ("Every day:", "Weekdays:", "Saturday:"), then
+  "08:00 to 18:00: 78p per kWh" for each time, neighbouring times at the same price joined.
+  Other charges follow on lines starting "Plus", and the VAT note comes last ("Prices
+  including VAT*"). The details screen keeps the line breaks. Prices with gaps, a single
+  price, or other conditions keep the sentence.
+- A charge that is zero for a first stretch and then priced under the same other conditions
+  (Tesla's congestion fee, free for its first 5 minutes) says "after the first 5 minutes".
+
 ## Security
 
 - `SECURITY.md` asks for private reports through GitHub's private vulnerability

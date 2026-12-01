@@ -44,6 +44,11 @@ regulations describe the price in reference data as "the price in pence per kilo
   shown per minute after the other charges, with its conditions ("when the battery is at
   80% or more and the site is at least 50% busy"), and never in the price per kWh, the
   cheapest comparison or the map label.
+- An element with no conditions after elements that give its kinds of charge at every
+  time of the week is never reached, so it is left out (owner, 1 December 2026, ADR 0003).
+- Energy prices that depend only on time of day and day of the week, cover the whole week
+  and differ are laid out like opening hours, one line per time, with other charges on
+  "Plus" lines and the VAT note last (owner, 1 December 2026, ADR 0003).
 - Prices that apply only at some times or after some time are shown with their
   conditions, read as OCPI 2.2.1 section 11 describes them: for each kind of charge, the
   first tariff element whose restrictions match applies, and an element with no
