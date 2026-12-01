@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: requested_no_reply
+  status: key_on_request
   evidence:
     - date: 2026-10-13
       url: https://developer.tesla.com/en_GB/docs/charging/roaming
@@ -72,8 +72,16 @@ engagement:
         scope, the NSP role, a three-letter party ID and the address of the project's OCPI
         versions endpoint, for Tesla to review.
       evidence_url: https://developer.tesla.com/en_GB/dashboard/charging/roaming/connection
+    - date: 2026-12-01
+      action: key_granted
+      summary: >-
+        Tesla connected through its OCPI 2.2.1 credentials handshake with the project's
+        handshake Worker within a minute of the form being submitted, and its portal shows
+        the UK connection as active. Tesla's token is held by the Worker; the daily run will
+        read Tesla's addresses from the latest handshake, never a fixed copy.
+      evidence_url: https://developer.tesla.com/en_GB/dashboard/charging/roaming/connection
 access_requested: 2026-12-01
-access_granted: null
+access_granted: 2026-12-01
 sources:
   - url: https://www.tesla.com/en_gb
     note: >-

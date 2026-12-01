@@ -12910,13 +12910,16 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "requested_no_reply",
-        "label": "Requested, no reply",
-        "headline": "Requested, no reply (as of 2026-12-01)",
+        "status": "key_on_request",
+        "label": "Key issued on request",
+        "headline": "Key issued on request (as of 2026-12-01)",
         "as_of": "2026-12-01",
         "last_request": "2026-12-01",
-        "last_response": null,
-        "last_response_text": "None recorded",
+        "last_response": {
+          "date": "2026-12-01",
+          "action": "key_granted"
+        },
+        "last_response_text": "2026-12-01 (Key issued)",
         "evidence": [
           {
             "date": "2026-10-13",
@@ -12980,11 +12983,22 @@
             "quote": null,
             "evidence_url": "https://developer.tesla.com/en_GB/dashboard/charging/roaming/connection",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "key_granted",
+            "action_label": "Key issued",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Tesla connected through its OCPI 2.2.1 credentials handshake with the project's handshake Worker within a minute of the form being submitted, and its portal shows the UK connection as active. Tesla's token is held by the Worker; the daily run will read Tesla's addresses from the latest handshake, never a fixed copy.",
+            "quote": null,
+            "evidence_url": "https://developer.tesla.com/en_GB/dashboard/charging/roaming/connection",
+            "evidence_file": null
           }
         ]
       },
       "access_requested": "2026-12-01",
-      "access_granted": null,
+      "access_granted": "2026-12-01",
       "feeds": [],
       "licence": null,
       "attribution": null,
