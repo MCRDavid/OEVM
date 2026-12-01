@@ -10,11 +10,30 @@ terms:
   reuse: personal_use_only
   quote: "The Services must only be used for your personal non-commercial use."
   attribution: null
-  checked: 2026-10-09
+  checked: 2026-12-01
 own_networks: [osprey]
 plans: []
+# Said in this project's words, without the price, at Osprey's locations (ADR 0034).
+cheaper_direct:
+  - pay_by: in the Osprey app
+    cheaper_than: paying by contactless
+    needs_subscription: false
+    conditions: Lowest at weekends and overnight.
+    feed_check: >-
+      On 2026-12-01 every one of the 2,808 connectors in Osprey's open data feed named its
+      one tariff, whose energy price with the VAT the feed states equals the contactless
+      price on this page. Osprey's reply of the same day says that tariff is the most a
+      driver pays on its network and that its app gives better prices. The page says a few
+      locations have prices of their own, which the feed does not give.
+    source:
+      url: https://www.ospreycharging.co.uk/pricing
+      said: >-
+        Paying in the Osprey app costs less than paying by contactless, with lower rates
+        again at weekends and overnight, and the app applies the lowest rate by itself.
+      checked: 2026-12-01
 notes: >-
   Plans are not listed because Osprey's terms (valid from 15 March 2023, clause 6.3, read
-  on 2026-10-09) limit the services to personal non-commercial use. No clause expressly
-  on copying website content or prices was found. Osprey publishes app, contactless and
-  saver prices at https://www.ospreycharging.co.uk/pricing.
+  on 2026-10-09 and again on 2026-12-01) limit the services to personal non-commercial use.
+  No clause expressly on copying website content or prices was found. Osprey publishes
+  app, contactless and saver prices at https://www.ospreycharging.co.uk/pricing. That the
+  app is cheaper is said without the price (cheaper_direct).
