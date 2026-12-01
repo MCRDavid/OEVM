@@ -262,8 +262,8 @@ def test_recorded_chargy_tariffs_show_only_pounds_and_pence():
     shown = {t.currency: describe_tariff(t) for t in result.tariffs}
 
     assert shown["GBP"].text == (
-        "45p per kWh at weekends, 32.5p per kWh from midnight to 07:00 on weekdays, "
-        "49.2p per kWh from 07:00 to midnight on weekdays (excluding VAT, VAT not stated)"
+        "Weekdays:\nmidnight to 07:00: 32.5p per kWh\n07:00 to midnight: 49.2p per kWh\n"
+        "Weekends:\nall day: 45p per kWh\nPrices excluding VAT, VAT not stated"
     )
     assert shown["EUR"].text == shown["USD"].text == "Price unknown"
     for display in shown.values():
@@ -514,7 +514,8 @@ def test_prices_that_differ_by_time_or_leave_a_gap_are_still_said(second):
     first = {"price_components": kwh(0.55), "restrictions": at("06:00", "22:00")}
     shown = split_tariff([first, second])
     text = describe_tariff(shown).text
-    assert "from 06:00 to 22:00" in text
+    # Said in a sentence, or one line per time like opening hours (owner, 1 December 2026).
+    assert "from 06:00 to 22:00" in text or "06:00 to 22:00: " in text
     assert not energy_always(shown)
     assert "time of day" in varies_with(shown)
 

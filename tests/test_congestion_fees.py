@@ -83,3 +83,87 @@ def test_without_the_owners_decision_the_tariff_is_refused_as_any_unknown_type_i
 def test_small_and_large_fees_per_minute():
     assert pricing.per_minute(Decimal("36")) == "60p"
     assert pricing.per_minute(Decimal("90")) == "£1.50"
+
+
+# Tesla's tariff shape, as its feed sent it on 1 December 2026 (prices made up).
+
+EVERY_DAY = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"]
+
+
+def tesla_shaped() -> dict:
+    def band(price, start, end):
+        return {
+            "price_components": [{"type": "ENERGY", "price": price, "step_size": 1}],
+            "restrictions": {"start_time": start, "end_time": end, "day_of_week": EVERY_DAY},
+        }
+
+    busy = {"min_vehicle_soc": 80, "min_congestion_threshold": 90}
+    raw = raw_tariff()
+    raw["elements"] = [
+        {
+            "price_components": [{"type": "CONGESTION_TIME", "price": 0.0, "step_size": 60}],
+            "restrictions": {**busy, "min_duration": 0, "max_duration": 300},
+        },
+        {
+            "price_components": [{"type": "CONGESTION_TIME", "price": 30.0, "step_size": 60}],
+            "restrictions": dict(busy),
+        },
+        band(0.25, "00:00", "04:00"),
+        band(0.25, "04:00", "08:00"),
+        band(0.65, "08:00", "18:00"),
+        band(0.37, "18:00", "22:00"),
+        band(0.25, "22:00", "00:00"),
+        {"price_components": [{"type": "ENERGY", "price": 0.58, "step_size": 1}]},
+    ]
+    return raw
+
+
+def test_tesla_prices_are_laid_out_like_opening_hours():
+    tariff, _issues = read(tesla_shaped())
+    assert pricing.describe_tariff(tariff, added_vat=20).text == (
+        "Every day:\n"
+        "midnight to 08:00: 30p per kWh\n"
+        "08:00 to 18:00: 78p per kWh\n"
+        "18:00 to 22:00: 44p per kWh\n"
+        "22:00 to midnight: 30p per kWh\n"
+        "Plus 60p per minute congestion fee after the first 5 minutes when the battery is "
+        "at 80% or more and the site is at least 90% busy\n"
+        "Prices including VAT*"
+    )
+
+
+def test_the_price_with_no_conditions_that_never_applies_is_left_out():
+    tariff, _issues = read(tesla_shaped())
+    text = pricing.describe_tariff(tariff).text
+    assert "58p" not in text and "otherwise" not in text
+    # So the map can give the price for now rather than "from" the lowest.
+    week, _vat = pricing.week_prices(tariff)
+    assert [price for _, price in week[:4]] == [
+        Decimal("0.25"),
+        Decimal("0.65"),
+        Decimal("0.37"),
+        Decimal("0.25"),
+    ]
+
+
+def test_a_price_with_no_conditions_still_applies_where_the_times_leave_a_gap():
+    raw = tesla_shaped()
+    raw["elements"][6]["restrictions"]["start_time"] = "23:00"  # 22:00 to 23:00 uncovered
+    tariff, _issues = read(raw)
+    assert "58p" in pricing.describe_tariff(tariff).text
+
+
+def test_an_unknown_restriction_is_logged_with_the_kinds_of_price_it_was_on():
+    raw = tesla_shaped()
+    raw["elements"][2]["restrictions"]["max_congestion"] = 50
+    raw["elements"][1]["restrictions"]["min_congestion"] = 90
+    _tariff, issues = read(raw)
+    lines = issues.lines()
+    assert (
+        "tariff restriction 'max_congestion' is not an OCPI 2.2.1 field; ignored (on ENERGY prices)"
+        in lines
+    )
+    assert (
+        "tariff restriction 'min_congestion' is not an OCPI 2.2.1 field; ignored "
+        "(on CONGESTION_TIME prices)" in lines
+    )

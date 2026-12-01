@@ -79,3 +79,14 @@ with no power figure, which worked out at 75.6 kW for a 63 A socket, above the 4
 Type 2 socket can give at 63 A on three phases of a UK supply. The owner decided to read
 them as AC at 230 V, as for Blink, recorded as `line_to_line_voltage` in bp pulse's
 operator file.
+
+## Amended 1 December 2026: Qwello's AC connectors with no phases
+
+Qwello's own JSON gives every connector `POWER_TYPE_ENUM_AC`, 230 V and 32 A (sockets) or
+16 A (tethered cables), and its wiring as unknown, with no number of phases and no power
+figure. Without a number of phases the power cannot be worked out, so the posts had no
+power band and did not appear under the AC only filter. The owner first suggested 11 kW,
+then, since 11 kW fits neither 32 A figure, chose single phase: 7.4 kW for the sockets and
+3.7 kW for the cables. The decision is recorded as `assumed_ac_phases` in Qwello's operator
+file and on the transparency page. It applies only to the exact power_type values it names,
+never to an OCPI 2.2.1 power type, and each connector says its phases were assumed.

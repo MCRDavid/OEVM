@@ -804,6 +804,8 @@ def test_only_the_operators_the_owner_named_carry_a_vat_decision_at_20_percent()
         "travis_perkins": ("2026-10-29", 20),
         "volvo": ("2026-10-29", 20),
         "wccc_edgbaston": ("2026-10-29", 20),
+        # Checked against Tesla's app prices (owner's decision, 1 Dec 2026).
+        "tesla": ("2026-12-01", 20),
     }
 
 

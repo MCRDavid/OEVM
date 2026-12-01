@@ -45,7 +45,7 @@ BROWSER_ARGS = [
 # In the fixtures (recorded, and Monta's made-up ones), without the two hidden unless
 # asked for (ADR 0023): Evolt Network's "Arthur House - Private Use Only" and PoGo
 # Charge's taxi-only "Swales Central Avenue".
-LOCATIONS = 213
+LOCATIONS = 219
 PRIVATE = "Arthur House - Private Use Only"
 TAXIS = "Swales Central Avenue"
 OUT_OF_SERVICE = 15  # fixture locations with every charger reported out of service
@@ -55,6 +55,10 @@ SERVED: list[str] = []  # every path the test server was asked for
 # The one charger whose statuses a refresh read again after the map files were made (ADR
 # 0032): its first charge point reported out of order and the other five charging.
 REFRESHED = "WCCC Edgbaston - Location 1"
+# The list shows the first LIST_LIMIT locations by name, so a test that opens one location
+# from the list filters it to that location's operator: the location is then listed
+# however many fixture names sort before it.
+REFRESHED_LIST = "?view=list&op=wccc_edgbaston"
 # MapLibre writes the map position after the # a moment after the map settles, starting
 # from 0/0/0.
 MAP_SETTLED = re.compile(r"#[1-9][0-9.]*/")
@@ -983,8 +987,7 @@ def _open_details_of(page, name: str):
 
 def test_details_show_statuses_a_refresh_read_since_the_daily_fetch(visit):
     v = visit()
-    page = v.open("?view=list", map_ready=False)
-    expect(page.locator("#list-items li")).to_have_count(SHOWN)
+    page = v.open(REFRESHED_LIST, map_ready=False)
     _open_details_of(page, REFRESHED)
     # The refresh's statuses, not the detail file's.
     assert page.text_content("#detail-body .status-summary") == "0 of 6 charge points available"
@@ -1030,8 +1033,7 @@ def test_details_without_newer_statuses_keep_the_daily_fetch_and_say_nothing_mor
 def test_details_still_open_when_the_status_file_cannot_be_read(visit):
     v = visit()
     v.page.route("**/data/live/*.json", lambda route: route.fulfill(status=200, body="<html>"))
-    page = v.open("?view=list", map_ready=False)
-    expect(page.locator("#list-items li")).to_have_count(SHOWN)
+    page = v.open(REFRESHED_LIST, map_ready=False)
     _open_details_of(page, REFRESHED)
     # The statuses of the daily fetch, with its time.
     assert page.locator("#status-read").count() == 0
@@ -1538,7 +1540,7 @@ def test_a_note_every_charge_point_has_is_shown_with_the_site(visit):
 
 
 def test_card_payment_is_shown_as_the_operator_states_it(visit):
-    page = visit().open("?view=list&priv=1", map_ready=False)
+    page = visit().open("?view=list&priv=1&op=three_ti", map_ready=False)
     page.locator("#list-items button", has_text="University of Surrey").click()
     expect(page.locator("#detail-heading")).to_be_focused()
     expect(page.locator("#detail-body .says").first).to_contain_text(
