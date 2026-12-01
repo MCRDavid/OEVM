@@ -243,6 +243,7 @@ def test_the_networks_with_tokens_are_switched_on():
         "esb_energy",
         "ev_point",
         "evyve",
+        "ezo",
         "gfx_gb_drax",
         "ionity",
         "lidl",

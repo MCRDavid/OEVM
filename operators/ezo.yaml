@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=schema.json
 id: ezo
 display_name: EZO
-ocpi_country_code: unknown
-ocpi_party_id: unknown
+ocpi_country_code: GB
+ocpi_party_id: EGO # Confirmed from the feed's own country_code and party_id on 2026-12-01.
 adapter: eco_movement_pcpr
 base_url: unknown
 endpoints:
@@ -27,7 +27,7 @@ endpoints:
 auth:
   method: header
   name: Authorization
-  scheme: Bearer
+  scheme: Token
   secret_name: EZO_TOKEN
 rate_limit:
   min_seconds_between_requests: 125
@@ -113,8 +113,37 @@ limits_as_allowance:
     evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/43555897352
 supports_single_location: needs_testing
 cors: needs_testing
-attribution: null
-licence: null
+attribution: >-
+  Contains data from EZO published under the Public Charge Point Regulations 2023, used in
+  line with the Open Government Licence v3.0.
+licence:
+  name: OGL-3.0
+  url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+  basis: >-
+    EZO's "Regulations & Compliance" page and the "PCPR Data Request - EZO" form it links
+    name no licence, terms, key or rate limit for the data (read 2026-10-22 and again on
+    2026-12-01). EZO's terms and conditions are for drivers and say nothing about open data.
+    Eco-Movement's email of 2026-12-01 with the token, and its PCPR API user guide and
+    reference, state no licence or terms either. Regulation 10(5) of the Public Charge Point
+    Regulations 2023 requires the data to be available "without any requirement to agree to
+    terms and conditions regarding the use of that data", and the DfT guidance says "Data
+    must be open in line with the Open Government Licence". On 2026-10-10 the repository
+    owner decided, as a standing rule for operators whose data has no terms of its own, that
+    such operators can be switched on without asking again.
+  checked: 2026-12-01
+vat_not_stated:
+  decided: 2026-12-01
+  basis: >-
+    EZO's 3 tariffs on Eco-Movement's PCPR API gave no VAT rate on 2026-12-01. Their energy
+    prices are 0.4583 pounds per kWh for AC and 0.54 for DC, which are 55p and 65p with 20%
+    added, the UK standard rate of VAT on public charging. EZO's Scotland tariff page (read
+    2026-12-01) says its prices include VAT; its AC rate matches the feed's AC price with
+    20% added, and its most a driver pays for overstaying matches the feed's 45 minutes at
+    39 pounds an hour with 20% added. That the prices exclude VAT is inferred from the
+    figures, not stated in the feed. The repository owner decided on 2026-12-01 that VAT at
+    20% is added, so prices on the map all include VAT and can be compared.
+  evidence_url: https://ezo.co.uk/for-drivers/pricing/scotland/
+  add_percent: 20
 engagement:
   status: key_on_request
   evidence:
@@ -219,13 +248,83 @@ sources:
       ChargePlace Scotland's table of charge points moving to new back offices (last updated
       5 October 2026, read 2026-10-22). It lists Aberdeen City, Aberdeenshire, Moray and The
       Highland councils as moving to EZO.
-findings: []
+findings:
+  - date: 2026-12-01
+    kind: documentation
+    summary: >-
+      Eco-Movement's email of 2026-12-01 with this network's token says to send it in an
+      "Authorization: Bearer" header, where its PCPR API getting started page and its token
+      emails for other networks name "Authorization: Token". One locations request with each
+      form was answered with HTTP 200 on 2026-12-01.
+    handling: >-
+      The token is sent after "Token", as the getting started page gives and as for every
+      other network on this host, so all of them are read the same way.
+    evidence_url: https://developers.eco-movement.com/v2.2.1/reference/getting-started-pcpr-api
+  - date: 2026-12-01
+    kind: data_quality
+    summary: >-
+      No price gives a VAT rate. The energy prices are 0.4583 pounds per kWh for AC and
+      0.54 for DC, each with a price per session (0.21 and 0.24) and, for AC, a price of 39
+      pounds an hour for 45 minutes from 12 hours 15 minutes (fast AC) or 24 hours 15
+      minutes (slow AC) after the start. EZO's Scotland tariff page (read 2026-12-01) says
+      its prices include VAT; its AC rate and its most a driver pays for overstaying match
+      the feed's figures only with 20% added.
+    handling: >-
+      By the repository owner's decision of 2026-12-01 recorded in vat_not_stated, VAT at
+      20% is added to every price that gives no VAT rate, and the price says this project
+      added it. Reading the prices as excluding VAT is inferred from the figures and needs
+      confirming by the operator. The tariffs are published unchanged.
+    evidence_url: https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/
+  - date: 2026-12-01
+    kind: data_quality
+    summary: >-
+      The DC tariff (id 4608) gives one energy price for every DC connector, lower than the
+      DC prices on EZO's Scotland tariff page (read 2026-12-01) even with 20% added, and has
+      no price for overstaying, which that page also names for DC chargers.
+    handling: >-
+      The tariff is shown as published. Which price applies at a charger is unknown and
+      needs confirming by the operator.
+    evidence_url: https://ezo.co.uk/for-drivers/pricing/scotland/
+  - date: 2026-12-01
+    kind: data_quality
+    summary: >-
+      Every connector gives max_electric_power as 0. Five AC connectors give a max_voltage
+      of 400 V, at Kingswells Park and Ride, Dyce (Craibstone) Park and Ride and Broomhill
+      Road Aberdeen, where OCPI 2.2.1 gives AC voltage between one phase and neutral (230 V
+      on UK supplies).
+    handling: >-
+      Each connector's power is worked out from its max_voltage, max_amperage and phases, as
+      for any feed that gives no power figure. The five at 400 V are worked out at 400 V as
+      published (21.6 kW for three phases at 18 A, 6.8 kW for one phase at 17 A); reading
+      them at 230 V would need the owner's decision (line_to_line_voltage).
+    evidence_url: https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/
+  - date: 2026-12-01
+    kind: data_quality
+    summary: >-
+      The 6 connectors at "SONI, Belfast Office" name no tariff.
+    handling: They show "Price unknown".
+    evidence_url: https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/
+  - date: 2026-12-01
+    kind: data_quality
+    summary: >-
+      151 of the 214 locations are within 100 metres of a location in ChargePlace Scotland's
+      feed, most at the same coordinates, with different EVSE ids. ChargePlace Scotland's
+      EVSEs there report UNKNOWN for 540 of 546 (on 2026-12-01). EZO's migration page (read
+      2026-12-01) says the move of ChargePlace Scotland's chargers in Aberdeen City,
+      Aberdeenshire, Highland and Moray to EZO's network is complete.
+    handling: >-
+      Each feed's records are kept as published, so both appear on the map. Whether to leave
+      ChargePlace Scotland's records off at these places is for the repository owner to
+      decide.
+    evidence_url: https://scotlandchargers.ezo.co.uk/ezo-scotland-phase-1-charger-migration
 notes: >-
   Formerly EasyGo (EV Roam operator ID GB*EGO, "EasyGo Charging Limited"; see easygo.yaml,
-  kept as its former name since 2026-11-20). Runs public chargers in Northern Ireland and, from 2026, takes over and
-  expands the public networks of four councils in the north of Scotland that are leaving
-  ChargePlace Scotland. Access could be requested through the "PCPR Data Request" form on
-  EZO's "Regulations & Compliance" page. Requests are passed to Eco-Movement, so the
-  eco_movement_pcpr adapter may apply once access is given, but the form does not say how
-  the data is delivered; this needs testing.
-enabled: false
+  kept as its former name since 2026-11-20). Runs public chargers in Northern Ireland and,
+  from 2026, the public networks of four councils in the north of Scotland that have left
+  ChargePlace Scotland. Its regulation 10 data is served by Eco-Movement's PCPR API
+  (eco_movement_pcpr adapter), with a token Eco-Movement sent on 2026-12-01, kept as the
+  GitHub Actions secret EZO_TOKEN. On 2026-12-01 the feed reported 214 locations under the
+  OCPI party GB EGO, in one page, and 3 tariffs; each response linked to a next page past
+  the last record, which the adapter does not follow. Eight Lidl stores in Northern Ireland
+  name "Lidl, Northern Ireland" as owner and EZO as operator.
+enabled: true

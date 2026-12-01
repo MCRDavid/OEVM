@@ -130,6 +130,7 @@ jobs:
           ESB_ENERGY_TOKEN: ${{ secrets.ESB_ENERGY_TOKEN }}
           EVYVE_TOKEN: ${{ secrets.EVYVE_TOKEN }}
           EV_POINT_TOKEN: ${{ secrets.EV_POINT_TOKEN }}
+          EZO_TOKEN: ${{ secrets.EZO_TOKEN }}
           FASTNED_API_KEY: ${{ secrets.FASTNED_API_KEY }}
           GFX_GB_DRAX_TOKEN: ${{ secrets.GFX_GB_DRAX_TOKEN }}
           IONITY_TOKEN: ${{ secrets.IONITY_TOKEN }}
