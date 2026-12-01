@@ -886,6 +886,9 @@ class PoliteClient:
             )
         if urlsplit(base).scheme != "https" or not urlsplit(base).netloc:
             raise FeedError(f"{config.id}: {decision.url_variable} must be an https address")
+        # The Worker answers at the root of its host, so a secret copied with a path (such as
+        # the /ocpi/versions address given to the operator) still reaches the handout.
+        base = f"https://{urlsplit(base).netloc}"
         pull_token = secret_value(config)
         # The Worker's address is a secret too: keep it out of every message.
         self._secrets = (*self._secrets, base, urlsplit(base).netloc)
