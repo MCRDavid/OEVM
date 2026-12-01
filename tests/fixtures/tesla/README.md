@@ -9,7 +9,7 @@ with a trimmed recording once the first run has read Tesla.
 
 What they cover:
 
-- `locations_page1.json`: two locations with Tesla's documented extra fields `access_type`
+- `locations_page1.json`: two locations, named to sort last in the list, with Tesla's documented extra fields `access_type`
   and `evse_count` (not OCPI 2.2.1, ignored), country code US and party ID TSL as in
   Tesla's credentials, one DC site with two EVSEs and one AC site.
 - `tariffs_page1.json`: a DC tariff with an energy price and a congestion fee element
