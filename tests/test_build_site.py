@@ -128,6 +128,14 @@ def test_the_map_page_gives_search_engines_its_address_description_and_data(page
     assert json.loads("".join(page.json_ld)) == seo.dataset()
 
 
+def test_the_map_page_keeps_the_search_console_ownership_tag(page):
+    # Removing it would end the owner's access to Google Search Console for the site.
+    text = INDEX.read_text(encoding="utf-8")
+    assert seo.verification_tags() in text
+    assert page.meta["google-site-verification"] == seo.VERIFICATION["google-site-verification"]
+    assert text.count("google-site-verification") == 1
+
+
 def test_the_map_page_says_in_words_what_it_shows():
     # Search engines read words, and the chargers are drawn by the script.
     about = re.search(r'<p class="about">(.+?)</p>', INDEX.read_text(encoding="utf-8"))
