@@ -1,0 +1,75 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://tesla.example/ocpi/cpo/2.2.1/tariffs"
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-total-count": "2",
+      "x-limit": "100"
+    },
+    "body": {
+      "status_code": 1000,
+      "status_message": "Success",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "data": [
+        {
+          "country_code": "US",
+          "party_id": "TSL",
+          "id": "FIXTURE-DC",
+          "currency": "GBP",
+          "type": "AD_HOC_PAYMENT",
+          "elements": [
+            {
+              "price_components": [
+                {
+                  "type": "ENERGY",
+                  "price": 0.55,
+                  "vat": 20.0,
+                  "step_size": 1
+                }
+              ]
+            },
+            {
+              "price_components": [
+                {
+                  "type": "CONGESTION_TIME",
+                  "price": 30.0,
+                  "vat": 20.0,
+                  "step_size": 1
+                }
+              ],
+              "restrictions": {
+                "min_vehicle_soc": 80,
+                "min_congestion_threshold": 90
+              }
+            }
+          ],
+          "last_updated": "2026-12-01T09:00:00Z"
+        },
+        {
+          "country_code": "US",
+          "party_id": "TSL",
+          "id": "FIXTURE-AC",
+          "currency": "GBP",
+          "type": "AD_HOC_PAYMENT",
+          "elements": [
+            {
+              "price_components": [
+                {
+                  "type": "ENERGY",
+                  "price": 0.4,
+                  "vat": 20.0,
+                  "step_size": 1
+                }
+              ]
+            }
+          ],
+          "last_updated": "2026-12-01T09:00:00Z"
+        }
+      ]
+    }
+  }
+}

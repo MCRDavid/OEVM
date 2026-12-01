@@ -26,6 +26,8 @@
         "min_duration": null,
         "max_duration": null,
         "day_of_week": [],
+        "min_vehicle_soc": null,
+        "min_congestion_threshold": null,
         "reservation": null
       }
     },

@@ -94,6 +94,37 @@
       "title": "Auth",
       "type": "object"
     },
+    "CongestionFees": {
+      "additionalProperties": false,
+      "description": "The repository owner's recorded decision to read an operator's congestion fees, an\nextension of OCPI 2.2.1 (owner, 1 December 2026).\n\nThe operator documents a price component CONGESTION_TIME, charged per hour (step size\none second) while a car keeps charging after reaching a state of charge, and two tariff\nrestrictions: min_vehicle_soc (applies from that state of charge, in percent) and\nmin_congestion_threshold (applies when the site is at least that congested, in\npercent). With this decision they are read, and the fee is shown as an extra charge\nwith its conditions, never in the price per kWh or the map label. Without it a tariff\nwith a CONGESTION_TIME component is skipped and the restrictions are ignored.",
+      "properties": {
+        "decided": {
+          "description": "Date the owner made the decision (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "basis": {
+          "description": "What the operator documents, in neutral words.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_url": {
+          "description": "Where the operator documents the extension.",
+          "pattern": "^https?://\\S+$",
+          "title": "Evidence Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decided",
+        "basis",
+        "evidence_url"
+      ],
+      "title": "CongestionFees",
+      "type": "object"
+    },
     "DocumentedLimit": {
       "additionalProperties": false,
       "description": "One rate limit an operator, or the host serving its data, publishes.",
@@ -1824,6 +1855,18 @@
       ],
       "default": null,
       "description": "Only by the repository owner's decision: fetch through the project's relay. Null means requests go direct."
+    },
+    "congestion_fees": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CongestionFees"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only by the repository owner's decision: read the operator's CONGESTION_TIME price component and its min_vehicle_soc and min_congestion_threshold restrictions, and show the fee as an extra charge. Null means a tariff with such a component is skipped and the restrictions are ignored."
     },
     "ocpi_handshake": {
       "anyOf": [

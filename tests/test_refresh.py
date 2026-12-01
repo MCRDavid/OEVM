@@ -70,7 +70,7 @@ def replay(operator_id: str) -> tuple[statuses.StatusResult, ReplayTransport]:
     transport = ReplayTransport(FIXTURES / operator_id)
     manifest = json.loads((FIXTURES / operator_id / "manifest.json").read_text("utf-8"))
     result = refresh.refresh_operator(
-        OPERATORS[operator_id].model_copy(update={"relay": None}),
+        run.replay_config(OPERATORS[operator_id], manifest),
         transport=transport,
         sleep=lambda _seconds: None,
         key=run.FIXTURE_KEY,
@@ -246,7 +246,8 @@ def test_every_fixture_operator_with_a_feed_is_refreshed_and_no_sent_copy_is():
 @pytest.mark.parametrize("operator_id", OTHERS)
 def test_a_refresh_reads_no_tariff(operator_id):
     result, transport = replay(operator_id)
-    config = OPERATORS[operator_id]
+    manifest = json.loads((FIXTURES / operator_id / "manifest.json").read_text("utf-8"))
+    config = run.replay_config(OPERATORS[operator_id], manifest)
     tariff_urls = {pair.tariffs.url for pair in config.more_endpoints}
     if "tariffs" in config.endpoints:
         tariff_urls.add(config.endpoints["tariffs"].url)

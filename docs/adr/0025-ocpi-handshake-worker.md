@@ -402,6 +402,16 @@ OCPI conformance and for security, on 17 October 2026.
   and removes both token forms and the Worker's address from everything logged. The
   operator file records no base_url or endpoints; the run uses the handed-over addresses
   for that run only (D8). Tests: `tests/test_ocpi_handshake.py`.
+- **Tesla switched on** (1 December 2026): the owner decided to use Tesla's data under the
+  regulations, as Tesla publishes no terms for it, and to show Tesla's congestion fee as an
+  extra. The fee is Tesla's own price component `CONGESTION_TIME` (per hour, charged by the
+  second) with two restrictions, `min_vehicle_soc` and `min_congestion_threshold`, none of
+  them OCPI 2.2.1. They are read only where the operator file records the owner's decision
+  in `congestion_fees`, and shown as "per minute congestion fee when the battery is at X%
+  or more and the site is at least Y% busy"; the price per kWh on the map is unchanged. A
+  replay of the fixtures uses the addresses in the manifest's `handshake` entry. Tests:
+  `tests/test_congestion_fees.py`; the fixtures in `tests/fixtures/tesla/` are made by hand
+  from Tesla's documentation until the first run is recorded.
 
 ## Owner setup
 

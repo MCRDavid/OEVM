@@ -51,7 +51,7 @@ from pipeline import health, publish, tariffs
 from pipeline.progress import RunProgress
 from pipeline.registry import ROOT, RegistryError, load_registry
 from schema.models import Tariff
-from schema.operator import OperatorConfig
+from schema.operator import Endpoint, OperatorConfig
 from schema.runlog import MAX_ISSUE_LENGTH, RunLog
 
 FIXTURES_DIR = ROOT / "tests" / "fixtures"
@@ -292,14 +292,29 @@ def save_output(result: AdapterResult, directory: Path) -> None:
     (directory / "issues.txt").write_text("\n".join(result.issues) + "\n", encoding="utf-8")
 
 
+def replay_config(config: OperatorConfig, manifest: dict) -> OperatorConfig:
+    """The operator file as a replay uses it. Replays never go through the relay, as the
+    recordings hold the operator's own URLs, and never ask the handshake Worker: an
+    operator read through a handshake is replayed at the addresses its manifest names
+    under "handshake", which stand for the ones a handout gives."""
+    update: dict = {"relay": None}
+    if config.ocpi_handshake is not None:
+        handed = manifest["handshake"]
+        update["ocpi_handshake"] = None
+        update["endpoints"] = {
+            module: Endpoint(url=handed[f"{module}_url"], status="documented")
+            for module in ("locations", "tariffs")
+        }
+    return config.model_copy(update=update)
+
+
 def run_fixtures(operators: dict[str, OperatorConfig]) -> list[AdapterResult]:
     """Replay every fixture folder that has a manifest.json."""
     results = []
     for manifest_path in sorted(FIXTURES_DIR.glob("*/manifest.json")):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         date_from = manifest.get("date_from")
-        # Replays never go through the relay: the recordings hold the operator's own URLs.
-        config = operators[manifest["operator"]].model_copy(update={"relay": None})
+        config = replay_config(operators[manifest["operator"]], manifest)
         if config.sent_copy is not None:
             # A sent copy's fixture is a trimmed copy of its files, in the fixture folder.
             folder = manifest_path.parent.relative_to(ROOT).as_posix()

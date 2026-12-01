@@ -105,7 +105,7 @@ ParkingType = Literal[
 ]
 PowerType = Literal["ac_1_phase", "ac_2_phase", "ac_2_phase_split", "ac_3_phase", "dc", "unknown"]
 PriceState = Literal["priced", "free_confirmed", "unknown"]
-PriceComponentType = Literal["energy", "flat", "parking_time", "time"]
+PriceComponentType = Literal["energy", "flat", "parking_time", "time", "congestion_time"]
 DayOfWeek = Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 Reservation = Literal["reservation", "reservation_expires"]
 TariffType = Literal["ad_hoc_payment", "profile_cheap", "profile_fast", "profile_green", "regular"]
@@ -295,7 +295,9 @@ class PriceComponent(_Model):
     price: float = Field(
         ge=0,
         description="Price excluding VAT, in the tariff currency: per kWh for energy, per hour "
-        "for time and parking_time, per session for flat (OCPI 2.2.1 units).",
+        "for time, parking_time and congestion_time, per session for flat (OCPI 2.2.1 units). "
+        "congestion_time is not an OCPI 2.2.1 type: it is read only where the operator file "
+        "records the owner's congestion_fees decision.",
     )
     vat: float | None = Field(
         default=None,
@@ -326,6 +328,20 @@ class TariffRestrictions(_Model):
     min_duration: int | None = Field(default=None, ge=0, description="Seconds.")
     max_duration: int | None = Field(default=None, ge=0, description="Seconds.")
     day_of_week: list[DayOfWeek] = Field(default_factory=list)
+    min_vehicle_soc: int | None = Field(
+        default=None,
+        ge=0,
+        le=100,
+        description="Percent. Applies from this vehicle state of charge. Not in OCPI 2.2.1: "
+        "read only under the owner's congestion_fees decision.",
+    )
+    min_congestion_threshold: int | None = Field(
+        default=None,
+        ge=0,
+        le=100,
+        description="Percent. Applies when the site is at least this congested. Not in OCPI "
+        "2.2.1: read only under the owner's congestion_fees decision.",
+    )
     reservation: Reservation | None = Field(
         default=None, description="Set when the element prices a reservation, not charging."
     )

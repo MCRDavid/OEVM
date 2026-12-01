@@ -578,11 +578,27 @@ def location_from_ocpi(
     )
 
 
-def _restrictions(raw: dict | None, issues: IssueLog) -> TariffRestrictions | None:
+# Congestion fee extensions, read only under the owner's congestion_fees decision.
+CONGESTION_RESTRICTIONS = ("min_vehicle_soc", "min_congestion_threshold")
+CONGESTION_TIME = "CONGESTION_TIME"
+
+
+def _restrictions(
+    raw: dict | None, issues: IssueLog, config: OperatorConfig | None = None
+) -> TariffRestrictions | None:
     if not raw:
         return None
+    congestion = config is not None and config.congestion_fees is not None
+    extensions = {}
     for name in raw:
-        if name not in (*RESTRICTION_FIELDS, "day_of_week", "reservation"):
+        if congestion and name in CONGESTION_RESTRICTIONS:
+            if raw[name] is not None:
+                extensions[name] = raw[name]
+                issues.add(
+                    f"tariff restriction {name!r} is not an OCPI 2.2.1 field; read under the "
+                    "congestion_fees decision recorded in the operator file"
+                )
+        elif name not in (*RESTRICTION_FIELDS, "day_of_week", "reservation"):
             issues.add(f"tariff restriction {name!r} is not an OCPI 2.2.1 field; ignored")
     reservation = raw.get("reservation")
     if reservation is not None and reservation not in RESERVATIONS:
@@ -591,7 +607,20 @@ def _restrictions(raw: dict | None, issues: IssueLog) -> TariffRestrictions | No
         **{name: raw[name] for name in RESTRICTION_FIELDS if raw.get(name) is not None},
         day_of_week=[day.lower() for day in raw.get("day_of_week") or []],
         reservation=RESERVATIONS.get(reservation) if reservation else None,
+        **extensions,
     )
+
+
+def _dimension(value: str, config: OperatorConfig, issues: IssueLog) -> str:
+    """A price component type. Raises KeyError for one that is not OCPI 2.2.1, so the
+    tariff is skipped, except CONGESTION_TIME under the owner's congestion_fees decision."""
+    if value == CONGESTION_TIME and config.congestion_fees is not None:
+        issues.add(
+            "price component CONGESTION_TIME is not an OCPI 2.2.1 type; read as a congestion "
+            "fee under the congestion_fees decision recorded in the operator file"
+        )
+        return "congestion_time"
+    return DIMENSIONS[value]
 
 
 def _english_text(entries: list[dict] | None) -> str | None:
@@ -626,14 +655,14 @@ def tariff_from_ocpi(
         TariffElement(
             price_components=[
                 PriceComponent(
-                    type=DIMENSIONS[component["type"]],
+                    type=_dimension(component["type"], config, issues),
                     price=component["price"],
                     vat=component.get("vat"),
                     step_size=component.get("step_size"),
                 )
                 for component in element["price_components"]
             ],
-            restrictions=_restrictions(element.get("restrictions"), issues),
+            restrictions=_restrictions(element.get("restrictions"), issues, config),
         )
         for element in raw_elements
     ]

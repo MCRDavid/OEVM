@@ -9,13 +9,14 @@
             "energy",
             "flat",
             "parking_time",
-            "time"
+            "time",
+            "congestion_time"
           ],
           "title": "Type",
           "type": "string"
         },
         "price": {
-          "description": "Price excluding VAT, in the tariff currency: per kWh for energy, per hour for time and parking_time, per session for flat (OCPI 2.2.1 units).",
+          "description": "Price excluding VAT, in the tariff currency: per kWh for energy, per hour for time, parking_time and congestion_time, per session for flat (OCPI 2.2.1 units). congestion_time is not an OCPI 2.2.1 type: it is read only where the operator file records the owner's congestion_fees decision.",
           "minimum": 0,
           "title": "Price",
           "type": "number"
@@ -351,6 +352,36 @@
           "title": "Day Of Week",
           "type": "array"
         },
+        "min_vehicle_soc": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Percent. Applies from this vehicle state of charge. Not in OCPI 2.2.1: read only under the owner's congestion_fees decision.",
+          "title": "Min Vehicle Soc"
+        },
+        "min_congestion_threshold": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Percent. Applies when the site is at least this congested. Not in OCPI 2.2.1: read only under the owner's congestion_fees decision.",
+          "title": "Min Congestion Threshold"
+        },
         "reservation": {
           "anyOf": [
             {
@@ -383,6 +414,8 @@
         "min_duration",
         "max_duration",
         "day_of_week",
+        "min_vehicle_soc",
+        "min_congestion_threshold",
         "reservation"
       ],
       "title": "TariffRestrictions",

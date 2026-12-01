@@ -161,6 +161,9 @@ decisions are in docs/adr/.
   from its pages, dated, and only where the feed shows the price at the charger.
 - Show a tariff whose prices are all zero as "Price unknown" rather than "Free" only where the
   operator file records the owner's decision in zero_price_tariffs, by exact tariff id (ADR 0022); never add one yourself.
+- Read Tesla's congestion fee (price component CONGESTION_TIME, restrictions min_vehicle_soc and
+  min_congestion_threshold) only where the operator file records the owner's decision in
+  congestion_fees (ADR 0025), shown as an extra; never add one yourself.
 - Leave off another operator's copies of a network's locations (records under the network's own
   country and party codes) only where the network's operator file records the owner's decision in
   own_feed_over_copies, and only while its own locations are on the map (ADR 0027); never add one yourself.

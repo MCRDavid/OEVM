@@ -58,6 +58,7 @@ from pipeline.run import (
     FIXTURE_KEY,
     FIXTURES_DIR,
     host_groups,
+    replay_config,
     takes_turns,
 )
 from schema.live import LiveSnapshot, RefreshEntry, RefreshLog
@@ -144,7 +145,7 @@ def refresh_fixtures(
     results = {}
     for manifest_path in sorted(FIXTURES_DIR.glob("*/manifest.json")):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        config = operators[manifest["operator"]].model_copy(update={"relay": None})
+        config = replay_config(operators[manifest["operator"]], manifest)
         if not refreshable(config):
             continue
         folder = manifest_path.parent
