@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=schema.json
 id: osprey
 display_name: Osprey Charging
-ocpi_country_code: unknown
-ocpi_party_id: unknown
-adapter: ocpi_221
+ocpi_country_code: GB
+ocpi_party_id: OSP # Read from the feed's own locations on 2026-12-01.
+adapter: custom
 base_url: unknown
 endpoints:
   locations:

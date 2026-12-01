@@ -85,7 +85,15 @@ def _ocpi_data(body: object, url: str, envelope: str = "ocpi", module: str = "")
     accepted if it holds a list in "data" and a null or empty "error". A status_code, when
     present, is always checked. With envelope "by_module", "data" is an object holding an
     OCPI response object for each module, and the one named `module` is checked and read.
+    With envelope "module_lists" (passed by a custom adapter, such as adapters.osprey), the
+    body is an object holding a list of OCPI records under each module's name, with no
+    OCPI response object at all, and the list named `module` is read.
     """
+    if envelope == "module_lists":
+        records = body.get(module) if isinstance(body, dict) else None
+        if not isinstance(records, list):
+            raise FeedError(f"{redact_url(url)} returned no list of {module!r}")
+        return records
     if envelope == "by_module":
         modules = body.get("data") if isinstance(body, dict) else None
         if not isinstance(modules, dict) or module not in modules:
