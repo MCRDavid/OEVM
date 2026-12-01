@@ -3,25 +3,44 @@ id: connected_kerb
 display_name: Connected Kerb
 ocpi_country_code: unknown
 ocpi_party_id: unknown
-adapter: unknown
-base_url: unknown
-endpoints: {}
+adapter: custom
+base_url: https://api.cpms.connectedkerb.co.uk
+endpoints:
+  locations:
+    url: https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/charging-pools
+    status: documented
+    note: >-
+      Listed in Connected Kerb's API documentation (read 2026-12-01), which its reply of
+      2026-12-01 pointed to, as GET /api/2.2.1/v1/charging-pools: sites in a shape close to
+      OCPI 2.2.1 Locations, in pages of up to 1000 (limit) inside a pagination object.
+  tariffs:
+    url: https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/tariffs
+    status: documented
+    note: >-
+      Listed in the same documentation as GET /api/2.2.1/v1/tariffs, paged the same way.
 auth:
-  method: unknown
-  name: null
-  secret_name: null
+  method: header
+  name: Authorization
+  secret_name: CONNECTED_KERB_TOKEN
 rate_limit:
   min_seconds_between_requests: 2
   limits: []
-  limits_checked: unknown
-  notes: null
+  limits_checked: 2026-12-01
+  notes: >-
+    Connected Kerb's API documentation and its reply of 2026-12-01 state no rate limit. Two
+    seconds between requests is this project's own choice.
 supports_single_location: unknown
 cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: requested_no_reply
-  evidence: []
+  status: key_on_request
+  evidence:
+    - date: 2026-12-01
+      url: https://api.cpms.connectedkerb.co.uk/api-docs
+      note: >-
+        Connected Kerb's API documentation (OpenAPI 3.0, "Connected Kerb CPMS Public API"
+        1.0.0), which asks for an API key in the Authorization header.
   log:
     - date: 2026-10-10
       action: feed_searched
@@ -44,8 +63,14 @@ engagement:
       summary: >-
         Asked Connected Kerb where its open charge point data under the Public Charge Point Regulations is published, through an email to the support address named on its contact page.
       evidence_url: https://connectedkerb.com/contact-us/
+    - date: 2026-12-01
+      action: key_granted
+      summary: >-
+        Connected Kerb replied by email the same day with the address of its API documentation
+        and an individual access token. The token is kept as a GitHub Actions secret.
+      evidence_file: evidence/connected_kerb/2026-12-01-reply-email.md
 access_requested: 2026-12-01
-access_granted: null
+access_granted: 2026-12-01
 sources:
   - url: https://connectedkerb.com/
     note: >-
@@ -59,8 +84,14 @@ sources:
     note: >-
       Connected Kerb's "Data" page (read 2026-10-10). Built by JavaScript; only its title,
       "Connected Kerb | Data", was readable, so whether it covers open data is unknown.
+  - url: https://api.cpms.connectedkerb.co.uk/api-docs
+    note: >-
+      Connected Kerb's API documentation (read 2026-12-01), given in its reply of 2026-12-01.
+      Lists charging pools, charging points, tariffs and charge records (charge records only
+      for partners), each paged with page, offset and limit (at most 1000). States no rate
+      limit and no terms for the data.
 findings: []
 notes: >-
   Connected Kerb's "Regulatory Data" link gives a reliability report, not its regulation 10 data
-  (checked 2026-11-20). The next step is a written request through its contact page.
+  (checked 2026-11-20). It sent an access token on 2026-12-01 in reply to an emailed request.
 enabled: false
