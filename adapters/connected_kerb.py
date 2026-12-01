@@ -6,14 +6,14 @@ as findings in operators/connected_kerb.yaml, are:
 
 - Sites come from GET .../charging-pools and tariffs from GET .../tariffs, each as
   {"pagination": {...}, "data": [...]}, with no OCPI response wrapper, paged by page and
-  limit (at most 1000) rather than by Link headers. A pool is an OCPI 2.2.1 Location.
-- Connectors name their tariffs in tariif_ids rather than tariff_ids. The meaning is the
-  same, so it is read as tariff_ids.
-- Price components give stepSize rather than step_size, read the same way.
+  limit (at most 1000) rather than by Link headers. A pool has the fields of an OCPI 2.2.1
+  Location and is read as one.
+- Price components give stepSize rather than step_size. The meaning is the same, so it is
+  read as step_size.
 
-Each record is given its OCPI 2.2.1 names, then converted by
-adapters.ocpi_221.convert_records, so the publish rule and every model rule apply.
-Anything else is passed on unchanged, for the converter to skip or record as unknown.
+Pools are converted as sent and tariffs with step_size, by adapters.ocpi_221.convert_records,
+so the publish rule and every model rule apply. Anything else is passed on unchanged, for
+the converter to skip or record as unknown.
 """
 
 from datetime import UTC, datetime
@@ -27,7 +27,6 @@ from schema.operator import OperatorConfig
 
 PAGE_SIZE = 1000  # the most the documentation allows
 PAGE_SAFETY_LIMIT = 1000
-RENAMED_CONNECTOR = (("tariif_ids", "tariff_ids"),)
 RENAMED_COMPONENT = (("stepSize", "step_size"),)
 
 
@@ -119,19 +118,6 @@ def _renamed(raw: object, names: tuple[tuple[str, str], ...]) -> object:
     return record
 
 
-def ocpi_location(raw: object) -> object:
-    """Reshape one charging pool into an OCPI 2.2.1 Location."""
-    if not isinstance(raw, dict) or not isinstance(raw.get("evses"), list):
-        return raw
-    evses = []
-    for evse in raw["evses"]:
-        if isinstance(evse, dict) and isinstance(evse.get("connectors"), list):
-            connectors = [_renamed(c, RENAMED_CONNECTOR) for c in evse["connectors"]]
-            evse = {**evse, "connectors": connectors}
-        evses.append(evse)
-    return {**raw, "evses": evses}
-
-
 def ocpi_tariff(raw: object) -> object:
     """Reshape one tariff into an OCPI 2.2.1 Tariff."""
     if not isinstance(raw, dict) or not isinstance(raw.get("elements"), list):
@@ -184,7 +170,7 @@ def fetch(
     convert_records(
         config,
         result,
-        locations=[ocpi_location(raw) for raw in modules["locations"].records],
+        locations=modules["locations"].records,
         tariffs=[] if statuses_only else [ocpi_tariff(t) for t in modules["tariffs"].records],
         issues=issues,
     )

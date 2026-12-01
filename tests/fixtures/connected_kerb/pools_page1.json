@@ -1,0 +1,1835 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/charging-pools?limit=1000&page=1"
+ },
+ "response": {
+  "status_code": 200,
+  "headers": {
+   "x-ratelimit-limit": "20",
+   "x-ratelimit-remaining": "19",
+   "x-ratelimit-reset": "60",
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+   "pagination": {
+    "page": 1,
+    "limit": 1000,
+    "totalPages": 1,
+    "totalCount": 8,
+    "previous": null,
+    "next": null
+   },
+   "data": [
+    {
+     "id": "abf3ce7a-dce2-4d24-8399-b34872796cc9",
+     "name": "Westfields",
+     "address": "40-20 Westfields",
+     "city": "Easton on the Hill",
+     "postal_code": "PE9 3LY",
+     "time_zone": "Europe/London",
+     "country_code": "GB",
+     "coordinates": {
+      "longitude": -0.51004,
+      "latitude": 52.626263
+     },
+     "last_updated": "2026-12-01T14:20:22.388Z",
+     "party_id": "CK0",
+     "publish": true,
+     "country": "GBR",
+     "evses": [
+      {
+       "uid": "b9e0c090-01ea-442d-a466-361c1ff446d2",
+       "evse_id": "GB*CK0*E1796134784BL7STBQ",
+       "status": "PLANNED",
+       "connectors": [
+        {
+         "id": "140ab1df-d365-43b0-888b-3fe83725efc5",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_3_PHASE",
+         "last_updated": "2026-12-01T14:19:59.432Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 16,
+         "tariff_ids": [
+          "dfcb474f-2bec-40b1-938a-6d2538f8a345"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T14:19:59.432Z",
+       "physical_reference": null,
+       "capabilities": [
+        "CHARGING_PROFILE_CAPABLE",
+        "REMOTE_START_STOP_CAPABLE",
+        "RFID_READER",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "516d939a-521b-4920-be0e-9f371f600c28",
+       "evse_id": "GB*CK0*E179613478474T2WUN",
+       "status": "PLANNED",
+       "connectors": [
+        {
+         "id": "37eb057e-71ed-496d-a6c8-95430f4c04dc",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_3_PHASE",
+         "last_updated": "2026-12-01T14:20:06.854Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 16,
+         "tariff_ids": [
+          "dfcb474f-2bec-40b1-938a-6d2538f8a345"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T14:20:06.854Z",
+       "physical_reference": null,
+       "capabilities": [
+        "CHARGING_PROFILE_CAPABLE",
+        "REMOTE_START_STOP_CAPABLE",
+        "RFID_READER",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "e68db4fa-b945-4ab4-9674-994bfc71992a",
+       "evse_id": "GB*CK0*E1796134784AM460RH",
+       "status": "PLANNED",
+       "connectors": [
+        {
+         "id": "ba847462-6627-492f-b6c3-fa31e4581cdb",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_3_PHASE",
+         "last_updated": "2026-12-01T14:20:22.388Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 16,
+         "tariff_ids": [
+          "dfcb474f-2bec-40b1-938a-6d2538f8a345"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T14:20:22.388Z",
+       "physical_reference": null,
+       "capabilities": [
+        "CHARGING_PROFILE_CAPABLE",
+        "REMOTE_START_STOP_CAPABLE",
+        "RFID_READER",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "8f5be50b-c564-4f0b-8774-23cb46840f37",
+       "evse_id": "GB*CK0*E1796134784WF9EXKB",
+       "status": "PLANNED",
+       "connectors": [
+        {
+         "id": "4b964cbb-6093-4db6-8070-915fe5fc525d",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_3_PHASE",
+         "last_updated": "2026-12-01T14:20:15.742Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 16,
+         "tariff_ids": [
+          "dfcb474f-2bec-40b1-938a-6d2538f8a345"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T14:20:15.742Z",
+       "physical_reference": null,
+       "capabilities": [
+        "CHARGING_PROFILE_CAPABLE",
+        "REMOTE_START_STOP_CAPABLE",
+        "RFID_READER",
+        "UNLOCK_CAPABLE"
+       ]
+      }
+     ],
+     "parking_type": "ON_STREET"
+    },
+    {
+     "id": "a91e81f1-e5d2-4891-aa3f-69c33237fe1d",
+     "name": "Wealden Sports Hub",
+     "address": "Wealden Sports Hub",
+     "city": "Hailsham",
+     "postal_code": "BN27 4G",
+     "time_zone": "Europe/London",
+     "country_code": "GB",
+     "coordinates": {
+      "longitude": 0.232442,
+      "latitude": 50.8825276
+     },
+     "last_updated": "2026-12-01T20:06:57.489Z",
+     "party_id": "CK0",
+     "publish": true,
+     "country": "GBR",
+     "evses": [
+      {
+       "uid": "da39d573-741f-4036-a327-9701be4f7d7f",
+       "evse_id": "GB*CK0*E28500",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "ffaa7b78-c3b6-4bdb-9395-e83340860156",
+         "standard": "IEC_62196_T2_COMBO",
+         "format": "CABLE",
+         "power_type": "DC",
+         "last_updated": "2026-12-01T20:06:57.351Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 400,
+         "max_amperage": 125,
+         "tariff_ids": [
+          "a337a02c-3fd5-44de-b232-db4f546cda72"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T20:06:57.351Z",
+       "physical_reference": "28500",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "CONTACTLESS_CARD_SUPPORT",
+        "CREDIT_CARD_PAYABLE",
+        "DEBIT_CARD_PAYABLE",
+        "PED_TERMINAL",
+        "RFID_READER"
+       ]
+      },
+      {
+       "uid": "7fb9b1e4-a24c-4971-bbda-ec950ac2983f",
+       "evse_id": "GB*CK0*E28501",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "c8398021-608d-4042-a9f1-587e84622ae5",
+         "standard": "IEC_62196_T2_COMBO",
+         "format": "CABLE",
+         "power_type": "DC",
+         "last_updated": "2026-12-01T20:06:57.489Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 400,
+         "max_amperage": 125,
+         "tariff_ids": [
+          "a337a02c-3fd5-44de-b232-db4f546cda72"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T20:06:57.489Z",
+       "physical_reference": "28501",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "CONTACTLESS_CARD_SUPPORT",
+        "CREDIT_CARD_PAYABLE",
+        "DEBIT_CARD_PAYABLE",
+        "PED_TERMINAL",
+        "RFID_READER"
+       ]
+      },
+      {
+       "uid": "0fc844d8-600d-459e-ad5d-51c7ab03e644",
+       "evse_id": "GB*CK0*E27120",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "6ef77fe7-5148-49e4-bc40-fa8b053c7837",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-26T20:06:54.690Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-26T20:06:54.690Z",
+       "physical_reference": "27120",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "188a4b9a-6772-4387-9b9a-119a087c1244",
+       "evse_id": "GB*CK0*E27121",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "d5e071e7-dfd6-45c3-8754-b0195a89c516",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-29T10:44:40.842Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-29T10:44:40.842Z",
+       "physical_reference": "27121",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "8e210b8f-44dc-4490-a0f0-a9fc22fa7b26",
+       "evse_id": "GB*CK0*E27118",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "fec4b202-961f-44fc-b3df-85d2d37ce3cd",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T19:52:05.983Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T19:52:05.983Z",
+       "physical_reference": "27118",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "5bdd5379-34d5-4fc8-bd1d-9a2ec71b7b4a",
+       "evse_id": "GB*CK0*E27119",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "7c520bbf-6c9e-4b9b-89ab-24e9cb50a826",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-26T03:37:20.743Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-26T03:37:03.136Z",
+       "physical_reference": "27119",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "3a837437-c1e8-4198-bff1-e891ac3266eb",
+       "evse_id": "GB*CK0*E27122",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "47d0d99d-ddcb-4e4c-9e94-88949a594711",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-26T20:02:44.668Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-26T20:02:44.668Z",
+       "physical_reference": "27122",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "eae85085-dac7-4fce-9408-4aef5765d230",
+       "evse_id": "GB*CK0*E27123",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "b07f548a-92b3-4ceb-b9a8-c59d5714dd03",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-26T03:36:56.540Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-26T03:36:54.518Z",
+       "physical_reference": "27123",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      }
+     ],
+     "parking_type": "PARKING_LOT"
+    },
+    {
+     "id": "dbf6d9f6-7e39-482c-af5f-ec7160f2bfa5",
+     "name": "Weston Way [Archived dbf6d9f6-7e39-482c-af5f-ec7160f2bfa5]",
+     "address": "Weston Way",
+     "city": "Woking",
+     "postal_code": "GU22 8RW",
+     "time_zone": "Europe/London",
+     "country_code": "GB",
+     "coordinates": {
+      "longitude": -0.5156232,
+      "latitude": 51.3237612
+     },
+     "last_updated": "2026-05-21T15:16:21.834Z",
+     "party_id": "CK0",
+     "publish": false,
+     "country": "GBR",
+     "evses": [
+      {
+       "uid": "a60d9277-e1b5-4b01-a242-79e6c78ed0a5",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-05-21T15:16:21.834Z",
+       "physical_reference": "19442_Archived_a60d9277-e1b5-4b01-a242-79e6c78ed0a5_Archived_a60d9277-e1b5-4b01-a242-79e6c78ed0a5"
+      }
+     ],
+     "parking_type": "ON_STREET"
+    },
+    {
+     "id": "76eb86e5-34cd-4760-9811-3e3b41c58b65",
+     "name": "Wodeland Avenue (Main)",
+     "address": "Wodeland Avenue",
+     "city": "Guildford",
+     "postal_code": "GU2 4LD",
+     "time_zone": "Europe/London",
+     "country_code": "GB",
+     "coordinates": {
+      "longitude": -0.586953,
+      "latitude": 51.232775
+     },
+     "last_updated": "2026-12-01T15:53:22.026Z",
+     "party_id": "CK0",
+     "publish": true,
+     "country": "GBR",
+     "evses": [
+      {
+       "uid": "c0a78ab4-0044-47a4-9380-e4996b88a712",
+       "evse_id": "GB*CK0*E20758",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "bc0509f3-beb4-4189-9f8f-f41e6bb8cd17",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_3_PHASE",
+         "last_updated": "2026-11-29T14:46:36.514Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-29T14:46:36.514Z",
+       "physical_reference": "20758",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "f97269d4-1131-4e27-9a66-589f7a4505cc",
+       "evse_id": "GB*CK0*E20759",
+       "status": "CHARGING",
+       "connectors": [
+        {
+         "id": "e641424d-9917-49af-83c3-8905342f413b",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T12:07:35.623Z",
+         "ocpp_id": 2,
+         "status": "FAULTED",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T12:07:35.623Z",
+       "physical_reference": "20759",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "c92fb4a6-9214-49c3-bbaa-d41aa48c1642",
+       "evse_id": "GB*CK0*E16083",
+       "status": "CHARGING",
+       "connectors": [
+        {
+         "id": "b08072b5-eba1-4891-9b5e-a12a76e9f52d",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_3_PHASE",
+         "last_updated": "2026-12-01T15:53:22.026Z",
+         "ocpp_id": 1,
+         "status": "FINISHING",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T15:53:22.026Z",
+       "physical_reference": "16083",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "5735bb56-c269-4c7c-8c46-af72ee6d8f7b",
+       "evse_id": "GB*CK0*E16154",
+       "status": "OUTOFORDER",
+       "connectors": [
+        {
+         "id": "2a27d37a-76e8-4e62-8e0f-d39b1aefdd86",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_3_PHASE",
+         "last_updated": "2026-11-26T08:55:49.574Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-26T08:55:49.611Z",
+       "physical_reference": "16154",
+       "status_schedule": [
+        {
+         "status": "BLOCKED",
+         "periodBegin": "2026-11-23T15:48:47.000Z",
+         "periodEnd": "2026-11-26T08:55:49.542Z"
+        }
+       ],
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "f6daa7e6-eb4e-480c-b0aa-b6fd76219bf1",
+       "evse_id": "GB*CK0*E16189",
+       "status": "OUTOFORDER",
+       "connectors": [
+        {
+         "id": "4430749d-9905-4050-b5e2-ce7651186283",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_3_PHASE",
+         "last_updated": "2026-11-26T08:55:49.574Z",
+         "ocpp_id": 1,
+         "status": "CHARGING",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-26T08:55:49.611Z",
+       "physical_reference": "16189",
+       "status_schedule": [
+        {
+         "status": "BLOCKED",
+         "periodBegin": "2026-11-23T15:48:47.000Z",
+         "periodEnd": "2026-11-26T08:55:49.542Z"
+        }
+       ],
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      }
+     ],
+     "parking_type": "ON_STREET"
+    },
+    {
+     "id": "4d0e78b2-fcc8-432e-b94e-a89f74c2c816",
+     "name": "West Street Car Park, Seaford",
+     "address": "West Street",
+     "city": "Seaford",
+     "postal_code": "BN25 1EE",
+     "time_zone": "Europe/London",
+     "country_code": "GB",
+     "coordinates": {
+      "longitude": 0.100686,
+      "latitude": 50.7710944
+     },
+     "last_updated": "2026-12-01T21:30:18.722Z",
+     "party_id": "CK0",
+     "publish": true,
+     "country": "GBR",
+     "evses": [
+      {
+       "uid": "3601e740-3d6a-48be-9621-d17b29642e03",
+       "evse_id": "GB*CK0*E24377",
+       "status": "UNKNOWN",
+       "connectors": [
+        {
+         "id": "85c7e676-93b1-4e34-90fd-ebf63e485cd0",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T11:09:46.341Z",
+         "ocpp_id": 1,
+         "status": "CHARGING",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T12:23:26.795Z",
+       "physical_reference": "24377",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "49fc5f90-11ad-4c22-b96a-f8a0d2f8248c",
+       "evse_id": "GB*CK0*E24378",
+       "status": "UNKNOWN",
+       "connectors": [
+        {
+         "id": "5970f53d-1502-42af-8945-009cdc4fef02",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T13:24:28.403Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T12:23:26.795Z",
+       "physical_reference": "24378",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "922c9d87-30c5-4d5b-808c-3c821529d682",
+       "evse_id": "GB*CK0*E24379",
+       "status": "CHARGING",
+       "connectors": [
+        {
+         "id": "dd18bc21-e68b-474c-80d5-c4d32bdf1725",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T21:30:18.722Z",
+         "ocpp_id": 1,
+         "status": "SUSPENDED_EV",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T21:30:18.722Z",
+       "physical_reference": "24379",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "90a28d72-ca6f-41c1-a5bf-de1a7b6f6f0b",
+       "evse_id": "GB*CK0*E24381",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "b9b8e2f3-3bf5-4762-8546-0b120d4747e9",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T13:18:55.402Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T13:18:55.402Z",
+       "physical_reference": "24381",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "85e41287-6fc4-4027-815d-f200b3732e26",
+       "evse_id": "GB*CK0*E17797",
+       "status": "CHARGING",
+       "connectors": [
+        {
+         "id": "b2aef6ca-5593-48b9-9e8f-e3959f04b660",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T13:58:10.041Z",
+         "ocpp_id": 2,
+         "status": "CHARGING",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T13:58:10.041Z",
+       "physical_reference": "17797",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "f68c838e-22a0-4877-b985-68181e1ea0b8",
+       "evse_id": "GB*CK0*E17790",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "b14e83eb-abc7-48cb-9935-16f1220c0db4",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T16:53:32.654Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97",
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T16:53:32.654Z",
+       "physical_reference": "17790",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      }
+     ],
+     "parking_type": "PARKING_LOT"
+    },
+    {
+     "id": "17652770-d2a1-444e-b874-7483bd00702a",
+     "name": "Woolgate Car Park",
+     "address": "Waine Rush View",
+     "city": "Witney",
+     "postal_code": "OX28 4WX",
+     "time_zone": "Europe/London",
+     "country_code": "GB",
+     "coordinates": {
+      "longitude": -1.481957,
+      "latitude": 51.786963
+     },
+     "last_updated": "2026-12-01T21:40:25.870Z",
+     "party_id": "CK0",
+     "publish": true,
+     "country": "GBR",
+     "evses": [
+      {
+       "uid": "f8370253-0055-4725-9e8d-31475c6b56cb",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-02-12T17:33:30.976Z",
+       "physical_reference": "11321"
+      },
+      {
+       "uid": "9e6fee50-a539-4b7b-86b9-1476ddd012ac",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-02-12T17:33:30.976Z",
+       "physical_reference": "11322"
+      },
+      {
+       "uid": "f1e97f17-28ef-4592-8913-9a27fb9198fe",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-02-12T17:33:45.370Z",
+       "physical_reference": "11687"
+      },
+      {
+       "uid": "1ad81f92-455f-44c2-a1a3-9227964645a0",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-02-12T17:33:45.370Z",
+       "physical_reference": "11688"
+      },
+      {
+       "uid": "4c4c1cca-111f-45bc-b626-761af01d415d",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-02-12T17:34:01.131Z",
+       "physical_reference": "11674"
+      },
+      {
+       "uid": "f5c15ebc-c9f1-4bfb-8b7e-b5d4f247a041",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-02-12T17:34:01.131Z",
+       "physical_reference": "11675"
+      },
+      {
+       "uid": "fdf997bd-2388-4f3e-b20a-21f07c64d29c",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [
+        {
+         "id": "023c6d7b-ff17-4564-94e1-071934039140",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2025-11-27T16:05:03.977Z",
+         "ocpp_id": 1,
+         "status": "UNAVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "43e355e0-c4bf-474e-bfbd-10f14e85d116"
+         ]
+        }
+       ],
+       "last_updated": "2025-11-27T16:05:18.129Z",
+       "physical_reference": "19109"
+      },
+      {
+       "uid": "65cce42d-2a1b-4ef6-aea5-30bc2fc96a61",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-02-12T17:34:28.232Z",
+       "physical_reference": "12181",
+       "capabilities": [
+        "CHARGING_PROFILE_CAPABLE",
+        "REMOTE_START_STOP_CAPABLE",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "a43c8c03-8743-4a2c-8eed-3c33b70d32eb",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-02-12T17:34:28.232Z",
+       "physical_reference": "12178",
+       "capabilities": [
+        "CHARGING_PROFILE_CAPABLE",
+        "REMOTE_START_STOP_CAPABLE",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "d4488131-8534-4574-a7fc-e0328de508dd",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-10-08T12:16:48.884Z",
+       "physical_reference": null,
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RFID_READER",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "9761d5bf-8edc-4a1a-a58a-73f789886297",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-10-08T12:17:08.165Z",
+       "physical_reference": null,
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RFID_READER",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "e60c899a-8502-4206-920c-825f473f036b",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-10-08T12:17:28.328Z",
+       "physical_reference": null,
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RFID_READER",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "8bccc059-bb7a-462f-819e-8f885ea66334",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-10-08T12:18:36.109Z",
+       "physical_reference": null,
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RFID_READER",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "46882b04-5e92-4898-858c-75a0e8cfa17e",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-10-08T12:07:59.741Z",
+       "physical_reference": null,
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RFID_READER",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "e6c9c24b-300a-4cd4-ab75-60b5f79fcdea",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-10-08T12:18:57.474Z",
+       "physical_reference": null,
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RFID_READER",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "7d8c454c-ca6a-4aa3-a97f-1870e12675c9",
+       "evse_id": "GB*CK0*E16132",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "97925feb-d07c-43c5-8feb-557f6ad647e7",
+         "standard": "IEC_62196_T2_COMBO",
+         "format": "CABLE",
+         "power_type": "DC",
+         "last_updated": "2026-12-01T19:20:40.814Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 500,
+         "max_amperage": 150,
+         "tariff_ids": [
+          "b035a9c7-8880-49fc-a3c0-968ce5775798"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T19:20:40.814Z",
+       "physical_reference": "16132",
+       "status_schedule": [
+        {
+         "status": "BLOCKED",
+         "periodBegin": "2025-03-26T09:00:00.626Z",
+         "periodEnd": "2025-03-26T13:59:59.626Z"
+        }
+       ],
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "c92e78aa-ad15-467b-9ed7-803fe405446d",
+       "evse_id": "GB*CK0*E16131",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "7130105e-8535-4a63-b223-2dcd2d88a48c",
+         "standard": "IEC_62196_T2_COMBO",
+         "format": "CABLE",
+         "power_type": "DC",
+         "last_updated": "2026-12-01T19:20:40.663Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 500,
+         "max_amperage": 150,
+         "tariff_ids": [
+          "b035a9c7-8880-49fc-a3c0-968ce5775798"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T19:20:40.663Z",
+       "physical_reference": "16131",
+       "status_schedule": [
+        {
+         "status": "BLOCKED",
+         "periodBegin": "2025-03-26T09:00:00.626Z",
+         "periodEnd": "2025-03-26T13:59:59.626Z"
+        }
+       ],
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "f829164a-6ab9-4447-a2de-3dadd92e03d9",
+       "evse_id": "GB*CK0*E31058",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "d713ce1b-b956-4d2e-815c-39200eb0983b",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-28T12:26:12.034Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "43e355e0-c4bf-474e-bfbd-10f14e85d116"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-28T12:26:12.034Z",
+       "physical_reference": "31058",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RESERVABLE",
+        "RFID_READER",
+        "TOKEN_GROUP_CAPABLE"
+       ]
+      },
+      {
+       "uid": "7e622a0c-1c82-48e9-882a-ada98e10b89e",
+       "evse_id": "GB*CK0*E31057",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "1d318ecd-89ed-4c7f-a1dd-5e7590d69375",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T13:43:15.345Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "43e355e0-c4bf-474e-bfbd-10f14e85d116"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T13:43:15.345Z",
+       "physical_reference": "31057",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RESERVABLE",
+        "RFID_READER",
+        "TOKEN_GROUP_CAPABLE",
+        "CHARGING_PREFERENCES_CAPABLE"
+       ]
+      },
+      {
+       "uid": "816c4985-393b-4e6d-a528-cbfb580a2531",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-10-08T12:17:48.076Z",
+       "physical_reference": null,
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RFID_READER",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "bd9ba5b2-7d8a-43db-a072-4085f12cf372",
+       "evse_id": null,
+       "status": "REMOVED",
+       "connectors": [],
+       "last_updated": "2026-10-08T12:18:14.954Z",
+       "physical_reference": null,
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RFID_READER",
+        "RESERVABLE",
+        "UNLOCK_CAPABLE"
+       ]
+      },
+      {
+       "uid": "35e73639-4c0f-4011-ae9a-fed9b411dfea",
+       "evse_id": "GB*CK0*E16130",
+       "status": "INOPERATIVE",
+       "connectors": [
+        {
+         "id": "20f9b7f9-9a56-4206-8759-cdd12c7bd5a2",
+         "standard": "IEC_62196_T2_COMBO",
+         "format": "CABLE",
+         "power_type": "DC",
+         "last_updated": "2026-12-01T21:40:07.311Z",
+         "ocpp_id": 2,
+         "status": "UNAVAILABLE",
+         "max_voltage": 500,
+         "max_amperage": 150,
+         "tariff_ids": [
+          "b035a9c7-8880-49fc-a3c0-968ce5775798"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T21:40:07.311Z",
+       "physical_reference": "16130",
+       "status_schedule": [
+        {
+         "status": "BLOCKED",
+         "periodBegin": "2025-03-26T09:00:00.227Z",
+         "periodEnd": "2025-03-26T14:00:00.520Z"
+        },
+        {
+         "status": "BLOCKED",
+         "periodBegin": "2026-03-02T08:00:00.000Z",
+         "periodEnd": "2026-03-02T18:00:00.900Z"
+        }
+       ],
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "3e5b6130-6c10-4b9c-a925-c3877982cfe7",
+       "evse_id": "GB*CK0*E16129",
+       "status": "CHARGING",
+       "connectors": [
+        {
+         "id": "f39bff76-83d3-418a-84c0-51d0bf9e4b06",
+         "standard": "IEC_62196_T2_COMBO",
+         "format": "CABLE",
+         "power_type": "DC",
+         "last_updated": "2026-12-01T21:40:25.870Z",
+         "ocpp_id": 1,
+         "status": "CHARGING",
+         "max_voltage": 500,
+         "max_amperage": 150,
+         "tariff_ids": [
+          "b035a9c7-8880-49fc-a3c0-968ce5775798"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T21:40:25.870Z",
+       "physical_reference": "16129",
+       "status_schedule": [
+        {
+         "status": "BLOCKED",
+         "periodBegin": "2025-03-26T09:00:00.227Z",
+         "periodEnd": "2025-03-26T14:00:00.520Z"
+        },
+        {
+         "status": "BLOCKED",
+         "periodBegin": "2026-03-02T08:00:00.000Z",
+         "periodEnd": "2026-03-02T18:00:00.900Z"
+        }
+       ],
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "02e1f0e2-aa58-4398-8ab8-94fc432fcd3a",
+       "evse_id": "GB*CK0*E31095",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "8c0fd7dd-6fcb-4beb-82a5-a06d8ecee766",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T17:10:06.593Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "43e355e0-c4bf-474e-bfbd-10f14e85d116"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T17:10:06.593Z",
+       "physical_reference": "31095",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RESERVABLE",
+        "RFID_READER",
+        "TOKEN_GROUP_CAPABLE",
+        "CHARGING_PREFERENCES_CAPABLE"
+       ]
+      },
+      {
+       "uid": "5da4d9c7-efb5-4067-b942-5e8b39a61429",
+       "evse_id": "GB*CK0*E31096",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "400fe3c8-05c5-4938-908b-b6f7b3b7b527",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T17:18:48.275Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "43e355e0-c4bf-474e-bfbd-10f14e85d116"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T17:18:48.275Z",
+       "physical_reference": "31096",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RESERVABLE",
+        "RFID_READER",
+        "TOKEN_GROUP_CAPABLE"
+       ]
+      },
+      {
+       "uid": "412c6f53-e15e-4234-9fcb-594a87c8a087",
+       "evse_id": "GB*CK0*E31086",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "95ad0e65-719b-44f6-8467-ca084ff79a81",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T21:12:21.646Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "43e355e0-c4bf-474e-bfbd-10f14e85d116"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T21:12:21.646Z",
+       "physical_reference": "31086",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RESERVABLE",
+        "RFID_READER",
+        "TOKEN_GROUP_CAPABLE"
+       ]
+      },
+      {
+       "uid": "4cbe1e00-3aa3-440f-a8e9-b686410083ce",
+       "evse_id": "GB*CK0*E31085",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "9499cb5b-8240-47e1-9dd9-24408f54a269",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T12:26:16.468Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "43e355e0-c4bf-474e-bfbd-10f14e85d116"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T12:26:16.468Z",
+       "physical_reference": "31085",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RESERVABLE",
+        "RFID_READER",
+        "TOKEN_GROUP_CAPABLE",
+        "CHARGING_PREFERENCES_CAPABLE"
+       ]
+      },
+      {
+       "uid": "d14247a6-929e-4f8d-a679-ff4babf72092",
+       "evse_id": "GB*CK0*E31089",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "c9d502b6-bc53-4871-8279-a8ef1b9f38d4",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-27T18:00:51.252Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "43e355e0-c4bf-474e-bfbd-10f14e85d116"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-27T18:00:51.252Z",
+       "physical_reference": "31089",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RESERVABLE",
+        "RFID_READER",
+        "TOKEN_GROUP_CAPABLE",
+        "CHARGING_PREFERENCES_CAPABLE"
+       ]
+      },
+      {
+       "uid": "d39c31ca-e293-416c-8b41-7d6fa104b783",
+       "evse_id": "GB*CK0*E31090",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "1f13b74a-6bc0-4d35-b2a0-011832f282aa",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-28T19:03:07.129Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "43e355e0-c4bf-474e-bfbd-10f14e85d116"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-28T19:03:07.129Z",
+       "physical_reference": "31090",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "CHARGING_PROFILE_CAPABLE",
+        "RESERVABLE",
+        "RFID_READER",
+        "TOKEN_GROUP_CAPABLE"
+       ]
+      }
+     ],
+     "directions": {
+      "language": "en",
+      "text": "Whitney"
+     },
+     "parking_type": "PARKING_LOT"
+    },
+    {
+     "id": "dbbd8935-a368-4b90-b3b5-7a5fda226555",
+     "name": "Whiting Avenue, Barking",
+     "address": "Whiting Avenue",
+     "city": "Barking",
+     "postal_code": "IG11 8JR",
+     "time_zone": "Europe/London",
+     "country_code": "GB",
+     "coordinates": {
+      "longitude": 0.0741821,
+      "latitude": 51.5383014
+     },
+     "last_updated": "2024-10-23T09:49:38.914Z",
+     "party_id": "CK0",
+     "publish": true,
+     "country": "GBR",
+     "evses": [],
+     "directions": {
+      "language": "en",
+      "text": "Opposite Whiting Ave Sports Area"
+     },
+     "parking_type": "ON_STREET"
+    },
+    {
+     "id": "08c35cc8-a75c-4f5c-b36e-2f79404faa7b",
+     "name": "Wellington Street",
+     "address": "Egerton Street",
+     "city": "Runcorn",
+     "postal_code": "WA7 1LB",
+     "time_zone": "Europe/London",
+     "country_code": "GB",
+     "coordinates": {
+      "longitude": -2.736677,
+      "latitude": 53.342051
+     },
+     "last_updated": "2026-12-01T17:31:35.585Z",
+     "party_id": "CK0",
+     "publish": true,
+     "country": "GBR",
+     "evses": [
+      {
+       "uid": "80af0484-c133-4c9d-89da-d2c2816b73cd",
+       "evse_id": "GB*CK0*E24454",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "3ccfb9f7-6b7e-413d-81c7-8111497fa4e2",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T00:06:05.035Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T00:06:05.035Z",
+       "physical_reference": "24454",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "61e174dc-8580-4f13-82f0-df74c664361c",
+       "evse_id": "GB*CK0*E24460",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "01832b9f-d51c-44b0-9e83-5dcf6787d8f2",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T17:31:35.236Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T17:31:35.236Z",
+       "physical_reference": "24460",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "916d5218-3e2f-452e-9470-68db9dc8ee0b",
+       "evse_id": "GB*CK0*E24459",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "38902cfc-0571-4a91-9477-e5fe3a6d8811",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T17:31:35.585Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T17:31:35.585Z",
+       "physical_reference": "24459",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "72d1d20d-3e5f-4933-a32a-573007aa998e",
+       "evse_id": "GB*CK0*E24455",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "3d9cf3fd-aba6-4b1c-bb62-8a1625dadf48",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T00:05:40.865Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 400,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T00:05:40.865Z",
+       "physical_reference": "24455",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "ba9f9e93-9460-41eb-aebb-d215b852b0a2",
+       "evse_id": "GB*CK0*E24456",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "2b4ba908-c4bf-483c-ae95-d21f4315ee3c",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-12-01T14:27:05.903Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 400,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97"
+         ]
+        }
+       ],
+       "last_updated": "2026-12-01T14:27:05.903Z",
+       "physical_reference": "24456",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "a6d9c322-8d74-4a98-822b-c6226bc19d5b",
+       "evse_id": "GB*CK0*E24461",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "5fa19a7a-132d-47f6-8e85-34993a87df75",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T00:06:26.880Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 400,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T00:06:26.880Z",
+       "physical_reference": "24461",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "e9220e39-d85e-4827-b51a-5f628ec16b5a",
+       "evse_id": "GB*CK0*E24462",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "b27dd0b6-c9b5-424a-b3ac-197aa68edbc5",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T00:06:24.117Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 400,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T00:06:24.117Z",
+       "physical_reference": "24462",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "d1a8cecf-2bce-4805-96b6-75c36c520725",
+       "evse_id": "GB*CK0*E24457",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "f2983bc7-b45a-4a66-a136-dc15e2356185",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T19:55:30.982Z",
+         "ocpp_id": 1,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T19:55:30.982Z",
+       "physical_reference": "24457",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      },
+      {
+       "uid": "93c57b1f-821a-4fb9-88e6-33c0b8689908",
+       "evse_id": "GB*CK0*E24458",
+       "status": "AVAILABLE",
+       "connectors": [
+        {
+         "id": "98a19e61-0394-406c-b25a-39aef43355c9",
+         "standard": "IEC_62196_T2",
+         "format": "SOCKET",
+         "power_type": "AC_1_PHASE",
+         "last_updated": "2026-11-30T19:55:31.474Z",
+         "ocpp_id": 2,
+         "status": "AVAILABLE",
+         "max_voltage": 230,
+         "max_amperage": 32,
+         "tariff_ids": [
+          "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+          "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+          "23331132-6931-4943-839d-23ed6ae9de97"
+         ]
+        }
+       ],
+       "last_updated": "2026-11-30T19:55:31.474Z",
+       "physical_reference": "24458",
+       "capabilities": [
+        "REMOTE_START_STOP_CAPABLE",
+        "UNLOCK_CAPABLE",
+        "RESERVABLE",
+        "CHARGING_PROFILE_CAPABLE"
+       ]
+      }
+     ],
+     "directions": {
+      "language": "en",
+      "text": "These charge points are inside the car park"
+     },
+     "parking_type": "ON_STREET"
+    }
+   ]
+  }
+ }
+}

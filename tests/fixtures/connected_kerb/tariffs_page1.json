@@ -1,0 +1,237 @@
+{
+ "request": {
+  "method": "GET",
+  "url": "https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/tariffs?limit=1000&page=1"
+ },
+ "response": {
+  "status_code": 200,
+  "headers": {
+   "x-ratelimit-limit": "20",
+   "x-ratelimit-remaining": "19",
+   "x-ratelimit-reset": "60",
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+   "pagination": {
+    "page": 1,
+    "limit": 1000,
+    "totalPages": 1,
+    "totalCount": 7,
+    "previous": null,
+    "next": null
+   },
+   "data": [
+    {
+     "id": "dfcb474f-2bec-40b1-938a-6d2538f8a345",
+     "currency": "GBP",
+     "elements": [
+      {
+       "id": "31c7ec07-542b-4848-817f-c38a6cc1e232",
+       "price_components": [
+        {
+         "id": "51b6117e-1a9f-4421-8ce7-6a255fd48403",
+         "type": "ENERGY",
+         "price": 0.4417,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "23331132-6931-4943-839d-23ed6ae9de97",
+     "currency": "GBP",
+     "elements": [
+      {
+       "id": "26edaba0-bcb2-40dd-90c8-282bfd5b48b4",
+       "price_components": [
+        {
+         "id": "bdc7d8a1-0d35-47f0-82ed-c986631f3cb0",
+         "type": "ENERGY",
+         "price": 0.4917,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      },
+      {
+       "id": "8c23419e-6974-4a5a-83f9-ee88ae68745a",
+       "price_components": [
+        {
+         "id": "de89033a-5da2-41a7-9164-6c833b861faf",
+         "type": "ENERGY",
+         "price": 0.4917,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      },
+      {
+       "id": "490b0b4c-7510-48dc-be11-f338565a8585",
+       "price_components": [
+        {
+         "id": "4431a082-fccf-4910-b25d-57645661e5f4",
+         "type": "ENERGY",
+         "price": 0.575,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      },
+      {
+       "id": "853a0aad-4446-48d8-ac84-863adf3e1fa6",
+       "price_components": [
+        {
+         "id": "0ea00b7d-c7a3-4891-8e34-a40e3dc43037",
+         "type": "ENERGY",
+         "price": 0.575,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "9c3069fa-f0dc-4d80-b8f4-03ec4f663745",
+     "currency": "GBP",
+     "elements": [
+      {
+       "id": "807d32d9-c7a4-4940-9040-3f545a74a366",
+       "price_components": [
+        {
+         "id": "be671bd8-46fd-45b5-8211-b1e735a0bc87",
+         "type": "ENERGY",
+         "price": 0.4083,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      },
+      {
+       "id": "842d10d0-d802-4cf8-9535-162c33eea030",
+       "price_components": [
+        {
+         "id": "e8863781-b934-411f-afce-c5b2a963ae3b",
+         "type": "ENERGY",
+         "price": 0.4417,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "03e2dd7e-9cbf-4a0b-ae8e-9fd317db2d84",
+     "currency": "GBP",
+     "elements": [
+      {
+       "id": "1098cc5c-861f-42b2-aee4-45eaf0545802",
+       "price_components": [
+        {
+         "id": "67a55f26-de98-4c76-a319-4714f147a902",
+         "type": "ENERGY",
+         "price": 0.575,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      },
+      {
+       "id": "018ac2f5-2c6c-41ac-86c3-5363ef0c61aa",
+       "price_components": [
+        {
+         "id": "8969352a-c752-4855-a0ad-eca09dd941c3",
+         "type": "ENERGY",
+         "price": 0.4917,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      },
+      {
+       "id": "327253ee-bceb-484a-8d0e-f363f4c985d9",
+       "price_components": [
+        {
+         "id": "75ececc6-b966-42de-8ebe-bc90609d7de0",
+         "type": "ENERGY",
+         "price": 0.575,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      },
+      {
+       "id": "96b479c4-1e82-416e-a9dc-de72a20b8dad",
+       "price_components": [
+        {
+         "id": "17c4c20f-8f5d-4ecc-ae39-fd80c4f43531",
+         "type": "ENERGY",
+         "price": 0.4917,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a337a02c-3fd5-44de-b232-db4f546cda72",
+     "currency": "GBP",
+     "elements": [
+      {
+       "id": "a8653470-c399-44d6-9dce-083f27660b35",
+       "price_components": [
+        {
+         "id": "bd9302e9-1ae9-44fb-aeb0-b75eac7c8138",
+         "type": "ENERGY",
+         "price": 0.6583,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "43e355e0-c4bf-474e-bfbd-10f14e85d116",
+     "currency": "GBP",
+     "elements": [
+      {
+       "id": "f3668f12-7f85-4ea4-9885-f79584680883",
+       "price_components": [
+        {
+         "id": "213c1610-a310-466e-8f8e-78f4f8475a9f",
+         "type": "ENERGY",
+         "price": 0.4,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b035a9c7-8880-49fc-a3c0-968ce5775798",
+     "currency": "GBP",
+     "elements": [
+      {
+       "id": "1a6bf63f-fbf6-4f9f-a676-1d397d47096f",
+       "price_components": [
+        {
+         "id": "a599d117-01d0-403c-a28f-a915a8e202d7",
+         "type": "ENERGY",
+         "price": 0.5333,
+         "vat": 20,
+         "stepSize": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
