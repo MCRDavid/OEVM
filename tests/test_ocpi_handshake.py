@@ -39,7 +39,7 @@ def handshake_config(**changes) -> OperatorConfig:
             "method": "ocpi_handshake",
             "name": "Authorization",
             "scheme": "Token",
-            "secret_name": "OCPI_PULL_TOKEN",
+            "secret_name": "OCPI_PULL_TOKEN",  # pragma: allowlist secret
         },
         ocpi_handshake={
             "decided": "2026-12-01",
