@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: unknown
+  status: requested_no_reply
   evidence: []
   log:
     - date: 2026-10-10
@@ -54,7 +54,13 @@ engagement:
         parks and destination charging) name council customers but have no open data page.
         Requests can go through its contact page or its support desk.
       evidence_url: https://www.jojusolar.co.uk/contact-us/
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: support_ticket
+      summary: >-
+        Asked Joju where its open charge point data under the Public Charge Point Regulations is published, through a ticket on its support desk, which confirmed the ticket was created.
+      evidence_url: https://www.jojusolar.co.uk/contact-us/
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://jojucharging.com/

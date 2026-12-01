@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: no_public_feed_found
+  status: requested_no_reply
   evidence: []
   log:
     - date: 2026-10-10
@@ -39,7 +39,13 @@ engagement:
         website still did not connect (about 21 seconds, then no answer). Requests can go
         through TotalEnergies' charging services assistance page.
       evidence_url: https://chargingservices.totalenergies.com/en/assistance
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: web_form
+      summary: >-
+        Asked TotalEnergies where its open charge point data under the Public Charge Point Regulations is published, through the "Send us a message" form on its charging services site, which confirmed the message was sent. The request also asked about Source London's data.
+      evidence_url: https://chargingservices.totalenergies.com/en/assistance
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://chargingservices.totalenergies.com/en/home/united-kingdom

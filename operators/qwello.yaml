@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: no_public_feed_found
+  status: requested_no_reply
   evidence: []
   log:
     - date: 2026-10-10
@@ -36,7 +36,13 @@ engagement:
         In a browser on 2026-11-20, qwello.uk had no open data page; its parent site qwello.eu
         mentions only AFIR, the EU rules. Requests can go through its UK contact page.
       evidence_url: https://qwello.uk/en/contact
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: email
+      summary: >-
+        Asked Qwello where its open charge point data under the Public Charge Point Regulations is published, through an email to the business enquiries address named on its UK contact page.
+      evidence_url: https://qwello.uk/en/contact
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://qwello.uk/en

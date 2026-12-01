@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: no_public_feed_found
+  status: requested_no_reply
   evidence: []
   log:
     - date: 2026-10-10
@@ -38,7 +38,13 @@ engagement:
         reliability report (a PDF last modified 16 February 2026), and no open data feed or
         request route was found. Requests can go through its contact page.
       evidence_url: https://connectedkerb.com/contact-us/
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: email
+      summary: >-
+        Asked Connected Kerb where its open charge point data under the Public Charge Point Regulations is published, through an email to the support address named on its contact page.
+      evidence_url: https://connectedkerb.com/contact-us/
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://connectedkerb.com/

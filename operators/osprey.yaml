@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: no_public_feed_found
+  status: requested_no_reply
   evidence:
     - date: 2026-10-10
       url: https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations
@@ -56,7 +56,13 @@ engagement:
         of 6 December 2023, unchanged, with no feed address or request route. The site gives a
         freephone number, an email link and a contact page.
       evidence_url: https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: web_form
+      summary: >-
+        Requested access to Osprey's OCPI data under the Public Charge Point Regulations through the contact form on its website, which confirmed the enquiry was received.
+      evidence_url: https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations
