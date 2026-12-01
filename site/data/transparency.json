@@ -8000,7 +8000,12 @@
       "tariffs_from": null,
       "nonstandard_parking_restrictions": null,
       "zero_price_tariffs": null,
-      "vat_not_stated": null,
+      "vat_not_stated": {
+        "decided": "2026-12-01",
+        "basis": "Tesla's tariffs gave no VAT rate on 2026-12-01. At one site that day, the non-member prices in Tesla's app were the feed's 0.65 and 0.37 pounds per kWh with 20% added (78p and 44p); the overnight price was a penny under (29p for 0.25). The repository owner compared them and decided on 2026-12-01 that VAT at 20% is added, so Tesla's prices on the map include VAT and can be compared with other networks.",
+        "evidence_url": "https://developer.tesla.com/en_GB/docs/charging/roaming",
+        "add_percent": 20.0
+      },
       "vat_in_price": null,
       "socket_types": null,
       "status_from_connectors": null,
@@ -8059,6 +8064,16 @@
           "kind_label": "Access",
           "summary": "Tesla's developer pages, documentation and connection form state no terms, licence or rate limit for its data.",
           "handling": "The repository owner decided on 2026-12-01 to use the data under the Public Charge Point Regulations 2023, in line with the Open Government Licence, as for other operators that publish no terms for their data. Tesla is fetched 2 seconds apart.",
+          "evidence_url": "https://developer.tesla.com/en_GB/docs/charging/roaming",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "No price gives a VAT rate. At one site checked on 2026-12-01, Tesla's app showed non-member prices of 78p and 44p per kWh where the feed gave 0.65 and 0.37, which are those prices with 20% added; overnight the app showed 29p where the feed gave 0.25 (30p with 20% added).",
+          "handling": "By the repository owner's decision of 2026-12-01 recorded in vat_not_stated, VAT at 20% is added to every price that gives no VAT rate, and the price says this project added it. The overnight difference of a penny is not explained. The tariffs are published unchanged.",
           "evidence_url": "https://developer.tesla.com/en_GB/docs/charging/roaming",
           "status": "open",
           "resolved_date": null

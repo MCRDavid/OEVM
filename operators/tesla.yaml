@@ -209,6 +209,20 @@ findings:
       Point Regulations 2023, in line with the Open Government Licence, as for other
       operators that publish no terms for their data. Tesla is fetched 2 seconds apart.
     evidence_url: https://developer.tesla.com/en_GB/docs/charging/roaming
+  - date: 2026-12-01
+    kind: data_quality
+    summary: >-
+      No price gives a VAT rate. At one site checked on 2026-12-01, Tesla's app showed
+      non-member prices of 78p and 44p per kWh where the feed gave 0.65 and 0.37, which
+      are those prices with 20% added; overnight the app showed 29p where the feed gave
+      0.25 (30p with 20% added).
+    handling: >-
+      By the repository owner's decision of 2026-12-01 recorded in vat_not_stated, VAT at
+      20% is added to every price that gives no VAT rate, and the price says this project
+      added it. The overnight difference of a penny is not explained. The tariffs are
+      published unchanged.
+    evidence_url: https://developer.tesla.com/en_GB/docs/charging/roaming
+    status: open
 ocpi_handshake:
   decided: 2026-12-01
   basis: >-
@@ -228,6 +242,16 @@ congestion_fees:
     percent). On 2026-12-01 the repository owner decided to show the fee as an extra charge
     with its conditions.
   evidence_url: https://developer.tesla.com/en_GB/dashboard/charging/roaming
+vat_not_stated:
+  decided: 2026-12-01
+  basis: >-
+    Tesla's tariffs gave no VAT rate on 2026-12-01. At one site that day, the non-member
+    prices in Tesla's app were the feed's 0.65 and 0.37 pounds per kWh with 20% added (78p
+    and 44p); the overnight price was a penny under (29p for 0.25). The repository owner
+    compared them and decided on 2026-12-01 that VAT at 20% is added, so Tesla's prices on
+    the map include VAT and can be compared with other networks.
+  evidence_url: https://developer.tesla.com/en_GB/docs/charging/roaming
+  add_percent: 20
 notes: >-
   Tesla offers its data through an OCPI 2.2.1 connection on its developer portal, open by
   invitation during a pilot, with a UK scope ("Charging Location Data will be shared based on
@@ -235,7 +259,7 @@ notes: >-
   oevm-ocpi in ocpi/ (ADR 0025), and Tesla connected on 2026-12-01. Each run reads Tesla's
   token and current addresses from the Worker (ocpi_handshake) and fetches Tesla directly,
   never recording an address or a token (D8). Congestion fees are shown as an extra charge
-  (congestion_fees). Still to check against the first real fetch: the publish flag, VAT,
+  (congestion_fees). Still to check against the first real fetch: the publish flag,
   Tesla's country and party codes, its other extensions (access_type, evse_count, the
   documented spelling "tarrif_ids", US wording for power_type and status) and whether the
   first fetch matches the documentation.

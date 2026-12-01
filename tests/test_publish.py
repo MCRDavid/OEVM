@@ -622,6 +622,7 @@ def test_vat_is_added_only_where_the_owner_decided_and_the_tariffs_stay_as_publi
         "roam",
         "shell_recharge",
         "southampton_apartment_hotels",
+        "tesla",
         "travis_perkins",
         "volvo",
         "wccc_edgbaston",

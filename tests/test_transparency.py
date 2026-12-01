@@ -373,6 +373,7 @@ def test_a_decision_to_add_vat_is_shown_with_what_was_seen_across_operators(page
         "travis_perkins": ("2026-10-29", 20),
         "volvo": ("2026-10-29", 20),
         "wccc_edgbaston": ("2026-10-29", 20),
+        "tesla": ("2026-12-01", 20),
     }
     text = " ".join(page.split())
     assert "Prices that give no VAT rate have VAT at 20% added, by the owner's decision" in text
