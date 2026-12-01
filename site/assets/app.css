@@ -1053,3 +1053,8 @@ body[data-view="list"] .map-view {
 .cheaper-direct p {
   margin: 0.25rem 0;
 }
+
+/* Prices by time of day come one line per time, like opening hours (pipeline/pricing.py). */
+#detail-body p.price {
+  white-space: pre-line;
+}

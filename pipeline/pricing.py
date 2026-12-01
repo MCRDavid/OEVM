@@ -237,12 +237,54 @@ def _as_read(element: TariffElement, read_on: date) -> TariffElement:
 def _charging_elements(tariff: Tariff) -> list[TariffElement]:
     read_on = _read_on(tariff)
     return _one_price(
-        [
-            _as_read(e, read_on)
-            for e in tariff.elements
-            if not (e.restrictions and e.restrictions.reservation)
-        ]
+        _drop_unreached(
+            [
+                _as_read(e, read_on)
+                for e in tariff.elements
+                if not (e.restrictions and e.restrictions.reservation)
+            ]
+        )
     )
+
+
+def _week_starts(elements: list[TariffElement]) -> set[int]:
+    # Every minute of the week at which one of these elements can start or stop applying.
+    starts = {day * MINUTES_IN_DAY for day in range(7)}
+    for element in elements:
+        r = element.restrictions
+        for value in (r.start_time, r.end_time) if r else ():
+            if value:
+                starts |= {
+                    (d * MINUTES_IN_DAY + _minutes(value)) % MINUTES_IN_WEEK for d in range(7)
+                }
+    return starts
+
+
+def _whole_week(elements: list[TariffElement]) -> bool:
+    # Whether elements limited only by time of day and day of the week together apply at
+    # every minute of the week.
+    timed = [e for e in elements if _time_restricted_only(e.restrictions)]
+    return bool(timed) and all(
+        any(_applies_at(e.restrictions, minute) for e in timed) for minute in _week_starts(timed)
+    )
+
+
+def _drop_unreached(elements: list[TariffElement]) -> list[TariffElement]:
+    # An element with no conditions after elements that already give each of its kinds of
+    # charge at every time of the week never applies (OCPI 2.2.1 uses the first element that
+    # matches), so it is left out rather than shown as the price "otherwise" (owner, 1
+    # December 2026: Tesla's tariffs end with such an element).
+    kept: list[TariffElement] = []
+    for element in elements:
+        if element.restrictions is None or element.restrictions == TariffRestrictions():
+            kinds = {c.type for c in element.price_components}
+            if kinds and all(
+                _whole_week([e for e in kept if any(c.type == kind for c in e.price_components)])
+                for kind in kinds
+            ):
+                continue
+        kept.append(element)
+    return kept
 
 
 MINUTES_IN_DAY = 24 * 60
@@ -456,14 +498,7 @@ def week_prices(tariff: Tariff, added_vat: VatReading = None) -> tuple[WeekPrice
         _amount(next(c for c in e.price_components if c.type == "energy"), vat_stated, added_vat)
         for e in priced
     ]
-    starts = {day * MINUTES_IN_DAY for day in range(7)}
-    for element in priced:
-        r = element.restrictions
-        for value in (r.start_time, r.end_time) if r else ():
-            if value:
-                starts |= {
-                    (d * MINUTES_IN_DAY + _minutes(value)) % MINUTES_IN_WEEK for d in range(7)
-                }
+    starts = _week_starts(priced)
     prices: WeekPrices = []
     used: set[int] = set()
     overruled: set[int] = set()
@@ -490,6 +525,99 @@ ZERO_PRICE_WITHHELD = (
     "Every price in this tariff is zero, but the repository owner decided not to show it as "
     "free (zero_price_tariffs in the operator file)."
 )
+
+
+DAY_NAMES = tuple(day.capitalize() for day in WEEK)
+
+
+def _day_group(first: int, last: int) -> str:
+    # The days a run of identical days covers, from Monday (0) to Sunday (6).
+    if (first, last) == (0, 6):
+        return "Every day"
+    if (first, last) == (0, 4):
+        return "Weekdays"
+    if (first, last) == (5, 6):
+        return "Weekends"
+    if first == last:
+        return DAY_NAMES[first]
+    joiner = " and " if last == first + 1 else " to "
+    return f"{DAY_NAMES[first]}{joiner}{DAY_NAMES[last]}"
+
+
+def _schedule(week: WeekPrices, fmt, unit: str) -> list[str]:
+    """Prices through the week laid out like opening hours (owner, 1 December 2026): a line
+    for each run of days with the same prices, then a line for each time of day, with
+    neighbouring times at the same price joined."""
+    days = []
+    current = None
+    points = iter(week)
+    upcoming = next(points, None)
+    for day in range(7):
+        start_of_day, end_of_day = day * MINUTES_IN_DAY, (day + 1) * MINUTES_IN_DAY
+        bands: list[list] = []
+        minute = start_of_day
+        while True:
+            while upcoming is not None and upcoming[0] <= minute:
+                current = upcoming[1]
+                upcoming = next(points, None)
+            if bands and bands[-1][2] == current:
+                pass
+            else:
+                if bands:
+                    bands[-1][1] = minute - start_of_day
+                bands.append([minute - start_of_day, MINUTES_IN_DAY, current])
+            if upcoming is None or upcoming[0] >= end_of_day:
+                break
+            minute = upcoming[0]
+        days.append([tuple(band) for band in bands])
+    lines = []
+    first = 0
+    for day in range(1, 8):
+        if day < 7 and days[day] == days[first]:
+            continue
+        lines.append(f"{_day_group(first, day - 1)}:")
+        for start, end, price in days[first]:
+            when = (
+                "all day"
+                if (start, end) == (0, MINUTES_IN_DAY)
+                else f"{_clock(_hhmm(start))} to {_clock(_hhmm(end % MINUTES_IN_DAY))}"
+            )
+            shown = "no price given" if price is None else f"{fmt(price)} {unit}"
+            lines.append(f"{when}: {shown}")
+        first = day
+    return lines
+
+
+def _laid_out(week: tuple[WeekPrices, bool] | None) -> bool:
+    # Laid out like opening hours only when every time of the week has a price and there is
+    # more than one; gaps and a single price read better in a sentence.
+    if week is None:
+        return False
+    prices = [price for _, price in week[0]]
+    return None not in prices and len(set(prices)) > 1
+
+
+def _hhmm(minutes: int) -> str:
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+
+def _free_start(elements: list[TariffElement], kind: str) -> dict[int, int]:
+    # A charge that is zero for a first stretch and then priced under the same other
+    # conditions (Tesla's congestion fee, free for its first 5 minutes): the index of the
+    # priced element and the seconds it is free for, so the price says "after the first".
+    found = {}
+    for i, element in enumerate(elements[:-1]):
+        free = [c for c in element.price_components if c.type == kind]
+        r = element.restrictions
+        if not free or any(c.price > 0 for c in free) or r is None or not r.max_duration:
+            continue
+        nxt = elements[i + 1]
+        if not any(c.type == kind for c in nxt.price_components):
+            continue
+        same = r.model_copy(update={"min_duration": None, "max_duration": None})
+        if nxt.restrictions is not None and nxt.restrictions == same:
+            found[i + 1] = r.max_duration
+    return found
 
 
 def describe_tariff(
@@ -519,23 +647,40 @@ def describe_tariff(
     vat_added = _vat_added(components, added_vat)
 
     parts = []
+    schedule: list[str] = []
+    week = week_prices(tariff, added_vat)
     for kind, unit, fmt in (
         ("energy", "per kWh", pence),
         *((k, u, pounds) for k, u in NON_ENERGY_UNITS),
         ("congestion_time", CONGESTION_UNIT, per_minute),
     ):
-        found = [
-            (_amount(c, vat_stated, added_vat), when)
-            for c, when in _reachable(elements, kind)
-            if kind == "energy" or c.price > 0
-        ]
+        reached = _reachable(elements, kind)
+        if kind == "energy" and _laid_out(week) and any(when for _, when in reached):
+            # Prices by time of day and day of the week, laid out like opening hours.
+            schedule = _schedule(week[0], fmt, unit)
+            continue
+        free = _free_start(elements, kind)
+        starts = {}
+        index = 0
+        for position, element in enumerate(elements):
+            for c in element.price_components:
+                if c.type == kind:
+                    starts[index] = free.get(position)
+                    index += 1
+        found = []
+        for i, (c, when) in enumerate(reached):
+            if not (kind == "energy" or c.price > 0):
+                continue
+            if starts.get(i):
+                when = f"after the first {_duration(starts[i])} {when}".strip()
+            found.append((_amount(c, vat_stated, added_vat), when))
         pieces = [f"{fmt(amount)} {unit} {when}" for amount, when in found if when]
         plain = [amount for amount, when in found if not when]
         if plain:
             pieces.append(("otherwise " if pieces else "") + f"{_span(plain, fmt)} {unit}")
         if pieces:
             parts.append(", ".join(pieces))
-    if not parts:
+    if not parts and not schedule:
         return PriceDisplay("unknown", "Price unknown", "No charging price could be shown.")
 
     vat_note = "including VAT" if vat_stated else "(excluding VAT, VAT not stated)"
@@ -544,9 +689,15 @@ def describe_tariff(
         vat_note, marked = ADDED_NOTE, True
     elif vat_stated and added_vat == VAT_IN_PRICE:
         vat_note = IN_PRICE_NOTE
-    # Semicolons separate kinds of charge when a list of conditional prices uses commas.
-    joiner = "; plus " if any(", " in part for part in parts) else ", plus "
-    text = f"{joiner.join(parts)} {vat_note}"
+    if schedule:
+        # One line each (the details screen keeps line breaks), the VAT note last.
+        extras = [f"Plus {part}" for part in parts]
+        note = "Prices excluding VAT, VAT not stated" if not vat_stated else f"Prices {vat_note}"
+        text = "\n".join([*schedule, *extras, note])
+    else:
+        # Semicolons separate kinds of charge when a list of conditional prices uses commas.
+        joiner = "; plus " if any(", " in part for part in parts) else ", plus "
+        text = f"{joiner.join(parts)} {vat_note}"
     if tariff.min_price and added_vat == VAT_IN_PRICE:
         text += f"; minimum charge {pounds(tariff.min_price)} {IN_PRICE_NOTE}"
     elif tariff.min_price and added_vat is not None:

@@ -84,7 +84,10 @@ def test_a_time_based_tariff_shows_each_period_and_its_range():
     ]
     shown = price(connector("TOU"), tariff("TOU", elements))
     assert shown.state == "priced"
-    assert shown.text == "30p per kWh from midnight to 07:00, otherwise 60p per kWh including VAT"
+    assert shown.text == (
+        "Every day:\nmidnight to 07:00: 30p per kWh\n07:00 to midnight: 60p per kWh\n"
+        "Prices including VAT"
+    )
     assert (shown.energy_low, shown.energy_high) == (Decimal("0.300"), Decimal("0.600"))
     assert shown.indicative == "30p to 60p/kWh"
 
@@ -337,7 +340,8 @@ def test_time_and_day_differences_are_named():
     shown = site_tariffs(site(connector("P"), connector("T1")), index(peak, tariff("T1")))
     option = shown.options[0]
     assert option.text == (
-        "30p per kWh from midnight to 07:00 on Saturday, otherwise 60p per kWh including VAT"
+        "Weekdays:\nall day: 60p per kWh\nSaturday:\nmidnight to 07:00: 30p per kWh\n"
+        "07:00 to midnight: 60p per kWh\nSunday:\nall day: 60p per kWh\nPrices including VAT"
     )
     assert option.varies == "Price depends on time of day and day of the week."
     assert shown.options[1].varies is None
