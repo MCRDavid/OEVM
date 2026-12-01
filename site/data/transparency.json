@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-11-20",
+  "last_reviewed": "2026-12-01",
   "disclaimer": "OEVM is a personal, experimental project for learning about AI tools. Much of its code and text was written with an AI assistant, and it will contain mistakes. Charger data comes from the operators and other sources credited on every record, and remains their work. Everything is provided \"as is\", with no warranty or guarantee of any kind. Always check prices and availability at the charger.",
   "regulation": {
     "summary": "The Public Charge Point Regulations 2023 set no limit on how often data users may request the data. Regulation 10(5) requires the data to be available free of charge without terms on its use. DfT's guidance allows terms covering the means of access, which is where operators' rate limits come from.",
@@ -12912,11 +12912,14 @@
       "engagement": {
         "status": "key_on_request",
         "label": "Key issued on request",
-        "headline": "Key issued on request (as of 2026-10-13)",
-        "as_of": "2026-10-13",
-        "last_request": null,
-        "last_response": null,
-        "last_response_text": "No request sent",
+        "headline": "Key issued on request (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
+        "last_response": {
+          "date": "2026-12-01",
+          "action": "key_granted"
+        },
+        "last_response_text": "2026-12-01 (Key issued)",
         "evidence": [
           {
             "date": "2026-10-13",
@@ -12969,11 +12972,33 @@
             "quote": "Charging Location Data will be shared based on selected scope (i.e. UK sites).",
             "evidence_url": "https://developer.tesla.com/en_GB/dashboard/charging/roaming",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "The repository owner submitted Tesla's Charging OCPI Connection form with a UK scope, the NSP role, a three-letter party ID and the address of the project's OCPI versions endpoint, for Tesla to review.",
+            "quote": null,
+            "evidence_url": "https://developer.tesla.com/en_GB/dashboard/charging/roaming/connection",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "key_granted",
+            "action_label": "Key issued",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Tesla connected through its OCPI 2.2.1 credentials handshake with the project's handshake Worker within a minute of the form being submitted, and its portal shows the UK connection as active. Tesla's token is held by the Worker; the daily run will read Tesla's addresses from the latest handshake, never a fixed copy.",
+            "quote": null,
+            "evidence_url": "https://developer.tesla.com/en_GB/dashboard/charging/roaming/connection",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
-      "access_granted": null,
+      "access_requested": "2026-12-01",
+      "access_granted": "2026-12-01",
       "feeds": [],
       "licence": null,
       "attribution": null,
