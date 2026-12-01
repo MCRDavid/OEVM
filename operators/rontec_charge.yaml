@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: no_public_feed_found
+  status: requested_no_reply
   evidence:
     - date: 2026-11-20
       url: https://www.rontec.com/evcharge
@@ -42,7 +42,13 @@ engagement:
         Checked this project's published map on 2026-11-20: no location in any feed is named
         Rontec, so CHARGE's sites are not on the map.
       evidence_url: https://www.rontec.com/evcharge
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: web_form
+      summary: >-
+        Asked Rontec where its open charge point data under the Public Charge Point Regulations is published, through its Customer Care form, linked from its contact page, which confirmed the request was received. The request asked about its CHARGE chargers.
+      evidence_url: https://www.rontec.com/evcharge
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://motorwayservices.uk/Electric_Car

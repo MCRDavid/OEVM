@@ -8930,13 +8930,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [
           {
             "date": "2026-10-11",
@@ -8978,10 +8978,21 @@
             "quote": null,
             "evidence_url": "https://helpcentre.apcoa.com/hc/en-gb",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "Asked APCOA where its open charge point data under the Public Charge Point Regulations is published, through its help centre's request form (General Enquiry); no confirmation page was shown after sending.",
+            "quote": null,
+            "evidence_url": "https://helpcentre.apcoa.com/hc/en-gb",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -9708,13 +9719,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [],
         "log": [
           {
@@ -9738,10 +9749,21 @@
             "quote": null,
             "evidence_url": "https://connectedkerb.com/contact-us/",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "email",
+            "channel_label": "Email",
+            "summary": "Asked Connected Kerb where its open charge point data under the Public Charge Point Regulations is published, through an email to the support address named on its contact page.",
+            "quote": null,
+            "evidence_url": "https://connectedkerb.com/contact-us/",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -9783,13 +9805,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [
           {
             "date": "2026-10-23",
@@ -9831,10 +9853,21 @@
             "quote": null,
             "evidence_url": "https://dragoncharging.co.uk/wp-sitemap-posts-locations-1.xml",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "Asked Dragon Charging where its open charge point data under the Public Charge Point Regulations is published, through the contact form on its website, which confirmed the message was sent.",
+            "quote": null,
+            "evidence_url": "https://dragoncharging.co.uk/",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -10920,13 +10953,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "key_on_request",
-        "label": "Key issued on request",
-        "headline": "Key issued on request (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [
           {
             "date": "2026-10-22",
@@ -10957,10 +10990,21 @@
             "quote": null,
             "evidence_url": "https://ezo.co.uk/",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "Requested access to EZO's PCPR data through the \"PCPR Data Request - EZO\" Google form linked from its Regulations & Compliance page, which is shared with Eco-Movement; the form confirmed the response was recorded.",
+            "quote": null,
+            "evidence_url": "https://ezo.co.uk/regulations-compliance/",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -11719,13 +11763,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "unknown",
-        "label": "Not yet established",
-        "headline": "Not yet established (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [],
         "log": [
           {
@@ -11771,10 +11815,21 @@
             "quote": null,
             "evidence_url": "https://www.jojusolar.co.uk/contact-us/",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "support_ticket",
+            "channel_label": "Support ticket",
+            "summary": "Asked Joju where its open charge point data under the Public Charge Point Regulations is published, through a ticket on its support desk, which confirmed the ticket was created.",
+            "quote": null,
+            "evidence_url": "https://www.jojusolar.co.uk/contact-us/",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -11816,13 +11871,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [
           {
             "date": "2026-10-23",
@@ -11853,10 +11908,21 @@
             "quote": null,
             "evidence_url": "https://leap24.co.uk/page-sitemap.xml",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "email",
+            "channel_label": "Email",
+            "summary": "Asked LEAP24 where its open charge point data under the Public Charge Point Regulations is published, through an email to the contact address named on its UK site.",
+            "quote": null,
+            "evidence_url": "https://www.leap24.co.uk/",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -12394,13 +12460,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [
           {
             "date": "2026-10-10",
@@ -12448,10 +12514,21 @@
             "quote": null,
             "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "Requested access to Osprey's OCPI data under the Public Charge Point Regulations through the contact form on its website, which confirmed the enquiry was received.",
+            "quote": null,
+            "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -12710,13 +12787,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [],
         "log": [
           {
@@ -12740,10 +12817,21 @@
             "quote": null,
             "evidence_url": "https://qwello.uk/en/contact",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "email",
+            "channel_label": "Email",
+            "summary": "Asked Qwello where its open charge point data under the Public Charge Point Regulations is published, through an email to the business enquiries address named on its UK contact page.",
+            "quote": null,
+            "evidence_url": "https://qwello.uk/en/contact",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -12785,13 +12873,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [
           {
             "date": "2026-11-20",
@@ -12822,10 +12910,21 @@
             "quote": null,
             "evidence_url": "https://www.rontec.com/evcharge",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "Asked Rontec where its open charge point data under the Public Charge Point Regulations is published, through its Customer Care form, linked from its contact page, which confirmed the request was received. The request asked about its CHARGE chargers.",
+            "quote": null,
+            "evidence_url": "https://www.rontec.com/evcharge",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -13084,13 +13183,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [],
         "log": [
           {
@@ -13114,10 +13213,21 @@
             "quote": null,
             "evidence_url": "https://chargingservices.totalenergies.com/en/assistance",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "Asked TotalEnergies where its open charge point data under the Public Charge Point Regulations is published, through the \"Send us a message\" form on its charging services site, which confirmed the message was sent. The request also asked about Source London's data.",
+            "quote": null,
+            "evidence_url": "https://chargingservices.totalenergies.com/en/assistance",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,
@@ -13294,13 +13404,13 @@
       "enabled": false,
       "adapter": "unknown",
       "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
-        "last_request": null,
+        "status": "requested_no_reply",
+        "label": "Requested, no reply",
+        "headline": "Requested, no reply (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
         "last_response": null,
-        "last_response_text": "No request sent",
+        "last_response_text": "None recorded",
         "evidence": [],
         "log": [
           {
@@ -13324,10 +13434,32 @@
             "quote": null,
             "evidence_url": "https://wattifev.com/contact/",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "In a browser on 2026-12-01, wattifev.com listed Norway, Germany, Austria and Sweden as its countries and not the United Kingdom; a link to its UK app remained.",
+            "quote": null,
+            "evidence_url": "https://wattifev.com/",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "Asked Wattif where its open charge point data under the Public Charge Point Regulations is published, through the contact form on wattifev.com, which confirmed the form was submitted.",
+            "quote": null,
+            "evidence_url": "https://wattifev.com/contact/",
+            "evidence_file": null
           }
         ]
       },
-      "access_requested": null,
+      "access_requested": "2026-12-01",
       "access_granted": null,
       "feeds": [],
       "licence": null,

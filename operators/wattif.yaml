@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: no_public_feed_found
+  status: requested_no_reply
   evidence: []
   log:
     - date: 2026-10-10
@@ -37,7 +37,18 @@ engagement:
         In a browser on 2026-11-20, wattif.co.uk was still a parked page. Wattif's own site,
         wattifev.com, links only a UK app and a contact page, and has no open data page.
       evidence_url: https://wattifev.com/contact/
-access_requested: null
+    - date: 2026-12-01
+      action: page_checked
+      summary: >-
+        In a browser on 2026-12-01, wattifev.com listed Norway, Germany, Austria and Sweden as its countries and not the United Kingdom; a link to its UK app remained.
+      evidence_url: https://wattifev.com/
+    - date: 2026-12-01
+      action: request_sent
+      channel: web_form
+      summary: >-
+        Asked Wattif where its open charge point data under the Public Charge Point Regulations is published, through the contact form on wattifev.com, which confirmed the form was submitted.
+      evidence_url: https://wattifev.com/contact/
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://www.wattif.co.uk/

@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: no_public_feed_found
+  status: requested_no_reply
   evidence:
     - date: 2026-10-23
       url: https://evroam.org.uk/_functions/getRegister
@@ -42,7 +42,13 @@ engagement:
         data, regulations, OCPI or API page. The footer gives a support email address; no
         contact form was found.
       evidence_url: https://leap24.co.uk/page-sitemap.xml
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: email
+      summary: >-
+        Asked LEAP24 where its open charge point data under the Public Charge Point Regulations is published, through an email to the contact address named on its UK site.
+      evidence_url: https://www.leap24.co.uk/
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://evroam.org.uk/_functions/getRegister

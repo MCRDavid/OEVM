@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: no_public_feed_found
+  status: requested_no_reply
   evidence:
     - date: 2026-10-23
       url: https://evroam.org.uk/_functions/getRegister
@@ -50,7 +50,13 @@ engagement:
         location names checked (Tenby, Narberth, Crymych, St Davids, County Hall Haverfordwest),
         so Dragon's sites are very likely not in Clenergy EV's feed (inferred).
       evidence_url: https://dragoncharging.co.uk/wp-sitemap-posts-locations-1.xml
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: web_form
+      summary: >-
+        Asked Dragon Charging where its open charge point data under the Public Charge Point Regulations is published, through the contact form on its website, which confirmed the message was sent.
+      evidence_url: https://dragoncharging.co.uk/
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://evroam.org.uk/_functions/getRegister

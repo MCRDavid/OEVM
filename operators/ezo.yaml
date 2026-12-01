@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: key_on_request
+  status: requested_no_reply
   evidence:
     - date: 2026-10-22
       url: https://ezo.co.uk/regulations-compliance/
@@ -48,7 +48,13 @@ engagement:
         https://ezo.co.uk/ and https://ezo.ie/. EZO's own certificate was in date. The PCPR
         Data Request form has not been sent.
       evidence_url: https://ezo.co.uk/
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: web_form
+      summary: >-
+        Requested access to EZO's PCPR data through the "PCPR Data Request - EZO" Google form linked from its Regulations & Compliance page, which is shared with Eco-Movement; the form confirmed the response was recorded.
+      evidence_url: https://ezo.co.uk/regulations-compliance/
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://ezo.co.uk/

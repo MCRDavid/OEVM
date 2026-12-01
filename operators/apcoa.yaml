@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: no_public_feed_found
+  status: requested_no_reply
   evidence:
     - date: 2026-10-11
       url: https://www.apcoa.co.uk/ev-charging-services/electric-vehicle-charging/electric-vehicle-charging
@@ -48,7 +48,13 @@ engagement:
         pages were unchanged since 2026-10-23, with no open data route. Requests can go through
         the help centre's "Submit a request" form.
       evidence_url: https://helpcentre.apcoa.com/hc/en-gb
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: web_form
+      summary: >-
+        Asked APCOA where its open charge point data under the Public Charge Point Regulations is published, through its help centre's request form (General Enquiry); no confirmation page was shown after sending.
+      evidence_url: https://helpcentre.apcoa.com/hc/en-gb
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://www.apcoa.co.uk/ev-charging-services/electric-vehicle-charging/electric-vehicle-charging
