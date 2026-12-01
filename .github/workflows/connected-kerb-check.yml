@@ -1,6 +1,7 @@
 # Temporary: a one-off recording of Connected Kerb's API from this branch, removed before
 # the PR is ready. Reads the charging pools and tariffs once, with the token from its secret.
-# Shares the daily fetch's concurrency group, so the two never run at once.
+# Its own concurrency group: Connected Kerb is switched off, so neither the daily fetch nor the
+# status refresh asks its host, and queueing in theirs would cancel other threads' checks.
 name: Connected Kerb check (temporary)
 
 on:
@@ -12,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: fetch-daily
+  group: connected-kerb-check
   cancel-in-progress: false
 
 jobs:
