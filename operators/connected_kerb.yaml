@@ -31,8 +31,23 @@ rate_limit:
     seconds between requests is this project's own choice.
 supports_single_location: unknown
 cors: unknown
-attribution: null
-licence: null
+attribution: >-
+  Contains data from Connected Kerb published under the Public Charge Point Regulations 2023,
+  used in line with the Open Government Licence v3.0.
+licence:
+  name: OGL-3.0
+  url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+  basis: >-
+    Connected Kerb gave the address of its API documentation and an access token in its reply
+    of 2026-12-01 to a request for its data under the Public Charge Point Regulations 2023.
+    Neither the reply nor the documentation (an OpenAPI description, "Connected Kerb CPMS
+    Public API" version 1.0.0, read 2026-12-01, whose information section names no terms of
+    service) states a licence, terms or a rate limit for the data. DfT's guidance (updated
+    21 October 2024) says "Data must be open in line with the Open Government Licence", and
+    regulation 10(5) requires the data to be available without terms on its use. Under the
+    repository owner's standing rule of 2026-10-10, operators whose data has no terms of its
+    own are switched on without asking again.
+  checked: 2026-12-01
 engagement:
   status: key_on_request
   evidence:
