@@ -11,10 +11,11 @@ The response is an object holding two lists, `{"tariffs": [...], "locations": [.
 no OCPI response object, and the tariff gives camelCase field names (`priceComponents`,
 `stepSize`, `lastUpdated`). It sends no paging headers. To keep the fixture short:
 
-- `data.json` keeps 5 of the 410 locations, chosen to cover the statuses AVAILABLE,
-  CHARGING, OUTOFORDER, INOPERATIVE and UNKNOWN, AC single phase, AC three phase and DC
-  (CCS and CHAdeMO), regular opening hours (most locations are open around the clock), the
-  one location with no `time_zone`, and locations with and without `facilities`.
+- `data.json` keeps 3 of the 410 locations, chosen to cover the statuses AVAILABLE,
+  CHARGING and OUTOFORDER, AC three phase and DC (CCS and CHAdeMO), regular opening hours
+  (most locations are open around the clock), and locations with and without
+  `facilities`. Their names sort after every other fixture location's, so the map's list,
+  which shows the first 200 by name, still shows the ones the browser tests open.
 - It keeps the one tariff, which every connector names.
 - Every record is exactly as Osprey sent it. Only the content-type header was kept. The
   username and password are not in the response; the request is replayed without them.

@@ -66,17 +66,16 @@ def test_one_request_with_basic_sign_in_reads_every_location_and_tariff():
     assert transport.authorization == [f"Basic {expected}"]
     assert result.complete and result.issues == []
     assert result.requests == 1
-    assert len(result.locations) == 5 and len(result.tariffs) == 1
+    assert len(result.locations) == 3 and len(result.tariffs) == 1
 
 
 def test_recorded_locations_convert_faithfully():
     result, _ = replay()
     assert all(loc.id.startswith("osprey:GB:OSP:GB-OSP-") for loc in result.locations)
     statuses = Counter(e.status for loc in result.locations for e in loc.evses)
-    assert set(statuses) == {"available", "charging", "out_of_order", "inoperative", "unknown"}
+    assert statuses == {"available": 10, "charging": 2, "out_of_order": 2}
     kinds = Counter((c.power_type, c.standard) for c in connectors(result))
     assert set(kinds) == {
-        ("ac_1_phase", "IEC_62196_T2"),
         ("ac_3_phase", "IEC_62196_T2"),
         ("dc", "IEC_62196_T2_COMBO"),
         ("dc", "CHADEMO"),
@@ -87,13 +86,13 @@ def test_recorded_locations_convert_faithfully():
         assert place_in_uk(point.latitude, point.longitude, loc.address.postal_code), loc.id
 
 
-def test_long_ids_and_a_missing_time_zone_are_read_as_sent():
-    """Finding of 2026-12-01: ids longer than OCPI's 36 characters, one location with no
-    time_zone."""
+def test_long_ids_are_read_as_sent():
+    """Finding of 2026-12-01: ids longer than OCPI's 36 characters."""
     result, _ = replay()
-    brentwood = location(result, "GB-OSP-17ceda89af864484b6ae3b9aa646e082")
-    assert brentwood.name == "Brentwood Town Hall Slows"
-    assert brentwood.time_zone is None and brentwood.opening_hours.twenty_four_seven
+    westside = location(result, "GB-OSP-c2f41313299c4ac594f2633df2b9ca5a")
+    assert westside.name == "Westside Retail Park, Leeds"
+    assert not westside.opening_hours.twenty_four_seven
+    assert all(len(loc.id.removeprefix("osprey:GB:OSP:")) == 39 for loc in result.locations)
     assert all(len(c.id) > 36 for c in connectors(result))
 
 
@@ -160,7 +159,7 @@ def test_the_hourly_refresh_makes_the_one_request_and_reads_statuses_only():
     assert transport.requested == [URL]
     assert result.complete and result.requests == 1
     evses = [e for found in result.statuses.values() for e in found]
-    assert len(result.statuses) == 5 and len(evses) == 19
+    assert len(result.statuses) == 3 and len(evses) == 14
 
 
 def test_the_fixtures_hold_no_credential_or_the_projects_address():

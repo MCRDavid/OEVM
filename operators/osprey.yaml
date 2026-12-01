@@ -21,7 +21,7 @@ auth:
   method: basic
   name: null
   secret_name: OSPREY_PASSWORD
-  username_secret_name: OSPREY_USERNAME
+  username_secret_name: OSPREY_USERNAME # pragma: allowlist secret (a secret name only)
 rate_limit:
   min_seconds_between_requests: 2
   limits: []

@@ -156,7 +156,7 @@ CLIENT_CREDENTIALS = {
 BASIC = {
     "method": "basic",
     "secret_name": "EXAMPLE_PASSWORD",  # pragma: allowlist secret
-    "username_secret_name": "EXAMPLE_USERNAME",
+    "username_secret_name": "EXAMPLE_USERNAME",  # pragma: allowlist secret
 }
 
 
@@ -361,13 +361,13 @@ def test_minimal_and_enabled_examples_are_valid():
         minimal(auth={**CLIENT_CREDENTIALS, "client_id_secret_name": RESERVED_NAME}),
         minimal(auth={**BASIC, "username_secret_name": None}),
         minimal(auth={**BASIC, "secret_name": None}),
-        minimal(auth={**BASIC, "username_secret_name": "EXAMPLE_PASSWORD"}),
+        minimal(auth={**BASIC, "username_secret_name": BASIC["secret_name"]}),
         minimal(auth={**BASIC, "name": "Authorization"}),
         minimal(auth={**BASIC, "scheme": "Basic"}),
         minimal(auth={**BASIC, "username_secret_name": RESERVED_NAME}),
         minimal(
             auth={"method": "header", "name": "x-key", "secret_name": EXAMPLE_NAME}
-            | {"username_secret_name": "EXAMPLE_USERNAME"}
+            | {"username_secret_name": BASIC["username_secret_name"]}
         ),
         minimal(auth=BASIC, base_url="http://example.invalid/ocpi"),
     ],

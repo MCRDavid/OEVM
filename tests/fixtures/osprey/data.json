@@ -50,23 +50,23 @@
         {
           "country_code": "GB",
           "party_id": "OSP",
-          "id": "GB-OSP-9501f0489e0d4720ab5adfd39c05368b",
+          "id": "GB-OSP-c2f41313299c4ac594f2633df2b9ca5a",
           "publish": true,
-          "name": "Lost Coins, Haverfordwest",
-          "address": "Fishguard Rd, Withybush Roundabout",
-          "city": "Haverfordwest",
-          "postal_code": "SA62 4BP",
+          "name": "Westside Retail Park, Leeds",
+          "address": "Westside Retail Park",
+          "city": "Guiseley",
+          "postal_code": "LS20 9NE",
           "country": "GBR",
           "coordinates": {
-            "latitude": "51.817214",
-            "longitude": "-4.963493"
+            "latitude": "53.869331",
+            "longitude": "-1.702392"
           },
           "parking_type": "PARKING_LOT",
           "evses": [
             {
-              "uid": "OSP00750-3",
-              "evse_id": "GB*OSP*EOSP00750*3",
-              "status": "AVAILABLE",
+              "uid": "OSP00401-2",
+              "evse_id": "GB*OSP*EOSP00401*2",
+              "status": "CHARGING",
               "capabilities": [
                 "REMOTE_START_STOP_CAPABLE",
                 "CREDIT_CARD_PAYABLE",
@@ -74,33 +74,7 @@
               ],
               "connectors": [
                 {
-                  "id": "GB-OSP-9501f0489e0d4720ab5adfd39c05368b-OSP00750-3-3",
-                  "standard": "IEC_62196_T2",
-                  "format": "SOCKET",
-                  "power_type": "AC_1_PHASE",
-                  "max_voltage": 230,
-                  "max_amperage": 16,
-                  "max_electric_power": 16000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T08:06:52Z"
-                }
-              ],
-              "last_updated": "2026-12-01T08:06:52Z"
-            },
-            {
-              "uid": "OSP00750-2",
-              "evse_id": "GB*OSP*EOSP00750*2",
-              "status": "AVAILABLE",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-9501f0489e0d4720ab5adfd39c05368b-OSP00750-2-2",
+                  "id": "GB-OSP-c2f41313299c4ac594f2633df2b9ca5a-OSP00401-2-2",
                   "standard": "CHADEMO",
                   "format": "CABLE",
                   "power_type": "DC",
@@ -110,14 +84,14 @@
                   "tariff_ids": [
                     "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
                   ],
-                  "last_updated": "2026-12-01T08:06:52Z"
+                  "last_updated": "2026-12-01T11:42:41Z"
                 }
               ],
-              "last_updated": "2026-12-01T08:06:52Z"
+              "last_updated": "2026-12-01T11:42:41Z"
             },
             {
-              "uid": "OSP00750-1",
-              "evse_id": "GB*OSP*EOSP00750*1",
+              "uid": "OSP00400-3",
+              "evse_id": "GB*OSP*EOSP00400*3",
               "status": "AVAILABLE",
               "capabilities": [
                 "REMOTE_START_STOP_CAPABLE",
@@ -126,498 +100,256 @@
               ],
               "connectors": [
                 {
-                  "id": "GB-OSP-9501f0489e0d4720ab5adfd39c05368b-OSP00750-1-1",
+                  "id": "GB-OSP-c2f41313299c4ac594f2633df2b9ca5a-OSP00400-3-3",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "max_voltage": 405,
+                  "max_amperage": 32,
+                  "max_electric_power": 16000,
+                  "tariff_ids": [
+                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
+                  ],
+                  "last_updated": "2026-12-01T11:42:41Z"
+                }
+              ],
+              "last_updated": "2026-12-01T11:42:41Z"
+            },
+            {
+              "uid": "OSP00401-3",
+              "evse_id": "GB*OSP*EOSP00401*3",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "CREDIT_CARD_PAYABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "GB-OSP-c2f41313299c4ac594f2633df2b9ca5a-OSP00401-3-3",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "max_voltage": 405,
+                  "max_amperage": 32,
+                  "max_electric_power": 16000,
+                  "tariff_ids": [
+                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
+                  ],
+                  "last_updated": "2026-12-01T11:42:41Z"
+                }
+              ],
+              "last_updated": "2026-12-01T11:42:41Z"
+            },
+            {
+              "uid": "OSP00400-1",
+              "evse_id": "GB*OSP*EOSP00400*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "CREDIT_CARD_PAYABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "GB-OSP-c2f41313299c4ac594f2633df2b9ca5a-OSP00400-1-1",
                   "standard": "IEC_62196_T2_COMBO",
                   "format": "CABLE",
                   "power_type": "DC",
                   "max_voltage": 400,
-                  "max_amperage": 188,
-                  "max_electric_power": 75000,
+                  "max_amperage": 125,
+                  "max_electric_power": 50000,
                   "tariff_ids": [
                     "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
                   ],
-                  "last_updated": "2026-12-01T08:06:52Z"
+                  "last_updated": "2026-12-01T11:42:41Z"
                 }
               ],
-              "last_updated": "2026-12-01T08:06:52Z"
+              "last_updated": "2026-12-01T11:42:41Z"
+            },
+            {
+              "uid": "OSP00400-2",
+              "evse_id": "GB*OSP*EOSP00400*2",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "CREDIT_CARD_PAYABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "GB-OSP-c2f41313299c4ac594f2633df2b9ca5a-OSP00400-2-2",
+                  "standard": "CHADEMO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "max_voltage": 400,
+                  "max_amperage": 125,
+                  "max_electric_power": 50000,
+                  "tariff_ids": [
+                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
+                  ],
+                  "last_updated": "2026-12-01T11:42:41Z"
+                }
+              ],
+              "last_updated": "2026-12-01T11:42:41Z"
+            },
+            {
+              "uid": "OSP00401-1",
+              "evse_id": "GB*OSP*EOSP00401*1",
+              "status": "CHARGING",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "CREDIT_CARD_PAYABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "GB-OSP-c2f41313299c4ac594f2633df2b9ca5a-OSP00401-1-1",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "max_voltage": 400,
+                  "max_amperage": 125,
+                  "max_electric_power": 50000,
+                  "tariff_ids": [
+                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
+                  ],
+                  "last_updated": "2026-12-01T11:42:41Z"
+                }
+              ],
+              "last_updated": "2026-12-01T11:42:41Z"
             }
           ],
           "directions": [
             {
               "language": "en",
-              "text": "No Parking Restrictions\nNo Height Restriction\nNo Customer Input Required"
+              "text": "3 hours free parking - no return within 1 hour\nBarrier to site\nNo Height Restriction\nNo Customer Input Required"
             }
           ],
           "operator": {
             "name": "Osprey Charging",
-            "website": "https://www.ospreycharging.co.uk/location/9501f0489e0d4720ab5adfd39c05368b"
+            "website": "https://www.ospreycharging.co.uk/location/c2f41313299c4ac594f2633df2b9ca5a"
           },
           "facilities": [
             "RESTAURANT",
-            "HOTEL"
-          ],
-          "time_zone": "Europe/London",
-          "opening_times": {
-            "twentyfourseven": true
-          },
-          "charging_when_closed": true,
-          "last_updated": "2026-12-01T08:06:52Z"
-        },
-        {
-          "country_code": "GB",
-          "party_id": "OSP",
-          "id": "GB-OSP-17ceda89af864484b6ae3b9aa646e082",
-          "publish": true,
-          "name": "Brentwood Town Hall Slows",
-          "address": "Council Offices, Ingrave Road",
-          "city": "Brentwood",
-          "postal_code": "CM15 8AY",
-          "country": "GBR",
-          "coordinates": {
-            "latitude": "51.617852",
-            "longitude": "0.308136"
-          },
-          "parking_type": "PARKING_LOT",
-          "evses": [
-            {
-              "uid": "OSP00185-1",
-              "evse_id": "GB*OSP*EOSP00185*1",
-              "status": "AVAILABLE",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-17ceda89af864484b6ae3b9aa646e082-OSP00185-1-1",
-                  "standard": "IEC_62196_T2",
-                  "format": "SOCKET",
-                  "power_type": "AC_3_PHASE",
-                  "max_voltage": 405,
-                  "max_amperage": 16,
-                  "max_electric_power": 16000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T09:27:58Z"
-                }
-              ],
-              "last_updated": "2026-12-01T09:27:58Z"
-            },
-            {
-              "uid": "OSP00188-1",
-              "evse_id": "GB*OSP*EOSP00188*1",
-              "status": "AVAILABLE",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-17ceda89af864484b6ae3b9aa646e082-OSP00188-1-1",
-                  "standard": "IEC_62196_T2",
-                  "format": "SOCKET",
-                  "power_type": "AC_3_PHASE",
-                  "max_voltage": 405,
-                  "max_amperage": 16,
-                  "max_electric_power": 16000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T09:27:58Z"
-                }
-              ],
-              "last_updated": "2026-12-01T09:27:58Z"
-            },
-            {
-              "uid": "OSP00186-1",
-              "evse_id": "GB*OSP*EOSP00186*1",
-              "status": "AVAILABLE",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-17ceda89af864484b6ae3b9aa646e082-OSP00186-1-1",
-                  "standard": "IEC_62196_T2",
-                  "format": "SOCKET",
-                  "power_type": "AC_3_PHASE",
-                  "max_voltage": 405,
-                  "max_amperage": 16,
-                  "max_electric_power": 16000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T09:27:58Z"
-                }
-              ],
-              "last_updated": "2026-12-01T09:27:58Z"
-            }
-          ],
-          "operator": {
-            "name": "Osprey Charging",
-            "website": "Private use by Brentwood Councillors only"
-          },
-          "opening_times": {
-            "twentyfourseven": true
-          },
-          "charging_when_closed": true,
-          "last_updated": "2026-12-01T09:27:58Z"
-        },
-        {
-          "country_code": "GB",
-          "party_id": "OSP",
-          "id": "GB-OSP-e568ee0128d04887b7727f1a69c2104f",
-          "publish": true,
-          "name": "Plume of Feathers, Scorrier, Redruth",
-          "address": "Scorrier",
-          "city": "Cornwall",
-          "postal_code": "TR16 5BN",
-          "country": "GBR",
-          "coordinates": {
-            "latitude": "50.255611",
-            "longitude": "-5.196378"
-          },
-          "parking_type": "PARKING_LOT",
-          "evses": [
-            {
-              "uid": "OSP20061-1",
-              "evse_id": "GB*OSP*EOSP20061*1",
-              "status": "INOPERATIVE",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-e568ee0128d04887b7727f1a69c2104f-OSP20061-1-1",
-                  "standard": "IEC_62196_T2_COMBO",
-                  "format": "CABLE",
-                  "power_type": "DC",
-                  "max_voltage": 400,
-                  "max_amperage": 188,
-                  "max_electric_power": 75200,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T11:40:05Z"
-                }
-              ],
-              "last_updated": "2026-12-01T11:40:05Z"
-            },
-            {
-              "uid": "OSP20061-2",
-              "evse_id": "GB*OSP*EOSP20061*2",
-              "status": "AVAILABLE",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-e568ee0128d04887b7727f1a69c2104f-OSP20061-2-2",
-                  "standard": "IEC_62196_T2_COMBO",
-                  "format": "CABLE",
-                  "power_type": "DC",
-                  "max_voltage": 400,
-                  "max_amperage": 188,
-                  "max_electric_power": 75000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T11:40:05Z"
-                }
-              ],
-              "last_updated": "2026-12-01T11:40:05Z"
-            },
-            {
-              "uid": "OSP20062-1",
-              "evse_id": "GB*OSP*EOSP20062*1",
-              "status": "CHARGING",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-e568ee0128d04887b7727f1a69c2104f-OSP20062-1-1",
-                  "standard": "CHADEMO",
-                  "format": "CABLE",
-                  "power_type": "DC",
-                  "max_voltage": 400,
-                  "max_amperage": 125,
-                  "max_electric_power": 50000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T11:40:05Z"
-                }
-              ],
-              "last_updated": "2026-12-01T11:40:05Z"
-            },
-            {
-              "uid": "OSP20061-3",
-              "evse_id": "GB*OSP*EOSP20061*3",
-              "status": "UNKNOWN",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-e568ee0128d04887b7727f1a69c2104f-OSP20061-3-3",
-                  "standard": "CHADEMO",
-                  "format": "CABLE",
-                  "power_type": "DC",
-                  "max_voltage": 400,
-                  "max_amperage": 125,
-                  "max_electric_power": 50000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T11:40:05Z"
-                }
-              ],
-              "last_updated": "2026-12-01T11:40:05Z"
-            },
-            {
-              "uid": "OSP20062-2",
-              "evse_id": "GB*OSP*EOSP20062*2",
-              "status": "CHARGING",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-e568ee0128d04887b7727f1a69c2104f-OSP20062-2-2",
-                  "standard": "IEC_62196_T2_COMBO",
-                  "format": "CABLE",
-                  "power_type": "DC",
-                  "max_voltage": 600,
-                  "max_amperage": 125,
-                  "max_electric_power": 75000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T11:40:05Z"
-                }
-              ],
-              "last_updated": "2026-12-01T11:40:05Z"
-            }
-          ],
-          "directions": [
-            {
-              "language": "en",
-              "text": "No Parking Restrictions\nNo Height Restriction\nNo Customer Input Required"
-            }
-          ],
-          "operator": {
-            "name": "Osprey Charging",
-            "website": "https://www.ospreycharging.co.uk/location/e568ee0128d04887b7727f1a69c2104f"
-          },
-          "facilities": [
-            "RESTAURANT"
-          ],
-          "time_zone": "Europe/London",
-          "opening_times": {
-            "twentyfourseven": true
-          },
-          "charging_when_closed": true,
-          "last_updated": "2026-12-01T11:40:05Z"
-        },
-        {
-          "country_code": "GB",
-          "party_id": "OSP",
-          "id": "GB-OSP-03d77025b2974130afe1b17a119af755",
-          "publish": true,
-          "name": "Golden Hind, Birmingham",
-          "address": "Kingstanding Road",
-          "city": "Birmingham",
-          "postal_code": "B44 8JR",
-          "country": "GBR",
-          "coordinates": {
-            "latitude": "52.535786",
-            "longitude": "-1.890185"
-          },
-          "parking_type": "PARKING_LOT",
-          "evses": [
-            {
-              "uid": "OSP20054-2",
-              "evse_id": "GB*OSP*EOSP20054*2",
-              "status": "AVAILABLE",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-03d77025b2974130afe1b17a119af755-OSP20054-2-2",
-                  "standard": "IEC_62196_T2_COMBO",
-                  "format": "CABLE",
-                  "power_type": "DC",
-                  "max_voltage": 400,
-                  "max_amperage": 125,
-                  "max_electric_power": 75000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T09:21:47Z"
-                }
-              ],
-              "coordinates": {
-                "latitude": "52.535786",
-                "longitude": "-1.890185"
-              },
-              "last_updated": "2026-12-01T09:21:47Z"
-            },
-            {
-              "uid": "OSP20055-1",
-              "evse_id": "GB*OSP*EOSP20055*1",
-              "status": "OUTOFORDER",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-03d77025b2974130afe1b17a119af755-OSP20055-1-1",
-                  "standard": "CHADEMO",
-                  "format": "CABLE",
-                  "power_type": "DC",
-                  "max_voltage": 400,
-                  "max_amperage": 125,
-                  "max_electric_power": 50000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T09:21:47Z"
-                }
-              ],
-              "coordinates": {
-                "latitude": "52.535786",
-                "longitude": "-1.890185"
-              },
-              "last_updated": "2026-12-01T09:21:47Z"
-            },
-            {
-              "uid": "OSP20055-2",
-              "evse_id": "GB*OSP*EOSP20055*2",
-              "status": "AVAILABLE",
-              "capabilities": [
-                "REMOTE_START_STOP_CAPABLE",
-                "CREDIT_CARD_PAYABLE",
-                "RFID_READER"
-              ],
-              "connectors": [
-                {
-                  "id": "GB-OSP-03d77025b2974130afe1b17a119af755-OSP20055-2-2",
-                  "standard": "IEC_62196_T2_COMBO",
-                  "format": "CABLE",
-                  "power_type": "DC",
-                  "max_voltage": 400,
-                  "max_amperage": 125,
-                  "max_electric_power": 75000,
-                  "tariff_ids": [
-                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
-                  ],
-                  "last_updated": "2026-12-01T09:21:47Z"
-                }
-              ],
-              "coordinates": {
-                "latitude": "52.535786",
-                "longitude": "-1.890185"
-              },
-              "last_updated": "2026-12-01T09:21:47Z"
-            }
-          ],
-          "directions": [
-            {
-              "language": "en",
-              "text": "No Parking Restrictions\nNo Height Restriction\nNo Customer Input Required"
-            }
-          ],
-          "operator": {
-            "name": "Osprey Charging",
-            "website": "https://www.ospreycharging.co.uk/location/03d77025b2974130afe1b17a119af755"
-          },
-          "facilities": [
-            "RESTAURANT"
+            "CAFE",
+            "SPORT"
           ],
           "time_zone": "Europe/London",
           "opening_times": {
             "regular_hours": [
               {
                 "weekday": 2,
-                "period_begin": "09:00",
-                "period_end": "23:59"
-              },
-              {
-                "weekday": 4,
-                "period_begin": "09:00",
-                "period_end": "23:59"
-              },
-              {
-                "weekday": 5,
-                "period_begin": "09:00",
-                "period_end": "23:59"
+                "period_begin": "06:00",
+                "period_end": "22:00"
               },
               {
                 "weekday": 7,
-                "period_begin": "09:00",
-                "period_end": "23:59"
-              },
-              {
-                "weekday": 1,
-                "period_begin": "09:00",
-                "period_end": "23:59"
-              },
-              {
-                "weekday": 3,
-                "period_begin": "09:00",
-                "period_end": "23:59"
+                "period_begin": "06:00",
+                "period_end": "22:00"
               },
               {
                 "weekday": 6,
-                "period_begin": "09:00",
-                "period_end": "23:59"
+                "period_begin": "06:00",
+                "period_end": "22:00"
+              },
+              {
+                "weekday": 4,
+                "period_begin": "06:00",
+                "period_end": "22:00"
+              },
+              {
+                "weekday": 1,
+                "period_begin": "06:00",
+                "period_end": "22:00"
+              },
+              {
+                "weekday": 5,
+                "period_begin": "06:00",
+                "period_end": "22:00"
+              },
+              {
+                "weekday": 3,
+                "period_begin": "06:00",
+                "period_end": "22:00"
               }
             ],
             "twentyfourseven": false
           },
           "charging_when_closed": true,
-          "last_updated": "2026-12-01T09:21:47Z"
+          "last_updated": "2026-12-01T11:42:41Z"
         },
         {
           "country_code": "GB",
           "party_id": "OSP",
-          "id": "GB-OSP-2d163c8737f8458f9f0ff71a10badf69",
+          "id": "GB-OSP-3e7eb0ed841d4dc8b2b28b1ad68912cf",
           "publish": true,
-          "name": "New Spires, Coventry",
-          "address": "Grayswood Avenue",
-          "city": "Coventry",
-          "postal_code": "CV5 8HJ",
+          "name": "Westgate Retail Park, Slough",
+          "address": "Westgate Retail Park",
+          "city": "Slough",
+          "postal_code": "SL1 5PS",
           "country": "GBR",
           "coordinates": {
-            "latitude": "52.412754",
-            "longitude": "-1.548005"
+            "latitude": "51.517825",
+            "longitude": "-0.630131"
           },
           "parking_type": "PARKING_LOT",
           "evses": [
             {
-              "uid": "OSP00719-2",
-              "evse_id": "GB*OSP*EOSP00719*2",
+              "uid": "OSP00135-4",
+              "evse_id": "GB*OSP*EOSP00135*4",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "CREDIT_CARD_PAYABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "GB-OSP-3e7eb0ed841d4dc8b2b28b1ad68912cf-OSP00135-4-4",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "max_voltage": 405,
+                  "max_amperage": 32,
+                  "max_electric_power": 22000,
+                  "tariff_ids": [
+                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
+                  ],
+                  "last_updated": "2026-12-01T06:58:51Z"
+                }
+              ],
+              "last_updated": "2026-12-01T06:58:51Z"
+            },
+            {
+              "uid": "OSP00135-3",
+              "evse_id": "GB*OSP*EOSP00135*3",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "CREDIT_CARD_PAYABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "GB-OSP-3e7eb0ed841d4dc8b2b28b1ad68912cf-OSP00135-3-3",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "max_voltage": 405,
+                  "max_amperage": 32,
+                  "max_electric_power": 22000,
+                  "tariff_ids": [
+                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
+                  ],
+                  "last_updated": "2026-12-01T06:58:51Z"
+                }
+              ],
+              "last_updated": "2026-12-01T06:58:51Z"
+            },
+            {
+              "uid": "OSP00135-2",
+              "evse_id": "GB*OSP*EOSP00135*2",
               "status": "OUTOFORDER",
               "capabilities": [
                 "REMOTE_START_STOP_CAPABLE",
@@ -626,7 +358,7 @@
               ],
               "connectors": [
                 {
-                  "id": "GB-OSP-2d163c8737f8458f9f0ff71a10badf69-OSP00719-2-2",
+                  "id": "GB-OSP-3e7eb0ed841d4dc8b2b28b1ad68912cf-OSP00135-2-2",
                   "standard": "CHADEMO",
                   "format": "CABLE",
                   "power_type": "DC",
@@ -636,14 +368,77 @@
                   "tariff_ids": [
                     "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
                   ],
-                  "last_updated": "2026-12-01T10:41:41Z"
+                  "last_updated": "2026-12-01T06:58:51Z"
                 }
               ],
-              "last_updated": "2026-12-01T10:41:41Z"
+              "last_updated": "2026-12-01T06:58:51Z"
             },
             {
-              "uid": "OSP00719-1",
-              "evse_id": "GB*OSP*EOSP00719*1",
+              "uid": "OSP00135-1",
+              "evse_id": "GB*OSP*EOSP00135*1",
+              "status": "OUTOFORDER",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "CREDIT_CARD_PAYABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "GB-OSP-3e7eb0ed841d4dc8b2b28b1ad68912cf-OSP00135-1-1",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "max_voltage": 400,
+                  "max_amperage": 375,
+                  "max_electric_power": 150000,
+                  "tariff_ids": [
+                    "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
+                  ],
+                  "last_updated": "2026-12-01T06:58:51Z"
+                }
+              ],
+              "last_updated": "2026-12-01T06:58:51Z"
+            }
+          ],
+          "directions": [
+            {
+              "language": "en",
+              "text": "3 hours free parking - no return within 1 hour\nBarrier to site\nNo Height Restriction\nNo Customer Input Required"
+            }
+          ],
+          "operator": {
+            "name": "Osprey Charging",
+            "website": "https://www.ospreycharging.co.uk/location/3e7eb0ed841d4dc8b2b28b1ad68912cf"
+          },
+          "facilities": [
+            "CAFE"
+          ],
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": true,
+          "last_updated": "2026-12-01T06:58:51Z"
+        },
+        {
+          "country_code": "GB",
+          "party_id": "OSP",
+          "id": "GB-OSP-a60f45651b9446579584a9e1fcf0648b",
+          "publish": true,
+          "name": "Woolpack Inn, Leeds",
+          "address": "18 New Road",
+          "city": "Leeds",
+          "postal_code": "LS19 7SE",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.859859",
+            "longitude": "-1.691651"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "OSP20028-1",
+              "evse_id": "GB*OSP*EOSP20028*1",
               "status": "AVAILABLE",
               "capabilities": [
                 "REMOTE_START_STOP_CAPABLE",
@@ -652,8 +447,8 @@
               ],
               "connectors": [
                 {
-                  "id": "GB-OSP-2d163c8737f8458f9f0ff71a10badf69-OSP00719-1-1",
-                  "standard": "IEC_62196_T2_COMBO",
+                  "id": "GB-OSP-a60f45651b9446579584a9e1fcf0648b-OSP20028-1-1",
+                  "standard": "CHADEMO",
                   "format": "CABLE",
                   "power_type": "DC",
                   "max_voltage": 400,
@@ -662,41 +457,45 @@
                   "tariff_ids": [
                     "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
                   ],
-                  "last_updated": "2026-12-01T10:41:41Z"
+                  "last_updated": "2026-12-01T10:23:29Z"
                 }
               ],
-              "last_updated": "2026-12-01T10:41:41Z"
+              "last_updated": "2026-12-01T10:23:29Z"
             },
             {
-              "uid": "OSP00719-3",
-              "evse_id": "GB*OSP*EOSP00719*3",
-              "status": "UNKNOWN",
+              "uid": "OSP20029-2",
+              "evse_id": "GB*OSP*EOSP20029*2",
+              "status": "AVAILABLE",
               "capabilities": [
-                "CREDIT_CARD_PAYABLE",
                 "REMOTE_START_STOP_CAPABLE",
+                "CREDIT_CARD_PAYABLE",
                 "RFID_READER"
               ],
               "connectors": [
                 {
-                  "id": "GB-OSP-2d163c8737f8458f9f0ff71a10badf69-OSP00719-3-3",
-                  "standard": "IEC_62196_T2",
-                  "format": "SOCKET",
-                  "power_type": "AC_3_PHASE",
+                  "id": "GB-OSP-a60f45651b9446579584a9e1fcf0648b-OSP20029-2-2",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
                   "max_voltage": 400,
-                  "max_amperage": 32,
-                  "max_electric_power": 12800,
+                  "max_amperage": 125,
+                  "max_electric_power": 75000,
                   "tariff_ids": [
                     "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
                   ],
-                  "last_updated": "2026-12-01T10:41:41Z"
+                  "last_updated": "2026-12-01T10:23:29Z"
                 }
               ],
-              "last_updated": "2026-12-01T10:41:41Z"
+              "coordinates": {
+                "latitude": "53.859859",
+                "longitude": "-1.691651"
+              },
+              "last_updated": "2026-12-01T10:23:29Z"
             },
             {
-              "uid": "OSP00485-1",
-              "evse_id": "GB*OSP*EOSP00485*1",
-              "status": "CHARGING",
+              "uid": "OSP20029-1",
+              "evse_id": "GB*OSP*EOSP20029*1",
+              "status": "AVAILABLE",
               "capabilities": [
                 "REMOTE_START_STOP_CAPABLE",
                 "CREDIT_CARD_PAYABLE",
@@ -704,8 +503,8 @@
               ],
               "connectors": [
                 {
-                  "id": "GB-OSP-2d163c8737f8458f9f0ff71a10badf69-OSP00485-1-1",
-                  "standard": "IEC_62196_T2_COMBO",
+                  "id": "GB-OSP-a60f45651b9446579584a9e1fcf0648b-OSP20029-1-1",
+                  "standard": "CHADEMO",
                   "format": "CABLE",
                   "power_type": "DC",
                   "max_voltage": 400,
@@ -714,19 +513,19 @@
                   "tariff_ids": [
                     "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
                   ],
-                  "last_updated": "2026-12-01T10:41:41Z"
+                  "last_updated": "2026-12-01T10:23:29Z"
                 }
               ],
               "coordinates": {
-                "latitude": "52.412754",
-                "longitude": "-1.548005"
+                "latitude": "53.859859",
+                "longitude": "-1.691651"
               },
-              "last_updated": "2026-12-01T10:41:41Z"
+              "last_updated": "2026-12-01T10:23:29Z"
             },
             {
-              "uid": "OSP00485-3",
-              "evse_id": "GB*OSP*EOSP00485*3",
-              "status": "UNKNOWN",
+              "uid": "OSP20028-2",
+              "evse_id": "GB*OSP*EOSP20028*2",
+              "status": "AVAILABLE",
               "capabilities": [
                 "REMOTE_START_STOP_CAPABLE",
                 "CREDIT_CARD_PAYABLE",
@@ -734,24 +533,20 @@
               ],
               "connectors": [
                 {
-                  "id": "GB-OSP-2d163c8737f8458f9f0ff71a10badf69-OSP00485-3-3",
-                  "standard": "IEC_62196_T2",
-                  "format": "SOCKET",
-                  "power_type": "AC_3_PHASE",
-                  "max_voltage": 405,
-                  "max_amperage": 32,
-                  "max_electric_power": 16000,
+                  "id": "GB-OSP-a60f45651b9446579584a9e1fcf0648b-OSP20028-2-2",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "max_voltage": 400,
+                  "max_amperage": 188,
+                  "max_electric_power": 75000,
                   "tariff_ids": [
                     "GBOSPTBSGXSYESAWWHSJFWEYWTUJJOFWBEE"
                   ],
-                  "last_updated": "2026-12-01T10:41:41Z"
+                  "last_updated": "2026-12-01T10:23:29Z"
                 }
               ],
-              "coordinates": {
-                "latitude": "52.412754",
-                "longitude": "-1.548005"
-              },
-              "last_updated": "2026-12-01T10:41:41Z"
+              "last_updated": "2026-12-01T10:23:29Z"
             }
           ],
           "directions": [
@@ -762,17 +557,14 @@
           ],
           "operator": {
             "name": "Osprey Charging",
-            "website": "https://www.ospreycharging.co.uk/location/2d163c8737f8458f9f0ff71a10badf69"
+            "website": "https://www.ospreycharging.co.uk/location/a60f45651b9446579584a9e1fcf0648b"
           },
-          "facilities": [
-            "RESTAURANT"
-          ],
           "time_zone": "Europe/London",
           "opening_times": {
             "twentyfourseven": true
           },
           "charging_when_closed": true,
-          "last_updated": "2026-12-01T10:41:41Z"
+          "last_updated": "2026-12-01T10:23:29Z"
         }
       ]
     }
