@@ -10,6 +10,7 @@
             "header",
             "query_param",
             "client_credentials",
+            "ocpi_handshake",
             "unknown"
           ],
           "title": "Method",
@@ -989,6 +990,44 @@
       "title": "NonstandardStatuses",
       "type": "object"
     },
+    "OcpiHandshake": {
+      "additionalProperties": false,
+      "description": "The repository owner's recorded decision to read this operator through an OCPI 2.2.1\ncredentials handshake answered by the project's handshake Worker (ocpi/worker.js, ADR\n0025).\n\nThe operator starts the handshake and sends the Worker its own token and the addresses\nof its locations and tariffs modules. Once per run the client asks the Worker for them\n(GET /oevm/connection, with the pull token from auth.secret_name in an X-Pull-Token\nheader), then reads the operator directly with that token in the header auth.name,\nafter auth.scheme, in the form the handshake found to work. The addresses always come\nfrom the operator's latest handshake, never a fixed copy, so the file records no\nbase_url or endpoints (D8 in ADR 0025). The token is kept in memory only and removed,\nwith its Base64 form, from everything logged or saved.",
+      "properties": {
+        "decided": {
+          "description": "Date the owner made the decision (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "basis": {
+          "description": "Why the operator is read this way.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_url": {
+          "description": "Where the operator offers the connection.",
+          "pattern": "^https?://\\S+$",
+          "title": "Evidence Url",
+          "type": "string"
+        },
+        "url_variable": {
+          "description": "Environment variable (a GitHub Actions secret, so it is masked in logs) holding the handshake Worker's https address.",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "title": "Url Variable",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decided",
+        "basis",
+        "evidence_url",
+        "url_variable"
+      ],
+      "title": "OcpiHandshake",
+      "type": "object"
+    },
     "OwnFeedOverCopies": {
       "additionalProperties": false,
       "description": "The repository owner's recorded decision that this operator's own feed is shown in\nplace of copies of its locations in other operators' feeds (ADR 0027).\n\nA platform's feed can carry a network's locations under the network's own OCPI country\nand party codes, while the network publishes them itself too. While this operator's own\nlocations are on the map, from this run or its last good copy, every location that a\nnamed operator's feed sends under this operator's ocpi_country_code and ocpi_party_id\nis left off the map. Each is counted and listed on the feed health page; nothing in\neither feed is changed. When this operator has nothing on the map, the copies are shown.\nWhere the copies are sent under other codes than this operator's own feed uses, such as\nthe network's registered party while its own feed uses another, copies_country_code\nand copies_party_id name them (amended 29 October 2026).",
@@ -1785,6 +1824,18 @@
       ],
       "default": null,
       "description": "Only by the repository owner's decision: fetch through the project's relay. Null means requests go direct."
+    },
+    "ocpi_handshake": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OcpiHandshake"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only by the repository owner's decision: read the operator with the token and addresses it sent in an OCPI credentials handshake with the project's handshake Worker. Goes with auth method ocpi_handshake."
     },
     "tariffs_from": {
       "anyOf": [

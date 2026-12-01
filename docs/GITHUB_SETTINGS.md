@@ -327,8 +327,7 @@ characters, and the Worker ignores a token shorter than 32). Save both in your p
 manager:
 
 - the **connection token**, which goes in step 7 and in Tesla's form in step 10;
-- the **pull token**, which goes in step 8, and later in a GitHub secret when the daily run
-  learns to read the Worker (that pull request adds its steps here).
+- the **pull token**, which goes in step 8, and in a GitHub secret in step 13.
 
 Do not reuse the relay's token. Do not put either token anywhere else, such as an issue, a
 commit or a chat.
@@ -471,6 +470,20 @@ If Tesla says it never received an answer to its registration, it can simply try
 as `OCPI_TOKEN_A` (step 7) and fill in Tesla's form again with it; the Worker replaces the old
 connection when Tesla registers (D6). If Tesla ever ends the connection, connecting again also
 needs a new connection token and the form again.
+
+13. So the daily run and the status refresh can read Tesla through the Worker, add two
+    repository secrets in GitHub (**Settings > Secrets and variables > Actions > New
+    repository secret**), pasting each value from your password manager or the Worker's
+    page:
+    - `OCPI_WORKER_URL`: the Worker's address, `https://oevm-ocpi.<your-subdomain>.workers.dev`,
+      with no slash at the end. A secret rather than a variable, so GitHub hides it in the
+      public run logs;
+    - `OCPI_PULL_TOKEN`: the pull token, the same value as the Worker secret of that name.
+    Once per run the client asks the Worker for Tesla's token and current addresses (one
+    request), keeps the token in memory only, and removes it, in both its plain and Base64
+    forms, and the Worker's address from everything it logs or saves. If you ever change
+    the pull token, change it in both places. The run only uses these once Tesla is switched
+    on in `operators/tesla.yaml`.
 
 Do not change the Worker's secrets while the command shows `"handshake_in_progress"`: each
 change is a new deployment and restarts the Worker.

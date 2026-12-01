@@ -376,11 +376,9 @@ OCPI conformance and for security, on 17 October 2026.
 
 ## Not done
 
-- **The pipeline side**, in its own pull request: an owner decision section in
-  `schema/operator.py` for an operator reached this way, modelled on `relay` and naming two
-  GitHub secrets (the Worker's address and the pull token); reading TOKEN_B and Tesla's
-  current addresses once per run; the token's form; the Base64 form in the scrubber; request
-  ID headers; noting handouts it did not make; workflow and test changes.
+- **Noting handouts the daily run did not make.** The pipeline side (below) reads the
+  handout once per run but does not yet compare its count with the runs that asked; the
+  owner can read the count with the command in `docs/GITHUB_SETTINGS.md`, section 11.
 - **The adapter**, in its own pull request and only after Tesla's terms are read: real
   fixtures, Tesla's tariff extensions (`CONGESTION_TIME`, `min_vehicle_soc`,
   `min_congestion_threshold`), findings and a `DATA_LICENCES.md` row.
@@ -392,6 +390,18 @@ OCPI conformance and for security, on 17 October 2026.
   a new TOKEN_A.
 - A separate Cloudflare account, a custom domain, the pass-through fallback, and encrypting
   TOKEN_B with a key held as a Worker secret.
+
+## Done later
+
+- **The pipeline side** (1 December 2026): auth method `ocpi_handshake` and the owner
+  decision section `ocpi_handshake` in `schema/operator.py`, naming two GitHub secrets (the
+  pull token as `auth.secret_name`, the Worker's address as `url_variable`). Once per run
+  `PoliteClient.connect_handshake` (`adapters/http.py`) reads the handout, sends the
+  operator's token in the form the handshake found (Base64 unless plain), adds OCPI 2.2.1
+  `X-Request-ID` and `X-Correlation-ID` headers, never sends the pull token to the operator,
+  and removes both token forms and the Worker's address from everything logged. The
+  operator file records no base_url or endpoints; the run uses the handed-over addresses
+  for that run only (D8). Tests: `tests/test_ocpi_handshake.py`.
 
 ## Owner setup
 

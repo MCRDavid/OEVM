@@ -104,6 +104,9 @@ def refresh_operator(
         config, transport=transport, sleep=sleep, clock=clock, key=key, notice=notice
     ) as client:
         try:
+            if config.ocpi_handshake is not None:
+                # The operator's token and current addresses, from its latest handshake.
+                config = client.connect_handshake(config)
             endpoint = STATUS_ENDPOINTS.get(config.adapter)
             if endpoint is not None:
                 result = endpoint(config, client, max_pages=max_pages, now=now)
