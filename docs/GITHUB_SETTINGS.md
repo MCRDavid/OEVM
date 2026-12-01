@@ -476,7 +476,7 @@ needs a new connection token and the form again.
     repository secret**), pasting each value from your password manager or the Worker's
     page:
     - `OCPI_WORKER_URL`: the Worker's address, `https://oevm-ocpi.<your-subdomain>.workers.dev`,
-      with no slash at the end. A secret rather than a variable, so GitHub hides it in the
+      with no slash at the end (a path after the host is ignored). A secret rather than a variable, so GitHub hides it in the
       public run logs;
     - `OCPI_PULL_TOKEN`: the pull token, the same value as the Worker secret of that name.
     Once per run the client asks the Worker for Tesla's token and current addresses (one

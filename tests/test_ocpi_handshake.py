@@ -226,3 +226,15 @@ def test_a_run_reads_the_operator_at_the_handed_over_addresses(env):
     assert set(urls[1:]) == {LOCATIONS, TARIFFS}
     assert result.modules["locations"].endpoint == LOCATIONS
     assert result.requests == len(seen)
+
+
+@pytest.mark.parametrize("suffix", ["/", "/ocpi/versions", "/ocpi/versions/"])
+def test_a_worker_address_copied_with_a_path_still_reaches_the_handout(monkeypatch, suffix):
+    monkeypatch.setenv("OCPI_WORKER_URL", WORKER + suffix)
+    monkeypatch.setenv("OCPI_PULL_TOKEN", PULL)
+    config = handshake_config()
+    seen, transport = server()
+    with PoliteClient(config, transport=transport, sleep=lambda _: None) as client:
+        client.connect_handshake(config)
+        assert "workers.dev" not in client.redact(WORKER + suffix)
+    assert str(seen[0].url) == WORKER + HANDOUT_PATH
