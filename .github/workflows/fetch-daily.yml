@@ -124,6 +124,7 @@ jobs:
           BLINK_CHARGING_UK_TOKEN: ${{ secrets.BLINK_CHARGING_UK_TOKEN }}
           BP_PULSE_TOKEN: ${{ secrets.BP_PULSE_TOKEN }}
           CHARGEPOINT_TOKEN: ${{ secrets.CHARGEPOINT_TOKEN }}
+          CONNECTED_KERB_TOKEN: ${{ secrets.CONNECTED_KERB_TOKEN }}
           DRAX_GROUP_TOKEN: ${{ secrets.DRAX_GROUP_TOKEN }}
           DRAX_ISTA_TOKEN: ${{ secrets.DRAX_ISTA_TOKEN }}
           ESB_ECARS_TOKEN: ${{ secrets.ESB_ECARS_TOKEN }}

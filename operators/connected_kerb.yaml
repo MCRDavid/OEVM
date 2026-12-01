@@ -151,9 +151,11 @@ findings:
       7,677 of the 9,882 connectors named at least one such tariff. 6,610 connectors named
       three tariffs each, with nothing to say which applies to whom.
     handling: >-
-      Needs the repository owner's decision on how these prices are shown, asked on
-      2026-12-01. Every tariff a connector names is listed, cheapest first, as for other
-      operators.
+      By the repository owner's decision of 2026-12-01 (untimed_price_elements, ADR 0036),
+      such a tariff shows every price it lists, from the lowest to the highest, and says its
+      price depends on conditions the feed does not give, rather than only the first price,
+      which OCPI 2.2.1 would apply. Every tariff a connector names is listed, cheapest first,
+      as for other operators.
     evidence_url: https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/tariffs
     status: open
   - date: 2026-12-01
@@ -191,7 +193,16 @@ findings:
       Pools with publish false are not kept. The others are shown as published.
     evidence_url: https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/charging-pools
     status: open
+untimed_price_elements:
+  decided: 2026-12-01
+  basis: >-
+    Connected Kerb's API has no field for tariff types or for the conditions of a tariff's
+    elements, and 46 of its 125 tariffs listed two to six elements with different prices per
+    kWh on 2026-12-01. OCPI 2.2.1 would apply only the first, which may not be the price in
+    force, so the repository owner chose on a decision card to show every price as a range,
+    saying the feed does not give when each applies.
+  evidence_url: https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/tariffs
 notes: >-
   Connected Kerb's "Regulatory Data" link gives a reliability report, not its regulation 10 data
   (checked 2026-11-20). It sent an access token on 2026-12-01 in reply to an emailed request.
-enabled: false
+enabled: true

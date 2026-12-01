@@ -434,6 +434,15 @@ def operator_view(config: OperatorConfig) -> dict:
             if config.zero_price_tariffs
             else None
         ),
+        "untimed_price_elements": (
+            {
+                "decided": str(config.untimed_price_elements.decided),
+                "basis": config.untimed_price_elements.basis,
+                "evidence_url": config.untimed_price_elements.evidence_url,
+            }
+            if config.untimed_price_elements
+            else None
+        ),
         "vat_not_stated": (
             {
                 "decided": str(config.vat_not_stated.decided),
@@ -587,6 +596,7 @@ def last_reviewed(operators: dict[str, OperatorConfig]) -> str:
             ),
             config.tariffs_from.decided if config.tariffs_from else None,
             config.zero_price_tariffs.decided if config.zero_price_tariffs else None,
+            config.untimed_price_elements.decided if config.untimed_price_elements else None,
             config.vat_not_stated.decided if config.vat_not_stated else None,
             config.vat_in_price.decided if config.vat_in_price else None,
             config.socket_types.decided if config.socket_types else None,
@@ -747,6 +757,15 @@ def _sources_table(data: dict) -> str:
                 f"&quot;Price unknown&quot; rather than &quot;Free&quot;, by the owner's "
                 f"decision of {_e(zero['decided'])}: {_e(zero['basis'])} "
                 f"({_link(zero['evidence_url'], 'evidence')})"
+            )
+        untimed = op["untimed_price_elements"]
+        if op["enabled"] and untimed:
+            fetched = fetched.rstrip(".")
+            fetched += (
+                f". Tariffs that list different prices with no conditions show every one, "
+                f"from the lowest to the highest, by the owner's decision of "
+                f"{_e(untimed['decided'])}: {_e(untimed['basis'])} "
+                f"({_link(untimed['evidence_url'], 'evidence')})"
             )
         vat = op["vat_not_stated"]
         if op["enabled"] and vat:

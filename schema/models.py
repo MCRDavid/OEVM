@@ -390,6 +390,14 @@ class Tariff(_Model):
     last_updated: AwareDatetime | None = Field(
         default=None, description="When the source says it last changed this tariff."
     )
+    untimed_elements: bool = Field(
+        default=False,
+        description="True only where the operator file records the owner's "
+        "untimed_price_elements decision (ADR 0036) and the tariff has two or more elements, "
+        "none with conditions, that give different prices: the feed does not say when each "
+        "applies, so every one is shown as a price that may apply. False means the elements "
+        "are read as OCPI 2.2.1 reads them.",
+    )
     price_state: PriceState = Field(
         default="unknown",
         description="Derived from the price components and min_price; never set by hand. "
@@ -409,5 +417,9 @@ class Tariff(_Model):
                 f"price_state {self.price_state!r} does not match the prices, "
                 f"which give {derived!r}"
             )
+        if self.untimed_elements and (
+            len(self.elements) < 2 or any(e.restrictions for e in self.elements)
+        ):
+            raise ValueError("untimed_elements needs two or more elements with no conditions")
         self.price_state = derived
         return self

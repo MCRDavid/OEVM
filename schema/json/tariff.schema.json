@@ -557,6 +557,12 @@
       "description": "When the source says it last changed this tariff.",
       "title": "Last Updated"
     },
+    "untimed_elements": {
+      "default": false,
+      "description": "True only where the operator file records the owner's untimed_price_elements decision (ADR 0036) and the tariff has two or more elements, none with conditions, that give different prices: the feed does not say when each applies, so every one is shown as a price that may apply. False means the elements are read as OCPI 2.2.1 reads them.",
+      "title": "Untimed Elements",
+      "type": "boolean"
+    },
     "price_state": {
       "default": "unknown",
       "description": "Derived from the price components and min_price; never set by hand. 'free_confirmed' only when every component is zero and there is no minimum charge.",
@@ -584,6 +590,7 @@
     "start_date_time",
     "end_date_time",
     "last_updated",
+    "untimed_elements",
     "price_state",
     "provenance"
   ],
