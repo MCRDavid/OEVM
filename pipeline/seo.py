@@ -10,6 +10,11 @@ Dataset Search list it.
 The site build writes sitemap.xml, the list of every page, for submitting to Google
 Search Console and Bing Webmaster Tools (pipeline/build_site.py).
 
+The map page, the home page of the site's Search Console property, also carries the
+ownership tags in VERIFICATION. Each one is public by design, since it only shows who may
+manage the site in a search engine's tools, and it must stay on the page or that access
+lapses.
+
 The site has no robots.txt. Crawlers read one only from the top of a host
 (mcrdavid.github.io/robots.txt, which this repository does not publish), never from a
 folder such as /OEVM/, and without one every page may be crawled.
@@ -38,6 +43,13 @@ MAP_DESCRIPTION = (
     "Map of UK public EV chargers with prices per kWh, plug types and power, from the open "
     "data operators publish under the Public Charge Point Regulations 2023."
 )
+# Ownership tags for search engines' tools, by meta name, on the map page only. Google
+# Search Console: URL-prefix property for SITE_URL, tag given by the owner on 1 December 2026.
+# The secret scan reads each value as a random string, so .secrets.baseline lists it as
+# reviewed: public by design, not a secret.
+VERIFICATION = {
+    "google-site-verification": "bkIUNQO4Ix7ihtULN0tI0EkI-yu5QZ41ef2yRfzKf8o",
+}
 # A page's path is "" for the map, or its folder, such as "findings/".
 PAGE_PATH = re.compile(r"(?:[a-z0-9-]+/)*")
 TAG = re.compile(r"<[^>]*>")
@@ -88,6 +100,13 @@ def head(path: str, title: str, summary: str, published: date | None = None) -> 
     if published:
         tags.append(f'<meta property="article:published_time" content="{published.isoformat()}">')
     return "\n".join(tags)
+
+
+def verification_tags() -> str:
+    """The ownership tags for the map page's head, one meta tag each."""
+    return "\n".join(
+        f'<meta name="{_e(name)}" content="{_e(value)}">' for name, value in VERIFICATION.items()
+    )
 
 
 def dataset() -> dict:
