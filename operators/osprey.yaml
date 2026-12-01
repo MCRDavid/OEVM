@@ -3,24 +3,39 @@ id: osprey
 display_name: Osprey Charging
 ocpi_country_code: unknown
 ocpi_party_id: unknown
-adapter: unknown
+adapter: ocpi_221
 base_url: unknown
-endpoints: {}
+endpoints:
+  locations:
+    url: https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221
+    status: documented
+    note: >-
+      Given in Osprey's reply email of 2026-12-01 (evidence/osprey/2026-12-01-reply-email.md)
+      as its open data API, "returning both locations and tariff information in a single
+      payload".
+  tariffs:
+    url: https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221
+    status: documented
+    note: The same response as locations, which holds the tariffs too.
 auth:
-  method: unknown
+  method: basic
   name: null
-  secret_name: null
+  secret_name: OSPREY_PASSWORD
+  username_secret_name: OSPREY_USERNAME
 rate_limit:
   min_seconds_between_requests: 2
   limits: []
-  limits_checked: unknown
-  notes: null
+  limits_checked: 2026-12-01
+  notes: >-
+    Osprey's reply of 2026-12-01 states no rate limit and says the data "is free to access".
+    The 2 second gap is this project's own choice. One response holds every location and
+    tariff, so a full run makes one request.
 supports_single_location: unknown
 cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: requested_no_reply
+  status: key_on_request
   evidence:
     - date: 2026-10-10
       url: https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations
@@ -62,8 +77,20 @@ engagement:
       summary: >-
         Requested access to Osprey's OCPI data under the Public Charge Point Regulations through the contact form on its website, which confirmed the enquiry was received.
       evidence_url: https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations
+    - date: 2026-12-01
+      action: key_granted
+      summary: >-
+        Osprey replied by email the same day with the address of its OCPI 2.2.1 open data
+        API and a username and password for it, saying the data is published under the
+        regulations, is free to access and holds locations and tariffs in one response. The
+        username and password are kept as GitHub Actions secrets.
+      quote: >-
+        Please note that the tariff present in the data we supply is not referenced by any of
+        the connectors but shows what the maximum price a user will pay on the Osprey Network.
+        Better prices will be available in the Osprey app and also through third-party MSPs.
+      evidence_file: evidence/osprey/2026-12-01-reply-email.md
 access_requested: 2026-12-01
-access_granted: null
+access_granted: 2026-12-01
 sources:
   - url: https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations
     note: >-
