@@ -17,7 +17,7 @@ What they cover:
   conditions that never applies, and a congestion fee (`CONGESTION_TIME`, with
   `min_vehicle_soc` and `min_congestion_threshold`, Tesla's extensions read under the
   owner's `congestion_fees` decision) that is free for its first 5 minutes. Also an AC
-  tariff with an energy price only.
+  tariff with an energy price only, also with no VAT figure.
 
 `manifest.json` tells `python -m pipeline.run --fixtures` how to replay them; its
 `handshake` entry gives the addresses a replay uses in place of the Worker's handout.
