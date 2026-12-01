@@ -5,7 +5,7 @@ display_name: Qwello
 # (GBQWCE...) on 2026-12-01.
 ocpi_country_code: GB
 ocpi_party_id: QWC
-adapter: unknown
+adapter: custom
 base_url: https://api.qwello.eu/springspinne/v1
 endpoints:
   locations:
@@ -15,6 +15,15 @@ endpoints:
       Given in the guide attached to Qwello's reply email of 2026-12-01 as the "public
       dataset": every UK location, EVSE and connector in one request, with live statuses. No
       key. Read once on 2026-12-01: 106 sites, 343 EVSEs. Qwello's own JSON format, not OCPI.
+  tariffs:
+    url: https://tariff-locations-file-production.s3.eu-central-1.amazonaws.com/tariff-view.json
+    status: needs_testing
+    note: >-
+      The one file of every station's tariff that Qwello's public tariff page,
+      tariff.qwello.eu (named in the guide sent on 2026-12-01), reads; its address is in the
+      page's url.js. The guide does not list it. No key. Read once on 2026-12-01: 6,412
+      stations across Europe, 106 in the UK, naming the same 343 EVSE ids as the full
+      dataset, with prices matching the single EVSE address for the three EVSEs compared.
 auth:
   method: none
   name: null
@@ -145,7 +154,10 @@ findings:
       flag, country code or party id. The guide says Qwello holds the data in OCPI 2.2.1 and
       shares it over OCPI with roaming partners.
     handling: >-
-      Reading it needs an adapter of its own, so Qwello is not on the map yet.
+      A custom adapter, adapters/qwello.py, reshapes each site into an OCPI 2.2.1 location
+      holding its posts' EVSEs, takes a prefix off only where the rest has one clear OCPI
+      2.2.1 meaning, and passes every other value on as sent. GB and QWC come from the EVSE
+      ids.
     evidence_url: https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr
   - date: 2026-12-01
     kind: spec_conformance
@@ -165,8 +177,21 @@ findings:
       in the one file Qwello's tariff page reads. The guide and the tariff page do not say
       whether prices include VAT.
     handling: >-
-      Not on the map yet. How prices are read waits for the repository owner's decision.
+      Each EVSE takes the tariff of the one entry in the tariff file that names its EVSE id.
+      A charge per minute is read as a time price per hour. A cap on it over a daily window
+      cannot be given in OCPI 2.2.1 tariff elements, so the tariff's text says the charge is
+      capped and when, without the figure; the page's script shows no cap for 0. No VAT is
+      added, so prices say VAT is not stated.
     evidence_url: https://tariff.qwello.eu/
+  - date: 2026-12-01
+    kind: spec_conformance
+    summary: >-
+      Every connector gives POWER_TYPE_ENUM_AC with 230 V and 32 A (sockets) or 16 A
+      (tethered cables), and its wiring as WIRING_UNKNOWN, so the number of phases, and so
+      the power, is not stated.
+    handling: >-
+      The power type and power are recorded as unknown rather than guessed.
+    evidence_url: https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr
 notes: >-
   Qwello replied on 2026-12-01 with a guide to two public addresses that serve its UK data
   live with no key. The data is in Qwello's own format, so it needs an adapter of its own
