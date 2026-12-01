@@ -41,6 +41,7 @@ import adapters.eco_movement
 import adapters.jolt
 import adapters.monta
 import adapters.ocpi_221
+import adapters.qwello
 import adapters.roam
 import adapters.sent_copy
 from adapters.http import FeedError, PoliteClient, operator_hosts
@@ -64,6 +65,7 @@ ADAPTERS = {
 CUSTOM_ADAPTERS = {
     "jolt": adapters.jolt.fetch,
     "monta": adapters.monta.fetch,
+    "qwello": adapters.qwello.fetch,
     "roam": adapters.roam.fetch,
 }
 # Sent in place of a real key when replaying fixtures, which never reach the network.

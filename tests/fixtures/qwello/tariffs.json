@@ -1,0 +1,436 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://tariff-locations-file-production.s3.eu-central-1.amazonaws.com/tariff-view.json"
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": [
+      {
+        "id": [
+          "ATQWCEJVXHW11",
+          "ATQWCEJVXHW21"
+        ],
+        "location": "Handenberg 11",
+        "city": "Handenberg",
+        "country": "AUT",
+        "tariff": {
+          "version": "V2",
+          "chunks": [
+            {
+              "title": "Rate 1",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 45,
+                "power": -2
+              },
+              "time": {
+                "start": 420,
+                "end": 1260
+              }
+            },
+            {
+              "title": "Rate 2",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 45,
+                "power": -2
+              },
+              "maxCostTime": {
+                "significand": 36,
+                "power": -1
+              },
+              "time": {
+                "start": 1260,
+                "end": 420
+              }
+            }
+          ],
+          "gracePeriodMinutes": 0
+        },
+        "currency": "EUR"
+      },
+      {
+        "id": [
+          "GBQWCEJF79511",
+          "GBQWCEJF79512"
+        ],
+        "location": "Waterloo Lane",
+        "city": "Chelmsford",
+        "country": "GBR",
+        "tariff": {
+          "version": "V2",
+          "chunks": [
+            {
+              "title": "Rate 1",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 42,
+                "power": -2
+              },
+              "time": {
+                "start": 420,
+                "end": 1260
+              }
+            },
+            {
+              "title": "Rate 2",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 42,
+                "power": -2
+              },
+              "maxCostTime": {
+                "significand": 36,
+                "power": -1
+              },
+              "time": {
+                "start": 1260,
+                "end": 420
+              }
+            }
+          ],
+          "gracePeriodMinutes": 0
+        },
+        "currency": "GBP"
+      },
+      {
+        "id": [
+          "GBQWCE746CG11",
+          "GBQWCE746CG21",
+          "GBQWCE746CG31",
+          "GBQWCE746CG41",
+          "GBQWCE746CG51"
+        ],
+        "location": "Doddington Hall, Main St, Lincoln 1",
+        "city": "Doddington",
+        "country": "GBR",
+        "tariff": {
+          "version": "V2",
+          "chunks": [
+            {
+              "title": "Rate 1",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 38,
+                "power": -2
+              },
+              "time": {
+                "start": 420,
+                "end": 1260
+              }
+            },
+            {
+              "title": "Rate 2",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 38,
+                "power": -2
+              },
+              "maxCostTime": {
+                "significand": 36,
+                "power": -1
+              },
+              "time": {
+                "start": 1260,
+                "end": 420
+              }
+            }
+          ],
+          "gracePeriodMinutes": 0
+        },
+        "currency": "GBP"
+      },
+      {
+        "id": [
+          "GBQWCE9C63C11",
+          "GBQWCE9C63C101",
+          "GBQWCE9C63C21",
+          "GBQWCE9C63C31",
+          "GBQWCE9C63C41",
+          "GBQWCE9C63C51",
+          "GBQWCE9C63C61",
+          "GBQWCE9C63C71",
+          "GBQWCE9C63C81",
+          "GBQWCE9C63C91"
+        ],
+        "location": "London Wall 23",
+        "city": "London",
+        "country": "GBR",
+        "tariff": {
+          "version": "V2",
+          "chunks": [
+            {
+              "title": "Rate 1",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 42,
+                "power": -2
+              },
+              "time": {
+                "start": 420,
+                "end": 1260
+              }
+            },
+            {
+              "title": "Rate 2",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 42,
+                "power": -2
+              },
+              "maxCostTime": {
+                "significand": 36,
+                "power": -1
+              },
+              "time": {
+                "start": 1260,
+                "end": 420
+              }
+            }
+          ],
+          "gracePeriodMinutes": 0
+        },
+        "currency": "GBP"
+      },
+      {
+        "id": [
+          "GBQWCE7F4P411",
+          "GBQWCE7F4P412"
+        ],
+        "location": "Redfern Close 37",
+        "city": "Solihull",
+        "country": "GBR",
+        "tariff": {
+          "version": "V2",
+          "chunks": [
+            {
+              "title": "Rate 1",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 325,
+                "power": -3
+              },
+              "time": {
+                "start": 420,
+                "end": 1260
+              }
+            },
+            {
+              "title": "Rate 2",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 325,
+                "power": -3
+              },
+              "maxCostTime": {
+                "significand": 36,
+                "power": -1
+              },
+              "time": {
+                "start": 1260,
+                "end": 420
+              }
+            }
+          ],
+          "gracePeriodMinutes": 0
+        },
+        "currency": "GBP"
+      },
+      {
+        "id": [
+          "GBQWCER82XJ11",
+          "GBQWCER82XJ12",
+          "GBQWCER82XJ21",
+          "GBQWCER82XJ22",
+          "GBQWCER82XJ31"
+        ],
+        "location": "Manor Square 3",
+        "city": "Solihull",
+        "country": "GBR",
+        "tariff": {
+          "version": "V2",
+          "chunks": [
+            {
+              "title": "Rate 1",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 325,
+                "power": -3
+              },
+              "time": {
+                "start": 420,
+                "end": 1260
+              }
+            },
+            {
+              "title": "Rate 2",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 325,
+                "power": -3
+              },
+              "maxCostTime": {
+                "significand": 36,
+                "power": -1
+              },
+              "time": {
+                "start": 1260,
+                "end": 420
+              }
+            }
+          ],
+          "gracePeriodMinutes": 0
+        },
+        "currency": "GBP"
+      },
+      {
+        "id": [
+          "GBQWCEF5HP811",
+          "GBQWCEF5HP821"
+        ],
+        "location": "Turpin's Lane, Opp 45,",
+        "city": "Woodford Green,",
+        "country": "GBR",
+        "tariff": {
+          "version": "V2",
+          "chunks": [
+            {
+              "title": "Rate 1",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 42,
+                "power": -2
+              },
+              "time": {
+                "start": 420,
+                "end": 1260
+              }
+            },
+            {
+              "title": "Rate 2",
+              "costPerMinute": {
+                "significand": 2,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 42,
+                "power": -2
+              },
+              "maxCostTime": {
+                "significand": 36,
+                "power": -1
+              },
+              "time": {
+                "start": 1260,
+                "end": 420
+              }
+            }
+          ],
+          "gracePeriodMinutes": 0
+        },
+        "currency": "GBP"
+      },
+      {
+        "id": [
+          "SEQWCEWHMH611",
+          "SEQWCEWHMH6101",
+          "SEQWCEWHMH621",
+          "SEQWCEWHMH631",
+          "SEQWCEWHMH641",
+          "SEQWCEWHMH651",
+          "SEQWCEWHMH661",
+          "SEQWCEWHMH671",
+          "SEQWCEWHMH681",
+          "SEQWCEWHMH691"
+        ],
+        "location": "Allbotorget 3C",
+        "city": "Alvesta",
+        "country": "SWE",
+        "tariff": {
+          "version": "V2",
+          "chunks": [
+            {
+              "title": "Rate 1",
+              "costPerMinute": {
+                "significand": 25,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 399,
+                "power": -2
+              },
+              "time": {
+                "start": 420,
+                "end": 1140
+              }
+            },
+            {
+              "title": "Rate 2",
+              "costPerMinute": {
+                "significand": 25,
+                "power": -2
+              },
+              "costPerKwh": {
+                "significand": 399,
+                "power": -2
+              },
+              "maxCostTime": {
+                "significand": 45,
+                "power": 0
+              },
+              "time": {
+                "start": 1140,
+                "end": 420
+              }
+            }
+          ],
+          "gracePeriodMinutes": 0
+        },
+        "currency": "SEK"
+      }
+    ]
+  }
+}
