@@ -5,7 +5,7 @@ documentation (read 2026-12-01), 1000 records a page, through the project's poli
 with the token from its secret in the Authorization header. If the token alone is refused
 (HTTP 401 or 403), one more request tries it after "Bearer". Responses are saved under
 raw/connected_kerb/ with the token removed, and only a summary of their shape is printed.
-Never prints the token.
+Never prints the token. Retried 2026-12-01 16:07 UTC.
 """
 
 import json
