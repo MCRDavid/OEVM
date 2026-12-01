@@ -151,6 +151,9 @@ decisions are in docs/adr/.
 - Work out an AC connector's power from a voltage other than the one published only where the
   operator file records the owner's decision in line_to_line_voltage (ADR 0031), only for that
   exact voltage and only when the feed gives no power figure; never add one yourself.
+- Read an AC connector that gives no number of phases as single or three phase only where the
+  operator file records the owner's decision in assumed_ac_phases (ADR 0031), only for the exact
+  power_type values it names, saying so; never add one yourself.
 - Switch an operator on only after reading its own terms and filling in its licence section.
 - Price a connector from another operator's tariff only where the operator file records the
   owner's decision in tariffs_from, only by exact tariff id, never by name (ADR 0020); never add one yourself.

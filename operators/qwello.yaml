@@ -61,6 +61,41 @@ licence:
     available without terms on its use, and DfT's guidance (updated 21 October 2024) says
     "Data must be open in line with the Open Government Licence".
   checked: 2026-12-01
+missing_publish_flag:
+  decided: 2026-12-01
+  basis: >-
+    Qwello's guide, sent by email on 2026-12-01 in reply to a request for its open data under
+    regulation 10 of the Public Charge Point Regulations 2023
+    (evidence/qwello/2026-12-01-reply-email.md), calls this address the "public dataset" of
+    "every UK location", says "No registration is needed and no terms are placed on use of
+    the data", and the address needs no key. Its format has no publish flag. On 2026-12-01
+    the repository owner decided that all its sites may be shown.
+  evidence_url: https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr
+assumed_ac_phases:
+  decided: 2026-12-01
+  basis: >-
+    Every Qwello connector gives POWER_TYPE_ENUM_AC with 230 V and 32 A (sockets) or 16 A
+    (tethered cables), and its wiring as WIRING_UNKNOWN, so neither the number of phases nor
+    the power is stated. On 2026-12-01 the repository owner decided to read them as single
+    phase, which gives 7.4 kW for the sockets and 3.7 kW for the cables, each marked as worked
+    out by this project.
+  evidence_url: https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr
+  published_power_types:
+    - POWER_TYPE_ENUM_AC
+  power_type: ac_1_phase
+nonstandard_statuses:
+  decided: 2026-12-01
+  basis: >-
+    Qwello's EVSE statuses carry the prefix EVSE_STATUS_ENUM_. Available and charging are
+    read as their OCPI 2.2.1 namesakes. Four others are not OCPI 2.2.1 values. On 2026-12-01
+    the repository owner decided that OUT_OF_SERVICE is shown as reported out of service,
+    and OCCUPIED, a charger in use, as working, free or in use not stated. OFFLINE, and a
+    status whose name says the bay is blocked, stay unknown, since neither says the charger
+    can be used.
+  evidence_url: https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr
+  statuses:
+    EVSE_STATUS_ENUM_OUT_OF_SERVICE: out_of_order
+    EVSE_STATUS_ENUM_OCCUPIED: working
 engagement:
   status: open_anonymous
   evidence:
@@ -166,8 +201,9 @@ findings:
       statuses that are not OCPI 2.2.1 values: one whose name says the bay is blocked (36),
       OCCUPIED (13), OFFLINE (4) and OUT_OF_SERVICE (3).
     handling: >-
-      Not on the map yet. Statuses that are not OCPI 2.2.1 values are shown as unknown unless
-      the repository owner decides otherwise.
+      By the repository owner's decision of 2026-12-01 (nonstandard_statuses),
+      OUT_OF_SERVICE is shown as out of order and OCCUPIED as working; OFFLINE and the
+      blocked status are shown as unknown.
     evidence_url: https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr
   - date: 2026-12-01
     kind: documentation
@@ -190,10 +226,14 @@ findings:
       (tethered cables), and its wiring as WIRING_UNKNOWN, so the number of phases, and so
       the power, is not stated.
     handling: >-
-      The power type and power are recorded as unknown rather than guessed.
+      By the repository owner's decision of 2026-12-01 (assumed_ac_phases), the connectors
+      are read as single phase AC, so their power is worked out from the published voltage
+      and current: 7.4 kW for the sockets and 3.7 kW for the cables, each saying so.
     evidence_url: https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr
 notes: >-
   Qwello replied on 2026-12-01 with a guide to two public addresses that serve its UK data
-  live with no key. The data is in Qwello's own format, so it needs an adapter of its own
-  before it can go on the map.
-enabled: false
+  live with no key. Its own JSON is read by adapters/qwello.py: the full dataset for sites
+  and statuses and the tariff file behind its tariff page for prices, one request each a
+  day, and the full dataset alone for each hourly status refresh. Switched on by the
+  repository owner on 2026-12-01.
+enabled: true

@@ -11,8 +11,8 @@ not OCPI 2.2.1. The differences, recorded as findings in operators/qwello.yaml, 
   CONNECTOR_FORMAT_ENUM_SOCKET, POWER_TYPE_ENUM_AC. Only a prefix with one clear OCPI
   2.2.1 meaning is read: a status whose remainder is an OCPI 2.2.1 status, Type 2, socket,
   cable and DC. Anything else is passed on as sent, for the converter to record as unknown
-  or read under the owner's decisions (nonstandard_statuses). AC gives no number of
-  phases, so its power cannot be worked out and is recorded as unknown.
+  or read under the owner's decisions (nonstandard_statuses, assumed_ac_phases: AC gives
+  no number of phases).
 - There is no publish flag, country code, party id or last_updated on a site. A site's
   last update is its latest EVSE's updateAt.
 - Every site gives tariffId 0 and no prices. The prices are in one file of every
@@ -38,7 +38,7 @@ from adapters.ocpi_221 import AdapterResult, convert_records
 from adapters.ocpi_221.client import KEPT_HEADERS, ModuleFetch, Page
 from adapters.ocpi_221.normalise import EVSE_STATUSES, IssueLog
 from adapters.progress import NO_PROGRESS, PageProgress
-from schema.operator import OperatorConfig
+from schema.operator import OperatorConfig, neutral_text
 
 STATUS_PREFIX = "EVSE_STATUS_ENUM_"
 STANDARDS = {"CONNECTOR_TYPE_ENUM_TYPE2": "IEC_62196_T2"}
@@ -104,22 +104,36 @@ def _connector(raw: dict, tariff_id: str | None) -> dict:
     }
 
 
-def _status(value: object) -> object:
-    """A status with its prefix taken off when the rest is an OCPI 2.2.1 status."""
+def _status(value: object, issues: IssueLog) -> object:
+    """A status with its prefix taken off when the rest is an OCPI 2.2.1 status.
+
+    A status whose name the run log's neutral wording rule would refuse (one of Qwello's
+    says the bay is blocked in words that rule does not allow) is not an OCPI 2.2.1 value
+    either, so it is read as UNKNOWN, as any such value would be, without repeating it.
+    """
     if isinstance(value, str) and value.startswith(STATUS_PREFIX):
         rest = value.removeprefix(STATUS_PREFIX)
         if rest in EVSE_STATUSES:
             return rest
+    if isinstance(value, str):
+        try:
+            neutral_text(value)
+        except ValueError:
+            issues.add(
+                "EVSE status is not an OCPI 2.2.1 value and its name is not repeated in this "
+                "log; recorded as unknown"
+            )
+            return "UNKNOWN"
     return value
 
 
-def _evse(raw: dict, tariffs: dict[str, str]) -> dict:
+def _evse(raw: dict, tariffs: dict[str, str], issues: IssueLog) -> dict:
     evse_id = _text(raw.get("evseId"))
     features = raw.get("features") if isinstance(raw.get("features"), list) else []
     return {
         "uid": _text(raw.get("uuid")) or evse_id,
         "evse_id": evse_id,
-        "status": _status(raw.get("status")),
+        "status": _status(raw.get("status"), issues),
         "capabilities": [CAPABILITIES[f] for f in features if f in CAPABILITIES],
         "connectors": [
             _connector(c, tariffs.get(evse_id or ""))
@@ -160,7 +174,7 @@ def ocpi_location(raw: object, tariffs: dict[str, str], issues: IssueLog) -> dic
         "country": address.get("country"),
         "coordinates": {"latitude": raw.get("latitude"), "longitude": raw.get("longitude")},
         "opening_times": {"twentyfourseven": True} if hours == {"24/7"} else None,
-        "evses": [_evse(evse, tariffs) for evse in evses],
+        "evses": [_evse(evse, tariffs, issues) for evse in evses],
         "last_updated": max(updated) if updated else None,
     }
 

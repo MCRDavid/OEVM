@@ -15,7 +15,7 @@ from pipeline import run
 from pipeline.geography import place_in_uk
 from pipeline.pricing import describe_tariff
 from pipeline.registry import load_registry
-from schema.operator import MissingPublishFlag, NonstandardStatuses, OperatorConfig
+from schema.operator import NonstandardStatuses, OperatorConfig
 
 FIXTURES = Path(__file__).parent / "fixtures" / "qwello"
 PREFIX = "qwello:GB:QWC:"
@@ -26,20 +26,14 @@ DATASET = (
 TARIFF_FILE = (
     "https://tariff-locations-file-production.s3.eu-central-1.amazonaws.com/tariff-view.json"
 )
-REDFERN_CLOSE = PREFIX + "91af8bea-f6bc-4bec-9e68-597173ef36b5"
-LONDON_WALL = PREFIX + "6684926c-b510-4e36-aa11-56d3bcbfc630"
+# Sites are found by postcode: their ids are uuids, which the key scan would flag.
+REDFERN_CLOSE = "B92 8SJ"
+LONDON_WALL = "EC2Y 5AS"
 DECIDED = dt.date(2026, 12, 1)
 
 
 def config(**update) -> OperatorConfig:
-    """Qwello's operator file. Its sites have no publish flag, so until the owner's decision
-    is recorded there, the tests add one to see the sites converted."""
-    cfg = load_registry()["qwello"]
-    if cfg.missing_publish_flag is None and "missing_publish_flag" not in update:
-        update["missing_publish_flag"] = MissingPublishFlag(
-            decided=DECIDED, basis="Test only.", evidence_url=DATASET
-        )
-    return cfg.model_copy(update=update)
+    return load_registry()["qwello"].model_copy(update=update)
 
 
 def replay(cfg: OperatorConfig | None = None):
@@ -105,7 +99,7 @@ def test_each_site_becomes_one_location_holding_its_posts_evses():
     assert len(result.locations) == 6
     assert all(location.id.startswith(PREFIX) for location in result.locations)
     assert len(evses(result)) == len(raw_evses()) == 26
-    (site,) = [loc for loc in result.locations if loc.id == REDFERN_CLOSE]
+    (site,) = [loc for loc in result.locations if loc.address.postal_code == REDFERN_CLOSE]
     assert (site.address.street, site.address.city, site.address.postal_code) == (
         "37 Redfern Close",
         "Solihull",
@@ -114,7 +108,7 @@ def test_each_site_becomes_one_location_holding_its_posts_evses():
     assert site.address.country == "GBR" and site.name is None
     assert site.opening_hours.twenty_four_seven
     assert site.last_updated == dt.datetime(2026, 12, 1, 15, 6, 49, tzinfo=dt.UTC)
-    (car_park,) = [loc for loc in result.locations if loc.id == LONDON_WALL]
+    (car_park,) = [loc for loc in result.locations if loc.address.postal_code == LONDON_WALL]
     assert len(car_park.evses) == 10
     # Each EVSE keeps Qwello's EVSE id and its own update time.
     evse_ids = {e.evse_id for e in evses(result)}
@@ -155,6 +149,27 @@ def test_only_available_and_charging_are_read_without_a_decision():
     ) in result.issues
 
 
+def test_the_owners_status_decision_reads_two_of_the_four():
+    """Owner's decision of 2026-12-01: OUT_OF_SERVICE out of order, OCCUPIED working; the
+    other two stay unknown."""
+    assert config().nonstandard_statuses.statuses == {
+        "EVSE_STATUS_ENUM_OUT_OF_SERVICE": "out_of_order",
+        "EVSE_STATUS_ENUM_OCCUPIED": "working",
+    }
+    result, _, _ = replay()
+    shown = {e.evse_id: e.status for e in evses(result)}
+    expected = {
+        "EVSE_STATUS_ENUM_AVAILABLE": "available",
+        "EVSE_STATUS_ENUM_CHARGING": "charging",
+        "EVSE_STATUS_ENUM_OUT_OF_SERVICE": "out_of_order",
+        "EVSE_STATUS_ENUM_OCCUPIED": "working",
+        "EVSE_STATUS_ENUM_OFFLINE": "unknown",
+        "EVSE_STATUS_ENUM_ILLEGALLY_BLOCKED": "unknown",
+    }
+    for evse in raw_evses():
+        assert shown[evse["evseId"]] == expected[evse["status"]]
+
+
 def test_a_status_decision_reads_the_value_as_sent():
     decision = NonstandardStatuses(
         decided=DECIDED,
@@ -170,23 +185,31 @@ def test_a_status_decision_reads_the_value_as_sent():
             assert by_id[evse_id] == "out_of_order"
 
 
-def test_connectors_are_type_2_sockets_or_cables_with_power_unknown():
-    """Finding of 2026-12-01: AC gives no number of phases."""
-    result, _, _ = replay()
-    found = Counter((c.standard, c.format, c.power_type, c.max_kw) for c in connectors(result))
-    assert set(found) == {
-        ("IEC_62196_T2", "socket", "unknown", None),
-        ("IEC_62196_T2", "cable", "unknown", None),
-    }
+def test_connectors_are_type_2_sockets_or_cables_read_as_single_phase():
+    """Finding of 2026-12-01: AC gives no number of phases. The owner decided on 2026-12-01
+    to read it as single phase (assumed_ac_phases)."""
     sent = {
-        (c["voltage"], c["amperage"], c["connectorFormat"])
+        (c["voltage"], c["amperage"], c["connectorFormat"], c["powerType"])
         for e in raw_evses()
         for c in e["connectors"]
     }
     assert sent == {
-        (230, 32, "CONNECTOR_FORMAT_ENUM_SOCKET"),
-        (230, 16, "CONNECTOR_FORMAT_ENUM_CABLE"),
+        (230, 32, "CONNECTOR_FORMAT_ENUM_SOCKET", "POWER_TYPE_ENUM_AC"),
+        (230, 16, "CONNECTOR_FORMAT_ENUM_CABLE", "POWER_TYPE_ENUM_AC"),
     }
+    result, _, _ = replay()
+    found = Counter((c.standard, c.format, c.power_type, c.max_kw) for c in connectors(result))
+    assert set(found) == {
+        ("IEC_62196_T2", "socket", "ac_1_phase", 7.36),
+        ("IEC_62196_T2", "cable", "ac_1_phase", 3.68),
+    }
+    assert {c.max_kw_note for c in connectors(result)} == {
+        "Worked out by this project as single phase: the feed says AC but gives no number of "
+        "phases or power."
+    }
+    # Without the decision, the power type and power are unknown.
+    result, _, _ = replay(config(assumed_ac_phases=None))
+    assert {(c.power_type, c.max_kw) for c in connectors(result)} == {("unknown", None)}
     assert any(
         "power_type 'POWER_TYPE_ENUM_AC' is not an OCPI 2.2.1 value" in i for i in result.issues
     )
@@ -269,6 +292,20 @@ def test_a_site_without_a_uuid_is_skipped():
 
 
 def test_a_status_prefix_is_taken_off_only_for_an_ocpi_status():
-    assert qwello._status("EVSE_STATUS_ENUM_AVAILABLE") == "AVAILABLE"
-    assert qwello._status("EVSE_STATUS_ENUM_OFFLINE") == "EVSE_STATUS_ENUM_OFFLINE"
-    assert qwello._status(None) is None
+    issues = IssueLog()
+    assert qwello._status("EVSE_STATUS_ENUM_AVAILABLE", issues) == "AVAILABLE"
+    assert qwello._status("EVSE_STATUS_ENUM_OFFLINE", issues) == "EVSE_STATUS_ENUM_OFFLINE"
+    assert qwello._status(None, issues) is None
+    assert issues.lines() == []
+
+
+def test_a_status_the_log_cannot_repeat_is_read_as_unknown_without_its_name():
+    """The run log refuses accusatory words, so the blocked status is never named in it."""
+    issues = IssueLog()
+    assert qwello._status("EVSE_STATUS_ENUM_ILLEGALLY_BLOCKED", issues) == "UNKNOWN"
+    assert issues.lines() == [
+        "EVSE status is not an OCPI 2.2.1 value and its name is not repeated in this log; "
+        "recorded as unknown"
+    ]
+    result, _, _ = replay()
+    assert not any("ILLEGAL" in line.upper() for line in result.issues)
