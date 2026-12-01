@@ -584,7 +584,10 @@ CONGESTION_TIME = "CONGESTION_TIME"
 
 
 def _restrictions(
-    raw: dict | None, issues: IssueLog, config: OperatorConfig | None = None
+    raw: dict | None,
+    issues: IssueLog,
+    config: OperatorConfig | None = None,
+    kinds: str = "",
 ) -> TariffRestrictions | None:
     if not raw:
         return None
@@ -599,7 +602,10 @@ def _restrictions(
                     "congestion_fees decision recorded in the operator file"
                 )
         elif name not in (*RESTRICTION_FIELDS, "day_of_week", "reservation"):
-            issues.add(f"tariff restriction {name!r} is not an OCPI 2.2.1 field; ignored")
+            # Saying which kinds of price it was on shows whether ignoring it could change a
+            # price shown (an energy price) or only an extra.
+            on = f" (on {kinds} prices)" if kinds else ""
+            issues.add(f"tariff restriction {name!r} is not an OCPI 2.2.1 field; ignored{on}")
     reservation = raw.get("reservation")
     if reservation is not None and reservation not in RESERVATIONS:
         raise ValueError(f"unknown reservation restriction {reservation!r}")
@@ -662,7 +668,12 @@ def tariff_from_ocpi(
                 )
                 for component in element["price_components"]
             ],
-            restrictions=_restrictions(element.get("restrictions"), issues, config),
+            restrictions=_restrictions(
+                element.get("restrictions"),
+                issues,
+                config,
+                " and ".join(sorted({str(c.get("type")) for c in element["price_components"]})),
+            ),
         )
         for element in raw_elements
     ]
