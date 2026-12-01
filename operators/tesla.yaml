@@ -20,7 +20,7 @@ cors: unknown
 attribution: null
 licence: null
 engagement:
-  status: key_on_request
+  status: requested_no_reply
   evidence:
     - date: 2026-10-13
       url: https://developer.tesla.com/en_GB/docs/charging/roaming
@@ -64,7 +64,15 @@ engagement:
       quote: >-
         Charging Location Data will be shared based on selected scope (i.e. UK sites).
       evidence_url: https://developer.tesla.com/en_GB/dashboard/charging/roaming
-access_requested: null
+    - date: 2026-12-01
+      action: request_sent
+      channel: web_form
+      summary: >-
+        The repository owner submitted Tesla's Charging OCPI Connection form with a UK
+        scope, the NSP role, a three-letter party ID and the address of the project's OCPI
+        versions endpoint, for Tesla to review.
+      evidence_url: https://developer.tesla.com/en_GB/dashboard/charging/roaming/connection
+access_requested: 2026-12-01
 access_granted: null
 sources:
   - url: https://www.tesla.com/en_gb
