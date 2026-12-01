@@ -6680,7 +6680,7 @@
           "kind": "spec_conformance",
           "kind_label": "Differs from OCPI 2.2.1",
           "summary": "The public data is in Qwello's own JSON format rather than OCPI 2.2.1. Sites hold charge posts that hold EVSEs; values carry prefixes such as EVSE_STATUS_ENUM_ and CONNECTOR_TYPE_ENUM_; prices are a significand and a power of ten; there is no publish flag, country code or party id. The guide says Qwello holds the data in OCPI 2.2.1 and shares it over OCPI with roaming partners.",
-          "handling": "A custom adapter, adapters/qwello.py, reshapes each site into an OCPI 2.2.1 location holding its posts' EVSEs, takes a prefix off only where the rest has one clear OCPI 2.2.1 meaning, and passes every other value on as sent. GB and QWC come from the EVSE ids.",
+          "handling": "A custom adapter, adapters/qwello.py, reshapes each site into an OCPI 2.2.1 location holding its posts' EVSEs, takes a prefix off only where the rest has one clear OCPI 2.2.1 meaning, and passes every other value on as sent. GB and QWC come from the EVSE ids. Most sites have no name, so a site takes the name Qwello's tariff file gives its EVSEs (for example \"Redfern Close 37\"), as published.",
           "evidence_url": "https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr",
           "status": "open",
           "resolved_date": null

@@ -105,10 +105,14 @@ def test_each_site_becomes_one_location_holding_its_posts_evses():
         "Solihull",
         "B92 8SJ",
     )
-    assert site.address.country == "GBR" and site.name is None
+    # Named as Qwello's tariff file names the site's EVSEs, as published.
+    assert site.address.country == "GBR" and site.name == "Redfern Close 37"
     assert site.opening_hours.twenty_four_seven
     assert site.last_updated == dt.datetime(2026, 12, 1, 15, 6, 49, tzinfo=dt.UTC)
     (car_park,) = [loc for loc in result.locations if loc.address.postal_code == LONDON_WALL]
+    # A name in the site's own address comes first.
+    assert car_park.name == "London Wall Car Park"
+    assert all(location.name for location in result.locations)
     assert len(car_park.evses) == 10
     # Each EVSE keeps Qwello's EVSE id and its own update time.
     evse_ids = {e.evse_id for e in evses(result)}

@@ -14,7 +14,9 @@ not OCPI 2.2.1. The differences, recorded as findings in operators/qwello.yaml, 
   or read under the owner's decisions (nonstandard_statuses, assumed_ac_phases: AC gives
   no number of phases).
 - There is no publish flag, country code, party id or last_updated on a site. A site's
-  last update is its latest EVSE's updateAt.
+  last update is its latest EVSE's updateAt. Most sites have no name; a site takes the
+  locationName in its address, or else the one name Qwello's tariff file gives its EVSEs
+  (for example "Redfern Close 37"), as published.
 - Every site gives tariffId 0 and no prices. The prices are in one file of every
   station's tariff, which Qwello's public tariff page (tariff.qwello.eu, named in the
   guide) reads. Each entry names its EVSE ids, so each EVSE gets exactly the tariff that
@@ -154,7 +156,15 @@ def _evses(site: dict) -> list[dict]:
     ]
 
 
-def ocpi_location(raw: object, tariffs: dict[str, str], issues: IssueLog) -> dict:
+def _site_name(address: dict, evses: list[dict], names: dict[str, str]) -> str | None:
+    """The site's own name, or else the one name Qwello's tariff file gives its EVSEs."""
+    found = {names[e["evseId"]] for e in evses if e.get("evseId") in names}
+    return _text(address.get("locationName")) or (found.pop() if len(found) == 1 else None)
+
+
+def ocpi_location(
+    raw: object, tariffs: dict[str, str], issues: IssueLog, names: dict[str, str] | None = None
+) -> dict:
     """Reshape one Qwello site into an OCPI 2.2.1 Location. Raises ValueError if unusable."""
     if not isinstance(raw, dict) or not _text(raw.get("uuid")):
         raise ValueError("site has no uuid")
@@ -167,7 +177,7 @@ def ocpi_location(raw: object, tariffs: dict[str, str], issues: IssueLog) -> dic
     updated = [e["updateAt"] for e in evses if isinstance(e.get("updateAt"), str)]
     return {
         "id": raw["uuid"].strip(),
-        "name": _text(address.get("locationName")),
+        "name": _site_name(address, evses, names or {}),
         "address": street or None,
         "city": _text(address.get("city")),
         "postal_code": _text(address.get("zipcode")),
@@ -275,6 +285,17 @@ def _tariffs_by_evse(
     return records, {k: v for k, v in by_evse.items() if v}
 
 
+def _names_by_evse(stations: list, evse_ids: set[str]) -> dict[str, str]:
+    """The name Qwello's tariff file gives each EVSE in the dataset, as published."""
+    names = {}
+    for station in stations:
+        name = _text(station.get("location")) if isinstance(station, dict) else None
+        if name:
+            for evse_id in {i for i in station.get("id") or [] if isinstance(i, str)} & evse_ids:
+                names[evse_id] = name
+    return names
+
+
 def fetch(
     config: OperatorConfig,
     client: PoliteClient,
@@ -300,6 +321,7 @@ def fetch(
     sites = modules["locations"].records
     tariffs: list[dict] = []
     by_evse: dict[str, str] = {}
+    names: dict[str, str] = {}
     if not statuses_only:
         modules["tariffs"] = _fetch(
             client, "tariffs", config.endpoints["tariffs"].url, _stations, progress
@@ -312,12 +334,13 @@ def fetch(
             if isinstance(e.get("evseId"), str)
         }
         tariffs, by_evse = _tariffs_by_evse(modules["tariffs"].records, evse_ids, issues)
+        names = _names_by_evse(modules["tariffs"].records, evse_ids)
         for evse_id in sorted(evse_ids - by_evse.keys()):
             issues.add(f"EVSE {evse_id!r} is named by no tariff; its price is unknown")
     locations = []
     for site in sites:
         try:
-            locations.append(ocpi_location(site, by_evse, issues))
+            locations.append(ocpi_location(site, by_evse, issues, names))
         except ValueError as exc:
             issues.add(f"site skipped: {exc}")
     result = AdapterResult(config.id, fetched_at, modules, statuses_only=statuses_only)

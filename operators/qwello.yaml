@@ -192,7 +192,8 @@ findings:
       A custom adapter, adapters/qwello.py, reshapes each site into an OCPI 2.2.1 location
       holding its posts' EVSEs, takes a prefix off only where the rest has one clear OCPI
       2.2.1 meaning, and passes every other value on as sent. GB and QWC come from the EVSE
-      ids.
+      ids. Most sites have no name, so a site takes the name Qwello's tariff file gives its
+      EVSEs (for example "Redfern Close 37"), as published.
     evidence_url: https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr
   - date: 2026-12-01
     kind: spec_conformance
