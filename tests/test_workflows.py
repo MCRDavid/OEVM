@@ -48,6 +48,15 @@ def test_the_daily_fetch_passes_every_relay_setting():
             assert env.get(relay.secret_name) == f"${{{{ secrets.{relay.secret_name} }}}}"
 
 
+def test_the_daily_fetch_passes_every_handshake_worker_address():
+    env = _fetch_step().get("env", {})
+    for config in load_registry().values():
+        if config.enabled and config.ocpi_handshake:
+            name = config.ocpi_handshake.url_variable
+            # A secret, not a variable, so the Worker's address is masked in the run logs.
+            assert env.get(name) == f"${{{{ secrets.{name} }}}}"
+
+
 def test_the_daily_fetch_passes_no_other_secrets():
     needed = set()
     for config in load_registry().values():
@@ -55,6 +64,8 @@ def test_the_daily_fetch_passes_no_other_secrets():
             needed |= set(config.auth.secret_names)
             if config.relay:
                 needed |= {config.relay.url_variable, config.relay.secret_name}
+            if config.ocpi_handshake:
+                needed.add(config.ocpi_handshake.url_variable)
     assert set(_fetch_step().get("env", {})) <= needed
 
 
@@ -81,6 +92,8 @@ def test_the_refresh_passes_every_key_a_refreshed_operator_needs_and_no_other():
             if config.relay:
                 # Secrets, not variables, so the address is masked in the public run logs.
                 needed |= {config.relay.url_variable, config.relay.secret_name}
+            if config.ocpi_handshake:
+                needed.add(config.ocpi_handshake.url_variable)
     given = _secrets(_refresh_step())
     assert set(given) == needed
     for name, value in given.items():

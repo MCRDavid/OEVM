@@ -149,6 +149,9 @@ jobs:
           WCCC_EDGBASTON_TOKEN: ${{ secrets.WCCC_EDGBASTON_TOKEN }}
           OEVM_RELAY_URL: ${{ secrets.OEVM_RELAY_URL }}
           OEVM_RELAY_TOKEN: ${{ secrets.OEVM_RELAY_TOKEN }}
+          # The handshake Worker (ADR 0025): secrets, so the address is masked in the logs.
+          OCPI_WORKER_URL: ${{ secrets.OCPI_WORKER_URL }}
+          OCPI_PULL_TOKEN: ${{ secrets.OCPI_PULL_TOKEN }}
         run: |
           set +e
           uv run python -m pipeline.run --live all --log-dir logs --publish build \

@@ -1,0 +1,144 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://tesla.example/ocpi/cpo/2.2.1/locations"
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-total-count": "2",
+      "x-limit": "100"
+    },
+    "body": {
+      "status_code": 1000,
+      "status_message": "Success",
+      "timestamp": "2026-12-01T10:00:00Z",
+      "data": [
+        {
+          "country_code": "US",
+          "party_id": "TSL",
+          "id": "FIXTURE-SC-1",
+          "publish": true,
+          "name": "Zz Made-up Supercharger",
+          "address": "1 Example Road",
+          "city": "Leeds",
+          "postal_code": "LS1 1AA",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.79648",
+            "longitude": "-1.54785"
+          },
+          "operator": {
+            "name": "Tesla"
+          },
+          "access_type": "public",
+          "evse_count": 2,
+          "time_zone": "Europe/London",
+          "evses": [
+            {
+              "uid": "FX1A",
+              "evse_id": "GB*TSL*EFX1A",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "CREDIT_CARD_PAYABLE",
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "max_voltage": 500,
+                  "max_amperage": 500,
+                  "max_electric_power": 250000,
+                  "tariff_ids": [
+                    "FIXTURE-DC"
+                  ],
+                  "last_updated": "2026-12-01T09:00:00Z"
+                }
+              ],
+              "last_updated": "2026-12-01T09:00:00Z"
+            },
+            {
+              "uid": "FX1B",
+              "evse_id": "GB*TSL*EFX1B",
+              "status": "CHARGING",
+              "capabilities": [
+                "CREDIT_CARD_PAYABLE",
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "max_voltage": 500,
+                  "max_amperage": 500,
+                  "max_electric_power": 250000,
+                  "tariff_ids": [
+                    "FIXTURE-DC"
+                  ],
+                  "last_updated": "2026-12-01T09:00:00Z"
+                }
+              ],
+              "last_updated": "2026-12-01T09:00:00Z"
+            }
+          ],
+          "last_updated": "2026-12-01T09:00:00Z"
+        },
+        {
+          "country_code": "US",
+          "party_id": "TSL",
+          "id": "FIXTURE-DEST-1",
+          "publish": true,
+          "name": "Zz Made-up Destination",
+          "address": "2 Example Street",
+          "city": "Bristol",
+          "postal_code": "BS1 1AA",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "51.45452",
+            "longitude": "-2.58791"
+          },
+          "operator": {
+            "name": "Tesla"
+          },
+          "access_type": "public",
+          "evse_count": 1,
+          "time_zone": "Europe/London",
+          "evses": [
+            {
+              "uid": "FX2A",
+              "evse_id": "GB*TSL*EFX2A",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "CREDIT_CARD_PAYABLE",
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "max_voltage": 400,
+                  "max_amperage": 32,
+                  "max_electric_power": 22000,
+                  "tariff_ids": [
+                    "FIXTURE-AC"
+                  ],
+                  "last_updated": "2026-12-01T09:00:00Z"
+                }
+              ],
+              "last_updated": "2026-12-01T09:00:00Z"
+            }
+          ],
+          "last_updated": "2026-12-01T09:00:00Z"
+        }
+      ]
+    }
+  }
+}

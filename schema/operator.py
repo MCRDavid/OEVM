@@ -891,6 +891,24 @@ class OcpiHandshake(_Model):
     )
 
 
+class CongestionFees(_Model):
+    """The repository owner's recorded decision to read an operator's congestion fees, an
+    extension of OCPI 2.2.1 (owner, 1 December 2026).
+
+    The operator documents a price component CONGESTION_TIME, charged per hour (step size
+    one second) while a car keeps charging after reaching a state of charge, and two tariff
+    restrictions: min_vehicle_soc (applies from that state of charge, in percent) and
+    min_congestion_threshold (applies when the site is at least that congested, in
+    percent). With this decision they are read, and the fee is shown as an extra charge
+    with its conditions, never in the price per kWh or the map label. Without it a tariff
+    with a CONGESTION_TIME component is skipped and the restrictions are ignored.
+    """
+
+    decided: dt.date = Field(description="Date the owner made the decision (YYYY-MM-DD).")
+    basis: NeutralText = Field(description="What the operator documents, in neutral words.")
+    evidence_url: SafeUrl = Field(description="Where the operator documents the extension.")
+
+
 class TariffsFrom(_Model):
     """The repository owner's recorded decision that this operator's connectors may be priced
     from tariffs in a related operator's feed (ADR 0020).
@@ -1211,6 +1229,13 @@ class OperatorConfig(_Model):
         default=None,
         description="Only by the repository owner's decision: fetch through the project's "
         "relay. Null means requests go direct.",
+    )
+    congestion_fees: CongestionFees | None = Field(
+        default=None,
+        description="Only by the repository owner's decision: read the operator's "
+        "CONGESTION_TIME price component and its min_vehicle_soc and min_congestion_threshold "
+        "restrictions, and show the fee as an extra charge. Null means a tariff with such a "
+        "component is skipped and the restrictions are ignored.",
     )
     ocpi_handshake: OcpiHandshake | None = Field(
         default=None,

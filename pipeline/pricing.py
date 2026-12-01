@@ -39,6 +39,11 @@ regulations describe the price in reference data as "the price in pence per kilo
   The figure can be a penny out where two whole-pence prices fit the feed's figure. A
   price whose VAT is not stated is shown as published, to the tenth of a penny.
 - Reservation fees are not shown as charging prices.
+- A congestion fee (CONGESTION_TIME, an extension of OCPI 2.2.1) is read only where the
+  operator file records the owner's congestion_fees decision (1 December 2026). It is
+  shown per minute after the other charges, with its conditions ("when the battery is at
+  80% or more and the site is at least 50% busy"), and never in the price per kWh, the
+  cheapest comparison or the map label.
 - Prices that apply only at some times or after some time are shown with their
   conditions, read as OCPI 2.2.1 section 11 describes them: for each kind of charge, the
   first tariff element whose restrictions match applies, and an element with no
@@ -70,6 +75,18 @@ NON_ENERGY_UNITS = (
     ("time", "per hour charging"),
     ("parking_time", "per hour parked"),
 )
+# A congestion fee (not OCPI 2.2.1, read only under the owner's congestion_fees decision of
+# 1 December 2026) is charged per hour in the feed and shown per minute, after the price per
+# kWh and never in it or in the map label.
+CONGESTION_UNIT = "per minute congestion fee"
+
+
+def per_minute(amount: Decimal) -> str:
+    """A price per hour as a price per minute: 30.00 becomes "50p", 90.00 "£1.50"."""
+    value = _decimal(amount) / 60
+    return pence(value) if value < 1 else pounds(value)
+
+
 # OCPI 2.2.1 section 11.4.7 (TariffType), in plain words.
 TARIFF_KINDS = {
     "ad_hoc_payment": "Pay at the charger, for example by card",
@@ -184,6 +201,14 @@ def conditions(restrictions: TariffRestrictions | None) -> str:
         parts.append(f"while charging at {r.min_current:g} A or more")
     if r.max_current:
         parts.append(f"while charging below {r.max_current:g} A")
+    # Congestion fee extensions (owner's congestion_fees decision, 1 December 2026).
+    busy = []
+    if r.min_vehicle_soc:
+        busy.append(f"the battery is at {r.min_vehicle_soc}% or more")
+    if r.min_congestion_threshold:
+        busy.append(f"the site is at least {r.min_congestion_threshold}% busy")
+    if busy:
+        parts.append("when " + " and ".join(busy))
     return " ".join(part for part in parts if part)
 
 
@@ -378,7 +403,14 @@ def _time_restricted_only(restrictions: TariffRestrictions | None) -> bool:
 
 
 # Minimums that, at zero, always hold.
-ZERO_IS_NONE = ("min_kwh", "min_duration", "min_power", "min_current")
+ZERO_IS_NONE = (
+    "min_kwh",
+    "min_duration",
+    "min_power",
+    "min_current",
+    "min_vehicle_soc",
+    "min_congestion_threshold",
+)
 
 
 def _applies_at(restrictions: TariffRestrictions | None, minute: int) -> bool:
@@ -490,6 +522,7 @@ def describe_tariff(
     for kind, unit, fmt in (
         ("energy", "per kWh", pence),
         *((k, u, pounds) for k, u in NON_ENERGY_UNITS),
+        ("congestion_time", CONGESTION_UNIT, per_minute),
     ):
         found = [
             (_amount(c, vat_stated, added_vat), when)
@@ -603,6 +636,10 @@ def varies_with(tariff: Tariff) -> list[str]:
             found.add("how much energy you use")
         if r.min_power or r.max_power or r.min_current or r.max_current:
             found.add("charging speed")
+        if r.min_vehicle_soc:
+            found.add("battery level")
+        if r.min_congestion_threshold:
+            found.add("how busy the site is")
     order = (
         "time of day",
         "day of the week",
@@ -610,6 +647,8 @@ def varies_with(tariff: Tariff) -> list[str]:
         "how long the session lasts",
         "how much energy you use",
         "charging speed",
+        "battery level",
+        "how busy the site is",
     )
     return [item for item in order if item in found]
 
