@@ -394,6 +394,16 @@ def operator_view(config: OperatorConfig) -> dict:
             if config.line_to_line_voltage
             else None
         ),
+        "assumed_ac_phases": (
+            {
+                "decided": str(config.assumed_ac_phases.decided),
+                "basis": config.assumed_ac_phases.basis,
+                "evidence_url": config.assumed_ac_phases.evidence_url,
+                "power_type": config.assumed_ac_phases.power_type,
+            }
+            if config.assumed_ac_phases
+            else None
+        ),
         "nonstandard_statuses": (
             {
                 "decided": str(config.nonstandard_statuses.decided),
@@ -580,6 +590,7 @@ def last_reviewed(operators: dict[str, OperatorConfig]) -> str:
             config.swapped_coordinates.decided if config.swapped_coordinates else None,
             config.nonstandard_statuses.decided if config.nonstandard_statuses else None,
             config.line_to_line_voltage.decided if config.line_to_line_voltage else None,
+            config.assumed_ac_phases.decided if config.assumed_ac_phases else None,
             (
                 config.nonstandard_parking_restrictions.decided
                 if config.nonstandard_parking_restrictions
@@ -709,6 +720,16 @@ def _sources_table(data: dict) -> str:
                 f"figure have their power worked out at {voltage['read_as_volts']} V, each "
                 f"saying so, by the owner's decision of {_e(voltage['decided'])}: "
                 f"{_e(voltage['basis'])} ({_link(voltage['evidence_url'], 'evidence')})"
+            )
+        assumed = op["assumed_ac_phases"]
+        if op["enabled"] and assumed:
+            phases = "single phase" if assumed["power_type"] == "ac_1_phase" else "three phase"
+            fetched = fetched.rstrip(".")
+            fetched += (
+                f". AC connectors that give no number of phases are read as {phases}, with "
+                f"their power worked out from the published voltage and current, each saying "
+                f"so, by the owner's decision of {_e(assumed['decided'])}: "
+                f"{_e(assumed['basis'])} ({_link(assumed['evidence_url'], 'evidence')})"
             )
         statuses = op["nonstandard_statuses"]
         if op["enabled"] and statuses:

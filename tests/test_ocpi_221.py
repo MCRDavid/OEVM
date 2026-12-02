@@ -903,6 +903,72 @@ def test_the_voltage_decision_must_read_a_lower_voltage():
         make_config(line_to_line_voltage={**VOLTAGE_DECISION, "read_as_volts": 400})
 
 
+PHASES_DECISION = {
+    "decided": "2026-12-01",
+    "basis": "Test.",
+    "evidence_url": EXAMPLE,
+    "published_power_types": ["POWER_TYPE_ENUM_AC"],
+    "power_type": "ac_1_phase",
+}
+
+
+def _phases(connector: dict, decision: dict | None) -> tuple[object, IssueLog]:
+    issues = IssueLog()
+    raw = raw_location()
+    raw["evses"][0]["connectors"][0].update(connector)
+    config = make_config(assumed_ac_phases=decision) if decision else make_config()
+    location = location_from_ocpi(raw, config, source_url=EXAMPLE, fetched_at=NOW, issues=issues)
+    return location.evses[0].connectors[0], issues
+
+
+def test_ac_with_no_phases_is_read_only_as_the_owner_decided():
+    ac = {"power_type": "POWER_TYPE_ENUM_AC", "max_voltage": 230, "max_amperage": 32}
+    connector, _ = _phases(ac, None)
+    assert (connector.power_type, connector.max_kw, connector.max_kw_note) == (
+        "unknown",
+        None,
+        None,
+    )
+    connector, issues = _phases(ac, PHASES_DECISION)
+    assert (connector.power_type, connector.max_kw) == ("ac_1_phase", 7.36)
+    assert connector.max_kw_note == (
+        "Worked out by this project as single phase: the feed says AC but gives no number of "
+        "phases or power."
+    )
+    assert issues.lines() == [
+        "connector power_type 'POWER_TYPE_ENUM_AC' gives no number of phases; shown as "
+        "ac_1_phase under the decision recorded in the operator file"
+    ]
+    three = {**PHASES_DECISION, "power_type": "ac_3_phase"}
+    assert _phases({**ac, "max_amperage": 16}, three)[0].max_kw == 11.04
+    # A stated power is used as it is, with no note.
+    stated, _ = _phases({**ac, "max_electric_power": 7000}, PHASES_DECISION)
+    assert (stated.power_type, stated.max_kw, stated.max_kw_note) == ("ac_1_phase", 7.0, None)
+
+
+@pytest.mark.parametrize(
+    "connector",
+    [
+        {"power_type": "AC_3_PHASE", "max_voltage": 230, "max_amperage": 32},
+        {"power_type": "DC", "max_voltage": 400, "max_amperage": 125},
+        {"power_type": "AC", "max_voltage": 230, "max_amperage": 32},
+    ],
+)
+def test_the_phases_decision_touches_nothing_else(connector):
+    with_decision, _ = _phases(connector, PHASES_DECISION)
+    without, _ = _phases(connector, None)
+    assert (with_decision.power_type, with_decision.max_kw) == (
+        without.power_type,
+        without.max_kw,
+    )
+    assert with_decision.max_kw_note is None
+
+
+def test_the_phases_decision_never_names_an_ocpi_power_type():
+    with pytest.raises(ValidationError, match=r"OCPI 2\.2\.1 power type"):
+        make_config(assumed_ac_phases={**PHASES_DECISION, "published_power_types": ["ac_1_phase"]})
+
+
 def test_values_that_are_not_ocpi_become_unknown():
     issues = IssueLog()
     raw = raw_location(country="GB", opening_times={"twentyfourseven": False})

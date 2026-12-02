@@ -32,11 +32,12 @@ decisions are in docs/adr/.
 ## Where things live
 - schema/models.py: Location, EVSE, Connector, Tariff, Provenance. schema/operator.py: registry file model.
 - adapters/http.py: polite client. adapters/ocpi_221/: paging and OCPI conversion. adapters/replay.py: fixtures.
-  adapters/jolt.py, adapters/monta.py, adapters/osprey.py and adapters/roam.py: custom adapters
-  (pipeline/run.py CUSTOM_ADAPTERS). Monta asks for a token (auth client_credentials), skips sites its
-  server cannot send and drops each record's owner. Osprey asks for a username and password (auth
-  basic) and sends both modules as two lists in one response. Roam gives its OCPI 2.1.1 connectors
-  their 2.2.1 names.
+  adapters/jolt.py, adapters/monta.py, adapters/osprey.py, adapters/qwello.py and adapters/roam.py:
+  custom adapters (pipeline/run.py CUSTOM_ADAPTERS).
+  Monta asks for a token (auth client_credentials), skips sites its server cannot send and drops each
+  record's owner. Osprey asks for a username and password (auth basic) and sends both modules as two
+  lists in one response. Roam gives its OCPI 2.1.1 connectors their 2.2.1 names. Qwello's own JSON
+  becomes OCPI 2.2.1; its prices come from the one file its tariff page reads.
   adapters/sent_copy.py: reads a copy an operator sent (sent_copies/<id>/, gzipped as received; ADR 0029).
   adapters/eco_movement.py: Eco-Movement's PCPR API (adapter eco_movement_pcpr), ocpi_221 with pages of
   1000; one token per network, each keeping its limits as an hourly allowance (limits_per_key and
@@ -151,6 +152,9 @@ decisions are in docs/adr/.
 - Work out an AC connector's power from a voltage other than the one published only where the
   operator file records the owner's decision in line_to_line_voltage (ADR 0031), only for that
   exact voltage and only when the feed gives no power figure; never add one yourself.
+- Read an AC connector that gives no number of phases as single or three phase only where the
+  operator file records the owner's decision in assumed_ac_phases (ADR 0031), only for the exact
+  power_type values it names, saying so; never add one yourself.
 - Switch an operator on only after reading its own terms and filling in its licence section.
 - Price a connector from another operator's tariff only where the operator file records the
   owner's decision in tariffs_from, only by exact tariff id, never by name (ADR 0020); never add one yourself.

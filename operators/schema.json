@@ -1,6 +1,57 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "AssumedAcPhases": {
+      "additionalProperties": false,
+      "description": "The repository owner's recorded decision on how many phases AC connectors have when\ntheir feed gives no number of phases and no power figure (ADR 0031, amended 1 December\n2026).\n\nA connector whose power_type is exactly one of published_power_types, which are not\nOCPI 2.2.1 values, is shown as power_type. If it gives no max_electric_power (or 0),\nits power is worked out from its published voltage and current with that number of\nphases, and it says the phases were assumed (max_kw_note). Without this decision such a\nconnector's power type and power are recorded as unknown.",
+      "properties": {
+        "decided": {
+          "description": "Date the owner made the decision (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "basis": {
+          "description": "Why the phases may be assumed, and what was published.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_url": {
+          "description": "Where the connectors can be seen in the feed.",
+          "pattern": "^https?://\\S+$",
+          "title": "Evidence Url",
+          "type": "string"
+        },
+        "published_power_types": {
+          "description": "Each power_type as the feed sends it, e.g. POWER_TYPE_ENUM_AC.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Published Power Types",
+          "type": "array"
+        },
+        "power_type": {
+          "description": "The OCPI 2.2.1 power type the connectors are shown as.",
+          "enum": [
+            "ac_1_phase",
+            "ac_3_phase"
+          ],
+          "title": "Power Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decided",
+        "basis",
+        "evidence_url",
+        "published_power_types",
+        "power_type"
+      ],
+      "title": "AssumedAcPhases",
+      "type": "object"
+    },
     "Auth": {
       "additionalProperties": false,
       "properties": {
@@ -1835,6 +1886,18 @@
       ],
       "default": null,
       "description": "Only by the repository owner's decision: read one AC max_voltage as another when working out power. Null means the voltage is read as published."
+    },
+    "assumed_ac_phases": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AssumedAcPhases"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only by the repository owner's decision: how many phases AC connectors have when their feed gives no number of phases and no power. Null means their power type and power are recorded as unknown."
     },
     "nonstandard_statuses": {
       "anyOf": [

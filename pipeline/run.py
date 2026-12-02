@@ -42,6 +42,7 @@ import adapters.jolt
 import adapters.monta
 import adapters.ocpi_221
 import adapters.osprey
+import adapters.qwello
 import adapters.roam
 import adapters.sent_copy
 from adapters.http import FeedError, PoliteClient, operator_hosts
@@ -66,6 +67,7 @@ CUSTOM_ADAPTERS = {
     "jolt": adapters.jolt.fetch,
     "monta": adapters.monta.fetch,
     "osprey": adapters.osprey.fetch,
+    "qwello": adapters.qwello.fetch,
     "roam": adapters.roam.fetch,
 }
 # Sent in place of a real key when replaying fixtures, which never reach the network.

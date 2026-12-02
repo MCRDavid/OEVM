@@ -184,7 +184,6 @@
                 {
                   "type": "ENERGY",
                   "price": 0.4,
-                  "vat": 20.0,
                   "step_size": 1
                 }
               ]

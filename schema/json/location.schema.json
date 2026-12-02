@@ -125,7 +125,7 @@
             }
           ],
           "default": null,
-          "description": "Set only when this project worked out max_kw from a voltage other than the one published, by the owner's decision in the operator file (line_to_line_voltage); says what was published and how it was read. Null otherwise.",
+          "description": "Set only when this project worked out max_kw from a voltage other than the one published (line_to_line_voltage) or with a number of phases it assumed (assumed_ac_phases), by the owner's decision in the operator file; says what was published and how it was read. Null otherwise.",
           "title": "Max Kw Note"
         },
         "tariff_ids": {
