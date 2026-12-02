@@ -42,6 +42,7 @@ import adapters.eco_movement
 import adapters.jolt
 import adapters.monta
 import adapters.ocpi_221
+import adapters.osprey
 import adapters.qwello
 import adapters.roam
 import adapters.sent_copy
@@ -67,6 +68,7 @@ CUSTOM_ADAPTERS = {
     "connected_kerb": adapters.connected_kerb.fetch,
     "jolt": adapters.jolt.fetch,
     "monta": adapters.monta.fetch,
+    "osprey": adapters.osprey.fetch,
     "qwello": adapters.qwello.fetch,
     "roam": adapters.roam.fetch,
 }

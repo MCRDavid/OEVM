@@ -32,10 +32,11 @@ decisions are in docs/adr/.
 ## Where things live
 - schema/models.py: Location, EVSE, Connector, Tariff, Provenance. schema/operator.py: registry file model.
 - adapters/http.py: polite client. adapters/ocpi_221/: paging and OCPI conversion. adapters/replay.py: fixtures.
-  adapters/jolt.py, adapters/monta.py, adapters/qwello.py and adapters/roam.py: custom adapters
-  (pipeline/run.py CUSTOM_ADAPTERS).
+  adapters/jolt.py, adapters/monta.py, adapters/osprey.py, adapters/qwello.py and adapters/roam.py:
+  custom adapters (pipeline/run.py CUSTOM_ADAPTERS).
   Monta asks for a token (auth client_credentials), skips sites its server cannot send and drops each
-  record's owner. Roam gives its OCPI 2.1.1 connectors their 2.2.1 names. Qwello's own JSON
+  record's owner. Osprey asks for a username and password (auth basic) and sends both modules as two
+  lists in one response. Roam gives its OCPI 2.1.1 connectors their 2.2.1 names. Qwello's own JSON
   becomes OCPI 2.2.1; its prices come from the one file its tariff page reads.
   adapters/sent_copy.py: reads a copy an operator sent (sent_copies/<id>/, gzipped as received; ADR 0029).
   adapters/connected_kerb.py: custom adapter for Connected Kerb's CPMS Public API (charging

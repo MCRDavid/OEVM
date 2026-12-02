@@ -6,7 +6,8 @@ knows about getting access to it. Anything not yet known is written as
 
 Never put a key, token or password in a registry file. Keys live in GitHub
 Actions secrets, and the file gives only the secret's name in auth.secret_name (and,
-for a feed that exchanges a client id and secret for a token, auth.client_id_secret_name).
+for a feed that exchanges a client id and secret for a token, auth.client_id_secret_name;
+for a feed that asks for a username and password, auth.username_secret_name).
 URLs that carry credentials are rejected.
 """
 
@@ -27,7 +28,7 @@ AdapterName = Literal[
     "ocpi_221", "sent_copy", "eco_movement_pcpr", "gridserve", "static_file", "custom", "unknown"
 ]
 AuthMethod = Literal[
-    "none", "header", "query_param", "client_credentials", "ocpi_handshake", "unknown"
+    "none", "header", "query_param", "client_credentials", "ocpi_handshake", "basic", "unknown"
 ]
 EndpointKind = Literal["versions", "locations", "tariffs", "statuses", "download"]
 EndpointStatus = Literal["documented", "needs_testing"]
@@ -210,7 +211,8 @@ class Auth(_Model):
     secret_name: SecretName | None = Field(
         default=None,
         description="NAME of the GitHub Actions secret that holds the key, or, with "
-        "client_credentials, the client secret. Never the key itself.",
+        "client_credentials, the client secret, or, with basic, the password. Never the key "
+        "itself.",
     )
     scheme: str | None = Field(
         default=None,
@@ -229,11 +231,21 @@ class Auth(_Model):
         "and secret are exchanged for an access token, which is then sent in the header "
         "`name`, after `scheme`.",
     )
+    username_secret_name: SecretName | None = Field(
+        default=None,
+        description="With basic only: NAME of the GitHub Actions secret that holds the "
+        "username. The username and the password (secret_name) are sent in an "
+        "'Authorization: Basic' header (RFC 7617), over https only.",
+    )
 
     @property
     def secret_names(self) -> tuple[str, ...]:
         """Every GitHub Actions secret this operator's requests need."""
-        return tuple(n for n in (self.client_id_secret_name, self.secret_name) if n)
+        return tuple(
+            n
+            for n in (self.client_id_secret_name, self.username_secret_name, self.secret_name)
+            if n
+        )
 
     @model_validator(mode="after")
     def _check(self) -> "Auth":
@@ -254,6 +266,18 @@ class Auth(_Model):
                 raise ValueError(f"name is required when method is {self.method!r}")
             if not self.secret_name:
                 raise ValueError(f"secret_name is required when method is {self.method!r}")
+        if self.method == "basic":
+            # The header is always Authorization, and its scheme always Basic.
+            if self.name is not None:
+                raise ValueError("name must be null when method is 'basic'")
+            if not self.secret_name or not self.username_secret_name:
+                raise ValueError(
+                    "secret_name and username_secret_name are required when method is 'basic'"
+                )
+            if self.username_secret_name == self.secret_name:
+                raise ValueError("username_secret_name and secret_name must differ")
+        elif self.username_secret_name is not None:
+            raise ValueError("username_secret_name only applies when method is 'basic'")
         if self.method == "client_credentials":
             if not self.client_id_secret_name or not self.token_url:
                 raise ValueError(
@@ -1536,7 +1560,7 @@ class OperatorConfig(_Model):
             ]
             if not urls:
                 problems.append("expired_certificate needs the feed URLs on its host")
-        if self.auth.method in ("header", "query_param", "client_credentials"):
+        if self.auth.method in ("header", "query_param", "client_credentials", "basic"):
             problems += [
                 f"{url} must use https, because requests to it carry a key"
                 for url in self.feed_urls()

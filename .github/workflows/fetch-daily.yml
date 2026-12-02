@@ -138,6 +138,8 @@ jobs:
           LIDL_TOKEN: ${{ secrets.LIDL_TOKEN }}
           MONTA_CLIENT_ID: ${{ secrets.MONTA_CLIENT_ID }}
           MONTA_CLIENT_SECRET: ${{ secrets.MONTA_CLIENT_SECRET }}
+          OSPREY_PASSWORD: ${{ secrets.OSPREY_PASSWORD }}
+          OSPREY_USERNAME: ${{ secrets.OSPREY_USERNAME }}
           PLUG_CHARGING_TOKEN: ${{ secrets.PLUG_CHARGING_TOKEN }}
           POD_TOKEN: ${{ secrets.POD_TOKEN }}
           RAW_CHARGING_TOKEN: ${{ secrets.RAW_CHARGING_TOKEN }}
