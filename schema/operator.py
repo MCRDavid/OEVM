@@ -840,6 +840,49 @@ class OwnFeedOverCopies(_Model):
         return country_code, party_id
 
 
+class OwnSitesOverOldRecords(_Model):
+    """The repository owner's recorded decision that this operator's own locations are shown
+    in place of another operator's older records of the same places (ADR 0037).
+
+    When charge points move from one network's back office to another, the old network's
+    feed can go on publishing them, under its own codes and ids, after the new operator's
+    feed has them. Each pair names one location in `operator`'s feed and this operator's
+    location at the same place, both by their exact OCPI location ids, matched once by hand
+    by their coordinates and names and checked on `checked`. While this operator's location
+    in a pair is on the map, from this run or its last good copy, the other operator's is
+    left off; it is counted and listed on the feed health page, and nothing in either feed
+    is changed. When this operator's location is not on the map, the other is shown.
+    """
+
+    decided: dt.date = Field(description="Date the owner made the decision (YYYY-MM-DD).")
+    basis: NeutralText = Field(
+        description="Why the other feed's records are older records of this operator's "
+        "locations, with the evidence checked."
+    )
+    evidence_url: SafeUrl = Field(description="Where the move or the older records can be seen.")
+    operator: str = Field(
+        pattern=r"^[a-z0-9_]+$",
+        description="Id of the operator whose feed carries the older records. It must be in "
+        "the registry.",
+    )
+    checked: dt.date = Field(
+        description="Date the pairs were matched by coordinates and names (YYYY-MM-DD)."
+    )
+    locations: dict[str, str] = Field(
+        min_length=1,
+        description="Each older record's exact OCPI location id in the other operator's "
+        "feed, with this operator's exact OCPI location id at the same place.",
+    )
+
+    @model_validator(mode="after")
+    def _ids(self) -> "OwnSitesOverOldRecords":
+        for other, own in self.locations.items():
+            for value in (other, own):
+                if not value or not value.strip() or len(value) > 36 or value != value.strip():
+                    raise ValueError(f"{value!r} is not an OCPI location id")
+        return self
+
+
 class LimitsPerKey(_Model):
     """The repository owner's recorded decision that this operator's published rate limits
     apply to each key, not to everyone using its host (ADR 0003, amended 29 October 2026).
@@ -1361,6 +1404,12 @@ class OperatorConfig(_Model):
         "locations other operators' feeds send under this operator's country and party "
         "codes, while this operator's own are on it. Null means both are shown.",
     )
+    own_sites_over_old_records: OwnSitesOverOldRecords | None = Field(
+        default=None,
+        description="Only by the repository owner's decision: leave off the map another "
+        "operator's older records of this operator's locations, named in pairs by exact id, "
+        "while this operator's location in each pair is on it. Null means both are shown.",
+    )
     limits_per_key: LimitsPerKey | None = Field(
         default=None,
         description="Only by the repository owner's decision: read the published rate "
@@ -1539,6 +1588,13 @@ class OperatorConfig(_Model):
                 problems.append("own_feed_over_copies cannot name the operator itself")
             if "unknown" in (self.ocpi_country_code, self.ocpi_party_id):
                 problems.append("own_feed_over_copies needs a known ocpi_country_code and party")
+        if self.own_sites_over_old_records is not None:
+            if self.own_sites_over_old_records.operator == self.id:
+                problems.append("own_sites_over_old_records cannot name the operator itself")
+            if "unknown" in (self.ocpi_country_code, self.ocpi_party_id):
+                problems.append(
+                    "own_sites_over_old_records needs a known ocpi_country_code and party"
+                )
         if self.limits_per_key is not None and (
             self.auth.method == "none" or not self.auth.secret_name
         ):

@@ -139,13 +139,20 @@ def _related_problems(operators: dict[str, OperatorConfig]) -> list[str]:
 
 
 def _copies_problems(operators: dict[str, OperatorConfig]) -> list[str]:
-    """Check each own_feed_over_copies decision names known operators (ADR 0027)."""
+    """Check each own_feed_over_copies (ADR 0027) and own_sites_over_old_records (ADR 0037)
+    decision names known operators."""
     return [
         f"{config.id}.yaml: own_feed_over_copies names unknown operator {other!r}"
         for config in operators.values()
         if config.own_feed_over_copies is not None
         for other in config.own_feed_over_copies.operators
         if other not in operators
+    ] + [
+        f"{config.id}.yaml: own_sites_over_old_records names unknown operator "
+        f"{config.own_sites_over_old_records.operator!r}"
+        for config in operators.values()
+        if config.own_sites_over_old_records is not None
+        and config.own_sites_over_old_records.operator not in operators
     ]
 
 

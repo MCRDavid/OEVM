@@ -422,10 +422,13 @@ class OperatorEntry(_Model):
         ge=0,
         description="Locations left off because this feed sends them under another "
         "operator's country and party codes, and that operator's own feed is on the map, by "
-        "the owner's decision in that operator's file (own_feed_over_copies, ADR 0027).",
+        "the owner's decision in that operator's file (own_feed_over_copies, ADR 0027), or "
+        "because they are older records of places that operator's own feed has on the map, "
+        "named in pairs by the owner's decision (own_sites_over_old_records, ADR 0037).",
     )
     replaced_ids: list[RecordId] = Field(
-        default_factory=list, description="Ids of the locations left off as copies."
+        default_factory=list,
+        description="Ids of the locations left off as copies or older records.",
     )
     replaced_by: dict[SourceId, int] = Field(
         default_factory=dict,

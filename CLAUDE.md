@@ -178,6 +178,10 @@ decisions are in docs/adr/.
 - Leave off another operator's copies of a network's locations (records under the network's own
   country and party codes) only where the network's operator file records the owner's decision in
   own_feed_over_copies, and only while its own locations are on the map (ADR 0027); never add one yourself.
+- Leave off another operator's older records of a network's sites (records under the other
+  operator's own codes, after the sites moved) only where the network's operator file records the
+  owner's decision in own_sites_over_old_records, only the pairs it names by exact location id,
+  checked by hand, and only while the paired own location is on the map (ADR 0037); never add one yourself.
 - Show a copy of its data that an operator sent (sent_copies/<id>/) only where the operator file
   records the owner's decision in sent_copy (ADR 0029): kept exactly as received, dated when it was
   made, every status unknown, and said to be a copy wherever it is shown; never add one yourself.

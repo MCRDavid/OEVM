@@ -1195,6 +1195,61 @@
       "title": "OwnFeedOverCopies",
       "type": "object"
     },
+    "OwnSitesOverOldRecords": {
+      "additionalProperties": false,
+      "description": "The repository owner's recorded decision that this operator's own locations are shown\nin place of another operator's older records of the same places (ADR 0037).\n\nWhen charge points move from one network's back office to another, the old network's\nfeed can go on publishing them, under its own codes and ids, after the new operator's\nfeed has them. Each pair names one location in `operator`'s feed and this operator's\nlocation at the same place, both by their exact OCPI location ids, matched once by hand\nby their coordinates and names and checked on `checked`. While this operator's location\nin a pair is on the map, from this run or its last good copy, the other operator's is\nleft off; it is counted and listed on the feed health page, and nothing in either feed\nis changed. When this operator's location is not on the map, the other is shown.",
+      "properties": {
+        "decided": {
+          "description": "Date the owner made the decision (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "basis": {
+          "description": "Why the other feed's records are older records of this operator's locations, with the evidence checked.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_url": {
+          "description": "Where the move or the older records can be seen.",
+          "pattern": "^https?://\\S+$",
+          "title": "Evidence Url",
+          "type": "string"
+        },
+        "operator": {
+          "description": "Id of the operator whose feed carries the older records. It must be in the registry.",
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Operator",
+          "type": "string"
+        },
+        "checked": {
+          "description": "Date the pairs were matched by coordinates and names (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Checked",
+          "type": "string"
+        },
+        "locations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Each older record's exact OCPI location id in the other operator's feed, with this operator's exact OCPI location id at the same place.",
+          "minProperties": 1,
+          "title": "Locations",
+          "type": "object"
+        }
+      },
+      "required": [
+        "decided",
+        "basis",
+        "evidence_url",
+        "operator",
+        "checked",
+        "locations"
+      ],
+      "title": "OwnSitesOverOldRecords",
+      "type": "object"
+    },
     "RateLimit": {
       "additionalProperties": false,
       "properties": {
@@ -2061,6 +2116,18 @@
       ],
       "default": null,
       "description": "Only by the repository owner's decision: leave off the map the locations other operators' feeds send under this operator's country and party codes, while this operator's own are on it. Null means both are shown."
+    },
+    "own_sites_over_old_records": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OwnSitesOverOldRecords"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only by the repository owner's decision: leave off the map another operator's older records of this operator's locations, named in pairs by exact id, while this operator's location in each pair is on it. Null means both are shown."
     },
     "limits_per_key": {
       "anyOf": [

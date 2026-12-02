@@ -492,7 +492,8 @@ CopyRow = tuple[str, str, list[str]]
 
 
 def copy_rows(manifest: Manifest, operators: dict[str, OperatorConfig]) -> list[CopyRow]:
-    """Each feed's locations left off as copies of another network's own feed (ADR 0027)."""
+    """Each feed's locations left off as copies of another network's own feed (ADR 0027),
+    or as older records of places another network's own feed has on the map (ADR 0037)."""
 
     def name(i: str) -> str:
         return operators[i].display_name if i in operators else i
@@ -501,10 +502,17 @@ def copy_rows(manifest: Manifest, operators: dict[str, OperatorConfig]) -> list[
     for feed, entry in manifest.operators.items():
         for owner in sorted(entry.replaced_by):
             prefix = f"{feed}:"
+            older: set[str] = set()
             if owner in operators:
                 config = operators[owner]
                 prefix += f"{config.ocpi_country_code}:{config.ocpi_party_id}:"
-            ids = [i for i in entry.replaced_ids if i.startswith(prefix)]
+                decision = config.own_sites_over_old_records
+                if decision is not None and decision.operator == feed and feed in operators:
+                    # Older records of the owner's places, by exact id (ADR 0037).
+                    other = operators[feed]
+                    codes = f"{feed}:{other.ocpi_country_code}:{other.ocpi_party_id}:"
+                    older = {codes + old for old in decision.locations}
+            ids = [i for i in entry.replaced_ids if i.startswith(prefix) or i in older]
             rows.append((name(feed), name(owner), ids))
     return sorted(rows, key=lambda row: (row[0].lower(), row[1].lower()))
 
@@ -515,8 +523,10 @@ def _copies_section(rows: list[CopyRow] | None) -> str:
         "network&rsquo;s own country and party codes. Where the repository owner has "
         "decided so for a network, those copies are left off the map while the "
         "network&rsquo;s own feed is on it, so each site is shown once, from its own "
-        'operator. The decisions are on the <a href="../transparency/">transparency '
-        "page</a>.</p>"
+        "operator. Where charge points have moved to another network, the old network&rsquo;s "
+        "feed may still list them; where the owner has decided so, those older records, "
+        "matched one by one to the new network&rsquo;s locations, are left off the same way. "
+        'The decisions are on the <a href="../transparency/">transparency page</a>.</p>'
     )
     title = "Shown from the network&rsquo;s own feed"
     if rows is None:
