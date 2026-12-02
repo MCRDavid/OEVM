@@ -46,6 +46,10 @@ Rules:
   sends under its country and party codes (or the codes the decision names for the
   copies) are left off, counted in the manifest and
   listed on the feed health page. Nothing in either feed is changed.
+- Where the owner has recorded own_sites_over_old_records (ADR 0037), each location the
+  decision names in the other operator's feed is left off while the location it is paired
+  with, by exact id, is on the map from this operator's feed. It is counted and listed the
+  same way, and nothing in either feed is changed.
 - A location whose name marks it private or restricted (pipeline/access.py, ADR 0023)
   carries those words in the map file, and one where every charge point is marked for
   taxis only (by the owner's decision in the operator file) is flagged, so the map can
@@ -745,6 +749,49 @@ def _own_feeds_over_copies(
     return features
 
 
+def _own_sites_over_old_records(
+    features: list[MapFeature],
+    details: dict[str, bytes],
+    entries: dict[str, OperatorEntry],
+    operators: dict[str, OperatorConfig],
+) -> list[MapFeature]:
+    """The features without another operator's older records of an operator's locations,
+    where that operator's file records own_sites_over_old_records (ADR 0037). Each older
+    record is named by its exact id and paired with the operator's own location at the same
+    place; it is left off only while that own location is on the map. Their detail files are
+    dropped and each is counted in its feed's entry, as for copies (ADR 0027)."""
+    on_map = {f.properties.id for f in features}
+    for owner_id, config in sorted(operators.items()):
+        decision = config.own_sites_over_old_records
+        if decision is None or not config.enabled or decision.operator not in operators:
+            continue
+        other = operators[decision.operator]
+        own_prefix = f"{owner_id}:{config.ocpi_country_code}:{config.ocpi_party_id}:"
+        old_prefix = f"{other.id}:{other.ocpi_country_code}:{other.ocpi_party_id}:"
+        ids = {
+            old_prefix + old
+            for old, own in decision.locations.items()
+            if own_prefix + own in on_map and old_prefix + old in on_map
+        }
+        if not ids:
+            continue
+        old = [f for f in features if f.properties.id in ids]
+        features = [f for f in features if f.properties.id not in ids]
+        for feature in old:
+            details.pop(feature.properties.key, None)
+        entry = entries[other.id]
+        entries[other.id] = entry.model_copy(
+            update={
+                "mapped": entry.mapped - len(old),
+                "replaced": entry.replaced + len(old),
+                "replaced_ids": sorted({*entry.replaced_ids, *ids}),
+                "replaced_by": entry.replaced_by
+                | {owner_id: entry.replaced_by.get(owner_id, 0) + len(old)},
+            }
+        )
+    return features
+
+
 def related_for(
     config: OperatorConfig, result: AdapterResult, fetched: dict[str, list[Tariff]]
 ) -> dict[str, Tariff]:
@@ -892,6 +939,7 @@ def publish(
         )
 
     features = _own_feeds_over_copies(features, details, entries, operators)
+    features = _own_sites_over_old_records(features, details, entries, operators)
 
     # Kept copies too, so every location is checked against today's phrases (ADR 0023).
     private: dict[str, int] = defaultdict(int)

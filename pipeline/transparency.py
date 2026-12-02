@@ -507,6 +507,18 @@ def operator_view(config: OperatorConfig) -> dict:
             if config.own_feed_over_copies
             else None
         ),
+        "own_sites_over_old_records": (
+            {
+                "decided": str(config.own_sites_over_old_records.decided),
+                "basis": config.own_sites_over_old_records.basis,
+                "evidence_url": config.own_sites_over_old_records.evidence_url,
+                "operator": config.own_sites_over_old_records.operator,
+                "checked": str(config.own_sites_over_old_records.checked),
+                "locations": len(config.own_sites_over_old_records.locations),
+            }
+            if config.own_sites_over_old_records
+            else None
+        ),
         "relay": (
             {
                 "decided": str(config.relay.decided),
@@ -604,6 +616,11 @@ def last_reviewed(operators: dict[str, OperatorConfig]) -> str:
             config.status_from_connectors.decided if config.status_from_connectors else None,
             config.floor_level_not_read.decided if config.floor_level_not_read else None,
             config.own_feed_over_copies.decided if config.own_feed_over_copies else None,
+            (
+                config.own_sites_over_old_records.decided
+                if config.own_sites_over_old_records
+                else None
+            ),
             config.expired_certificate.decided if config.expired_certificate else None,
             config.excluded_locations.decided if config.excluded_locations else None,
             config.sent_copy.decided if config.sent_copy else None,
@@ -831,6 +848,18 @@ def _sources_table(data: dict) -> str:
                 + " are left off and listed on the feed health page, by the "
                 f"owner's decision of {_e(copies['decided'])}: {_e(copies['basis'])} "
                 f"({_link(copies['evidence_url'], 'evidence')})"
+            )
+        older = op["own_sites_over_old_records"]
+        if op["enabled"] and older:
+            other = _e(names_by_id.get(older["operator"], older["operator"]))
+            fetched = fetched.rstrip(".")
+            fetched += (
+                f". {older['locations']} older records of its locations in {other}&rsquo;s "
+                "feed, each named by its id and paired with one of its own at the same place "
+                f"(matched by coordinates and names on {_e(older['checked'])}), are left off "
+                "while the location it is paired with is on the map, and listed on the feed "
+                f"health page, by the owner's decision of {_e(older['decided'])}: "
+                f"{_e(older['basis'])} ({_link(older['evidence_url'], 'evidence')})"
             )
         certificate = op["expired_certificate"]
         if op["enabled"] and certificate:

@@ -133,6 +133,20 @@ sources:
       of December 2026", and that "CPS and Transport Scotland do not own the public charge
       points on CPS."
 findings:
+  - date: 2026-12-01
+    kind: data_quality
+    summary: >-
+      168 locations, in Aberdeen City, Aberdeenshire, Highland and Moray, are at the same
+      places as locations in EZO's own feed, with different ids. Their EVSEs report UNKNOWN
+      (540 of 546 near EZO's locations on 2026-12-01), most last updated months before. EZO's
+      migration page (read 2026-12-01) says the move of ChargePlace Scotland's charge points
+      in those four council areas to EZO's network is complete.
+    handling: >-
+      By the repository owner's decision of 2026-12-01, recorded in EZO's operator file
+      (own_sites_over_old_records, ADR 0037), each of these locations, paired by id with
+      EZO's location at the same place, is left off while EZO's location is on the map, and
+      listed on the feed health page. Nothing in either feed is changed.
+    evidence_url: https://scotlandchargers.ezo.co.uk/ezo-scotland-phase-1-charger-migration
   - date: 2026-10-10
     kind: spec_conformance
     summary: >-

@@ -131,6 +131,192 @@ licence:
     owner decided, as a standing rule for operators whose data has no terms of its own, that
     such operators can be switched on without asking again.
   checked: 2026-12-01
+own_sites_over_old_records:
+  decided: 2026-12-01
+  basis: >-
+    EZO's migration page (read 2026-12-01) says the move of ChargePlace Scotland's charge
+    points in Aberdeen City, Aberdeenshire, Highland and Moray to EZO's network is complete,
+    and ChargePlace Scotland's own pages say charge points are moving to new operators as
+    its contract ends. On 2026-12-01, 151 of EZO's 214 locations were within 100 metres of
+    a location in ChargePlace Scotland's feed, most at the same coordinates, where
+    ChargePlace Scotland's feed reported 540 of 546 EVSEs as UNKNOWN, most last updated
+    months before, with older prices. The repository owner decided on 2026-12-01 that EZO's
+    records are shown and ChargePlace Scotland's older records of the same places are left
+    off. The pairs below were matched on 2026-12-02 by coordinates (within 250 metres) and
+    names, checked by hand: 9 nearby ChargePlace Scotland locations with other names were
+    not paired and stay on the map.
+  evidence_url: https://scotlandchargers.ezo.co.uk/ezo-scotland-phase-1-charger-migration
+  operator: chargeplace_scotland
+  checked: 2026-12-02
+  locations:  # ChargePlace Scotland's location id: EZO's location id at the same place
+    "613459": "3040618"  # Aberdeen Hydrogen Centre, Langdykes Road, Aberdeen / Aberdeen Hydrogen Centre
+    "613051": "3358457"  # Aberdeen Snowsports Centre / Aberdeen Snowsports Centre
+    "918783": "3283507"  # High Street Aberlour / Aberlour High Street
+    "4217759": "3283528"  # Achnasheen / Achnasheen
+    "5932240": "3284716"  # Aden Country Park / Aden Country Park
+    "908004": "3369464"  # Alford Community Campus / Alford Community Campus
+    "1459992": "3369465"  # Alford Roads Depot / Alford Roads Depot
+    "600264": "3040643"  # Alness Academy / Alness Academy
+    "613789": "3238064"  # An Aird Car Park, Camanachd Crescent, Fort William / An Aird Car Park
+    "1647292": "3284722"  # Aquithie Road Car Park, Kenmay / Aquithie Road Car Park
+    "7120859": "3369470"  # Archive Centre / Archive Centre
+    "9893643": "3241682"  # Auchmill Road Car Park / Auchmill Road Car Park
+    "613850": "3283540"  # Public Toilet Car Park, B9152 Grampian Road, Aviemore / B9152 Grampian Road
+    "600420": "3283500"  # Baker Street Car Park / Baker Street
+    "9392090": "3369469"  # Ballachulish / Ballachulish Visitor Centre Car Park
+    "9686223": "3284703"  # Balmedie Library / Balmedie Library
+    "613557": "3283550"  # Balnellan Road Car Park, Braemar / Balnellan Road Car Park
+    "613620": "3288617"  # Banchory Sports Village, Banchory / Banchory Sports Village
+    "10017306": "3360358"  # Deveron Centre (Banff) / Banff Deveron Centre
+    "613392": "3283513"  # Banff Greenbank, Greenbank Car Park, Banff / Banff Greenbank Car Park
+    "7979772": "3283535"  # Bayfield Car Park / Bayfield Car Park - ISK
+    "613806": "3283535"  # Bayfield Car Park, Portree / Bayfield Car Park - ISK
+    "613622": "3283549"  # Bellfield Car Park, Banchory / Bellfield Car Park
+    "613902": "3283516"  # Bettyhill Car Park, Thurso / Bettyhill Thurso
+    "613368": "3040637"  # Braeview Court Car Park, Beauly / Braeview Court Car Park
+    "613447": "3284701"  # Bridge of Don Library Car Park, Scotstown Road, Aberdeen / Bridge of Don Library Car Park
+    "613820": "3283534"  # Broadford Public Car Park, Isle of Skye / Broadford Public Car Park
+    "9892977": "3040611"  # Broomhill Road Car Park / Broomhill Road Aberdeen
+    "613821": "3040611"  # Broomhill Road, Aberdeen / Broomhill Road Aberdeen
+    "3939707": "3283511"  # Burghead Cemetery Car Park / Burghead Cemetery Carpark
+    "613031": "3283496"  # Burn Lane Car Park, Inverurie / Burn Lane Shopping Centre
+    "613605": "3283496"  # Burn Lane Shopping Centre, Inverurie / Burn Lane Shopping Centre
+    "613848": "3283541"  # Burnfield Avenue Car Park, Grantown-on-Spey / Burnfield Avenue Car Park
+    "9883054": "3241681"  # Byron Square Car Park / Byron Square Car Park
+    "613057": "3040628"  # Town House, Castle Street, Inverness / Castle Street, Town House Car Park
+    "613787": "3040632"  # Cathedral Car Park, Inverness / Cathedral Car Park
+    "613731": "3283552"  # Church Square Car Park, Ballater / Church Square Car Park
+    "613625": "3283542"  # Cluny Place Car Park, Buckie / Cluny Place Car Park
+    "613568": "3284697"  # Cornhill Shopping Centre, Aberdeen / Cornhill Shopping Centre, Aberdeen
+    "469615": "3069856"  # Coupers Yard Car Park, Helmsdale / Couper Yard Car Park
+    "613791": "3040625"  # Court House Lane Car Park, Nairn / Court House Lane Car Park
+    "10664363": "3284738"  # Crombie Road, Aberdeen / Crombie Road Car Park
+    "3998821": "3369511"  # Hitrans Culbokie / Culbokie
+    "613628": "3284731"  # Cullen Square, Cullen / Cullen Square
+    "613476": "3284702"  # Danestone Car Park, Bridge of Don / Danestone Community Centre Car Park
+    "600314": "3040640"  # Dingwall County Buildings / Dingwall County Buildings
+    "3237256": "3040650"  # Dornoch South Car Park / Dornoch South Car Park
+    "717264": "3284728"  # Dufftown Community Hall / Dufftown Community Hall
+    "613018": "3284221"  # Dunmail Avenue Car Park / Dunmail Avenue Car Park
+    "600453": "3283537"  # Dunvegan Car Park / Dunvegan Car Park
+    "613854": "3283514"  # Durness Tourist Information Centre, Durness / Durness Tourist Information Centre
+    "1029320": "2942630"  # Craibstone Park and Ride / Dyce (Craibstone) Park and Ride
+    "613049": "2942630"  # Dyce (Craibstone) Park and Ride, Craibstone / Dyce (Craibstone) Park and Ride
+    "9893573": "3288638"  # Dyce Library / Dyce Library
+    "613306": "3040652"  # EV Charge Point 1, Drummuie / EV Charge Point 1 & 2, Drummuie
+    "613525": "3040652"  # EV Charge Point 2, Drummuie / EV Charge Point 1 & 2, Drummuie
+    "10017298": "3284223"  # Ellon Academy / Ellon Community Campus
+    "11801989": "3360356"  # Formartine House / Ellon Formartine House
+    "613646": "3283503"  # Ellon Park & Ride, Aberdeenshire / Ellon Park & Ride
+    "612786": "3288652"  # Exploration Drive / Exploration Drive, Bridge of Don
+    "613446": "3196952"  # Faulds Row Car Park, Kincorth / Faulds Row Car Park, Kincorth
+    "742076": "3238061"  # Fort Augustus Car Park / Fort Augustus Car Park
+    "613559": "3040653"  # Fountain Street Car Park, Golspie / Fountain Street Car Park
+    "558295": "3040614"  # Frederick Street MSCP / Frederick Street MSCP
+    "613686": "3284725"  # Fyvie Main Street, Fyvie / Fyvie Main Street
+    "1602242": "3283527"  # Gairloch Pier, Charlestown / Gairloch Pier Car Park - WestC3
+    "613874": "2942634"  # Gallowgate Car Park, Aberdeen / Gallowgate Car Park
+    "613108": "2942634"  # Gallowgate Car Park, Gallowgate, Aberdeen / Gallowgate Car Park
+    "1468944": "3284227"  # Golden Square Car Park / Golden Square Car Park
+    "613769": "3040654"  # Gower Street Car Park, Brora / Gower Street Car Park
+    "2978783": "3283546"  # Hanover Street Car Park / Hanover Street
+    "613740": "3196954"  # Hazlehead Park, Aberdeen / Hazlehead Park, Aberdeen
+    "613362": "3040627"  # Highland Council HQ, Inverness / Highland Council HQ
+    "5638697": "3196949"  # Hillside Primary School / Hillside Primary School
+    "3939681": "3283508"  # Hopeman Harbour / Hopeman Harbour
+    "613856": "3040641"  # Inchvannie Court Car Park, Dingwall / Inchvannie Court Car Park
+    "613636": "3040641"  # Inchvannie Court Car Park, Dingwall, / Inchvannie Court Car Park
+    "903992": "3040645"  # Invergordon Leisure Centre / Invergordon Leisure Centre
+    "7170130": "3369508"  # Inverness Campus - Reception Car Park / Inverness Campus - Reception Car Park
+    "490240": "3040634"  # Inverness Crematorium / Inverness Crematorium
+    "10017347": "3284719"  # Inverurie Academy / Inverurie Academy
+    "10017301": "3284721"  # Kenmay Academy / Kemnay Academy
+    "3701942": "3288636"  # Northfield Swimming Pool / Kettleshills Crescent - Northfield Swimming Pool
+    "613911": "2942631"  # Kingswells Park and Ride, Aberdeen / Kingswells Park and Ride
+    "612787": "2942631"  # Kingswells Park and Ride, Kingswells Causeway, Aberdeen / Kingswells Park and Ride
+    "613685": "3238069"  # Ardvonie Car Park, Gynack Road - Kingussie / Kingussie Gynack Road
+    "2035333": "3283524"  # Kinlochbervie Car Park / Kinlochbervie Car Park - WC1
+    "716473": "3283533"  # Kyleakin Car Park / Kyleakin Car Park -ISK
+    "613888": "3283509"  # Ladyhill Road, Elgin / Ladyhill Road
+    "613897": "3283529"  # Latheron Lane, Ullapool / Latheron Lane
+    "613711": "3284254"  # Leask Road Car Park, Forres / Leask Road Car Park
+    "908208": "3283545"  # Lido Car Park Peterhead / Lido Car Park
+    "613912": "3283506"  # Linn Brae - Car and Bus Charger, Aberlour / Linn Brae - Car and Bus Charger
+    "457905": "3283532"  # Lochalsh Leisure / Lochalsh Leisure Centre
+    "457885": "3283530"  # Lochcarron Filling Station / Lochcarron Filling Station
+    "600430": "3283526"  # Lochinver Community Hall Car Park / Lochinver Community Hall Car Park
+    "919067": "3284253"  # Lossie Green Car Park / Lossie Green Car Park
+    "613258": "3284735"  # Lossiemouth Station Car Park, Lossiemouth / Lossiemouth Station Car Park
+    "4507990": "3069868"  # Lybster / Lybster
+    "613777": "3369477"  # Macduff Industrial Estate, Aberdeenshire Council / Macduff Industrial Estate, Aberdeenshire Council
+    "613086": "3196943"  # Marischal College Car Park, Shoe Lane, Aberdeen / Marischal College Car Park
+    "1460058": "3284726"  # Market Muir / Market Muir
+    "613276": "3284712"  # Market Square, Stonehaven / Market Square
+    "907828": "3284723"  # Insch, Martin Road / Martin Road
+    "613682": "3284696"  # Mastrick Road, Mastrick / Mastrick Road, Mastrick
+    "613875": "3040648"  # Meadows Car Park, Dornoch / Meadows Car Park
+    "10007567": "3284707"  # Mearns Academy (Laurencekirk) / Mearns Academy
+    "613835": "3283539"  # Memorial Hall Car Park, Roybridge / Memorial Hall Car Park
+    "613562": "3369505"  # Moray Council HQ Annexe Car Park, Elgin / Moray Council HQ Annexe Car Park
+    "918948": "3283510"  # Moray Street Car Park - Elgin / Moray Street Car Park
+    "9253362": "3369479"  # Newtonmore Car Park / Newtonmore Car Park
+    "613564": "3069862"  # Norseman Car Park, Wick / Norseman Car Park
+    "6374854": "3040626"  # North Kessock / North Kessock
+    "613784": "3284734"  # Northfield Terrace Public Car Park, Elgin / Northfield Terrace Public Car Park
+    "613546": "3284732"  # Northport Car Park, Elgin / Northport Car Park
+    "613603": "3283502"  # Ellon Library / Old Ellon Library Car Park
+    "9377333": "3369458"  # Old Man of Storr / Old Man of Storr
+    "613903": "3283543"  # Orchard Road Car Park, Forres / Orchard Road Car Park
+    "613347": "3358454"  # Buchan House, St Peters Street, Peterhead / Peterhead Buchan House
+    "10017310": "3358454"  # Buchan House (Peterhead) / Peterhead Buchan House
+    "613184": "3196960"  # Polmuir Road Car Park / Polmuir Road Car Park
+    "12227290": "3355778"  # Poolewe / Poolewe
+    "10017285": "3196951"  # Portlethen Swimming Pool / Portlethen Swimming Pool
+    "613815": "3283525"  # Public Toilet Car Park, Scourie / Public Toilet Car Park, Scourie - WC 1
+    "613859": "3069871"  # Public Toilet Car Park, Melvich, Thurso / Public Toilet Car Park,Melvich, Thurso
+    "613825": "3040646"  # Queen Street Car Park, Tain / Queen Street Car Park
+    "2164199": "3283551"  # Recreation Grounds Car Park / Recreation Grounds Car Park, Tarland
+    "613783": "3283495"  # Reidhaven Square, Keith / Reidhaven Square
+    "613610": "3284700"  # High Street Car Park, Laurencekirk / Robson Car Park, High Street, Laurencekirk NC
+    "613775": "3360360"  # Satrosphere Car Park, Aberdeen / Satrosphere Car Park
+    "613801": "3040613"  # Sclattie Park Car Park / Sclattie Park
+    "9714062": "3284737"  # South College Street Car Park / South College Street Car Park
+    "613676": "3196944"  # Stanley Street, Aberdeen / Stanley Street, Aberdeen
+    "613807": "3283548"  # Station Square Car Park, Aboyne / Station Square Car Park
+    "613772": "3284252"  # Station Street, Rothes / Station Street
+    "613831": "3283544"  # Stonehaven Station Car Park, Stonehaven / Stonehaven Station Car Park
+    "10017281": "3284714"  # Viewmount (Stonehaven) / Stonehaven Viewmount
+    "476936": "3040638"  # Strathpeffer Square / Strathpeffer Square
+    "9265682": "3369507"  # Strontian Village Stores / Strontian Stores
+    "9452176": "3152019"  # Summer Street Car Park / Summer Street Car Park
+    "613712": "3040651"  # Sutherland Transport Car Park, Lairg / Sutherland Transport Car Park
+    "12343589": "3910868"  # Tain Campus / Tain Campus
+    "613533": "3288635"  # Tanfield Walk Car Park / Tanfield Walk Car Park
+    "2156006": "3284699"  # The Axis Centre, Newmachar / The Axis Centre
+    "3227397": "3284718"  # The Square - Portsoy / The Square - Portsoy
+    "2267469": "3283512"  # The Wynd Car Park, Turrif / The Wynd Car Park
+    "9686156": "3069872"  # Threadneedle Street / Threadneedle Street, Peterhead
+    "449061": "3238059"  # Thurso Swimming Pool / Thurso Swimming Pool
+    "613026": "3284711"  # Tomintoul Car Park, Tomintoul / Tomintoul Car Park
+    "613829": "3283515"  # Tongue Car Park, Tongue, Lairg / Tongue Car Park, Tongue
+    "613855": "3238060"  # Tourist Information Car Park, Drumnadrochit / Tourist Information Car Park
+    "613683": "3369506"  # Tulloch Park Car Park, Forres / Tulloch Car Park
+    "613325": "3284724"  # Turrif High Street, Aberdeenshire / Turrif High Street
+    "8464700": "3196942"  # Chapel Street Car Park / UK- Chapel Street Car Park
+    "613837": "3283536"  # Uig Pier, Skye / Uig Pier, Portree
+    "613828": "3069858"  # Victoria Place Car Park, Wick / Victoria Place Car Park
+    "613773": "3284218"  # Victoria Terrace, Aberlour / Victoria Terrace
+    "9894516": "3284226"  # Johnston Gardens / Viewfield Road
+    "613406": "3284713"  # Viewmont, Stonehaven / Viewmont, Stonehaven
+    "613830": "3283547"  # Village Car Park, Alford / Village Car Park
+    "7687475": "3040612"  # Virginia Street Car Park / Virginia Street Car Park
+    "613810": "3283538"  # West Bay Car Park, Mallaig / West Bay Car Park
+    "613386": "3284706"  # West North Street Car Park, Aberdeen / West North Street Car Park
+    "10017297": "3284709"  # Westhill Academy / Westhill Academy
+    "613499": "3284708"  # Westhill Library, Westhill / Westhill Library
+    "10017288": "3284710"  # Westhill Swimming Pool / Westhill Pool
+    "613199": "3069866"  # Wick Police Station, Wick / Wick Police Station
+    "613166": "3284698"  # Woodhill House, Aberdeen / Woodhill House
 vat_not_stated:
   decided: 2026-12-01
   basis: >-
@@ -313,9 +499,10 @@ findings:
       2026-12-01) says the move of ChargePlace Scotland's chargers in Aberdeen City,
       Aberdeenshire, Highland and Moray to EZO's network is complete.
     handling: >-
-      Each feed's records are kept as published, so both appear on the map. Whether to leave
-      ChargePlace Scotland's records off at these places is for the repository owner to
-      decide.
+      By the repository owner's decision of 2026-12-01 recorded in
+      own_sites_over_old_records (ADR 0037), 168 of ChargePlace Scotland's locations, each
+      paired by id with one of EZO's at the same place, are left off while EZO's location is
+      on the map, and listed on the feed health page. Nothing in either feed is changed.
     evidence_url: https://scotlandchargers.ezo.co.uk/ezo-scotland-phase-1-charger-migration
 notes: >-
   Formerly EasyGo (EV Roam operator ID GB*EGO, "EasyGo Charging Limited"; see easygo.yaml,
