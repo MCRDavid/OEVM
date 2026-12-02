@@ -13,7 +13,7 @@ from adapters.ocpi_221.normalise import IssueLog
 from adapters.replay import ReplayTransport
 from pipeline import run
 from pipeline.geography import place_in_uk
-from pipeline.pricing import describe_tariff
+from pipeline.pricing import VAT_UNSTATED_IN_PRICE, describe_tariff
 from pipeline.registry import load_registry
 from schema.operator import NonstandardStatuses, OperatorConfig
 
@@ -189,9 +189,10 @@ def test_a_status_decision_reads_the_value_as_sent():
             assert by_id[evse_id] == "out_of_order"
 
 
-def test_connectors_are_type_2_sockets_or_cables_read_as_single_phase():
+def test_connectors_are_type_2_sockets_or_cables_read_as_three_phase():
     """Finding of 2026-12-01: AC gives no number of phases. The owner decided on 2026-12-01
-    to read it as single phase (assumed_ac_phases)."""
+    to read it as single phase, then on 2026-12-02, from Qwello's public map (22 kW), as
+    three phase (assumed_ac_phases)."""
     sent = {
         (c["voltage"], c["amperage"], c["connectorFormat"], c["powerType"])
         for e in raw_evses()
@@ -204,13 +205,14 @@ def test_connectors_are_type_2_sockets_or_cables_read_as_single_phase():
     result, _, _ = replay()
     found = Counter((c.standard, c.format, c.power_type, c.max_kw) for c in connectors(result))
     assert set(found) == {
-        ("IEC_62196_T2", "socket", "ac_1_phase", 7.36),
-        ("IEC_62196_T2", "cable", "ac_1_phase", 3.68),
+        ("IEC_62196_T2", "socket", "ac_3_phase", 22.08),
+        ("IEC_62196_T2", "cable", "ac_3_phase", 11.04),
     }
     assert {c.max_kw_note for c in connectors(result)} == {
-        "Worked out by this project as single phase: the feed says AC but gives no number of "
+        "Worked out by this project as three phase: the feed says AC but gives no number of "
         "phases or power."
     }
+    assert config().assumed_ac_phases.decided == dt.date(2026, 12, 2)
     # Without the decision, the power type and power are unknown.
     result, _, _ = replay(config(assumed_ac_phases=None))
     assert {(c.power_type, c.max_kw) for c in connectors(result)} == {("unknown", None)}
@@ -233,6 +235,7 @@ def test_each_evse_gets_the_tariff_that_names_it_and_only_uk_tariffs_are_read():
 
 
 def test_prices_show_per_kwh_and_per_hour_with_the_cap_said_in_words():
+    """Without a VAT decision the prices say VAT is not stated."""
     result, _, _ = replay()
     shown = Counter(describe_tariff(t).text for t in result.tariffs)
     assert shown == {
@@ -244,6 +247,24 @@ def test_prices_show_per_kwh_and_per_hour_with_the_cap_said_in_words():
     (tariff,) = [t for t in result.tariffs if t.id == PREFIX + "GBQWCE7F4P411"]
     windows = [(e.restrictions.start_time, e.restrictions.end_time) for e in tariff.elements]
     assert [str(w) for w in windows] == ["('07:00', '21:00')", "('21:00', '07:00')"]
+
+
+def test_the_owners_decision_reads_the_prices_as_including_vat_as_published():
+    """The owner decided on 2026-12-02, from Qwello's public map, that its prices already
+    include VAT and keep their published figure: 32.5p stays 32.5p (vat_unstated_in_price)."""
+    decision = config().vat_unstated_in_price
+    assert decision.decided == dt.date(2026, 12, 2)
+    assert decision.evidence_url == "https://qwello.eu/en/map"
+    result, _, _ = replay()
+    shown = Counter(
+        describe_tariff(t, added_vat=VAT_UNSTATED_IN_PRICE).text for t in result.tariffs
+    )
+    note = "including VAT (read as already in the feed's price)"
+    assert shown == {
+        f"42p per kWh, plus £1.20 per hour charging {note}": 3,
+        f"32.5p per kWh, plus £1.20 per hour charging {note}": 2,
+        f"38p per kWh, plus £1.20 per hour charging {note}": 1,
+    }
 
 
 def station(**tariff) -> dict:

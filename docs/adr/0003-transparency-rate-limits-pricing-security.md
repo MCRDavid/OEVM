@@ -358,6 +358,28 @@ opening hours rather than in one long sentence.
 - A charge that is zero for a first stretch and then priced under the same other conditions
   (Tesla's congestion fee, free for its first 5 minutes) says "after the first 5 minutes".
 
+### Amendment, 2 December 2026: prices with no VAT figure read as including VAT
+
+Qwello's feed and tariff file give no VAT figure, and its guide and tariff page do not say
+whether prices include VAT, so its prices were shown as published and marked "VAT not
+stated". The owner checked Qwello's public map for a UK site on 2 December 2026: it showed
+drivers the same price per kWh and per minute, and the same overnight cap, as the tariff file.
+
+- The owner decided that Qwello's prices that give no VAT figure already include VAT. The
+  decision is recorded per operator in `vat_unstated_in_price` (decided, basis, evidence).
+  Where it is recorded, `pipeline/pricing.py` adds nothing to a price component that gives
+  no VAT figure, and the price says "including VAT (read as already in the feed's price)",
+  the same words as under `vat_in_price`. A component that states its own VAT has it added,
+  as OCPI 2.2.1 says. A minimum charge is read the same way.
+- Such a price keeps the figure as published, to the tenth of a penny, rather than the whole
+  penny of the 14 November amendment (owner, 2 December 2026): it is the price the operator
+  shows drivers, so Qwello's 32.5p per kWh stays 32.5p rather than 33p. The whole penny
+  still applies to every other price including VAT.
+- An operator cannot record `vat_unstated_in_price` with `vat_in_price` or
+  `vat_not_stated`. The tariffs are published unchanged, the transparency page shows the
+  decision in the operator's row and in its "VAT in prices" section, and only the owner adds
+  one.
+
 ## Security
 
 - `SECURITY.md` asks for private reports through GitHub's private vulnerability

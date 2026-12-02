@@ -90,3 +90,7 @@ then, since 11 kW fits neither 32 A figure, chose single phase: 7.4 kW for the s
 3.7 kW for the cables. The decision is recorded as `assumed_ac_phases` in Qwello's operator
 file and on the transparency page. It applies only to the exact power_type values it names,
 never to an OCPI 2.2.1 power type, and each connector says its phases were assumed.
+
+On 2 December 2026 the owner checked Qwello's public map, which lists its Type 2 AC chargers
+as 22 kW, which is 32 A on three phases. The owner then chose three phase instead: 22 kW for
+the sockets and 11 kW for the cables, still marked as worked out by this project.

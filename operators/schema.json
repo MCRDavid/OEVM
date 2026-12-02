@@ -1759,6 +1759,37 @@
       "title": "VatNotStated",
       "type": "object"
     },
+    "VatUnstatedInPrice": {
+      "additionalProperties": false,
+      "description": "The repository owner's recorded decision that this operator's prices that give no\nVAT figure already include VAT, so none is added (ADR 0003, amended 2 December 2026).\n\nOCPI 2.2.1 prices exclude VAT, and an omitted VAT rate means no VAT applies. Without\nthis decision such prices are shown as published and marked \"VAT not stated\". With it,\neach is shown as published, including VAT, and marked as reading VAT as already in the\nprice. It keeps the figure the operator publishes, to the tenth of a penny, rather than\nthe whole penny other prices including VAT are shown to, because it is the price the\noperator shows drivers (owner, 2 December 2026). A component that gives its own VAT\nfigure has it added, as OCPI 2.2.1 says. The tariffs themselves are published unchanged.",
+      "properties": {
+        "decided": {
+          "description": "Date the owner made the decision (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "basis": {
+          "description": "Why the prices are read as including VAT, with the evidence checked.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_url": {
+          "description": "Where the prices drivers see can be checked.",
+          "pattern": "^https?://\\S+$",
+          "title": "Evidence Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decided",
+        "basis",
+        "evidence_url"
+      ],
+      "title": "VatUnstatedInPrice",
+      "type": "object"
+    },
     "ZeroPriceTariffs": {
       "additionalProperties": false,
       "description": "The repository owner's recorded decision that named tariffs whose prices are all zero\nshow \"Price unknown\" rather than \"Free\" (ADR 0022).\n\nWithout this decision a tariff with at least one price component, every component at\nzero and no minimum charge is confirmed free. A tariff is matched only by its exact OCPI\nid, never by name, and only while its prices are all zero: if the operator gives it a\nprice, that price is shown. The tariff itself is published unchanged.",
@@ -2104,6 +2135,18 @@
       ],
       "default": null,
       "description": "Only by the repository owner's decision: read the VAT the feed states as already in its prices. Null means the stated VAT is added, as OCPI 2.2.1 says."
+    },
+    "vat_unstated_in_price": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VatUnstatedInPrice"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only by the repository owner's decision: read prices that give no VAT figure as already including VAT, shown as published. Null means such prices are shown as published and marked 'VAT not stated'."
     },
     "own_feed_over_copies": {
       "anyOf": [

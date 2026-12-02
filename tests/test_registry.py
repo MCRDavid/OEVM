@@ -851,6 +851,32 @@ def test_only_the_operators_the_owner_named_read_their_stated_vat_as_in_their_pr
     }
 
 
+def test_only_qwello_reads_prices_with_no_vat_figure_as_including_vat():
+    operators = registry.load_registry(OPERATORS_DIR)
+    decided = {
+        i: str(c.vat_unstated_in_price.decided)
+        for i, c in operators.items()
+        if c.vat_unstated_in_price
+    }
+    assert decided == {"qwello": "2026-12-02"}
+
+
+def test_vat_unstated_in_price_cannot_be_recorded_with_another_vat_decision():
+    feed = "https://example.invalid/tariffs"
+    unstated = {"decided": "2026-12-02", "basis": "Operator's map.", "evidence_url": feed}
+    in_price = {"decided": "2026-10-23", "basis": "Display prices.", "evidence_url": feed}
+    not_stated = {
+        "decided": "2026-10-23",
+        "basis": "No rate given.",
+        "evidence_url": feed,
+        "add_percent": 20,
+    }
+    OperatorConfig.model_validate(enabled_open(vat_unstated_in_price=unstated))
+    for other in ({"vat_in_price": in_price}, {"vat_not_stated": not_stated}):
+        with pytest.raises(ValidationError, match="vat_unstated_in_price cannot be recorded"):
+            OperatorConfig.model_validate(enabled_open(vat_unstated_in_price=unstated, **other))
+
+
 def test_only_the_operators_the_owner_named_have_their_floor_levels_left_unread():
     operators = registry.load_registry(OPERATORS_DIR)
     decided = {

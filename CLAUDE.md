@@ -113,6 +113,8 @@ decisions are in docs/adr/.
   owner's decision in vat_not_stated, at its rate, saying so in the price ("including VAT*" with
   one footnote, ADR 0003); never add one yourself.
   Read a stated VAT rate as already in the price only where the owner recorded vat_in_price.
+  Read a price with no VAT figure as already including VAT, shown as published to the tenth of
+  a penny, only where the owner recorded vat_unstated_in_price (ADR 0003, 2 December 2026).
 - Never go below 1 second between requests to a host, or below any limit in an operator's
   rate_limit.limits plus a 1 second margin. Record each published limit with its publisher, an
   exact quote, source URL and date; tests enforce these rules. Never run two fetches that use the same host in parallel,

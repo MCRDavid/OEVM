@@ -40,7 +40,9 @@ Rules:
   The tariffs themselves are published unchanged in the detail file. A kept copy written
   before a decision keeps the prices it was written with until the next good fetch.
   Where the owner has recorded vat_in_price instead (ADR 0003, amended 23 October 2026),
-  the VAT that operator's feed states is read as already in its prices.
+  the VAT that operator's feed states is read as already in its prices. Where the owner
+  has recorded vat_unstated_in_price (ADR 0003, amended 2 December 2026), that operator's
+  prices that give no VAT figure are read as already including VAT, as published.
 - Where the owner has recorded own_feed_over_copies in an operator's file (ADR 0027) and
   that operator's own locations are on the map, the locations a named operator's feed
   sends under its country and party codes (or the codes the decision names for the
@@ -87,6 +89,7 @@ from pipeline.health import in_uk
 from pipeline.plans import load_providers
 from pipeline.pricing import (
     VAT_IN_PRICE,
+    VAT_UNSTATED_IN_PRICE,
     VatReading,
     location_summary,
     plan_fee_text,
@@ -835,6 +838,9 @@ def publish(
         if config.vat_not_stated is not None
     }
     added_vat |= {i: VAT_IN_PRICE for i, config in operators.items() if config.vat_in_price}
+    added_vat |= {
+        i: VAT_UNSTATED_IN_PRICE for i, config in operators.items() if config.vat_unstated_in_price
+    }
     providers = load_providers(operator_ids=set(operators))
     plans_by_tariff = charger_plans(providers)
     schedules: Schedules = {}
