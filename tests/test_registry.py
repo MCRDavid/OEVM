@@ -836,6 +836,8 @@ def test_only_the_operators_the_owner_named_carry_a_vat_decision_at_20_percent()
         "wccc_edgbaston": ("2026-10-29", 20),
         # Checked against Tesla's app prices (owner's decision, 1 Dec 2026).
         "tesla": ("2026-12-01", 20),
+        # Checked against EZO's Scotland tariff page (owner's decision, 1 Dec 2026).
+        "ezo": ("2026-12-01", 20),
     }
 
 

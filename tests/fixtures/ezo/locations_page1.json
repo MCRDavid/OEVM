@@ -1,0 +1,1022 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/?limit=1000"
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "link": "<https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/?limit=1000&offset=5>; rel=\"next\"",
+      "x-total-count": "5",
+      "x-limit": "1000"
+    },
+    "body": {
+      "timestamp": "2026-12-01T23:46:07Z",
+      "status_code": 1000,
+      "status_message": "Success",
+      "data": [
+        {
+          "party_id": "EGO",
+          "id": "3284698",
+          "country_code": "GB",
+          "publish": true,
+          "country": "GBR",
+          "address": "37 Ashgrove Rd W Car Park",
+          "city": "Aberdeen",
+          "postal_code": "AB16 9UL",
+          "coordinates": {
+            "latitude": "57.15288200",
+            "longitude": "-2.14705000"
+          },
+          "state": null,
+          "last_updated": "2026-12-01T08:00:15Z",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "name": "Woodhill House",
+          "time_zone": null,
+          "owner": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "operator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "suboperator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "energy_mix": null,
+          "charging_when_closed": true,
+          "directions": null,
+          "evses": [
+            {
+              "uid": "29595490",
+              "status": "AVAILABLE",
+              "last_updated": "2026-11-30T12:09:03Z",
+              "evse_id": "GBEGOE0222*03*1",
+              "physical_reference": "3",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "last_updated": "2026-11-30T20:00:50Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5694"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29595491",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T07:58:34Z",
+              "evse_id": "GBEGOE0222*03*2",
+              "physical_reference": "3",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "last_updated": "2026-11-30T20:00:51Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5694"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29595486",
+              "status": "AVAILABLE",
+              "last_updated": "2026-11-26T10:05:51Z",
+              "evse_id": "GBEGOE0222*01*1",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "last_updated": "2026-11-30T20:00:50Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5694"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29595487",
+              "status": "AVAILABLE",
+              "last_updated": "2026-11-30T17:21:36Z",
+              "evse_id": "GBEGOE0222*01*2",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "last_updated": "2026-11-30T20:00:50Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5694"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29595488",
+              "status": "AVAILABLE",
+              "last_updated": "2026-11-30T17:22:00Z",
+              "evse_id": "GBEGOE0222*02*1",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "last_updated": "2026-11-30T20:00:50Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5694"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29595489",
+              "status": "CHARGING",
+              "last_updated": "2026-12-01T08:00:12Z",
+              "evse_id": "GBEGOE0222*02*2",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "last_updated": "2026-11-30T20:00:50Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5694"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "party_id": "EGO",
+          "id": "775352",
+          "country_code": "GB",
+          "publish": true,
+          "country": "GBR",
+          "address": "Holywood Exchange Retail Park NI0415",
+          "city": "Belfast",
+          "postal_code": "BT3 9EJ",
+          "coordinates": {
+            "latitude": "54.62243700",
+            "longitude": "-5.86172200"
+          },
+          "state": null,
+          "last_updated": "2026-12-01T13:27:35Z",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "name": "Lidl Holywood Exchange",
+          "time_zone": null,
+          "owner": {
+            "name": "Lidl, Northern Ireland",
+            "website": ""
+          },
+          "operator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "suboperator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "energy_mix": null,
+          "charging_when_closed": true,
+          "directions": [
+            {
+              "language": "en",
+              "text": "Retail - Supermarket Car Park – Charge Points are for Lidl Customer use with a maximum stay of 2 hours. Activation through EasyGo App or by RFID associated with EasyGo account. Pricing information can be found in the EasyGo App or at EasyGo.co.uk"
+            }
+          ],
+          "evses": [
+            {
+              "uid": "9362332",
+              "status": "OUTOFORDER",
+              "last_updated": "2026-10-03T11:32:05Z",
+              "evse_id": "GBEGOE0158*01*1",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-11-30T20:01:38Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5695"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "9362334",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T13:27:35Z",
+              "evse_id": "GBEGOE0158*01*2",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-11-30T20:01:38Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5695"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "party_id": "EGO",
+          "id": "3040611",
+          "country_code": "GB",
+          "publish": true,
+          "country": "GBR",
+          "address": "Broomhill Road Car Park",
+          "city": "Aberdeen",
+          "postal_code": "AB10 7GX",
+          "coordinates": {
+            "latitude": "57.13628300",
+            "longitude": "-2.11518800"
+          },
+          "state": null,
+          "last_updated": "2026-12-01T21:12:34Z",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "name": "Broomhill Road Aberdeen",
+          "time_zone": null,
+          "owner": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "operator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "suboperator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "energy_mix": null,
+          "charging_when_closed": true,
+          "directions": null,
+          "evses": [
+            {
+              "uid": "28482440",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T21:12:34Z",
+              "evse_id": "GBEGOE0082*01*2",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "CHADEMO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:01:08Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "28482441",
+              "status": "CHARGING",
+              "last_updated": "2026-12-01T15:20:22Z",
+              "evse_id": "GBEGOE0082*01*3",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "3",
+                  "standard": "IEC_62196_T2",
+                  "format": "CABLE",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-11-30T20:01:08Z",
+                  "max_amperage": 18,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5695"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "28482444",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T19:34:38Z",
+              "evse_id": "GBEGOE0082*02*1",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:01:08Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "28482445",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T19:34:45Z",
+              "evse_id": "GBEGOE0082*02*2",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "CHADEMO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:01:08Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "28482446",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T15:04:15Z",
+              "evse_id": "GBEGOE0082*02*3",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "3",
+                  "standard": "IEC_62196_T2",
+                  "format": "CABLE",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-11-30T20:01:08Z",
+                  "max_amperage": 18,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5695"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "28482439",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T21:11:27Z",
+              "evse_id": "GBEGOE0082*01*1",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:01:08Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "party_id": "EGO",
+          "id": "3290275",
+          "country_code": "GB",
+          "publish": true,
+          "country": "GBR",
+          "address": "Lisnabreeny Road 20",
+          "city": "Castlereagh",
+          "postal_code": "BT6 9SD",
+          "coordinates": {
+            "latitude": "54.56460700",
+            "longitude": "-5.87096600"
+          },
+          "state": null,
+          "last_updated": "2026-12-01T18:46:18Z",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "name": "SONI, Belfast Office",
+          "time_zone": null,
+          "owner": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "operator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "suboperator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "energy_mix": null,
+          "charging_when_closed": true,
+          "directions": [
+            {
+              "language": "en",
+              "text": "Workplace - Access for Employees and Company Visitors only"
+            }
+          ],
+          "evses": [
+            {
+              "uid": "29154355",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T17:09:43Z",
+              "evse_id": "GBEGOE9016*02*2",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-01-26T20:01:21Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": null
+                }
+              ]
+            },
+            {
+              "uid": "29154350",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T16:11:05Z",
+              "evse_id": "GBEGOE9016*03*1",
+              "physical_reference": "3",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-01-26T20:01:21Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": null
+                }
+              ]
+            },
+            {
+              "uid": "29154356",
+              "status": "CHARGING",
+              "last_updated": "2026-12-01T18:46:18Z",
+              "evse_id": "GBEGOE9016*03*2",
+              "physical_reference": "3",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-01-26T20:01:21Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": null
+                }
+              ]
+            },
+            {
+              "uid": "29154345",
+              "status": "UNKNOWN",
+              "last_updated": "2026-07-04T12:55:09Z",
+              "evse_id": "GBEGOE9016*01*1",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-01-26T20:01:20Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": null
+                }
+              ]
+            },
+            {
+              "uid": "29154354",
+              "status": "UNKNOWN",
+              "last_updated": "2026-07-04T12:55:09Z",
+              "evse_id": "GBEGOE9016*01*2",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-02-03T20:01:13Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": null
+                }
+              ]
+            },
+            {
+              "uid": "29154349",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T17:09:40Z",
+              "evse_id": "GBEGOE9016*02*1",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-01-26T20:01:21Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "party_id": "EGO",
+          "id": "3283535",
+          "country_code": "GB",
+          "publish": true,
+          "country": "GBR",
+          "address": "9ER Lisigarry Ct Car Park",
+          "city": "Portree",
+          "postal_code": "IV51 9EZ",
+          "coordinates": {
+            "latitude": "57.41225400",
+            "longitude": "-6.19685800"
+          },
+          "state": null,
+          "last_updated": "2026-12-01T21:22:06Z",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "name": "Bayfield Car Park - ISK",
+          "time_zone": null,
+          "owner": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "operator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "suboperator": {
+            "name": "EZO",
+            "website": "https://ezo.ie/"
+          },
+          "energy_mix": null,
+          "charging_when_closed": true,
+          "directions": null,
+          "evses": [
+            {
+              "uid": "29154460",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T15:12:13Z",
+              "evse_id": "GBEGOE0187*02*1",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:00:37Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29154461",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T15:12:07Z",
+              "evse_id": "GBEGOE0187*02*2",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "CHADEMO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:00:37Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29154462",
+              "status": "PLANNED",
+              "last_updated": "2026-11-30T20:00:37Z",
+              "evse_id": "GBEGOE0187*02*3",
+              "physical_reference": "2",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "3",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-11-30T20:00:37Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5695"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29154463",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T17:22:07Z",
+              "evse_id": "GBEGOE0187*03*1",
+              "physical_reference": "3",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:00:37Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29154464",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T17:22:08Z",
+              "evse_id": "GBEGOE0187*03*2",
+              "physical_reference": "3",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "CHADEMO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:00:37Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29154465",
+              "status": "PLANNED",
+              "last_updated": "2026-11-30T20:00:38Z",
+              "evse_id": "GBEGOE0187*03*3",
+              "physical_reference": "3",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "3",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "last_updated": "2026-11-30T20:00:37Z",
+                  "max_amperage": 32,
+                  "max_voltage": 230,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "5695"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29848279",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T21:21:41Z",
+              "evse_id": "GBEGOE0187*01*2",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "2",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:00:38Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            },
+            {
+              "uid": "29848278",
+              "status": "AVAILABLE",
+              "last_updated": "2026-12-01T21:22:06Z",
+              "evse_id": "GBEGOE0187*01*1",
+              "physical_reference": "1",
+              "floor_level": "0",
+              "directions": null,
+              "parking_restrictions": null,
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE",
+                "RFID_READER"
+              ],
+              "connectors": [
+                {
+                  "id": "1",
+                  "standard": "IEC_62196_T2_COMBO",
+                  "format": "CABLE",
+                  "power_type": "DC",
+                  "last_updated": "2026-11-30T20:00:38Z",
+                  "max_amperage": 125,
+                  "max_voltage": 400,
+                  "max_electric_power": 0,
+                  "tariff_ids": [
+                    "4608"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
