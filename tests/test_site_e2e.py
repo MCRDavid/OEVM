@@ -610,9 +610,9 @@ def test_a_visitors_own_cards_price_the_networks_ticked_and_stay_on_the_device_o
     open_filters(page)
     message = page.locator("#card-message")
     # Starting from a roaming card this site lists ticks its networks on the map.
-    page.select_option("#card-start", label="Octopus Electroverse (27 networks)")
+    page.select_option("#card-start", label="Octopus Electroverse (28 networks)")
     assert page.input_value("#card-name") == "Octopus Electroverse"
-    expect(page.locator("#card-ops-count")).to_have_text("(27 ticked)")
+    expect(page.locator("#card-ops-count")).to_have_text("(28 ticked)")
     page.click("#card-none")
     expect(page.locator("#card-ops-count")).to_have_text("(0 ticked)")
     page.fill("#card-name", "Work card")
