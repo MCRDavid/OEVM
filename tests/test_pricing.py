@@ -12,6 +12,7 @@ from adapters.ocpi_221 import fetch
 from adapters.replay import ReplayTransport
 from pipeline.pricing import (
     VAT_IN_PRICE,
+    VAT_UNSTATED_IN_PRICE,
     conditions,
     describe_tariff,
     energy_always,
@@ -49,6 +50,10 @@ def tariff(currency="GBP", components=None, restrictions=None, **extra) -> Tarif
 
 def energy(price, vat=None):
     return {"type": "energy", "price": price, "vat": vat, "step_size": 1}
+
+
+def time(price, vat=None):
+    return {"type": "time", "price": price, "vat": vat, "step_size": 1}
 
 
 @pytest.mark.parametrize(
@@ -217,6 +222,33 @@ def test_reading_vat_as_in_the_price_never_supplies_a_missing_rate():
     )
     assert shown.text == "30p to 59p per kWh (excluding VAT, VAT not stated)"
     assert energy_range(tariff(components=[energy(0.30)]), VAT_IN_PRICE)[2] is False
+
+
+def test_a_price_with_no_vat_figure_read_as_including_vat_keeps_its_published_figure():
+    # vat_unstated_in_price (ADR 0003, amended 2 December 2026): Qwello's 0.325 with no VAT
+    # figure shows as 32.5p including VAT, not rounded to 33p, and nothing is added.
+    shown = describe_tariff(
+        tariff(components=[energy(0.325), time(1.2)]), added_vat=VAT_UNSTATED_IN_PRICE
+    )
+    assert shown.text == f"32.5p per kWh, plus £1.20 per hour charging {IN_PRICE}"
+    assert shown.vat_added is None and "*" not in shown.text
+    assert energy_range(tariff(components=[energy(0.325)]), VAT_UNSTATED_IN_PRICE) == (
+        Decimal("0.325"),
+        Decimal("0.325"),
+        True,
+    )
+    with_minimum = describe_tariff(
+        tariff(components=[energy(0.42)], min_price=2), added_vat=VAT_UNSTATED_IN_PRICE
+    )
+    assert with_minimum.text == f"42p per kWh {IN_PRICE}; minimum charge £2.00 {IN_PRICE}"
+
+
+def test_reading_unstated_vat_as_in_the_price_still_adds_a_stated_rate():
+    # A component that states its VAT has it added, as OCPI 2.2.1 says, to the whole penny.
+    shown = describe_tariff(
+        tariff(components=[energy(0.37, vat=20)]), added_vat=VAT_UNSTATED_IN_PRICE
+    )
+    assert shown.text == f"44p per kWh {IN_PRICE}"
 
 
 def test_without_a_decision_a_price_with_no_vat_is_shown_as_published():
