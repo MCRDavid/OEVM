@@ -39,6 +39,8 @@ decisions are in docs/adr/.
   lists in one response. Roam gives its OCPI 2.1.1 connectors their 2.2.1 names. Qwello's own JSON
   becomes OCPI 2.2.1; its prices come from the one file its tariff page reads.
   adapters/sent_copy.py: reads a copy an operator sent (sent_copies/<id>/, gzipped as received; ADR 0029).
+  adapters/connected_kerb.py: custom adapter for Connected Kerb's CPMS Public API (charging
+  pools read as locations, paged by page and limit, stepSize read as step_size).
   adapters/eco_movement.py: Eco-Movement's PCPR API (adapter eco_movement_pcpr), ocpi_221 with pages of
   1000; one token per network, each keeping its limits as an hourly allowance (limits_per_key and
   limits_as_allowance), at most 5 requests at once to the host.
@@ -167,6 +169,9 @@ decisions are in docs/adr/.
   from its pages, dated, and only where the feed shows the price at the charger.
 - Show a tariff whose prices are all zero as "Price unknown" rather than "Free" only where the
   operator file records the owner's decision in zero_price_tariffs, by exact tariff id (ADR 0022); never add one yourself.
+- Show every price of a tariff whose elements give different prices with no conditions, as a
+  range, only where the operator file records the owner's decision in untimed_price_elements
+  (ADR 0036); otherwise only the first applies, as OCPI 2.2.1 says. Never add one yourself.
 - Read Tesla's congestion fee (price component CONGESTION_TIME, restrictions min_vehicle_soc and
   min_congestion_threshold) only where the operator file records the owner's decision in
   congestion_fees (ADR 0025), shown as an extra; never add one yourself.

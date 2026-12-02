@@ -1603,6 +1603,37 @@
       "title": "TariffsFrom",
       "type": "object"
     },
+    "UntimedPriceElements": {
+      "additionalProperties": false,
+      "description": "The repository owner's recorded decision that this operator's tariffs whose elements\ngive different prices with no conditions show every one of those prices, as a range\nfrom the lowest to the highest (ADR 0036).\n\nOCPI 2.2.1 reads a tariff's elements in order and uses the first whose conditions\nhold, so after an element with no conditions the rest never apply. A feed that cannot\nsend conditions at all lists prices whose times or other conditions are lost. Without\nthis decision only the first such price is shown. With it, a tariff of this operator\nwith two or more elements, none with conditions, that give different prices shows\nevery one of them as a price that may apply, and says the feed does not give the\nconditions. The tariffs themselves are published unchanged, marked untimed_elements.",
+      "properties": {
+        "decided": {
+          "description": "Date the owner made the decision (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "basis": {
+          "description": "Why every price may apply.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_url": {
+          "description": "Where the tariffs can be seen in the feed.",
+          "pattern": "^https?://\\S+$",
+          "title": "Evidence Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decided",
+        "basis",
+        "evidence_url"
+      ],
+      "title": "UntimedPriceElements",
+      "type": "object"
+    },
     "VatInPrice": {
       "additionalProperties": false,
       "description": "The repository owner's recorded decision that the VAT this operator's feed states is\nalready in its prices, so it is not added again (ADR 0003, amended 23 October 2026).\n\nOCPI 2.2.1 prices exclude VAT, and each price component can give the VAT rate to add.\nSome feeds also show the price drivers see, and it can equal the price with no VAT\nadded, or every price can be whole pence as published. Without this decision VAT at\nthe stated rate is added, as OCPI says. With it, each price is shown as published,\nmarked as reading the stated VAT as already in the price.\nThe tariffs themselves are published unchanged.",
@@ -1982,6 +2013,18 @@
       ],
       "default": null,
       "description": "Only by the repository owner's decision: tariffs, by exact OCPI id, whose prices are all zero but which show 'Price unknown' rather than 'Free'. Null means a tariff whose prices are all zero shows as free."
+    },
+    "untimed_price_elements": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UntimedPriceElements"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only by the repository owner's decision: a tariff whose elements give different prices with no conditions shows every one of them, as a range (ADR 0036). Null means only the first, which OCPI 2.2.1 says is the one that applies."
     },
     "vat_not_stated": {
       "anyOf": [

@@ -31,6 +31,12 @@ regulations describe the price in reference data as "the price in pence per kilo
   that together cover every minute of the day, are read as one price with no time (owner,
   21 November 2026, ADR 0003): Go Zero's "66p per kWh from 22:00 to 06:00, 66p per kWh
   from 06:00 to 22:00" is "66p per kWh", and its label is not marked "from".
+- A tariff marked untimed_elements, under the owner's untimed_price_elements decision of
+  1 December 2026 (ADR 0036), has two or more elements with no conditions that give
+  different prices: the feed cannot say when each applies, so every one is shown as a
+  price that may apply, such as "59p to 69p per kWh", and the tariff's price "depends on
+  conditions the feed does not give". Its label is marked "from", and it has no prices by
+  time of the week.
 - Sums are done in exact decimal arithmetic, so half pennies round up as expected.
 - A price that includes VAT is shown to the whole penny, half pennies rounding up, by the
   owner's decision of 14 November 2026 (ADR 0003): drivers are charged whole pence, and a
@@ -241,15 +247,15 @@ def _as_read(element: TariffElement, read_on: date) -> TariffElement:
 
 def _charging_elements(tariff: Tariff) -> list[TariffElement]:
     read_on = _read_on(tariff)
-    return _one_price(
-        _drop_unreached(
-            [
-                _as_read(e, read_on)
-                for e in tariff.elements
-                if not (e.restrictions and e.restrictions.reservation)
-            ]
-        )
-    )
+    elements = [
+        _as_read(e, read_on)
+        for e in tariff.elements
+        if not (e.restrictions and e.restrictions.reservation)
+    ]
+    if tariff.untimed_elements:
+        # Every element may apply (ADR 0036), so none is left out as never reached.
+        return elements
+    return _one_price(_drop_unreached(elements))
 
 
 def _week_starts(elements: list[TariffElement]) -> set[int]:
@@ -348,9 +354,15 @@ def _one_price(elements: list[TariffElement]) -> list[TariffElement]:
     return elements
 
 
-def _reachable(elements: list[TariffElement], kind: str) -> list[tuple[PriceComponent, str]]:
+def _reachable(
+    elements: list[TariffElement], kind: str, untimed: bool = False
+) -> list[tuple[PriceComponent, str]]:
     """Components of one kind that can apply: those before and including the first element
-    with no conditions. OCPI uses the first matching element, so later ones never apply."""
+    with no conditions. OCPI uses the first matching element, so later ones never apply.
+    For a tariff marked untimed_elements (the owner's decision, ADR 0036) every element may
+    apply, at times the feed does not give."""
+    if untimed:
+        return [(c, "") for e in elements for c in e.price_components if c.type == kind]
     found = []
     for element in elements:
         when = conditions(element.restrictions)
@@ -411,7 +423,10 @@ def energy_range(
         return None
     elements = _charging_elements(tariff)
     vat_stated = _vat_stated([c for e in elements for c in e.price_components], added_vat)
-    energy = [_amount(c, vat_stated, added_vat) for c, _ in _reachable(elements, "energy")]
+    energy = [
+        _amount(c, vat_stated, added_vat)
+        for c, _ in _reachable(elements, "energy", tariff.untimed_elements)
+    ]
     if not energy:
         return None
     return min(energy), max(energy), vat_stated
@@ -482,9 +497,10 @@ def week_prices(tariff: Tariff, added_vat: VatReading = None) -> tuple[WeekPrice
     that no element covers has no price. None when the tariff is not in GBP, gives no price
     per kWh, a price per kWh depends on anything but the time of day and the day of the
     week (such as the length of the session, the energy, the charging speed or dates still
-    to come), or an element with another price is never the first to apply (then which
-    price the operator means at those times is unclear)."""
-    if tariff.currency != DISPLAY_CURRENCY:
+    to come), an element with another price is never the first to apply (then which
+    price the operator means at those times is unclear), or the tariff is marked
+    untimed_elements (ADR 0036)."""
+    if tariff.currency != DISPLAY_CURRENCY or tariff.untimed_elements:
         return None
     elements = _charging_elements(tariff)
     priced: list[TariffElement] = []
@@ -523,7 +539,8 @@ def week_prices(tariff: Tariff, added_vat: VatReading = None) -> tuple[WeekPrice
 def energy_always(tariff: Tariff) -> bool:
     """Whether the tariff gives a price per kWh whatever the time, speed or amount: an
     element with no conditions has one."""
-    return any(not when for _, when in _reachable(_charging_elements(tariff), "energy"))
+    reachable = _reachable(_charging_elements(tariff), "energy", tariff.untimed_elements)
+    return any(not when for _, when in reachable)
 
 
 ZERO_PRICE_WITHHELD = (
@@ -659,7 +676,7 @@ def describe_tariff(
         *((k, u, pounds) for k, u in NON_ENERGY_UNITS),
         ("congestion_time", CONGESTION_UNIT, per_minute),
     ):
-        reached = _reachable(elements, kind)
+        reached = _reachable(elements, kind, tariff.untimed_elements)
         if kind == "energy" and _laid_out(week) and any(when for _, when in reached):
             # Prices by time of day and day of the week, laid out like opening hours.
             schedule = _schedule(week[0], fmt, unit)
@@ -772,10 +789,14 @@ def tariff_kind(tariff: Tariff) -> str:
     return TARIFF_KINDS.get(tariff.type or "", UNSTATED_KIND)
 
 
+# What a tariff marked untimed_elements depends on (ADR 0036).
+UNTIMED = "conditions the feed does not give"
+
+
 def varies_with(tariff: Tariff) -> list[str]:
     """What a tariff's charging price depends on, in plain words, in a fixed order. Empty
     when the same price applies all the time."""
-    found: set[str] = set()
+    found: set[str] = {UNTIMED} if tariff.untimed_elements else set()
     for element in _charging_elements(tariff):
         r = element.restrictions
         if r is None:
@@ -805,6 +826,7 @@ def varies_with(tariff: Tariff) -> list[str]:
         "charging speed",
         "battery level",
         "how busy the site is",
+        UNTIMED,
     )
     return [item for item in order if item in found]
 

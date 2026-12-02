@@ -37,6 +37,7 @@ from pathlib import Path
 
 import httpx
 
+import adapters.connected_kerb
 import adapters.eco_movement
 import adapters.jolt
 import adapters.monta
@@ -64,6 +65,7 @@ ADAPTERS = {
 }
 # Operators whose registry adapter is "custom", by operator id.
 CUSTOM_ADAPTERS = {
+    "connected_kerb": adapters.connected_kerb.fetch,
     "jolt": adapters.jolt.fetch,
     "monta": adapters.monta.fetch,
     "osprey": adapters.osprey.fetch,

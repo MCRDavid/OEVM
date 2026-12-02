@@ -657,6 +657,25 @@ def _english_text(entries: list[dict] | None) -> str | None:
     return entries[0].get("text")
 
 
+def _untimed(elements: list[TariffElement], config: OperatorConfig, issues: IssueLog) -> bool:
+    """Whether the tariff is read under the owner's untimed_price_elements decision (ADR
+    0036): two or more elements, none with conditions, that give different prices."""
+    if config.untimed_price_elements is None or len(elements) < 2:
+        return False
+    if any(element.restrictions for element in elements):
+        return False
+    prices = {
+        tuple((c.type, c.price, c.vat, c.step_size) for c in e.price_components) for e in elements
+    }
+    if len(prices) < 2:
+        return False
+    issues.add(
+        "tariff elements give different prices with no conditions; every one shown as a "
+        "price that may apply under the decision recorded in the operator file"
+    )
+    return True
+
+
 def tariff_from_ocpi(
     raw: dict,
     config: OperatorConfig,
@@ -696,11 +715,13 @@ def tariff_from_ocpi(
         )
         for element in raw_elements
     ]
+    untimed = _untimed(elements, config, issues)
     return Tariff(
         id=f"{config.id}:{country}:{party}:{raw['id']}",
         currency=raw["currency"],
         type=TARIFF_TYPES.get(tariff_type) if tariff_type else None,
         elements=elements,
+        untimed_elements=untimed,
         min_price=(raw.get("min_price") or {}).get("excl_vat"),
         max_price=(raw.get("max_price") or {}).get("excl_vat"),
         alt_text=_english_text(raw.get("tariff_alt_text")),
