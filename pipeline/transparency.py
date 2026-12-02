@@ -86,6 +86,15 @@ VAT_RULE = {
         'published and marked "VAT not stated". The tariffs themselves are published '
         "unchanged."
     ),
+    "unstated_in_price": (
+        "A feed can give no VAT rate on prices that its operator shows drivers as they are: "
+        "Qwello's own public map shows the same prices as its feed. Adding VAT would then "
+        "show a price higher than the operator charges. On 2 December 2026 the repository "
+        "owner decided that for each operator listed here, prices that give no VAT rate are "
+        "read as already including VAT: each is shown as published, to the tenth of a "
+        "penny, including VAT, and says so. This is checked against the operator's own "
+        "pages, not stated in its feed."
+    ),
     "in_price": (
         "A feed can state a VAT rate on prices that seem to include VAT already: "
         "BrightGreen's display price equals the price with no VAT added, and some feeds "
@@ -472,6 +481,15 @@ def operator_view(config: OperatorConfig) -> dict:
             if config.vat_in_price
             else None
         ),
+        "vat_unstated_in_price": (
+            {
+                "decided": str(config.vat_unstated_in_price.decided),
+                "basis": config.vat_unstated_in_price.basis,
+                "evidence_url": config.vat_unstated_in_price.evidence_url,
+            }
+            if config.vat_unstated_in_price
+            else None
+        ),
         "socket_types": (
             {
                 "decided": str(config.socket_types.decided),
@@ -622,6 +640,7 @@ def last_reviewed(operators: dict[str, OperatorConfig]) -> str:
             config.untimed_price_elements.decided if config.untimed_price_elements else None,
             config.vat_not_stated.decided if config.vat_not_stated else None,
             config.vat_in_price.decided if config.vat_in_price else None,
+            config.vat_unstated_in_price.decided if config.vat_unstated_in_price else None,
             config.socket_types.decided if config.socket_types else None,
             config.status_from_connectors.decided if config.status_from_connectors else None,
             config.floor_level_not_read.decided if config.floor_level_not_read else None,
@@ -821,6 +840,14 @@ def _sources_table(data: dict) -> str:
                 ". The VAT each price states is read as already in the price, so it is not "
                 f"added again, by the owner's decision of {_e(in_price['decided'])}: "
                 f"{_e(in_price['basis'])} ({_link(in_price['evidence_url'], 'evidence')})"
+            )
+        unstated = op["vat_unstated_in_price"]
+        if op["enabled"] and unstated:
+            fetched = fetched.rstrip(".")
+            fetched += (
+                ". Prices that give no VAT rate are read as already including VAT and shown "
+                f"as published, by the owner's decision of {_e(unstated['decided'])}: "
+                f"{_e(unstated['basis'])} ({_link(unstated['evidence_url'], 'evidence')})"
             )
         sockets = op["socket_types"]
         if op["enabled"] and sockets:
@@ -1105,6 +1132,12 @@ def render_html(data: dict) -> str:
         for op in data["operators"]
         if op["enabled"] and op["vat_in_price"]
     )
+    vat_unstated = "".join(
+        f"<li>{_e(op['name'])}: decided {_e(op['vat_unstated_in_price']['decided'])} "
+        f"({_link(op['vat_unstated_in_price']['evidence_url'], 'evidence')})</li>"
+        for op in data["operators"]
+        if op["enabled"] and op["vat_unstated_in_price"]
+    )
     private = data["private_rule"]
     phrases = "".join(f"<li>{_e(p)}</li>" for p in private["phrases"])
     regulation_quotes = "".join(
@@ -1170,6 +1203,8 @@ are shown as unknown, never guessed. Only prices in pounds sterling are shown.</
 <ul>{vat_added or "<li>None</li>"}</ul>
 <p>{_e(vat["in_price"])}</p>
 <ul>{vat_in_price or "<li>None</li>"}</ul>
+<p>{_e(vat["unstated_in_price"])}</p>
+<ul>{vat_unstated or "<li>None</li>"}</ul>
 <h2 id="private">Private and restricted chargers</h2>
 <p>{_e(private["summary"])}</p>
 <ul>{phrases}</ul>

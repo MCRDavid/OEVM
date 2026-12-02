@@ -715,6 +715,26 @@ class VatInPrice(_Model):
     evidence_url: SafeUrl = Field(description="Where the prices and their VAT can be seen.")
 
 
+class VatUnstatedInPrice(_Model):
+    """The repository owner's recorded decision that this operator's prices that give no
+    VAT figure already include VAT, so none is added (ADR 0003, amended 2 December 2026).
+
+    OCPI 2.2.1 prices exclude VAT, and an omitted VAT rate means no VAT applies. Without
+    this decision such prices are shown as published and marked "VAT not stated". With it,
+    each is shown as published, including VAT, and marked as reading VAT as already in the
+    price. It keeps the figure the operator publishes, to the tenth of a penny, rather than
+    the whole penny other prices including VAT are shown to, because it is the price the
+    operator shows drivers (owner, 2 December 2026). A component that gives its own VAT
+    figure has it added, as OCPI 2.2.1 says. The tariffs themselves are published unchanged.
+    """
+
+    decided: dt.date = Field(description="Date the owner made the decision (YYYY-MM-DD).")
+    basis: NeutralText = Field(
+        description="Why the prices are read as including VAT, with the evidence checked."
+    )
+    evidence_url: SafeUrl = Field(description="Where the prices drivers see can be checked.")
+
+
 # OCPI 2.2.1 ConnectorType values, the only plug types a socket_types reading may give.
 OCPI_CONNECTOR_TYPES = frozenset(
     {"CHADEMO", "CHAOJI", "GBT_AC", "GBT_DC", "TESLA_R", "TESLA_S"}
@@ -1398,6 +1418,12 @@ class OperatorConfig(_Model):
         description="Only by the repository owner's decision: read the VAT the feed states "
         "as already in its prices. Null means the stated VAT is added, as OCPI 2.2.1 says.",
     )
+    vat_unstated_in_price: VatUnstatedInPrice | None = Field(
+        default=None,
+        description="Only by the repository owner's decision: read prices that give no VAT "
+        "figure as already including VAT, shown as published. Null means such prices are "
+        "shown as published and marked 'VAT not stated'.",
+    )
     own_feed_over_copies: OwnFeedOverCopies | None = Field(
         default=None,
         description="Only by the repository owner's decision: leave off the map the "
@@ -1583,6 +1609,12 @@ class OperatorConfig(_Model):
             problems.append("tariffs_from cannot name the operator itself")
         if self.vat_in_price is not None and self.vat_not_stated is not None:
             problems.append("vat_in_price and vat_not_stated cannot both be recorded")
+        if self.vat_unstated_in_price is not None and (
+            self.vat_in_price is not None or self.vat_not_stated is not None
+        ):
+            problems.append(
+                "vat_unstated_in_price cannot be recorded with vat_in_price or vat_not_stated"
+            )
         if self.own_feed_over_copies is not None:
             if self.id in self.own_feed_over_copies.operators:
                 problems.append("own_feed_over_copies cannot name the operator itself")

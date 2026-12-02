@@ -18,7 +18,9 @@ Blueprint task 6. For each connector:
   maps each such operator's id to its rate, and a tariff is matched by the operator whose
   feed published it, so a related operator's tariff follows its own operator's file. An
   operator whose file records vat_in_price (ADR 0003, amended 23 October 2026) maps to
-  VAT_IN_PRICE instead: its stated VAT is read as already in its prices.
+  VAT_IN_PRICE instead: its stated VAT is read as already in its prices. One whose file
+  records vat_unstated_in_price (ADR 0003, amended 2 December 2026) maps to
+  VAT_UNSTATED_IN_PRICE: its prices with no VAT figure are read as already including VAT.
 - The indicative price per kWh is the lowest and highest energy price that can apply,
   including VAT when the operator states it. It is a guide for filters and map labels;
   the text from pipeline.pricing is what explains the price.
@@ -132,7 +134,8 @@ NO_VAT_ADDED: Mapping[str, VatReading] = MappingProxyType({})
 
 def _added(tariff: Tariff, added_vat: Mapping[str, VatReading]) -> VatReading:
     # The VAT rate the owner decided to add to the publishing operator's prices, or
-    # VAT_IN_PRICE where the owner decided its stated VAT is already in its prices.
+    # VAT_IN_PRICE where the owner decided its stated VAT is already in its prices, or
+    # VAT_UNSTATED_IN_PRICE where prices with no VAT figure already include it.
     return added_vat.get(tariff.provenance.source_id)
 
 
@@ -145,7 +148,8 @@ def _in_force(tariff: Tariff) -> bool:
 
 
 def _as_shown(amount: Decimal) -> Decimal:
-    # To the tenth of a penny a label shows (a price including VAT is already whole pence),
+    # To the tenth of a penny a label shows (a price including VAT is whole pence, unless
+    # read as published under vat_unstated_in_price),
     # so ties are judged on what people see.
     return amount.quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
 

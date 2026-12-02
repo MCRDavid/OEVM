@@ -20,6 +20,11 @@ regulations describe the price in reference data as "the price in pence per kilo
 - Where the owner has recorded vat_in_price in the operator file (ADR 0003, amended 23
   October 2026), `added_vat` is VAT_IN_PRICE: a component's stated VAT is read as already
   in its price, so nothing is added, and the price says it was read that way.
+- Where the owner has recorded vat_unstated_in_price (ADR 0003, amended 2 December 2026),
+  `added_vat` is VAT_UNSTATED_IN_PRICE: a component that gives no VAT figure is read as
+  already including VAT, says so in the same words, and keeps the figure as published,
+  to the tenth of a penny, because it is the price the operator shows drivers (Qwello's
+  32.5p per kWh). A component that gives its own VAT figure has it added.
 - A start date that had passed when the tariff was read is left out of its conditions
   (owner, 15 November 2026): from then on the element applies as if it had no start date,
   so "from 23 October 2025" is not shown with a price fetched in November 2026, and the
@@ -109,7 +114,11 @@ TARIFF_KINDS = {
 UNSTATED_KIND = "How to pay is not stated"
 # `added_vat` when the operator file records vat_in_price: stated VAT is already in prices.
 VAT_IN_PRICE: Literal["in_price"] = "in_price"
-VatReading = float | Literal["in_price"] | None
+# `added_vat` when the operator file records vat_unstated_in_price: prices that give no VAT
+# figure already include it, and keep their published figure.
+VAT_UNSTATED_IN_PRICE: Literal["unstated_in_price"] = "unstated_in_price"
+IN_PRICE_READINGS = (VAT_IN_PRICE, VAT_UNSTATED_IN_PRICE)
+VatReading = float | Literal["in_price", "unstated_in_price"] | None
 IN_PRICE_NOTE = "including VAT (read as already in the feed's price)"
 # Marks a price with VAT this project added under vat_not_stated; vat_footnote explains it.
 ADDED_MARK = "*"
@@ -374,24 +383,37 @@ def _reachable(
 
 def _rate(component: PriceComponent, added_vat: VatReading) -> float | None:
     # The component's own VAT figure, or the rate the owner decided to add when it has none.
-    if component.vat is not None or added_vat == VAT_IN_PRICE:
+    if component.vat is not None or added_vat in IN_PRICE_READINGS:
         return component.vat
     return added_vat
 
 
+def _published_with_vat(component: PriceComponent, added_vat: VatReading) -> bool:
+    # A price that gives no VAT figure, read as already including VAT by the owner's
+    # vat_unstated_in_price decision: shown as published.
+    return added_vat == VAT_UNSTATED_IN_PRICE and component.vat is None
+
+
 def _vat_stated(components: list[PriceComponent], added_vat: VatReading = None) -> bool:
     # A zero price is zero with or without VAT, so only priced components decide this.
-    return all(_rate(c, added_vat) is not None for c in components if c.price > 0)
+    return all(
+        _rate(c, added_vat) is not None or _published_with_vat(c, added_vat)
+        for c in components
+        if c.price > 0
+    )
 
 
 def _vat_added(components: list[PriceComponent], added_vat: VatReading) -> bool:
-    if added_vat is None or added_vat == VAT_IN_PRICE:
+    if added_vat is None or added_vat in IN_PRICE_READINGS:
         return False
     return any(c.vat is None for c in components if c.price > 0)
 
 
 def _amount(component: PriceComponent, vat_stated: bool, added_vat: VatReading = None) -> Decimal:
     price = _decimal(component.price)
+    if vat_stated and _published_with_vat(component, added_vat):
+        # Already including VAT, as published (owner, 2 December 2026).
+        return price
     rate = _rate(component, added_vat)
     if vat_stated and rate is not None and added_vat != VAT_IN_PRICE:
         price = price * (1 + _decimal(rate) / 100)
@@ -417,7 +439,8 @@ def energy_range(
 ) -> tuple[Decimal, Decimal, bool] | None:
     """Lowest and highest price per kWh that can apply, in pounds, and whether VAT is
     included. added_vat is the rate from the operator's vat_not_stated decision, or
-    VAT_IN_PRICE from its vat_in_price decision, if any. None when the tariff is not in GBP
+    VAT_IN_PRICE or VAT_UNSTATED_IN_PRICE from its vat_in_price or vat_unstated_in_price
+    decision, if any. None when the tariff is not in GBP
     or gives no energy price."""
     if tariff.currency != DISPLAY_CURRENCY:
         return None
@@ -647,8 +670,8 @@ def describe_tariff(
 ) -> PriceDisplay:
     """The price text the map shows for one tariff. zero_price_withheld is True only for a
     tariff the owner names in zero_price_tariffs (ADR 0022). added_vat is the rate from
-    the operator's vat_not_stated decision, or VAT_IN_PRICE from its vat_in_price
-    decision, if any."""
+    the operator's vat_not_stated decision, or VAT_IN_PRICE or VAT_UNSTATED_IN_PRICE from
+    its vat_in_price or vat_unstated_in_price decision, if any."""
     problem = _gbp_problem(tariff)
     if problem:
         return problem
@@ -709,7 +732,7 @@ def describe_tariff(
     marked = False
     if vat_added:
         vat_note, marked = ADDED_NOTE, True
-    elif vat_stated and added_vat == VAT_IN_PRICE:
+    elif vat_stated and added_vat in IN_PRICE_READINGS:
         vat_note = IN_PRICE_NOTE
     if schedule:
         # One line each (the details screen keeps line breaks), the VAT note last.
@@ -720,7 +743,7 @@ def describe_tariff(
         # Semicolons separate kinds of charge when a list of conditional prices uses commas.
         joiner = "; plus " if any(", " in part for part in parts) else ", plus "
         text = f"{joiner.join(parts)} {vat_note}"
-    if tariff.min_price and added_vat == VAT_IN_PRICE:
+    if tariff.min_price and added_vat in IN_PRICE_READINGS:
         text += f"; minimum charge {pounds(tariff.min_price)} {IN_PRICE_NOTE}"
     elif tariff.min_price and added_vat is not None:
         minimum = _decimal(tariff.min_price) * (1 + _decimal(added_vat) / 100)
@@ -728,7 +751,7 @@ def describe_tariff(
         marked = True
     elif tariff.min_price:
         text += f"; minimum charge {pounds(tariff.min_price)} excluding VAT"
-    rate = added_vat if marked and added_vat != VAT_IN_PRICE else None
+    rate = added_vat if marked and added_vat not in IN_PRICE_READINGS else None
     return PriceDisplay("priced", text, vat_added=rate)
 
 
