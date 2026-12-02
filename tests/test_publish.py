@@ -39,7 +39,7 @@ def test_every_output_validates_against_its_exported_schema(results, tmp_path):
     jsonschema.validate(layer, schema("map-layer"))
     jsonschema.validate(json.loads((data / "manifest.json").read_text()), schema("manifest"))
     details = sorted((data / "loc").glob("*/*.json"))
-    assert len(details) == len(layer["features"]) == 221
+    assert len(details) == len(layer["features"]) == 226
     for path in details:
         jsonschema.validate(json.loads(path.read_text()), schema("location-detail"))
 
@@ -81,6 +81,7 @@ def test_the_manifest_records_operators_attribution_and_sizes(results, tmp_path)
         "ev_point",
         "evolt",
         "evyve",
+        "ezo",
         "fastned",
         "geniepoint",
         "gfx_gb_drax",
@@ -119,7 +120,7 @@ def test_the_manifest_records_operators_attribution_and_sizes(results, tmp_path)
         assert entry.licence == config.licence.name
     sizes = {f.path: f for f in manifest.files}
     assert sizes["data/locations.geojson"].bytes > sizes["data/locations.geojson"].gzip_bytes > 0
-    assert sizes["data/loc/"].files == 221
+    assert sizes["data/loc/"].files == 226
     assert any("gzipped" in line for line in out.report)
 
 
@@ -615,6 +616,7 @@ def test_vat_is_added_only_where_the_owner_decided_and_the_tariffs_stay_as_publi
         "drax_group",
         "drax_ista",
         "ev_point",
+        "ezo",
         "gfx_gb_drax",
         "globe_ev",
         "lidl",

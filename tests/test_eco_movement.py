@@ -343,3 +343,38 @@ def test_source_evs_vat_of_0_2_is_shown_as_published(tmp_path):
     # 0.45 with VAT 0.2 is 45.09p, shown to the whole penny as it includes VAT.
     assert any(text.startswith("45p per kWh") for text in shown)
     assert any(text.startswith("90p per kWh") for text in shown)
+
+
+def test_ezos_prices_have_vat_added_and_its_overstay_fee_is_shown(tmp_path):
+    shown = prices_shown("ezo", tmp_path)
+    # 0.4583 and 0.54 per kWh with 20% added (owner's decision, 1 December 2026).
+    added = "including VAT*"
+    assert f"65p per kWh, plus £0.29 per session {added}" in shown
+    assert (
+        f"55p per kWh, plus £0.25 per session, plus £46.80 per hour charging after 735 minutes "
+        f"{added}" in shown
+    )
+    assert any("after 1455 minutes" in text for text in shown)  # slow AC, 24 h 15 min
+    assert all(added in text for text in shown)
+    layer = json.loads((tmp_path / "data" / "locations.geojson").read_text())
+    states = {f["properties"]["name"]: f["properties"]["price"] for f in layer["features"]}
+    assert states["SONI, Belfast Office"] == "unknown"  # its connectors name no tariff
+    assert sum(state == "priced" for state in states.values()) == 4
+
+
+def test_ezos_power_is_worked_out_from_voltage_and_amperage_as_published():
+    result, _ = replay("ezo")
+    powers = {
+        (loc.name, c.power_type, c.max_kw)
+        for loc in result.locations
+        for evse in loc.evses
+        for c in evse.connectors
+    }
+    # Every connector gives max_electric_power 0, so the power is volts x amps x phases.
+    assert ("Woodhill House", "ac_1_phase", 7.36) in powers
+    assert ("Bayfield Car Park - ISK", "dc", 50.0) in powers
+    # 400 V is read as published: no line_to_line_voltage decision for EZO.
+    assert ("Broomhill Road Aberdeen", "ac_3_phase", 21.6) in powers
+    assert OPERATORS["ezo"].line_to_line_voltage is None
+    statuses = {evse.status for loc in result.locations for evse in loc.evses}
+    assert {"available", "charging", "out_of_order", "planned", "unknown"} <= statuses
