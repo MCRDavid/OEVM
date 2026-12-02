@@ -1,0 +1,158 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/?limit=1000"
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "link": "<https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/?limit=1000&offset=3>; rel=\"next\"",
+      "x-total-count": "3",
+      "x-limit": "1000"
+    },
+    "body": {
+      "timestamp": "2026-12-01T23:46:09Z",
+      "status_code": 1000,
+      "status_message": "Success",
+      "data": [
+        {
+          "party_id": "EGO",
+          "id": "5694",
+          "currency": "GBP",
+          "tariff_alt_url": null,
+          "tariff_alt_text": null,
+          "last_updated": "2026-11-09T14:42:13Z",
+          "country_code": "GB",
+          "elements": [
+            {
+              "restrictions": {
+                "min_duration": 90000
+              },
+              "price_components": [
+                {
+                  "type": "TIME",
+                  "price": 0,
+                  "vat": null,
+                  "step_size": 1
+                }
+              ]
+            },
+            {
+              "restrictions": {
+                "min_duration": 87300
+              },
+              "price_components": [
+                {
+                  "type": "TIME",
+                  "price": 39,
+                  "vat": null,
+                  "step_size": 1
+                }
+              ]
+            },
+            {
+              "restrictions": null,
+              "price_components": [
+                {
+                  "type": "FLAT",
+                  "price": 0.21,
+                  "vat": null,
+                  "step_size": 1
+                },
+                {
+                  "type": "ENERGY",
+                  "price": 0.4583,
+                  "vat": null,
+                  "step_size": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "party_id": "EGO",
+          "id": "5695",
+          "currency": "GBP",
+          "tariff_alt_url": null,
+          "tariff_alt_text": null,
+          "last_updated": "2026-11-30T13:03:27Z",
+          "country_code": "GB",
+          "elements": [
+            {
+              "restrictions": {
+                "min_duration": 46800
+              },
+              "price_components": [
+                {
+                  "type": "TIME",
+                  "price": 0,
+                  "vat": null,
+                  "step_size": 1
+                }
+              ]
+            },
+            {
+              "restrictions": {
+                "min_duration": 44100
+              },
+              "price_components": [
+                {
+                  "type": "TIME",
+                  "price": 39,
+                  "vat": null,
+                  "step_size": 1
+                }
+              ]
+            },
+            {
+              "restrictions": null,
+              "price_components": [
+                {
+                  "type": "FLAT",
+                  "price": 0.21,
+                  "vat": null,
+                  "step_size": 1
+                },
+                {
+                  "type": "ENERGY",
+                  "price": 0.4583,
+                  "vat": null,
+                  "step_size": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "party_id": "EGO",
+          "id": "4608",
+          "currency": "GBP",
+          "tariff_alt_url": null,
+          "tariff_alt_text": null,
+          "last_updated": "2026-11-30T13:03:27Z",
+          "country_code": "GB",
+          "elements": [
+            {
+              "restrictions": null,
+              "price_components": [
+                {
+                  "type": "FLAT",
+                  "price": 0.24,
+                  "vat": null,
+                  "step_size": 1
+                },
+                {
+                  "type": "ENERGY",
+                  "price": 0.54,
+                  "vat": null,
+                  "step_size": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
