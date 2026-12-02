@@ -39,7 +39,7 @@ def test_every_output_validates_against_its_exported_schema(results, tmp_path):
     jsonschema.validate(layer, schema("map-layer"))
     jsonschema.validate(json.loads((data / "manifest.json").read_text()), schema("manifest"))
     details = sorted((data / "loc").glob("*/*.json"))
-    assert len(details) == len(layer["features"]) == 221
+    assert len(details) == len(layer["features"]) == 224
     for path in details:
         jsonschema.validate(json.loads(path.read_text()), schema("location-detail"))
 
@@ -92,6 +92,7 @@ def test_the_manifest_records_operators_attribution_and_sizes(results, tmp_path)
         "mer_uk",
         "mfg_ev_power",
         "monta",
+        "osprey",
         "parkrecharge",
         "plug_charging",
         "pod",
@@ -119,7 +120,7 @@ def test_the_manifest_records_operators_attribution_and_sizes(results, tmp_path)
         assert entry.licence == config.licence.name
     sizes = {f.path: f for f in manifest.files}
     assert sizes["data/locations.geojson"].bytes > sizes["data/locations.geojson"].gzip_bytes > 0
-    assert sizes["data/loc/"].files == 221
+    assert sizes["data/loc/"].files == 224
     assert any("gzipped" in line for line in out.report)
 
 
