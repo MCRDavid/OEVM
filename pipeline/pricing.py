@@ -247,15 +247,15 @@ def _as_read(element: TariffElement, read_on: date) -> TariffElement:
 
 def _charging_elements(tariff: Tariff) -> list[TariffElement]:
     read_on = _read_on(tariff)
-    return _one_price(
-        _drop_unreached(
-            [
-                _as_read(e, read_on)
-                for e in tariff.elements
-                if not (e.restrictions and e.restrictions.reservation)
-            ]
-        )
-    )
+    elements = [
+        _as_read(e, read_on)
+        for e in tariff.elements
+        if not (e.restrictions and e.restrictions.reservation)
+    ]
+    if tariff.untimed_elements:
+        # Every element may apply (ADR 0036), so none is left out as never reached.
+        return elements
+    return _one_price(_drop_unreached(elements))
 
 
 def _week_starts(elements: list[TariffElement]) -> set[int]:

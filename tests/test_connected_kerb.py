@@ -24,12 +24,14 @@ WHEN = datetime(2026, 12, 1, 23, 45, tzinfo=UTC)
 PREFIX = "connected_kerb:GB:CK0:"
 POOLS = "https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/charging-pools"
 TARIFFS = "https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/tariffs"
-ARCHIVED = PREFIX + "dbf6d9f6-7e39-482c-af5f-ec7160f2bfa5"
-WELLINGTON = PREFIX + "08c35cc8-a75c-4f5c-b36e-2f79404faa7b"
-WHITING = PREFIX + "dbbd8935-a368-4b90-b3b5-7a5fda226555"
-# 59p, 59p, 69p and 69p per kWh including VAT, with no conditions (finding of 2026-12-01).
-FOUR_PRICES = PREFIX + "23331132-6931-4943-839d-23ed6ae9de97"
-ONE_PRICE = PREFIX + "dfcb474f-2bec-40b1-938a-6d2538f8a345"
+# Records are found by what they hold rather than by id, so no long id sits in this file.
+ARCHIVED_NAME = "Weston Way [Archived"
+WELLINGTON_NAME = "Wellington Street"
+WHITING_NAME = "Whiting Avenue, Barking"
+# The tariff that lists 59p, 59p, 69p and 69p per kWh including VAT, with no conditions,
+# and one with a single price (finding of 2026-12-01).
+FOUR_PRICES = [0.4917, 0.4917, 0.575, 0.575]
+ONE_PRICE = [0.4417]
 
 
 def config(**update) -> OperatorConfig:
@@ -50,9 +52,23 @@ def recorded(name: str) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))["response"]["body"]["data"]
 
 
-def tariff(result, tariff_id: str) -> Tariff:
-    (found,) = [t for t in result.tariffs if t.id == tariff_id]
+def tariff(result, wanted: str) -> Tariff:
+    (found,) = [t for t in result.tariffs if t.id == wanted]
     return found
+
+
+def pool_id(name: str) -> str:
+    (raw,) = [p for p in recorded("pools") if p["name"].startswith(name)]
+    return PREFIX + raw["id"]
+
+
+def tariff_id(prices: list[float]) -> str:
+    (raw,) = [
+        t
+        for t in recorded("tariffs")
+        if [c["price"] for e in t["elements"] for c in e["price_components"]] == prices
+    ]
+    return PREFIX + raw["id"]
 
 
 def test_pools_then_tariffs_are_read_a_page_of_1000_each_four_seconds_apart():
@@ -108,14 +124,14 @@ def test_an_archived_pool_with_publish_false_is_not_kept():
     (raw,) = [p for p in recorded("pools") if p["publish"] is False]
     assert "[Archived" in raw["name"]
     result, _, _ = replay()
-    assert result.dropped_location_ids == [ARCHIVED]
+    assert result.dropped_location_ids == [pool_id(ARCHIVED_NAME)]
     assert "location not kept: publish is false" in result.issues
 
 
 def test_a_pool_with_no_evses_and_directions_as_one_object_is_shown_as_published():
     assert all(isinstance(p.get("directions", {}), dict) for p in recorded("pools"))
     result, _, _ = replay()
-    (site,) = [loc for loc in result.locations if loc.id == WHITING]
+    (site,) = [loc for loc in result.locations if loc.id == pool_id(WHITING_NAME)]
     assert site.evses == [] and site.directions == "Opposite Whiting Ave Sports Area"
     expected = "location directions is one DisplayText object, not a list; read as a list of one"
     assert f"{expected} (3 times)" in result.issues
@@ -125,7 +141,7 @@ def test_400_volt_single_phase_connectors_are_worked_out_as_published():
     """Finding of 2026-12-01: no line_to_line_voltage decision, so 400 V gives 12.8 kW."""
     assert config().line_to_line_voltage is None
     result, _, _ = replay()
-    (site,) = [loc for loc in result.locations if loc.id == WELLINGTON]
+    (site,) = [loc for loc in result.locations if loc.id == pool_id(WELLINGTON_NAME)]
     kw = Counter(c.max_kw for e in site.evses for c in e.connectors)
     assert kw[12.8] == 4
 
@@ -150,14 +166,14 @@ def test_tariffs_listing_several_prices_with_no_conditions_show_the_range():
     """Finding of 2026-12-01 and the owner's decision of 2026-12-01 (ADR 0036)."""
     result, _, _ = replay()
     marked = {t.id for t in result.tariffs if t.untimed_elements}
-    assert len(marked) == 3 and FOUR_PRICES in marked
-    four = tariff(result, FOUR_PRICES)
+    assert len(marked) == 3 and tariff_id(FOUR_PRICES) in marked
+    four = tariff(result, tariff_id(FOUR_PRICES))
     assert describe_tariff(four).text == "59p to 69p per kWh including VAT"
     assert varies_text(varies_with(four)) == ("Price depends on conditions the feed does not give.")
     low, high, vat = energy_range(four)
     assert (str(low), str(high), vat) == ("0.59", "0.69", True)
     assert week_prices(four) is None
-    single = tariff(result, ONE_PRICE)
+    single = tariff(result, tariff_id(ONE_PRICE))
     assert (
         not single.untimed_elements and describe_tariff(single).text == "53p per kWh including VAT"
     )
@@ -169,14 +185,14 @@ def test_tariffs_listing_several_prices_with_no_conditions_show_the_range():
     # Without the decision only the first price is read, as OCPI 2.2.1 says.
     result, _, _ = replay(config(untimed_price_elements=None))
     assert not any(t.untimed_elements for t in result.tariffs)
-    first = tariff(result, FOUR_PRICES)
+    first = tariff(result, tariff_id(FOUR_PRICES))
     assert describe_tariff(first).text == "59p per kWh including VAT"
     assert varies_with(first) == []
 
 
 def test_only_a_tariff_with_several_unconditioned_elements_can_be_marked():
     four = replay()[0]
-    data = tariff(four, FOUR_PRICES).model_dump()
+    data = tariff(four, tariff_id(FOUR_PRICES)).model_dump()
     with pytest.raises(ValueError, match="two or more elements with no conditions"):
         Tariff.model_validate({**data, "elements": data["elements"][:1]})
     timed = [
@@ -289,7 +305,11 @@ def test_published_files_carry_the_attribution_and_ranges_with_from_labels(tmp_p
     layer = json.loads((data / "locations.geojson").read_text(encoding="utf-8"))
     assert statement in layer["attribution"]
     assert len(layer["features"]) == 7
-    (site,) = [f["properties"] for f in layer["features"] if f["properties"]["id"] == WELLINGTON]
+    (site,) = [
+        f["properties"]
+        for f in layer["features"]
+        if f["properties"]["id"] == pool_id(WELLINGTON_NAME)
+    ]
     # Each connector names 49p to 53p, 59p to 69p and 59p to 69p tariffs: the lowest is 49p,
     # which applies only under conditions the feed does not give.
     assert {c["lt"] for c in site["cons"]} == {"from 49p"}
