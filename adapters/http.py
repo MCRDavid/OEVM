@@ -40,6 +40,10 @@
 - Adds the operator's key from the environment variable named by `auth.secret_name`,
   and only ever sends it over https. Keys never appear in URLs this module returns, logs
   or raises, and `PoliteClient.redact` removes the key from anything a server sends back.
+- For an operator whose auth method is basic, sends the username and password (from the
+  variables named by `auth.username_secret_name` and `auth.secret_name`) in an
+  'Authorization: Basic' header, and removes both, and their encoded form, from anything
+  shown.
 - For an operator whose auth method is client_credentials, `PoliteClient.request_token`
   posts the client id and secret (from the variables named by `auth.client_id_secret_name`
   and `auth.secret_name`) to `auth.token_url` and sends the access token it gets back with
@@ -149,7 +153,9 @@ def secret_value(config: OperatorConfig, key: str | None = None) -> str | None:
     auth = config.auth
     if auth.method == "none":
         return None
-    if auth.method == "unknown" or auth.name in (None, "unknown") or not auth.secret_name:
+    # A basic method's header is always Authorization, so it has no name.
+    named = auth.method == "basic" or auth.name not in (None, "unknown")
+    if auth.method == "unknown" or not named or not auth.secret_name:
         raise FeedError(f"{config.id}: auth details are not known yet")
     value = key or os.environ.get(auth.secret_name)
     if not value:
@@ -178,6 +184,30 @@ def client_id_value(config: OperatorConfig, key: str | None = None) -> str | Non
     return value
 
 
+def username_value(config: OperatorConfig, key: str | None = None) -> str | None:
+    """The username for an operator whose auth method is basic, else None.
+
+    Read from the environment variable named by auth.username_secret_name, unless `key` is
+    given (fixture replays and tests only).
+    """
+    name = config.auth.username_secret_name
+    if config.auth.method != "basic" or not name:
+        return None
+    value = key or os.environ.get(name)
+    if not value:
+        raise FeedError(
+            f"{config.id}: the environment variable {name} is not set. "
+            "In GitHub Actions, add it as a repository secret with that name."
+        )
+    return value
+
+
+def basic_credentials(username: str, password: str) -> str:
+    """The value of an 'Authorization: Basic' header (RFC 7617), from UTF-8 text."""
+    pair = f"{username}:{password}".encode()
+    return base64.b64encode(pair).decode("ascii")
+
+
 def credentials_for(
     config: OperatorConfig, key: str | None = None
 ) -> tuple[dict[str, str], dict[str, str]]:
@@ -191,6 +221,9 @@ def credentials_for(
     if value is None or config.auth.method in ("client_credentials", "ocpi_handshake"):
         return {}, {}
     auth = config.auth
+    if auth.method == "basic":
+        username = username_value(config, key)
+        return {"Authorization": f"Basic {basic_credentials(username, value)}"}, {}
     if auth.method == "header":
         return {auth.name: f"{auth.scheme} {value}" if auth.scheme else value}, {}
     return {}, {auth.name: value}
@@ -586,12 +619,20 @@ class PoliteClient:
         headers, self._auth_params = credentials_for(config, key)
         secret = secret_value(config, key)
         client_id = client_id_value(config, key)
+        username = username_value(config, key)
         self._auth = config.auth
         self._client_credentials = (client_id, secret) if client_id else None
         self._relay = relay_route(config)
         self._secrets = tuple(
             value
-            for value in (client_id, secret, self._relay.token if self._relay else None)
+            for value in (
+                client_id,
+                username,
+                secret,
+                # The header's encoded form, in case a server echoes the request back.
+                basic_credentials(username, secret) if username and secret else None,
+                self._relay.token if self._relay else None,
+            )
             if value
         )
         # The owner's decision to read past one expired certificate (ADR 0021). The

@@ -4,6 +4,7 @@ Recorded char.gy responses in tests/fixtures/chargy/ cover real paging and data.
 Made-up responses (httpx.MockTransport, example.invalid) cover failures and edge cases.
 """
 
+import base64
 import json
 from datetime import UTC, datetime
 from functools import partial
@@ -28,6 +29,13 @@ EXAMPLE = "https://example.invalid/ocpi"
 # Names of environment variables used as fake secrets in the key tests.
 HEADER_ENV_NAME = "EXAMPLE_OPERATOR_TOKEN"
 PARAM_ENV_NAME = "EXAMPLE_OPERATOR_KEY"
+USERNAME_ENV_NAME = "EXAMPLE_OPERATOR_USERNAME"
+PASSWORD_ENV_NAME = "EXAMPLE_OPERATOR_PASSWORD"  # pragma: allowlist secret
+BASIC_AUTH = {
+    "method": "basic",
+    "username_secret_name": USERNAME_ENV_NAME,
+    "secret_name": PASSWORD_ENV_NAME,  # pragma: allowlist secret
+}
 
 
 @pytest.fixture
@@ -698,6 +706,66 @@ def test_a_key_is_never_sent_over_plain_http(monkeypatch):
         auth={"method": "header", "name": "x-api-key", "secret_name": HEADER_ENV_NAME}
     )
     monkeypatch.setenv(HEADER_ENV_NAME, "test-value-321")
+    sent = []
+    with (
+        client_for(config, lambda r: sent.append(r) or httpx.Response(200)) as client,
+        pytest.raises(FeedError, match="not sending a key over plain http"),
+    ):
+        client.get("http://example.invalid/ocpi/locations")
+    assert sent == []
+
+
+def test_basic_auth_sends_the_username_and_password_from_the_environment(monkeypatch):
+    config = make_config(auth=BASIC_AUTH)
+    monkeypatch.setenv(USERNAME_ENV_NAME, "someone@example.invalid")
+    monkeypatch.setenv(PASSWORD_ENV_NAME, "test-pass:word")
+    seen = {}
+
+    def handler(request):
+        seen.update(request.headers)
+        return httpx.Response(200, json=ocpi_body([]))
+
+    with client_for(config, handler) as client:
+        client.get(f"{EXAMPLE}/a")
+    # RFC 7617: base64 of "username:password"; a colon in the password is kept as sent.
+    expected = base64.b64encode(b"someone@example.invalid:test-pass:word").decode()
+    assert seen["authorization"] == f"Basic {expected}"
+
+
+@pytest.mark.parametrize("missing", [USERNAME_ENV_NAME, PASSWORD_ENV_NAME])
+def test_basic_auth_names_a_missing_secret_without_a_value(monkeypatch, missing):
+    config = make_config(auth=BASIC_AUTH)
+    monkeypatch.setenv(USERNAME_ENV_NAME, "someone@example.invalid")
+    monkeypatch.setenv(PASSWORD_ENV_NAME, "test-pass-1")
+    monkeypatch.delenv(missing)
+    with pytest.raises(FeedError, match=f"{missing} is not set") as error:
+        client_for(config, lambda r: httpx.Response(200))
+    assert "someone@example.invalid" not in str(error.value)
+    assert "test-pass-1" not in str(error.value)
+
+
+def test_basic_auth_username_password_and_header_are_removed_from_anything_shown(monkeypatch):
+    config = make_config(auth=BASIC_AUTH)
+    monkeypatch.setenv(USERNAME_ENV_NAME, "someone@example.invalid")
+    monkeypatch.setenv(PASSWORD_ENV_NAME, "test-pass-2")
+    encoded = base64.b64encode(b"someone@example.invalid:test-pass-2").decode()
+
+    def handler(request):
+        body = {"status_code": 2001, "status_message": f"bad {request.headers['authorization']}"}
+        return httpx.Response(200, json=body)
+
+    with client_for(config, handler) as client:
+        echoed = client.redact(client.get(f"{EXAMPLE}/a").json())
+        shown = client.redact("user someone@example.invalid, password test-pass-2")
+    assert echoed["status_message"] == "bad Basic REDACTED"
+    assert encoded not in str(echoed)
+    assert shown == "user REDACTED, password REDACTED"
+
+
+def test_basic_auth_is_never_sent_over_plain_http(monkeypatch):
+    config = make_config(auth=BASIC_AUTH)
+    monkeypatch.setenv(USERNAME_ENV_NAME, "someone@example.invalid")
+    monkeypatch.setenv(PASSWORD_ENV_NAME, "test-pass-3")
     sent = []
     with (
         client_for(config, lambda r: sent.append(r) or httpx.Response(200)) as client,

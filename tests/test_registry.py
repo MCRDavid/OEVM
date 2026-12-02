@@ -153,6 +153,12 @@ CLIENT_CREDENTIALS = {
     "token_url": "https://example.invalid/auth/token",
 }
 
+BASIC = {
+    "method": "basic",
+    "secret_name": "EXAMPLE_PASSWORD",  # pragma: allowlist secret
+    "username_secret_name": "EXAMPLE_USERNAME",  # pragma: allowlist secret
+}
+
 
 def minimal(**overrides) -> dict:
     """The smallest valid operator: nothing known, not enabled."""
@@ -353,6 +359,17 @@ def test_minimal_and_enabled_examples_are_valid():
             }
         ),
         minimal(auth={**CLIENT_CREDENTIALS, "client_id_secret_name": RESERVED_NAME}),
+        minimal(auth={**BASIC, "username_secret_name": None}),
+        minimal(auth={**BASIC, "secret_name": None}),
+        minimal(auth={**BASIC, "username_secret_name": BASIC["secret_name"]}),
+        minimal(auth={**BASIC, "name": "Authorization"}),
+        minimal(auth={**BASIC, "scheme": "Basic"}),
+        minimal(auth={**BASIC, "username_secret_name": RESERVED_NAME}),
+        minimal(
+            auth={"method": "header", "name": "x-key", "secret_name": EXAMPLE_NAME}
+            | {"username_secret_name": BASIC["username_secret_name"]}
+        ),
+        minimal(auth=BASIC, base_url="http://example.invalid/ocpi"),
     ],
     ids=[
         "key-in-base-url",
@@ -401,6 +418,14 @@ def test_minimal_and_enabled_examples_are_valid():
         "client-id-and-secret-in-one-secret",
         "token-url-without-client-credentials",
         "client-id-with-reserved-prefix",
+        "basic-without-username",
+        "basic-without-password",
+        "basic-username-and-password-in-one-secret",
+        "basic-with-a-header-name",
+        "basic-with-a-scheme",
+        "basic-username-with-reserved-prefix",
+        "username-without-basic",
+        "basic-over-plain-http",
     ],
 )
 def test_invalid_operator_configs_are_rejected(data):
@@ -415,6 +440,11 @@ def test_client_credentials_name_both_secrets():
         minimal(auth={"method": "header", "name": "x-key", "secret_name": EXAMPLE_NAME})
     )
     assert header.auth.secret_names == (EXAMPLE_NAME,)
+
+
+def test_basic_auth_names_both_secrets():
+    config = OperatorConfig.model_validate(minimal(auth=BASIC))
+    assert config.auth.secret_names == ("EXAMPLE_USERNAME", "EXAMPLE_PASSWORD")
 
 
 # Loader

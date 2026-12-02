@@ -62,6 +62,7 @@
             "query_param",
             "client_credentials",
             "ocpi_handshake",
+            "basic",
             "unknown"
           ],
           "title": "Method",
@@ -92,7 +93,7 @@
             }
           ],
           "default": null,
-          "description": "NAME of the GitHub Actions secret that holds the key, or, with client_credentials, the client secret. Never the key itself.",
+          "description": "NAME of the GitHub Actions secret that holds the key, or, with client_credentials, the client secret, or, with basic, the password. Never the key itself.",
           "title": "Secret Name"
         },
         "scheme": {
@@ -137,6 +138,21 @@
           "default": null,
           "description": "With client_credentials only: the https address where the client id and secret are exchanged for an access token, which is then sent in the header `name`, after `scheme`.",
           "title": "Token Url"
+        },
+        "username_secret_name": {
+          "anyOf": [
+            {
+              "description": "NAME of the GitHub Actions secret that holds the key, for example 'JOLT_API_KEY'. Never the key itself.",
+              "pattern": "^[A-Z][A-Z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "With basic only: NAME of the GitHub Actions secret that holds the username. The username and the password (secret_name) are sent in an 'Authorization: Basic' header (RFC 7617), over https only.",
+          "title": "Username Secret Name"
         }
       },
       "required": [

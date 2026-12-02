@@ -5921,6 +5921,207 @@
       ]
     },
     {
+      "id": "osprey",
+      "name": "Osprey Charging",
+      "enabled": true,
+      "adapter": "custom",
+      "engagement": {
+        "status": "key_on_request",
+        "label": "Key issued on request",
+        "headline": "Key issued on request (as of 2026-12-01)",
+        "as_of": "2026-12-01",
+        "last_request": "2026-12-01",
+        "last_response": {
+          "date": "2026-12-01",
+          "action": "key_granted"
+        },
+        "last_response_text": "2026-12-01 (Key issued)",
+        "evidence": [
+          {
+            "date": "2026-10-10",
+            "url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
+            "file": null,
+            "note": "Osprey's post \"Consumer charge point regulations\", dated 6 December 2023, says it gives access to data through OCPI for three named groups. It gives no feed address or request route."
+          },
+          {
+            "date": "2026-10-10",
+            "url": "https://www.ospreycharging.co.uk/sitemap",
+            "file": null,
+            "note": "Osprey's site map page lists no open data or regulations page."
+          }
+        ],
+        "log": [
+          {
+            "date": "2026-10-10",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Osprey's post on the consumer charge point regulations was read; it describes access to its OCPI data for three named groups and gives no feed address or request route.",
+            "quote": "Osprey adheres to the Open Charge Point Interface as a standard, allowing accurate and open access to essential data for governmental bodies, Distribution Network Operators, and Electricity System Operators.",
+            "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-10-10",
+            "action": "feed_searched",
+            "action_label": "Searched for a feed",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Osprey's site map page was searched and lists no open data page, feed or request route.",
+            "quote": null,
+            "evidence_url": "https://www.ospreycharging.co.uk/sitemap",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-11-20",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "In a browser on 2026-11-20, Osprey's home page, its sitemap (751 addresses), roaming, contact, terms and pricing pages were read. The only regulations page is still the post of 6 December 2023, unchanged, with no feed address or request route. The site gives a freephone number, an email link and a contact page.",
+            "quote": null,
+            "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "Requested access to Osprey's OCPI data under the Public Charge Point Regulations through the contact form on its website, which confirmed the enquiry was received.",
+            "quote": null,
+            "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-01",
+            "action": "key_granted",
+            "action_label": "Key issued",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Osprey replied by email the same day with the address of its OCPI 2.2.1 open data API and a username and password for it, saying the data is published under the regulations, is free to access and holds locations and tariffs in one response. The username and password are kept as GitHub Actions secrets.",
+            "quote": "Please note that the tariff present in the data we supply is not referenced by any of the connectors but shows what the maximum price a user will pay on the Osprey Network. Better prices will be available in the Osprey app and also through third-party MSPs.",
+            "evidence_url": null,
+            "evidence_file": "evidence/osprey/2026-12-01-reply-email.md"
+          }
+        ]
+      },
+      "access_requested": "2026-12-01",
+      "access_granted": "2026-12-01",
+      "feeds": [
+        {
+          "kind": "locations",
+          "url": "https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221",
+          "status": "documented"
+        },
+        {
+          "kind": "tariffs",
+          "url": "https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221",
+          "status": "documented"
+        }
+      ],
+      "licence": {
+        "name": "OGL-3.0",
+        "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "checked": "2026-12-01"
+      },
+      "attribution": "Contains data from Osprey Charging published under the Public Charge Point Regulations 2023, used in line with the Open Government Licence v3.0.",
+      "missing_publish_flag": null,
+      "swapped_coordinates": null,
+      "line_to_line_voltage": null,
+      "assumed_ac_phases": null,
+      "nonstandard_statuses": null,
+      "tariffs_from": null,
+      "nonstandard_parking_restrictions": null,
+      "zero_price_tariffs": null,
+      "vat_not_stated": null,
+      "vat_in_price": null,
+      "socket_types": null,
+      "status_from_connectors": null,
+      "floor_level_not_read": null,
+      "own_feed_over_copies": null,
+      "relay": null,
+      "expired_certificate": null,
+      "excluded_locations": null,
+      "sent_copy": null,
+      "rate_limit": {
+        "our_gap_seconds": 2.0,
+        "our_max_per_hour": 1800,
+        "ours": "At least 2 s between requests to the operator's host, measured from the end of the previous request (at most 1800 in any hour), retries included.",
+        "published": [],
+        "limits_checked": "2026-12-01",
+        "comparison": "No limit published (checked 2026-12-01). The gap is our own choice.",
+        "difference_from_regulations": "Neither the operator nor the regulations set a limit.",
+        "notes": "Osprey's reply of 2026-12-01 states no rate limit and says the data \"is free to access\". The 2 second gap is this project's own choice. One response holds every location and tariff, so a full run makes one request (about 1.8 MB, sent gzipped, on 2026-12-01).",
+        "per_key": null,
+        "allowance": null
+      },
+      "findings": [
+        {
+          "date": "2026-10-10",
+          "kind": "access",
+          "kind_label": "Access",
+          "summary": "Osprey's post on the consumer charge point regulations describes access to its OCPI data for governmental bodies, Distribution Network Operators and Electricity System Operators, and does not say where the data is published or how anyone can ask for it.",
+          "handling": "Recorded only. Whether Osprey would give this project access is unknown until it is asked.",
+          "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
+          "status": "resolved",
+          "resolved_date": "2026-12-01"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "access",
+          "kind_label": "Access",
+          "summary": "Osprey's open data API asks for a username and password, which Osprey sent by email on 2026-12-01, the day they were asked for. Its post on the regulations still gives no address or request route.",
+          "handling": "Both are kept as GitHub Actions secrets and sent with HTTP Basic sign-in, over https only. The project's contact address, which is the username, is kept out of the repository.",
+          "evidence_url": "https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "spec_conformance",
+          "kind_label": "Differs from OCPI 2.2.1",
+          "summary": "The response is not an OCPI response object: it is an object holding a list of 410 locations under \"locations\" and a list of 1 tariff under \"tariffs\", with no status_code or data (2026-12-01).",
+          "handling": "A custom adapter (adapters/osprey.py) reads both lists from one request and converts the records as usual.",
+          "evidence_url": "https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "spec_conformance",
+          "kind_label": "Differs from OCPI 2.2.1",
+          "summary": "The tariff gives its field names in camelCase (priceComponents, stepSize, lastUpdated) rather than the snake_case names of OCPI 2.2.1, and has no country_code, party_id or type. Locations use the OCPI 2.2.1 names (2026-12-01).",
+          "handling": "The adapter reads each camelCase name as its OCPI 2.2.1 equivalent, which has the same meaning, without changing any value. The country code GB and party id OSP come from the operator file, read from the feed's own locations.",
+          "evidence_url": "https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "spec_conformance",
+          "kind_label": "Differs from OCPI 2.2.1",
+          "summary": "Location ids are 39 characters long and connector ids up to 54, where OCPI 2.2.1 allows 36 for each. One location, open around the clock, gives no time_zone, which OCPI 2.2.1 requires (2026-12-01).",
+          "handling": "Read as sent: the ids are unique, and opening hours given round the clock need no time zone.",
+          "evidence_url": "https://apigw.ospreycharging.co.uk/portal/backend/opendata/ocpi221",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "documentation",
+          "kind_label": "Documentation",
+          "summary": "Osprey's reply of 2026-12-01 says the tariff in its data is not referenced by any of the connectors and shows the maximum price a user pays on its network, and that the Osprey app and other providers offer better prices. In the response read that day, every one of the 2,808 connectors names the one tariff, and its energy price with the 20% VAT it states equals the contactless price on Osprey's pricing page.",
+          "handling": "Each connector is priced from the tariff it names, as for any feed, so the map shows the price for paying by contactless. The details of Osprey's locations say that paying in the Osprey app is cheaper, without the app's prices (providers/osprey.yaml, ADR 0034).",
+          "evidence_url": "https://www.ospreycharging.co.uk/pricing",
+          "status": "open",
+          "resolved_date": null
+        }
+      ]
+    },
+    {
       "id": "parkrecharge",
       "name": "ParkRecharge",
       "enabled": true,
@@ -12927,128 +13128,6 @@
         "allowance": null
       },
       "findings": []
-    },
-    {
-      "id": "osprey",
-      "name": "Osprey Charging",
-      "enabled": false,
-      "adapter": "unknown",
-      "engagement": {
-        "status": "requested_no_reply",
-        "label": "Requested, no reply",
-        "headline": "Requested, no reply (as of 2026-12-01)",
-        "as_of": "2026-12-01",
-        "last_request": "2026-12-01",
-        "last_response": null,
-        "last_response_text": "None recorded",
-        "evidence": [
-          {
-            "date": "2026-10-10",
-            "url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
-            "file": null,
-            "note": "Osprey's post \"Consumer charge point regulations\", dated 6 December 2023, says it gives access to data through OCPI for three named groups. It gives no feed address or request route."
-          },
-          {
-            "date": "2026-10-10",
-            "url": "https://www.ospreycharging.co.uk/sitemap",
-            "file": null,
-            "note": "Osprey's site map page lists no open data or regulations page."
-          }
-        ],
-        "log": [
-          {
-            "date": "2026-10-10",
-            "action": "page_checked",
-            "action_label": "Operator's page checked",
-            "channel": null,
-            "channel_label": null,
-            "summary": "Osprey's post on the consumer charge point regulations was read; it describes access to its OCPI data for three named groups and gives no feed address or request route.",
-            "quote": "Osprey adheres to the Open Charge Point Interface as a standard, allowing accurate and open access to essential data for governmental bodies, Distribution Network Operators, and Electricity System Operators.",
-            "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
-            "evidence_file": null
-          },
-          {
-            "date": "2026-10-10",
-            "action": "feed_searched",
-            "action_label": "Searched for a feed",
-            "channel": null,
-            "channel_label": null,
-            "summary": "Osprey's site map page was searched and lists no open data page, feed or request route.",
-            "quote": null,
-            "evidence_url": "https://www.ospreycharging.co.uk/sitemap",
-            "evidence_file": null
-          },
-          {
-            "date": "2026-11-20",
-            "action": "page_checked",
-            "action_label": "Operator's page checked",
-            "channel": null,
-            "channel_label": null,
-            "summary": "In a browser on 2026-11-20, Osprey's home page, its sitemap (751 addresses), roaming, contact, terms and pricing pages were read. The only regulations page is still the post of 6 December 2023, unchanged, with no feed address or request route. The site gives a freephone number, an email link and a contact page.",
-            "quote": null,
-            "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
-            "evidence_file": null
-          },
-          {
-            "date": "2026-12-01",
-            "action": "request_sent",
-            "action_label": "Access requested",
-            "channel": "web_form",
-            "channel_label": "Web form",
-            "summary": "Requested access to Osprey's OCPI data under the Public Charge Point Regulations through the contact form on its website, which confirmed the enquiry was received.",
-            "quote": null,
-            "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
-            "evidence_file": null
-          }
-        ]
-      },
-      "access_requested": "2026-12-01",
-      "access_granted": null,
-      "feeds": [],
-      "licence": null,
-      "attribution": null,
-      "missing_publish_flag": null,
-      "swapped_coordinates": null,
-      "line_to_line_voltage": null,
-      "assumed_ac_phases": null,
-      "nonstandard_statuses": null,
-      "tariffs_from": null,
-      "nonstandard_parking_restrictions": null,
-      "zero_price_tariffs": null,
-      "vat_not_stated": null,
-      "vat_in_price": null,
-      "socket_types": null,
-      "status_from_connectors": null,
-      "floor_level_not_read": null,
-      "own_feed_over_copies": null,
-      "relay": null,
-      "expired_certificate": null,
-      "excluded_locations": null,
-      "sent_copy": null,
-      "rate_limit": {
-        "our_gap_seconds": 2.0,
-        "our_max_per_hour": 1800,
-        "ours": "At least 2 s between requests to the operator's host, measured from the end of the previous request (at most 1800 in any hour), retries included.",
-        "published": [],
-        "limits_checked": "unknown",
-        "comparison": "The operator's pages have not been checked for limits yet.",
-        "difference_from_regulations": "Not known yet.",
-        "notes": null,
-        "per_key": null,
-        "allowance": null
-      },
-      "findings": [
-        {
-          "date": "2026-10-10",
-          "kind": "access",
-          "kind_label": "Access",
-          "summary": "Osprey's post on the consumer charge point regulations describes access to its OCPI data for governmental bodies, Distribution Network Operators and Electricity System Operators, and does not say where the data is published or how anyone can ask for it.",
-          "handling": "Recorded only. Whether Osprey would give this project access is unknown until it is asked.",
-          "evidence_url": "https://www.ospreycharging.co.uk/post/consumer-charge-point-regulations",
-          "status": "open",
-          "resolved_date": null
-        }
-      ]
     },
     {
       "id": "plug_n_go",
