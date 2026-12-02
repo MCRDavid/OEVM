@@ -654,6 +654,25 @@ class ZeroPriceTariffs(_Model):
         return self
 
 
+class UntimedPriceElements(_Model):
+    """The repository owner's recorded decision that this operator's tariffs whose elements
+    give different prices with no conditions show every one of those prices, as a range
+    from the lowest to the highest (ADR 0036).
+
+    OCPI 2.2.1 reads a tariff's elements in order and uses the first whose conditions
+    hold, so after an element with no conditions the rest never apply. A feed that cannot
+    send conditions at all lists prices whose times or other conditions are lost. Without
+    this decision only the first such price is shown. With it, a tariff of this operator
+    with two or more elements, none with conditions, that give different prices shows
+    every one of them as a price that may apply, and says the feed does not give the
+    conditions. The tariffs themselves are published unchanged, marked untimed_elements.
+    """
+
+    decided: dt.date = Field(description="Date the owner made the decision (YYYY-MM-DD).")
+    basis: NeutralText = Field(description="Why every price may apply.")
+    evidence_url: SafeUrl = Field(description="Where the tariffs can be seen in the feed.")
+
+
 class VatNotStated(_Model):
     """The repository owner's recorded decision that this operator's prices exclude VAT
     although its feed gives no VAT figure, so VAT is added at add_percent (ADR 0003,
@@ -1361,6 +1380,12 @@ class OperatorConfig(_Model):
         description="Only by the repository owner's decision: tariffs, by exact OCPI id, "
         "whose prices are all zero but which show 'Price unknown' rather than 'Free'. Null "
         "means a tariff whose prices are all zero shows as free.",
+    )
+    untimed_price_elements: UntimedPriceElements | None = Field(
+        default=None,
+        description="Only by the repository owner's decision: a tariff whose elements give "
+        "different prices with no conditions shows every one of them, as a range (ADR 0036). "
+        "Null means only the first, which OCPI 2.2.1 says is the one that applies.",
     )
     vat_not_stated: VatNotStated | None = Field(
         default=None,

@@ -45,7 +45,7 @@ BROWSER_ARGS = [
 # In the fixtures (recorded, and Monta's made-up ones), without the two hidden unless
 # asked for (ADR 0023): Evolt Network's "Arthur House - Private Use Only" and PoGo
 # Charge's taxi-only "Swales Central Avenue".
-LOCATIONS = 227
+LOCATIONS = 234
 PRIVATE = "Arthur House - Private Use Only"
 TAXIS = "Swales Central Avenue"
 OUT_OF_SERVICE = 15  # fixture locations with every charger reported out of service
@@ -610,9 +610,9 @@ def test_a_visitors_own_cards_price_the_networks_ticked_and_stay_on_the_device_o
     open_filters(page)
     message = page.locator("#card-message")
     # Starting from a roaming card this site lists ticks its networks on the map.
-    page.select_option("#card-start", label="Octopus Electroverse (29 networks)")
+    page.select_option("#card-start", label="Octopus Electroverse (30 networks)")
     assert page.input_value("#card-name") == "Octopus Electroverse"
-    expect(page.locator("#card-ops-count")).to_have_text("(29 ticked)")
+    expect(page.locator("#card-ops-count")).to_have_text("(30 ticked)")
     page.click("#card-none")
     expect(page.locator("#card-ops-count")).to_have_text("(0 ticked)")
     page.fill("#card-name", "Work card")
