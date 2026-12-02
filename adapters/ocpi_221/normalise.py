@@ -8,7 +8,8 @@ parking restriction it maps in nonstandard_parking_restrictions, which may read 
 value only as taxis_only. Parking restrictions sent as one comma-separated string rather
 than a list are read as that list (_parking_restrictions). Power worked out from an AC
 voltage the operator file names in line_to_line_voltage uses the voltage it is read as,
-and the connector says so (_max_kw).
+and the connector says so (_max_kw). An AC connector whose feed gives no number of phases
+is read with the phases the operator file names in assumed_ac_phases, saying so.
 """
 
 from collections import Counter
@@ -295,9 +296,27 @@ def _connector(
         issues.add(f"connector standard {standard!r} is not valid; recorded as unknown")
         standard = "unknown"
     power_type = POWER_TYPES.get(raw.get("power_type"), "unknown")
+    assumed = config.assumed_ac_phases
+    phases_assumed = (
+        power_type == "unknown"
+        and assumed is not None
+        and raw.get("power_type") in assumed.published_power_types
+    )
+    if phases_assumed:
+        power_type = assumed.power_type
+        issues.add(
+            f"connector power_type {raw['power_type']!r} gives no number of phases; shown as "
+            f"{power_type} under the decision recorded in the operator file"
+        )
     if power_type == "unknown":
         issues.add(f"connector power_type {raw.get('power_type')!r} is not an OCPI 2.2.1 value")
     max_kw, max_kw_note = _max_kw(raw, power_type, issues, config)
+    if phases_assumed and max_kw is not None and not raw.get("max_electric_power"):
+        phases = "single phase" if power_type == "ac_1_phase" else "three phase"
+        max_kw_note = (
+            f"Worked out by this project as {phases}: the feed says AC but gives no number "
+            "of phases or power."
+        )
     return Connector(
         id=_ocpi_id(raw["id"], "connector", issues),
         standard=standard,
@@ -584,7 +603,10 @@ CONGESTION_TIME = "CONGESTION_TIME"
 
 
 def _restrictions(
-    raw: dict | None, issues: IssueLog, config: OperatorConfig | None = None
+    raw: dict | None,
+    issues: IssueLog,
+    config: OperatorConfig | None = None,
+    kinds: str = "",
 ) -> TariffRestrictions | None:
     if not raw:
         return None
@@ -599,7 +621,10 @@ def _restrictions(
                     "congestion_fees decision recorded in the operator file"
                 )
         elif name not in (*RESTRICTION_FIELDS, "day_of_week", "reservation"):
-            issues.add(f"tariff restriction {name!r} is not an OCPI 2.2.1 field; ignored")
+            # Saying which kinds of price it was on shows whether ignoring it could change a
+            # price shown (an energy price) or only an extra.
+            on = f" (on {kinds} prices)" if kinds else ""
+            issues.add(f"tariff restriction {name!r} is not an OCPI 2.2.1 field; ignored{on}")
     reservation = raw.get("reservation")
     if reservation is not None and reservation not in RESERVATIONS:
         raise ValueError(f"unknown reservation restriction {reservation!r}")
@@ -681,7 +706,12 @@ def tariff_from_ocpi(
                 )
                 for component in element["price_components"]
             ],
-            restrictions=_restrictions(element.get("restrictions"), issues, config),
+            restrictions=_restrictions(
+                element.get("restrictions"),
+                issues,
+                config,
+                " and ".join(sorted({str(c.get("type")) for c in element["price_components"]})),
+            ),
         )
         for element in raw_elements
     ]

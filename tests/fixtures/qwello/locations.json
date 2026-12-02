@@ -1,0 +1,1388 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.qwello.eu/springspinne/v1/locations_groups?format=PUBLIC_DATA_FORMAT_FULL&country=gbr"
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "timestamp": "2026-12-01T15:14:48.071022471Z",
+      "groupsFull": [
+        {
+          "uuid": "91af8bea-f6bc-4bec-9e68-597173ef36b5",
+          "latitude": 52.438984,
+          "longitude": -1.787564,
+          "address": {
+            "city": "Solihull",
+            "zipcode": "B92 8SJ",
+            "street": "Redfern Close",
+            "houseNum": "37",
+            "country": "GBR"
+          },
+          "interactionType": "INTERACTION_TYPE_INDIVIDUAL",
+          "locations": [
+            {
+              "uuid": "68409169-be9c-4de6-a4ba-6df1d97f6788",
+              "name": "Redfern Close 37 - 1",
+              "model": "CP22",
+              "evses": [
+                {
+                  "evseId": "GBQWCE7F4P411",
+                  "uuid": "a433ce77-6e0d-42bb-8551-09e0f3d4d862",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE7F4P4111",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2025-07-01T15:43:44Z",
+                      "created": "2025-07-01T15:43:44Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:06:49Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                },
+                {
+                  "evseId": "GBQWCE7F4P412",
+                  "uuid": "9522fd67-4358-475a-806e-66effe7f72f0",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE7F4P4121",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2025-07-01T15:43:44Z",
+                      "created": "2025-07-01T15:43:44Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:06:49Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 52.438984,
+              "longitude": -1.787564,
+              "alias": "",
+              "comingSoon": false
+            }
+          ],
+          "tariffId": 0,
+          "availableForSmartCharging": false
+        },
+        {
+          "uuid": "955657b3-2abf-4ed5-89ed-763a953941f0",
+          "latitude": 51.734993,
+          "longitude": 0.474939,
+          "address": {
+            "city": "Chelmsford",
+            "zipcode": "CM1 1BN",
+            "street": "Waterloo Lane",
+            "houseNum": "",
+            "country": "GBR",
+            "locationName": ""
+          },
+          "interactionType": "INTERACTION_TYPE_INDIVIDUAL",
+          "locations": [
+            {
+              "uuid": "df8bbfb6-23ad-4432-9a78-8ba253fabd47",
+              "name": "Waterloo Lane - 1",
+              "model": "CP22",
+              "evses": [
+                {
+                  "evseId": "GBQWCEJF79511",
+                  "uuid": "5e84d39f-c5eb-4a58-a00b-2fe9a790e16a",
+                  "status": "EVSE_STATUS_ENUM_CHARGING",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCEJF795111",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2026-02-16T08:00:38Z",
+                      "created": "2026-02-16T08:00:38Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:09:28Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                },
+                {
+                  "evseId": "GBQWCEJF79512",
+                  "uuid": "dbbc5a9b-3693-4f1c-b620-03b139cdeb23",
+                  "status": "EVSE_STATUS_ENUM_ILLEGALLY_BLOCKED",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCEJF795121",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2026-02-16T08:00:38Z",
+                      "created": "2026-02-16T08:00:38Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:09:28Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.734993,
+              "longitude": 0.474939,
+              "alias": "",
+              "comingSoon": false
+            }
+          ],
+          "tariffId": 0,
+          "availableForSmartCharging": false
+        },
+        {
+          "uuid": "aeeb1998-0129-49e0-9c2f-a6f7e770e7fc",
+          "latitude": 52.411167,
+          "longitude": -1.77768,
+          "address": {
+            "city": "Solihull",
+            "zipcode": "B91 3QB",
+            "street": "Manor Square",
+            "houseNum": "3",
+            "country": "GBR"
+          },
+          "interactionType": "INTERACTION_TYPE_INDIVIDUAL",
+          "locations": [
+            {
+              "uuid": "59f97f68-fb40-4549-bd59-f34b6ab4e495",
+              "name": "Manor Square 3 - 1",
+              "model": "CP22",
+              "evses": [
+                {
+                  "evseId": "GBQWCER82XJ11",
+                  "uuid": "b6e6309f-fbab-467a-a733-b68b029035d8",
+                  "status": "EVSE_STATUS_ENUM_CHARGING",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCER82XJ111",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2025-03-20T14:37:11Z",
+                      "created": "2025-03-20T14:37:11Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:09:02Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                },
+                {
+                  "evseId": "GBQWCER82XJ12",
+                  "uuid": "71f8a7ad-a1f4-4950-a5a9-0e6bbddbde61",
+                  "status": "EVSE_STATUS_ENUM_OCCUPIED",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCER82XJ121",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2025-03-31T09:18:20Z",
+                      "created": "2025-03-31T09:18:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:09:02Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 52.411167,
+              "longitude": -1.77768,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "f7ab32d1-f17f-410b-b21f-2679e861d9c2",
+              "name": "Manor Square 3 - 2",
+              "model": "CP22",
+              "evses": [
+                {
+                  "evseId": "GBQWCER82XJ21",
+                  "uuid": "7923bae9-01e4-4cf9-b6f7-6132a6b251ba",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCER82XJ211",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2025-03-20T14:37:11Z",
+                      "created": "2025-03-20T14:37:11Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:05:27Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                },
+                {
+                  "evseId": "GBQWCER82XJ22",
+                  "uuid": "0192a7ad-fbe5-4e2e-8b69-4274f9080757",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCER82XJ221",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2025-03-20T14:37:11Z",
+                      "created": "2025-03-20T14:37:11Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:05:27Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 52.411167,
+              "longitude": -1.77768,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "bee8f13b-9fe0-4b2d-bb33-dbf60fc56632",
+              "name": "Manor Square 3 - 3",
+              "model": "CP0005",
+              "evses": [
+                {
+                  "evseId": "GBQWCER82XJ31",
+                  "uuid": "717de164-1203-4b5c-b6e1-38b82d4f9992",
+                  "status": "EVSE_STATUS_ENUM_OUT_OF_SERVICE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCER82XJ311",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2025-03-20T14:37:11Z",
+                      "created": "2025-03-20T14:37:11Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    },
+                    {
+                      "uuid": "GBQWCER82XJ312",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2025-03-31T09:20:35Z",
+                      "created": "2025-03-31T09:20:35Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:05:37Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 52.411167,
+              "longitude": -1.77768,
+              "alias": "",
+              "comingSoon": false
+            }
+          ],
+          "tariffId": 0,
+          "availableForSmartCharging": false
+        },
+        {
+          "uuid": "98584427-5979-41d6-a4a4-00e3adf37a14",
+          "latitude": 51.609634,
+          "longitude": 0.062752,
+          "address": {
+            "city": "Woodford Green,",
+            "zipcode": "IG8 8AZ,",
+            "street": "Turpin's Lane,",
+            "houseNum": "Opp 45,",
+            "country": "GBR"
+          },
+          "interactionType": "INTERACTION_TYPE_GROUP",
+          "locations": [
+            {
+              "uuid": "4b8bead4-7ee2-4247-9258-a191a3d994b4",
+              "name": "Turpin's Lane, Opp 45, - 1",
+              "model": "CP0005",
+              "evses": [
+                {
+                  "evseId": "GBQWCEF5HP811",
+                  "uuid": "cdcf7549-6e75-4ef2-bb5f-ad2d5e5443db",
+                  "status": "EVSE_STATUS_ENUM_OFFLINE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCEF5HP8111",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2025-06-12T16:21:26Z",
+                      "created": "2025-06-12T16:21:26Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    },
+                    {
+                      "uuid": "GBQWCEF5HP8112",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2025-06-12T16:21:26Z",
+                      "created": "2025-06-12T16:21:26Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-11-30T16:04:20Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.609634,
+              "longitude": 0.062752,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "7da63426-8259-460f-a7ae-ce546b1a4539",
+              "name": "Turpin's Lane, Opp 45, - 2",
+              "model": "CP0005",
+              "evses": [
+                {
+                  "evseId": "GBQWCEF5HP821",
+                  "uuid": "da356788-e14c-47fb-aeff-33301c143e64",
+                  "status": "EVSE_STATUS_ENUM_CHARGING",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCEF5HP8211",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2025-06-12T16:21:26Z",
+                      "created": "2025-06-12T16:21:26Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    },
+                    {
+                      "uuid": "GBQWCEF5HP8212",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2025-06-12T16:21:26Z",
+                      "created": "2025-06-12T16:21:26Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:09:44Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.609634,
+              "longitude": 0.062752,
+              "alias": "",
+              "comingSoon": false
+            }
+          ],
+          "tariffId": 0,
+          "availableForSmartCharging": false
+        },
+        {
+          "uuid": "17093cf4-2b09-48ce-8b4c-b1e46391a308",
+          "latitude": 53.21845,
+          "longitude": -0.652715,
+          "address": {
+            "city": "Doddington",
+            "zipcode": "LN6 4RU",
+            "street": "Doddington Hall, Main St, Lincoln",
+            "houseNum": "1",
+            "country": "GBR"
+          },
+          "interactionType": "INTERACTION_TYPE_GROUP",
+          "locations": [
+            {
+              "uuid": "658839a4-0897-4f55-be5e-217c953ffff0",
+              "name": "Doddington Hall and Gardens, Main Street, Doddington, Lincoln 1 - 1",
+              "model": "CP0005",
+              "evses": [
+                {
+                  "evseId": "GBQWCE746CG11",
+                  "uuid": "3d30e9ae-36fe-4f3f-9e1e-bdf8de3c43e1",
+                  "status": "EVSE_STATUS_ENUM_OCCUPIED",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE746CG111",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    },
+                    {
+                      "uuid": "GBQWCE746CG112",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T14:58:42Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 53.21845,
+              "longitude": -0.652715,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "cfebdc33-5232-4dd0-a999-fd0340b57ed3",
+              "name": "Doddington Hall and Gardens, Main Street, Doddington, Lincoln 1 - 2",
+              "model": "CP0005",
+              "evses": [
+                {
+                  "evseId": "GBQWCE746CG21",
+                  "uuid": "41770f73-f61b-4102-8248-044f2091660a",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE746CG211",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    },
+                    {
+                      "uuid": "GBQWCE746CG212",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:07:02Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 53.21845,
+              "longitude": -0.652715,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "3866ffa2-da23-41ba-8db7-f71e38ea4fe8",
+              "name": "Doddington Hall and Gardens, Main Street, Doddington, Lincoln 1 - 3",
+              "model": "CP0005",
+              "evses": [
+                {
+                  "evseId": "GBQWCE746CG31",
+                  "uuid": "d30d5184-ec1f-4ad0-97ea-819bd26697a3",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE746CG311",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    },
+                    {
+                      "uuid": "GBQWCE746CG312",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:06:51Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 53.21845,
+              "longitude": -0.652715,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "ef567cdd-d77f-4a25-9b9f-ac93b86cc73e",
+              "name": "Doddington Hall and Gardens, Main Street, Doddington, Lincoln 1 - 4",
+              "model": "CP0005",
+              "evses": [
+                {
+                  "evseId": "GBQWCE746CG41",
+                  "uuid": "afda0050-538d-48a0-b544-69341cf8dd20",
+                  "status": "EVSE_STATUS_ENUM_CHARGING",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE746CG411",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    },
+                    {
+                      "uuid": "GBQWCE746CG412",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:06:59Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 53.21845,
+              "longitude": -0.652715,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "aa4e8143-3c48-4daf-b00f-881e07fbb0c4",
+              "name": "Doddington Hall and Gardens, Main Street, Doddington, Lincoln 1 - 5",
+              "model": "CP0005",
+              "evses": [
+                {
+                  "evseId": "GBQWCE746CG51",
+                  "uuid": "a6ca80c5-8d2f-4551-8e2f-a09e9b8b2af2",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE746CG511",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    },
+                    {
+                      "uuid": "GBQWCE746CG512",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_SOCKET",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 32,
+                      "lastUpdated": "2024-04-19T13:47:19Z",
+                      "created": "2024-04-19T13:47:19Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:05:37Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 53.21845,
+              "longitude": -0.652715,
+              "alias": "",
+              "comingSoon": false
+            }
+          ],
+          "tariffId": 0,
+          "availableForSmartCharging": false
+        },
+        {
+          "uuid": "6684926c-b510-4e36-aa11-56d3bcbfc630",
+          "latitude": 51.517498,
+          "longitude": -0.094116,
+          "address": {
+            "city": "London",
+            "zipcode": "EC2Y 5AS",
+            "street": "London Wall",
+            "houseNum": "23",
+            "country": "GBR",
+            "locationName": "London Wall Car Park"
+          },
+          "interactionType": "INTERACTION_TYPE_GROUP",
+          "locations": [
+            {
+              "uuid": "306f8bce-4738-498a-a707-b92525755b18",
+              "name": "London Wall 23 - 1",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C11",
+                  "uuid": "b53d840f-5bfe-4999-b0d2-c619c59bc23e",
+                  "status": "EVSE_STATUS_ENUM_CHARGING",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C111",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:07:18Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "5c729c22-f14f-4f24-8b06-d01472c5dce8",
+              "name": "London Wall 23 - 10",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C101",
+                  "uuid": "9cd9fc1a-a22a-44fc-8a2a-17fc67e88dc2",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C1011",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T14:58:41Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "0f9a89af-1287-4431-9506-866d819ee4d5",
+              "name": "London Wall 23 - 2",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C21",
+                  "uuid": "b93ed3b9-9eea-4b9f-a27e-0e694430b876",
+                  "status": "EVSE_STATUS_ENUM_CHARGING",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C211",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:05:12Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "f490041e-2a28-4830-9b04-402ba978fcd2",
+              "name": "London Wall 23 - 3",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C31",
+                  "uuid": "940ee7b3-d96b-47d6-b3c9-76490373a044",
+                  "status": "EVSE_STATUS_ENUM_ILLEGALLY_BLOCKED",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C311",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:06:50Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "f09f79c7-f2dd-4a52-b315-7bbab7629021",
+              "name": "London Wall 23 - 4",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C41",
+                  "uuid": "0dc20a8b-62a5-4cb0-9355-446476ab8a12",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C411",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:06:49Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "ed59f132-923c-4d3a-b3c1-3bb9bb978175",
+              "name": "London Wall 23 - 5",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C51",
+                  "uuid": "a869009a-5aa0-4a48-b8ee-81af8ed5da0d",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C511",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:03:41Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "42f89b5d-65f0-4612-b6c1-58e8a7a24590",
+              "name": "London Wall 23 - 6",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C61",
+                  "uuid": "bfd5067d-5045-4e8f-aa0a-eacd8e844042",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C611",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:06:50Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "4e369038-3929-4095-90b1-990e9936a52c",
+              "name": "London Wall 23 - 7",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C71",
+                  "uuid": "398fe5b7-029b-4c50-b9f1-18ccb42f7f7c",
+                  "status": "EVSE_STATUS_ENUM_OFFLINE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C711",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-11-30T19:07:43Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "7f048037-67f7-4f23-a60d-9c703a0149af",
+              "name": "London Wall 23 - 8",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C81",
+                  "uuid": "33cb0c2f-c900-41b2-8fec-b7215e2cb178",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C811",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:06:50Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            },
+            {
+              "uuid": "f7a35d6d-b6b0-4167-9a1c-96b93d188518",
+              "name": "London Wall 23 - 9",
+              "model": "CP0006",
+              "evses": [
+                {
+                  "evseId": "GBQWCE9C63C91",
+                  "uuid": "625a3197-f9a9-4267-954e-d0ce3603a8f7",
+                  "status": "EVSE_STATUS_ENUM_AVAILABLE",
+                  "connectors": [
+                    {
+                      "uuid": "GBQWCE9C63C911",
+                      "connectorStandard": "CONNECTOR_TYPE_ENUM_TYPE2",
+                      "connectorFormat": "CONNECTOR_FORMAT_ENUM_CABLE",
+                      "powerType": "POWER_TYPE_ENUM_AC",
+                      "voltage": 230,
+                      "amperage": 16,
+                      "lastUpdated": "2023-08-25T12:08:20Z",
+                      "created": "2023-08-25T12:08:20Z",
+                      "wiring": "WIRING_UNKNOWN"
+                    }
+                  ],
+                  "updateAt": "2026-12-01T15:06:50Z",
+                  "alias": "",
+                  "reservationStatus": "EVSE_RESERVATION_STATUS_UNSPECIFIED",
+                  "features": [
+                    "FEATURE_ENUM_RESERVATION",
+                    "FEATURE_ENUM_REMOTE",
+                    "FEATURE_ENUM_RFID_READER",
+                    "FEATURE_ENUM_CREDIT_CARD_PAYABLE"
+                  ],
+                  "paymentMethods": [
+                    "credit_card",
+                    "debit_card",
+                    "apple_pay",
+                    "google_pay",
+                    "rfid",
+                    "app"
+                  ],
+                  "openingHours": "24/7"
+                }
+              ],
+              "latitude": 51.517498,
+              "longitude": -0.094116,
+              "alias": "",
+              "comingSoon": false
+            }
+          ],
+          "tariffId": 0,
+          "availableForSmartCharging": false
+        }
+      ],
+      "groupsStatus": []
+    }
+  }
+}

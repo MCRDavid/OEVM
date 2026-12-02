@@ -450,6 +450,40 @@ class LineToLineVoltage(_Model):
         return self
 
 
+# OCPI 2.2.1 power types, which an assumed reading can never replace.
+OCPI_POWER_TYPES = frozenset({"AC_1_PHASE", "AC_2_PHASE", "AC_2_PHASE_SPLIT", "AC_3_PHASE", "DC"})
+
+
+class AssumedAcPhases(_Model):
+    """The repository owner's recorded decision on how many phases AC connectors have when
+    their feed gives no number of phases and no power figure (ADR 0031, amended 1 December
+    2026).
+
+    A connector whose power_type is exactly one of published_power_types, which are not
+    OCPI 2.2.1 values, is shown as power_type. If it gives no max_electric_power (or 0),
+    its power is worked out from its published voltage and current with that number of
+    phases, and it says the phases were assumed (max_kw_note). Without this decision such a
+    connector's power type and power are recorded as unknown.
+    """
+
+    decided: dt.date = Field(description="Date the owner made the decision (YYYY-MM-DD).")
+    basis: NeutralText = Field(description="Why the phases may be assumed, and what was published.")
+    evidence_url: SafeUrl = Field(description="Where the connectors can be seen in the feed.")
+    published_power_types: list[str] = Field(
+        min_length=1, description="Each power_type as the feed sends it, e.g. POWER_TYPE_ENUM_AC."
+    )
+    power_type: Literal["ac_1_phase", "ac_3_phase"] = Field(
+        description="The OCPI 2.2.1 power type the connectors are shown as."
+    )
+
+    @model_validator(mode="after")
+    def _not_ocpi(self) -> "AssumedAcPhases":
+        for value in self.published_power_types:
+            if value.upper() in OCPI_POWER_TYPES:
+                raise ValueError(f"{value!r} is an OCPI 2.2.1 power type and is read as such")
+        return self
+
+
 class SwappedCoordinates(_Model):
     """The repository owner's recorded decision to correct obviously wrong coordinates.
 
@@ -1233,6 +1267,12 @@ class OperatorConfig(_Model):
         default=None,
         description="Only by the repository owner's decision: read one AC max_voltage as "
         "another when working out power. Null means the voltage is read as published.",
+    )
+    assumed_ac_phases: AssumedAcPhases | None = Field(
+        default=None,
+        description="Only by the repository owner's decision: how many phases AC connectors "
+        "have when their feed gives no number of phases and no power. Null means their power "
+        "type and power are recorded as unknown.",
     )
     nonstandard_statuses: NonstandardStatuses | None = Field(
         default=None,

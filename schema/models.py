@@ -193,8 +193,9 @@ class Connector(_Model):
     max_kw_note: str | None = Field(
         default=None,
         description="Set only when this project worked out max_kw from a voltage other than "
-        "the one published, by the owner's decision in the operator file "
-        "(line_to_line_voltage); says what was published and how it was read. Null otherwise.",
+        "the one published (line_to_line_voltage) or with a number of phases it assumed "
+        "(assumed_ac_phases), by the owner's decision in the operator file; says what was "
+        "published and how it was read. Null otherwise.",
     )
     tariff_ids: list[RecordId] = Field(
         default_factory=list, description="Ids of Tariff records that apply to this connector."
