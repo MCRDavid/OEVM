@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-12-02",
+  "last_reviewed": "2026-12-03",
   "disclaimer": "OEVM is a personal, experimental project for learning about AI tools. Much of its code and text was written with an AI assistant, and it will contain mistakes. Charger data comes from the operators and other sources credited on every record, and remains their work. Everything is provided \"as is\", with no warranty or guarantee of any kind. Always check prices and availability at the charger.",
   "regulation": {
     "summary": "The Public Charge Point Regulations 2023 set no limit on how often data users may request the data. Regulation 10(5) requires the data to be available free of charge without terms on its use. DfT's guidance allows terms covering the means of access, which is where operators' rate limits come from.",
@@ -2473,6 +2473,16 @@
           "summary": "47 of the 2,623 charging pools have publish set to false; every one has \"[Archived\" in its name and only REMOVED EVSEs. 5 published pools have no EVSEs and 32 have only REMOVED EVSEs.",
           "handling": "Pools with publish false are not kept. The others are shown as published.",
           "evidence_url": "https://api.cpms.connectedkerb.co.uk/api/2.2.1/v1/charging-pools",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-03",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "The charging pools come in pages of at most 1,000, and the documentation gives no sort order to ask for. On 2026-12-03 the three pages held 2,624 records, as totalCount said, but 24 of them came twice and 24 other pools were not sent, so they were missing from the map that day. On 2026-12-02 every pool came once.",
+          "handling": "When fewer different records arrive than totalCount, every page is read again, up to three reads in all, keeping the last copy of each pool; if some are still missing, the fetch fails and the map keeps the last complete copy (ADR 0018).",
+          "evidence_url": "https://api.cpms.connectedkerb.co.uk/api-docs",
           "status": "open",
           "resolved_date": null
         }

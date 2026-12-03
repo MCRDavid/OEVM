@@ -10,6 +10,10 @@ as findings in operators/connected_kerb.yaml, are:
   Location and is read as one.
 - Price components give stepSize rather than step_size. The meaning is the same, so it is
   read as step_size.
+- The pages have no sort order to ask for, and the order can change while they are read, so
+  a record can come twice and push another out (finding of 2026-12-03). When fewer
+  different records arrive than totalCount, every page is read again, up to MAX_READS
+  reads in all, keeping the last copy of each id.
 
 Pools are converted as sent and tariffs with step_size, by adapters.ocpi_221.convert_records,
 so the publish rule and every model rule apply. Anything else is passed on unchanged, for
@@ -27,6 +31,7 @@ from schema.operator import OperatorConfig
 
 PAGE_SIZE = 1000  # the most the documentation allows
 PAGE_SAFETY_LIMIT = 1000
+MAX_READS = 3  # whole reads of an endpoint whose records moved between pages
 RENAMED_COMPONENT = (("stepSize", "step_size"),)
 
 
@@ -55,6 +60,25 @@ def _read_page(client: PoliteClient, url: str) -> tuple[list, dict, Page]:
     return data, pagination if isinstance(pagination, dict) else {}, page
 
 
+def _record_id(record: object) -> str | None:
+    value = record.get("id") if isinstance(record, dict) else None
+    return value if isinstance(value, str) and value else None
+
+
+def _distinct(records: list) -> list:
+    """One copy of each id, the last one read, where it was first read; records with no
+    id are all kept, after the others."""
+    by_id: dict[str, object] = {}
+    unnamed = []
+    for record in records:
+        key = _record_id(record)
+        if key is None:
+            unnamed.append(record)
+        else:
+            by_id[key] = record
+    return [*by_id.values(), *unnamed]
+
+
 def fetch_pages(
     client: PoliteClient,
     module: str,
@@ -63,39 +87,58 @@ def fetch_pages(
     page_size: int,
     max_pages: int | None,
     progress: PageProgress,
+    issues: IssueLog | None = None,
 ) -> ModuleFetch:
-    """Every page of one endpoint, or the first max_pages. Stops after the page the
-    pagination object calls the last, or at a page with fewer records than asked for. A
-    fetch that ends with fewer records than its totalCount is a FeedError."""
+    """Every page of one endpoint, or the first max_pages. A read stops after the page the
+    pagination object calls the last, or at a page with fewer records than asked for. When
+    the read gives fewer different records than its totalCount, because records moved
+    between pages while they were read, every page is read again (up to MAX_READS reads),
+    keeping the last copy of each id. A fetch that still has fewer different records than
+    its totalCount is a FeedError."""
     result = ModuleFetch(module, endpoint)
+    kept: list = []
     try:
-        for number in range(1, PAGE_SAFETY_LIMIT + 1):
-            if max_pages is not None and number > max_pages:
-                progress.module_done(
-                    module, pages=len(result.pages), records=len(result.records), complete=False
+        for read in range(1, MAX_READS + 1):
+            records: list = []
+            for number in range(1, PAGE_SAFETY_LIMIT + 1):
+                if max_pages is not None and number > max_pages:
+                    progress.module_done(
+                        module, pages=len(result.pages), records=len(result.records), complete=False
+                    )
+                    return result
+                url = with_params(endpoint, {"limit": str(page_size), "page": str(number)})
+                data, pagination, page = _read_page(client, url)
+                records.extend(data)
+                result.records = [*kept, *records]
+                result.pages.append(page)
+                result.total_reported = _whole(pagination.get("totalCount"))
+                total_pages = _whole(pagination.get("totalPages"))
+                progress.page(
+                    module,
+                    pages=number,
+                    records=len(records),
+                    total_records=result.total_reported,
+                    total_pages=total_pages,
                 )
-                return result
-            url = with_params(endpoint, {"limit": str(page_size), "page": str(number)})
-            data, pagination, page = _read_page(client, url)
-            result.records.extend(data)
-            result.pages.append(page)
-            result.total_reported = _whole(pagination.get("totalCount"))
-            total_pages = _whole(pagination.get("totalPages"))
-            progress.page(
-                module,
-                pages=number,
-                records=len(result.records),
-                total_records=result.total_reported,
-                total_pages=total_pages,
-            )
-            if (total_pages is not None and number >= total_pages) or len(data) < page_size:
+                if (total_pages is not None and number >= total_pages) or len(data) < page_size:
+                    break
+            else:
+                raise FeedError(f"paging did not finish at {redact_url(endpoint)}")
+            kept = records if read == 1 else _distinct([*kept, *records])
+            result.records = kept
+            total = result.total_reported
+            different = len(_distinct(kept))
+            if total is None or different >= total:
                 break
+            if read < MAX_READS and issues is not None:
+                issues.add(
+                    f"{module}: {different} different records of the {total} reported, as "
+                    "records moved between pages while they were read; every page read again"
+                )
         else:
-            raise FeedError(f"paging did not finish at {redact_url(endpoint)}")
-        total = result.total_reported
-        if total is not None and len(result.records) < total:
             raise FeedError(
-                f"{redact_url(endpoint)} reported {total} records but sent {len(result.records)}"
+                f"{redact_url(endpoint)} reported {total} records but sent {different} "
+                f"different ones in {MAX_READS} reads"
             )
     except FeedError as exc:
         error = FeedError(client.redact(str(exc)))
@@ -149,6 +192,7 @@ def fetch(
     size = PAGE_SIZE if page_size is None else max(1, min(PAGE_SIZE, page_size))
     fetched_at = now or datetime.now(UTC).replace(microsecond=0)
     modules: dict[str, ModuleFetch] = {}
+    issues = IssueLog()
     for module in ("locations",) if statuses_only else MODULES:
         try:
             modules[module] = fetch_pages(
@@ -158,6 +202,7 @@ def fetch(
                 page_size=size,
                 max_pages=max_pages,
                 progress=progress,
+                issues=issues,
             )
         except FeedError as exc:
             # Say how far the fetch got, for the run log (pipeline.run.failure_log).
@@ -166,7 +211,6 @@ def fetch(
             exc.modules = modules
             raise
     result = AdapterResult(config.id, fetched_at, modules, statuses_only=statuses_only)
-    issues = IssueLog()
     convert_records(
         config,
         result,

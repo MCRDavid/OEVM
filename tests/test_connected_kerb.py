@@ -10,6 +10,7 @@ import pytest
 
 from adapters import connected_kerb
 from adapters.http import FeedError, PoliteClient
+from adapters.ocpi_221.normalise import IssueLog
 from adapters.progress import NO_PROGRESS
 from adapters.replay import ReplayTransport
 from pipeline import publish, run
@@ -270,6 +271,97 @@ def test_a_fetch_with_fewer_records_than_total_count_fails_with_what_it_read():
             client, "locations", POOLS, page_size=2, max_pages=None, progress=NO_PROGRESS
         )
     assert len(caught.value.partial.records) == 2
+
+
+def _reads(reads: list[dict[int, dict]]) -> tuple[PoliteClient, list[str]]:
+    """A client whose pages change from one whole read to the next: each request for page 1
+    starts the next read."""
+    asked: list[str] = []
+    current = [-1]
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        asked.append(str(request.url))
+        page = int(request.url.params["page"])
+        if page == 1:
+            current[0] += 1
+        return httpx.Response(200, json=reads[current[0]][page])
+
+    client = PoliteClient(
+        config(), transport=httpx.MockTransport(answer), sleep=lambda _s: None, key="k"
+    )
+    return client, asked
+
+
+def test_records_that_moved_between_pages_are_read_again_keeping_the_last_copy():
+    # Finding of 2026-12-03: one record came twice and pushed another out of the pages.
+    first = {
+        1: _body(1, [_pool(1), _pool(2)], 5, 3),
+        2: _body(2, [_pool(2), _pool(4)], 5, 3),
+        3: _body(3, [_pool(5)], 5, 3),
+    }
+    second = {
+        1: _body(1, [_pool(1), {**_pool(2), "name": "read again"}], 5, 3),
+        2: _body(2, [_pool(3), _pool(4)], 5, 3),
+        3: _body(3, [_pool(5)], 5, 3),
+    }
+    client, asked = _reads([first, second])
+    issues = IssueLog()
+    with client:
+        fetched = connected_kerb.fetch_pages(
+            client,
+            "locations",
+            POOLS,
+            page_size=2,
+            max_pages=None,
+            progress=NO_PROGRESS,
+            issues=issues,
+        )
+    assert asked == [f"{POOLS}?limit=2&page={n}" for n in (1, 2, 3, 1, 2, 3)]
+    assert sorted(r["id"] for r in fetched.records) == ["p1", "p2", "p3", "p4", "p5"]
+    assert [r.get("name") for r in fetched.records if r["id"] == "p2"] == ["read again"]
+    assert fetched.complete and fetched.total_reported == 5 and len(fetched.pages) == 6
+    assert issues.lines() == [
+        "locations: 4 different records of the 5 reported, as records moved between pages "
+        "while they were read; every page read again"
+    ]
+
+
+def test_a_read_with_every_record_once_is_kept_as_sent_with_no_second_read():
+    pages = {1: _body(1, [_pool(2), _pool(1)], 3, 2), 2: _body(2, [{"evses": []}], 3, 2)}
+    client, asked = _client(pages)
+    issues = IssueLog()
+    with client:
+        fetched = connected_kerb.fetch_pages(
+            client,
+            "locations",
+            POOLS,
+            page_size=2,
+            max_pages=None,
+            progress=NO_PROGRESS,
+            issues=issues,
+        )
+    assert len(asked) == 2 and issues.lines() == []
+    assert fetched.records == [_pool(2), _pool(1), {"evses": []}]
+
+
+def test_records_still_missing_after_every_read_fail_with_what_was_read():
+    overlapping = {
+        1: _body(1, [_pool(1), _pool(2)], 5, 3),
+        2: _body(2, [_pool(2), _pool(4)], 5, 3),
+        3: _body(3, [_pool(5)], 5, 3),
+    }
+    client, asked = _reads([overlapping] * connected_kerb.MAX_READS)
+    with (
+        client,
+        pytest.raises(
+            FeedError, match="reported 5 records but sent 4 different ones in 3 reads"
+        ) as caught,
+    ):
+        connected_kerb.fetch_pages(
+            client, "locations", POOLS, page_size=2, max_pages=None, progress=NO_PROGRESS
+        )
+    assert len(asked) == 3 * connected_kerb.MAX_READS
+    assert sorted(r["id"] for r in caught.value.partial.records) == ["p1", "p2", "p4", "p5"]
 
 
 def test_a_refused_page_or_a_body_without_data_fails():
