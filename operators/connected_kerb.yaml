@@ -199,10 +199,11 @@ findings:
       The charging pools come in pages of at most 1,000, and the documentation gives no sort
       order to ask for. On 2026-12-03 the three pages held 2,624 records, as totalCount said,
       but 24 of them came twice and 24 other pools were not sent, so they were missing from
-      the map that day. On 2026-12-02 every pool came once.
+      the map that day. On 2026-12-02 every pool came once. On 2026-12-04 the first read
+      gave 2,609 different pools of 2,644, two reads together 2,628, and three all 2,644.
     handling: >-
       When fewer different records arrive than totalCount, every page is read again, up to
-      three reads in all, keeping the last copy of each pool; if some are still missing, the
+      five reads in all, keeping the last copy of each pool; if some are still missing, the
       fetch fails and the map keeps the last complete copy (ADR 0018).
     evidence_url: https://api.cpms.connectedkerb.co.uk/api-docs
     status: open
