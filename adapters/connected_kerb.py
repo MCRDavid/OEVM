@@ -31,9 +31,10 @@ from schema.operator import OperatorConfig
 
 PAGE_SIZE = 1000  # the most the documentation allows
 PAGE_SAFETY_LIMIT = 1000
-# Whole reads of an endpoint whose records moved between pages. On 2026-12-04 the daily
-# fetch needed three before every pool had come once, so two more are kept in hand.
-MAX_READS = 5
+# Whole reads of an endpoint whose records moved between pages. The daily fetch needed
+# three on 2026-12-04 and four on 2026-12-05 before every pool had come once, so there is
+# room for more. Eight reads are 24 requests at the 4 s gap, inside 20 a minute.
+MAX_READS = 8
 RENAMED_COMPONENT = (("stepSize", "step_size"),)
 
 

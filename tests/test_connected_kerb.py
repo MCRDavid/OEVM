@@ -354,7 +354,10 @@ def test_records_still_missing_after_every_read_fail_with_what_was_read():
     with (
         client,
         pytest.raises(
-            FeedError, match="reported 5 records but sent 4 different ones in 5 reads"
+            FeedError,
+            match=(
+                f"reported 5 records but sent 4 different ones in {connected_kerb.MAX_READS} reads"
+            ),
         ) as caught,
     ):
         connected_kerb.fetch_pages(
