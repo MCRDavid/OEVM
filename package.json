@@ -11,9 +11,9 @@
     "test": "node --test \"tests/js/*.test.js\""
   },
   "dependencies": {
-    "maplibre-gl": "6.20.0"
+    "maplibre-gl": "6.21.0"
   },
   "devDependencies": {
-    "lighthouse": "13.6.0"
+    "lighthouse": "13.7.0"
   }
 }
