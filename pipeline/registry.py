@@ -110,6 +110,7 @@ def load_registry(directory: Path = OPERATORS_DIR) -> dict[str, OperatorConfig]:
 
     problems += _related_problems(operators)
     problems += _copies_problems(operators)
+    problems += _covered_problems(operators)
     problems += _per_key_problems(operators)
     if problems:
         raise RegistryError(problems)
@@ -154,6 +155,22 @@ def _copies_problems(operators: dict[str, OperatorConfig]) -> list[str]:
         if config.own_sites_over_old_records is not None
         and config.own_sites_over_old_records.operator not in operators
     ]
+
+
+def _covered_problems(operators: dict[str, OperatorConfig]) -> list[str]:
+    """Check each covered_by decision (ADR 0039) names known, switched-on operators."""
+    problems = []
+    for config in operators.values():
+        if config.covered_by is None:
+            continue
+        for other in config.covered_by.operators:
+            if other not in operators:
+                problems.append(f"{config.id}.yaml: covered_by names unknown operator {other!r}")
+            elif not operators[other].enabled:
+                problems.append(
+                    f"{config.id}.yaml: covered_by names {other!r}, which is switched off"
+                )
+    return problems
 
 
 def _per_key_problems(operators: dict[str, OperatorConfig]) -> list[str]:

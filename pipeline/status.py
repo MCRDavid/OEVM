@@ -27,6 +27,10 @@ An operator shown from a copy it sent rather than a feed (sent_copy, ADR 0029) i
 The page opens with every operator in the registry, switched on or off, by name with its
 circle (the owner's request, 29 October 2026). Every other section is closed until a
 visitor opens it, with plain <details> elements, so the page still needs no scripts.
+A switched-off network whose sites reach the map through other operators' feeds, where
+the owner has recorded so in its file (covered_by, ADR 0039), shows those feeds' colour,
+saying which feeds, instead of grey (the owner's request, 20 December 2026). With --map,
+the page counts its locations on the map where its codes in those feeds are known.
 """
 
 import argparse
@@ -35,6 +39,7 @@ import sys
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import NamedTuple
 
 from pydantic import ValidationError
 
@@ -87,6 +92,11 @@ MEANINGS = {
     "this operator.",
     GREY: "this project does not fetch the operator's data, or has not fetched it yet.",
 }
+COVERED_MEANING = (
+    "a network marked \u201cthrough\u201d other feeds is not fetched itself: its sites reach "
+    "the map through those operators\u2019 feeds, so it shows their colour, or red when none "
+    "of its locations are on the map."
+)
 
 
 class StatusError(Exception):
@@ -257,34 +267,53 @@ def _operator_circle(status: OperatorStatus, now: datetime) -> str:
     return _circle(shown, "Not fetched yet" if status.latest is None else None)
 
 
-def _overview(data: StatusFile, switched_off: Sequence[str]) -> str:
-    """Every operator in the registry, switched on or off, by name, each with its circle."""
+def _overview(
+    data: StatusFile, switched_off: Sequence[str], covered: Sequence["CoveredRow"] = ()
+) -> str:
+    """Every operator in the registry, switched on or off, by name, each with its circle;
+    a network covered by other feeds (ADR 0039) says which."""
     entries = [
-        (status.name, _operator_circle(status, data.generated_at))
+        (status.name, f"{_operator_circle(status, data.generated_at)} {_e(status.name)}")
         for status in data.operators.values()
     ]
-    entries += [(name, _circle(GREY)) for name in switched_off]
+    entries += [(name, f"{_circle(GREY)} {_e(name)}") for name in switched_off]
+    entries += [
+        (row.name, f"{_covered_circle(row, data)} {_e(row.name)} ({_through(row, data)})")
+        for row in covered
+    ]
     items = "".join(
-        f"<li>{circle} {_e(name)}</li>"
-        for name, circle in sorted(entries, key=lambda entry: entry[0].casefold())
+        f"<li>{text}</li>" for _, text in sorted(entries, key=lambda entry: entry[0].casefold())
     )
     return f'<ul class="off overview">{items}</ul>'
 
 
-def _at_a_glance(data: StatusFile, switched_off: Sequence[str]) -> str:
+def _at_a_glance(
+    data: StatusFile, switched_off: Sequence[str], covered: Sequence["CoveredRow"] = ()
+) -> str:
     counts = dict.fromkeys(CIRCLES, 0)
     for status in data.operators.values():
         counts[colour(status, data.generated_at)] += 1
     counts[GREY] += len(switched_off)
+    for row in covered:
+        counts[covered_colour(row, data)] += 1
     summary = ", ".join(f"{_circle(shade)} {counts[shade]} {COUNTED[shade]}" for shade in CIRCLES)
     key = "".join(
         f"<li>{_circle(shade)} <strong>{LABELS[shade]}</strong>: {_e(MEANINGS[shade])}</li>"
         for shade in CIRCLES
     )
+    if covered:
+        key += f"<li><strong>Through other feeds</strong>: {_e(COVERED_MEANING)}</li>"
     total = sum(counts.values())
+    through = (
+        f" {len(covered)} of them {'is a network' if len(covered) == 1 else 'are networks'} "
+        "whose sites reach the map through other operators&rsquo; feeds, shown with those "
+        "feeds&rsquo; colour."
+        if covered
+        else ""
+    )
     return (
-        f"<p>Of {total} operators in the registry: {summary}.</p>"
-        f"{_overview(data, switched_off)}"
+        f"<p>Of {total} operators in the registry: {summary}.{through}</p>"
+        f"{_overview(data, switched_off, covered)}"
         '<details class="colours"><summary>What the colours mean</summary>'
         f'<ul class="key">{key}</ul></details>'
         "<p>Select a heading below to open it and see the detail.</p>"
@@ -311,6 +340,101 @@ def _switched_off(names: Sequence[str]) -> str:
         "fetched, so none of it is on the map. The "
         '<a href="../transparency/">transparency page</a> gives the status of each one and '
         f'the steps taken so far.</p><ul class="off">{items}</ul>',
+    )
+
+
+class CoveredRow(NamedTuple):
+    """A switched-off network whose sites reach the map through other operators' feeds
+    (covered_by, ADR 0039)."""
+
+    name: str
+    operators: list[str]  # ids of the operators whose feeds carry its sites
+    codes: str | None  # its country and party codes in those feeds, such as "GB MOT"
+    count: int | None  # its locations on the map, or None where not counted
+
+
+def covered_rows(operators: dict[str, OperatorConfig], layer: MapLayer | None) -> list[CoveredRow]:
+    """Every switched-off operator whose file records covered_by, A to Z. With the map
+    file, the locations the named feeds send under its codes are counted, where known."""
+    rows = []
+    for config in operators.values():
+        decision = config.covered_by
+        if decision is None or config.enabled:
+            continue
+        codes = count = None
+        if decision.country_code and decision.party_id:
+            codes = f"{decision.country_code} {decision.party_id}"
+            if layer is not None:
+                prefixes = tuple(
+                    f"{i}:{decision.country_code}:{decision.party_id}:" for i in decision.operators
+                )
+                count = sum(1 for f in layer.features if f.properties.id.startswith(prefixes))
+        rows.append(CoveredRow(config.display_name, list(decision.operators), codes, count))
+    return sorted(rows, key=lambda row: row.name.casefold())
+
+
+def covered_colour(row: CoveredRow, data: StatusFile) -> str:
+    """The colour of the feeds that carry a covered network's sites: theirs when they all
+    agree, yellow when they differ, and red when none of its locations are on the map."""
+    if row.count == 0:
+        return RED
+    shades = {
+        colour(data.operators[i], data.generated_at) if i in data.operators else GREY
+        for i in row.operators
+    }
+    return shades.pop() if len(shades) == 1 else YELLOW
+
+
+def _feed_names(row: CoveredRow, data: StatusFile) -> list[str]:
+    return [data.operators[i].name if i in data.operators else i for i in row.operators]
+
+
+def _through(row: CoveredRow, data: StatusFile) -> str:
+    """Which feeds, in a few words: one or two by name, more by number."""
+    names = _feed_names(row, data)
+    if len(names) > 2:
+        return f"through {len(names)} other feeds"
+    return "through " + " and ".join(_e(name) for name in names)
+
+
+def _covered_circle(row: CoveredRow, data: StatusFile) -> str:
+    shade = covered_colour(row, data)
+    names = " and ".join(_feed_names(row, data)) if len(row.operators) <= 2 else "other feeds"
+    if row.count == 0:
+        return _circle(shade, f"{LABELS[shade]}: none of its locations are on the map")
+    return _circle(shade, f"{LABELS[shade]}, through {names}")
+
+
+def _covered_section(rows: Sequence[CoveredRow], data: StatusFile) -> str:
+    if not rows:
+        return ""
+
+    def counted(row: CoveredRow) -> str:
+        if row.codes is None:
+            return "Not counted: its locations cannot be told apart in those feeds"
+        if row.count is None:
+            return "Not counted: the map files were not available"
+        return str(row.count)
+
+    cells = "".join(
+        f"<tr><td>{_covered_circle(row, data)} {_e(row.name)}</td>"
+        f"<td>{', '.join(_e(name) for name in _feed_names(row, data))}</td>"
+        f"<td>{_e(row.codes or 'Not known')}</td><td>{_e(counted(row))}</td></tr>"
+        for row in rows
+    )
+    return _section(
+        "Through other feeds",
+        "<p>These networks are in this project&rsquo;s registry but are not fetched "
+        "themselves: their sites reach the map through other operators&rsquo; feeds, "
+        "because they publish through that operator&rsquo;s platform or have become part "
+        "of that network. Each shows the colour of those feeds. Where the country and party "
+        "codes they are sent under are known, their locations on the map are counted. The "
+        '<a href="../transparency/">transparency page</a> gives the evidence for each.</p>'
+        '<div class="table-wrap"><table><caption>Networks reaching the map through other '
+        'feeds</caption><thead><tr><th scope="col">Network</th><th scope="col">Through'
+        '</th><th scope="col">Sent under</th><th scope="col">Locations on the map</th>'
+        f"</tr></thead><tbody>{cells}</tbody></table></div>",
+        "covered",
     )
 
 
@@ -649,10 +773,12 @@ def render_html(
     switched_off: Sequence[str] = (),
     record: "daily_runs.Record | str | None" = None,
     copies: list[CopyRow] | None = None,
+    covered: Sequence[CoveredRow] = (),
 ) -> str:
-    """The page. switched_off is the display names of registry operators not switched on;
-    record is the daily run record, or why it is missing (None leaves the section out);
-    copies is from copy_rows, or None when the map files were not given."""
+    """The page. switched_off is the display names of registry operators not switched on
+    and not covered by other feeds; record is the daily run record, or why it is missing
+    (None leaves the section out); copies is from copy_rows, or None when the map files
+    were not given; covered is from covered_rows."""
     links = "".join(f"<li>{_link(url, text)}</li>" for text, url in LINKS)
     trends = "".join(_trend(status, data.generated_at) for status in data.operators.values())
     latest = f'<div class="table-wrap">{_latest_table(data)}</div>{_related_note(data)}'
@@ -675,9 +801,10 @@ evidence are on the <a href="../transparency/">transparency page</a>.</p>
 </header>
 <main>
 <h2>At a glance</h2>
-{_at_a_glance(data, switched_off)}
+{_at_a_glance(data, switched_off, covered)}
 {_section("Latest runs", latest)}
 {_switched_off(switched_off)}
+{_covered_section(covered, data)}
 {"" if record is None else _daily_runs_section(record)}
 {_section(f"The last {HISTORY_DAYS} days", trends)}
 {_private_section(private)}
@@ -716,7 +843,7 @@ def outputs(
             raise StatusError(f"{previous} is not a valid status file: {problem}") from None
     operators = load_registry()
     data = build(operators, load_runs(runs_dir), before, now)
-    private = copies = None
+    private = copies = layer = None
     if map_layer is not None:
         try:
             layer = MapLayer.model_validate_json(map_layer.read_bytes())
@@ -735,7 +862,11 @@ def outputs(
             problem = exc.errors()[0]["msg"]
             raise StatusError(f"{manifest_path} is not a valid manifest: {problem}") from None
         copies = copy_rows(manifest, operators)
-    off = sorted((c.display_name for c in operators.values() if not c.enabled), key=str.casefold)
+    covered = covered_rows(operators, layer)
+    off = sorted(
+        (c.display_name for c in operators.values() if not c.enabled and c.covered_by is None),
+        key=str.casefold,
+    )
     record = None
     if daily_runs_file is not None:
         try:
@@ -743,7 +874,8 @@ def outputs(
         except daily_runs.DailyRunsError:
             # The fetch still publishes; the page says the record is missing today.
             record = "The record of runs could not be read from GitHub when this page was built."
-    page, json_text = render_html(data, private, off, record, copies), render_json(data)
+    page = render_html(data, private, off, record, copies, covered)
+    json_text = render_json(data)
     StatusFile.model_validate_json(json_text)
     return {out_dir / "status" / "index.html": page, out_dir / "data" / "status.json": json_text}
 

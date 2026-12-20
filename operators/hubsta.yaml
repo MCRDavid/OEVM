@@ -19,6 +19,16 @@ supports_single_location: unknown
 cors: unknown
 attribution: null
 licence: null
+covered_by:
+  decided: 2026-12-20
+  basis: >-
+    Hubsta was Elmtronics' back office and driver network. Trade press of 25 April 2022 says
+    Mer, which bought Elmtronics (Mer's own news page, 5 January 2022), moved Elmtronics'
+    chargers to its network and was moving Hubsta onto it. Mer UK's feed, read daily, lists
+    Business Durham NETPark, a site press reports named as on the Hubsta network. Its
+    locations cannot be told apart in that feed.
+  evidence_url: https://www.evinfrastructurenews.com/emobility/mer-rebrands-elmtronics-ev-chargers-as-it-promises-back-office-software-investment
+  operators: [mer_uk]
 engagement:
   status: possibly_out_of_scope
   evidence: []
@@ -35,6 +45,13 @@ engagement:
       summary: >-
         In a browser on 2026-10-23, hubsta.co.uk and www.hubsta.co.uk did not resolve. Mer UK's feed (one request that day) lists Business Durham NETPark, a site press reports named as on the Hubsta network.
       evidence_url: https://uk.mer.eco/news/mer-acquires-elmtronics-expandong-its-uk-ev-charging-business/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Trade press of 25 April 2022, read on 2026-12-20 as a pointer, describes Hubsta as
+        Elmtronics' back office network and says it was being moved onto Mer's network.
+        Mer UK's feed on the map that day lists Business Durham NETPark.
+      evidence_url: https://www.evinfrastructurenews.com/emobility/mer-rebrands-elmtronics-ev-chargers-as-it-promises-back-office-software-investment
 access_requested: null
 access_granted: null
 sources:
@@ -43,7 +60,16 @@ sources:
       Hubsta's home page address as recorded in this project's survey. On 2026-10-10 the
       first automated check had no answer (HTTP 502 through the research proxy) and a second
       could not find the address (DNS lookup failed), so it was not read.
+  - url: https://www.evinfrastructurenews.com/emobility/mer-rebrands-elmtronics-ev-chargers-as-it-promises-back-office-software-investment
+    note: >-
+      Trade press of 25 April 2022 on Mer rebranding Elmtronics' chargers and moving Hubsta
+      onto Mer's network (read 2026-12-20), used as a pointer only.
 findings: []
 notes: >-
-  Inferred on 2026-10-23, not confirmed by Hubsta: its sites appear to be covered by Mer UK's feed, which is switched on. Hubsta's domains no longer answer. Mer bought Elmtronics on 5 January 2022 (Mer's own news page), and Mer UK's feed lists Business Durham NETPark, a site press reports named as on the Hubsta network.
+  Its sites are covered by Mer UK's feed, which is switched on, so the feed health page
+  shows it with that feed's colour (covered_by, 2026-12-20); not confirmed by Hubsta,
+  whose domains no longer answer. Trade press of 25 April 2022 describes Hubsta as
+  Elmtronics' back office network, being moved onto Mer's. Hubsta's domains no longer
+  answer. Mer bought Elmtronics on 5 January 2022 (Mer's own news page), and Mer UK's feed
+  lists Business Durham NETPark, a site press reports named as on the Hubsta network.
 enabled: false

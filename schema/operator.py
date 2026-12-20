@@ -903,6 +903,54 @@ class OwnSitesOverOldRecords(_Model):
         return self
 
 
+class CoveredBy(_Model):
+    """The repository owner's recorded decision that this switched-off network's sites
+    reach the map through other operators' feeds (ADR 0039).
+
+    A network can publish through another operator's platform, or be renamed, bought or
+    folded into a network that is already read. Nothing is fetched for this operator and
+    nothing in any feed changes. The feed health page shows it with the colour of the
+    feeds named, saying which ones, instead of as switched off; the transparency page
+    says the same. Where country_code and party_id are given, and the page is built with
+    the map file, it also counts the map's locations those feeds send under those codes,
+    and shows red when there are none.
+    """
+
+    decided: dt.date = Field(description="Date the owner made the decision (YYYY-MM-DD).")
+    basis: NeutralText = Field(
+        description="Why this network's sites are in the named feeds, with the evidence checked."
+    )
+    evidence_url: SafeUrl = Field(description="Where the link between the networks is shown.")
+    operators: list[str] = Field(
+        min_length=1,
+        description="Ids of the switched-on operators whose feeds carry this network's sites. "
+        "Each must be in the registry.",
+    )
+    country_code: str | None = Field(
+        default=None,
+        pattern=r"^[A-Z]{2}$",
+        description="The OCPI country code those feeds send this network's locations under; "
+        "given with party_id. Null where its locations cannot be told apart in those feeds.",
+    )
+    party_id: str | None = Field(
+        default=None,
+        pattern=r"^[A-Z0-9]{3}$",
+        description="The OCPI party id those feeds send this network's locations under; "
+        "given with country_code. Null where its locations cannot be told apart.",
+    )
+
+    @model_validator(mode="after")
+    def _ids(self) -> "CoveredBy":
+        for item in self.operators:
+            if not re.fullmatch(r"[a-z0-9_]+", item):
+                raise ValueError(f"{item!r} is not an operator id")
+        if len(set(self.operators)) != len(self.operators):
+            raise ValueError("each operator may be named once")
+        if (self.country_code is None) != (self.party_id is None):
+            raise ValueError("country_code and party_id are given together")
+        return self
+
+
 class LimitsPerKey(_Model):
     """The repository owner's recorded decision that this operator's published rate limits
     apply to each key, not to everyone using its host (ADR 0003, amended 29 October 2026).
@@ -1485,6 +1533,12 @@ class OperatorConfig(_Model):
         "show a copy of the operator's data that it sent, dated as made, with every charge "
         "point status unknown (ADR 0029). Null means a sent copy is never shown.",
     )
+    covered_by: CoveredBy | None = Field(
+        default=None,
+        description="Only by the repository owner's decision, for a switched-off operator: "
+        "its sites reach the map through the named operators' feeds, so the feed health "
+        "page shows it with their colour (ADR 0039). Null means it is shown as switched off.",
+    )
     engagement: Engagement
     access_requested: dt.date | None = None
     access_granted: dt.date | None = None
@@ -1620,6 +1674,11 @@ class OperatorConfig(_Model):
                 problems.append("own_feed_over_copies cannot name the operator itself")
             if "unknown" in (self.ocpi_country_code, self.ocpi_party_id):
                 problems.append("own_feed_over_copies needs a known ocpi_country_code and party")
+        if self.covered_by is not None:
+            if self.enabled:
+                problems.append("covered_by is only for an operator that is switched off")
+            if self.id in self.covered_by.operators:
+                problems.append("covered_by cannot name the operator itself")
         if self.own_sites_over_old_records is not None:
             if self.own_sites_over_old_records.operator == self.id:
                 problems.append("own_sites_over_old_records cannot name the operator itself")

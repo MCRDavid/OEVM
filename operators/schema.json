@@ -192,6 +192,75 @@
       "title": "CongestionFees",
       "type": "object"
     },
+    "CoveredBy": {
+      "additionalProperties": false,
+      "description": "The repository owner's recorded decision that this switched-off network's sites\nreach the map through other operators' feeds (ADR 0039).\n\nA network can publish through another operator's platform, or be renamed, bought or\nfolded into a network that is already read. Nothing is fetched for this operator and\nnothing in any feed changes. The feed health page shows it with the colour of the\nfeeds named, saying which ones, instead of as switched off; the transparency page\nsays the same. Where country_code and party_id are given, and the page is built with\nthe map file, it also counts the map's locations those feeds send under those codes,\nand shows red when there are none.",
+      "properties": {
+        "decided": {
+          "description": "Date the owner made the decision (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "basis": {
+          "description": "Why this network's sites are in the named feeds, with the evidence checked.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_url": {
+          "description": "Where the link between the networks is shown.",
+          "pattern": "^https?://\\S+$",
+          "title": "Evidence Url",
+          "type": "string"
+        },
+        "operators": {
+          "description": "Ids of the switched-on operators whose feeds carry this network's sites. Each must be in the registry.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Operators",
+          "type": "array"
+        },
+        "country_code": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The OCPI country code those feeds send this network's locations under; given with party_id. Null where its locations cannot be told apart in those feeds.",
+          "title": "Country Code"
+        },
+        "party_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z0-9]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The OCPI party id those feeds send this network's locations under; given with country_code. Null where its locations cannot be told apart.",
+          "title": "Party Id"
+        }
+      },
+      "required": [
+        "decided",
+        "basis",
+        "evidence_url",
+        "operators"
+      ],
+      "title": "CoveredBy",
+      "type": "object"
+    },
     "DocumentedLimit": {
       "additionalProperties": false,
       "description": "One rate limit an operator, or the host serving its data, publishes.",
@@ -2267,6 +2336,18 @@
       ],
       "default": null,
       "description": "Only by the repository owner's decision, with the sent_copy adapter: show a copy of the operator's data that it sent, dated as made, with every charge point status unknown (ADR 0029). Null means a sent copy is never shown."
+    },
+    "covered_by": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoveredBy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only by the repository owner's decision, for a switched-off operator: its sites reach the map through the named operators' feeds, so the feed health page shows it with their colour (ADR 0039). Null means it is shown as switched off."
     },
     "engagement": {
       "$ref": "#/$defs/Engagement"

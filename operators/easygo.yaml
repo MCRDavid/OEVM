@@ -19,6 +19,16 @@ supports_single_location: unknown
 cors: unknown
 attribution: null
 licence: null
+covered_by:
+  decided: 2026-12-20
+  basis: >-
+    EasyGo is now EZO: EZO's home page calls itself EasyGo's new name, and EasyGo's websites
+    redirected to EZO's on 2026-11-20. EZO's feed, read daily, sends its locations under the
+    country and party codes GB EGO, EasyGo's EV Roam operator ID.
+  evidence_url: https://easygo.co.uk/
+  operators: [ezo]
+  country_code: GB
+  party_id: EGO
 engagement:
   status: possibly_out_of_scope
   evidence:
@@ -57,9 +67,10 @@ sources:
       https://ezo.co.uk/.
 findings: []
 notes: >-
-  EasyGo is now EZO, which has its own operator file (ezo.yaml): on 2026-11-20 both of EasyGo's
-  websites redirected to EZO's, and EZO's home page calls itself "The new name for EasyGo"
-  (read 2026-10-22). EasyGo's sites are counted under EZO, so this record is kept only as
-  EZO's former name, with its EV Roam operator ID GB*EGO. Nothing more needs reading past an
-  expired certificate: EZO's own certificate was in date on 2026-11-20.
+  EasyGo is now EZO, which has its own operator file (ezo.yaml): on 2026-11-20 both of
+  EasyGo's websites redirected to EZO's, and EZO's home page calls itself "The new name
+  for EasyGo" (read 2026-10-22). EasyGo's sites are counted under EZO, so this record is
+  kept only as EZO's former name, with its EV Roam operator ID GB*EGO, and the feed health
+  page shows it with EZO's colour (covered_by). Nothing more needs reading past an expired
+  certificate: EZO's own certificate was in date on 2026-11-20.
 enabled: false

@@ -19,6 +19,25 @@ supports_single_location: unknown
 cors: unknown
 attribution: null
 licence: null
+covered_by:
+  decided: 2026-12-20
+  basis: >-
+    Drax's managed public network is read as the eight networks whose tokens Eco-Movement
+    sent on 2026-10-27, each recorded as an operator of its own, all sending their locations
+    under the country and party codes GB GFX. Whether the eight are the whole of Drax's
+    managed network is unknown.
+  evidence_url: https://energy.drax.com/drax-network-of-public-chargers/
+  operators:
+    - drax_group
+    - gfx_gb_drax
+    - drax_ista
+    - aldi
+    - travis_perkins
+    - volvo
+    - wccc_edgbaston
+    - southampton_apartment_hotels
+  country_code: GB
+  party_id: GFX
 engagement:
   status: key_on_request
   evidence:
@@ -77,5 +96,6 @@ notes: >-
   their own, each with its own token: drax_group, gfx_gb_drax, drax_ista, aldi,
   travis_perkins, volvo, wccc_edgbaston and southampton_apartment_hotels. This file keeps
   the request and reply; it has no feed of its own. Whether the eight are the whole of
-  Drax's managed network is unknown.
+  Drax's managed network is unknown. The feed health page shows this record with the eight
+  networks' colour (covered_by).
 enabled: false

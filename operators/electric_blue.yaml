@@ -19,6 +19,14 @@ supports_single_location: unknown
 cors: unknown
 attribution: null
 licence: null
+covered_by:
+  decided: 2026-12-20
+  basis: >-
+    Blink's own news release of 26 April 2022 says Blink bought Electric Blue Ltd, trading
+    as EB Charging, and EB Charging's old site redirected to Blink on 2026-10-10. Blink
+    Charging UK's feed is read daily. Its locations cannot be told apart in that feed.
+  evidence_url: https://blinkcharging.com/news/blink-charging-acquires-uk-electric-vehicle-infrastructure-leader-eb-charging
+  operators: [blink_charging_uk]
 engagement:
   status: possibly_out_of_scope
   evidence: []
@@ -35,6 +43,12 @@ engagement:
       summary: >-
         In a browser on 2026-10-23, electricbluecharging.co.uk did not resolve and electricblue.co.uk served another site's certificate. A business directory, used as a pointer only, lists Electric Blue under the name EB Charging, whose old site redirected to Blink on 2026-10-10.
       evidence_url: https://electricblue.co.uk/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Blink's news release of 26 April 2022, read on 2026-12-20, says Blink's European
+        subsidiary bought Electric Blue Ltd (EB Charging).
+      evidence_url: https://blinkcharging.com/news/blink-charging-acquires-uk-electric-vehicle-infrastructure-leader-eb-charging
 access_requested: null
 access_granted: null
 sources:
@@ -43,7 +57,13 @@ sources:
       Electric Blue's home page address as recorded in this project's survey. On 2026-10-10
       the first automated check had no answer (HTTP 502 through the research proxy) and a
       second could not find the address (DNS lookup failed), so it was not read.
+  - url: https://blinkcharging.com/news/blink-charging-acquires-uk-electric-vehicle-infrastructure-leader-eb-charging
+    note: >-
+      Blink's news release of 26 April 2022 on buying Electric Blue Ltd (EB Charging), read
+      2026-12-20.
 findings: []
 notes: >-
-  Inferred on 2026-10-23, not confirmed by the operator: Electric Blue appears to be EB Charging, now part of Blink, so its data would come through Blink's request form, already on the action list. No own website was found.
+  Electric Blue Ltd, trading as EB Charging, is part of Blink (Blink's own news release of
+  26 April 2022), whose UK feed is switched on, so the feed health page shows it with that
+  feed's colour (covered_by, 2026-12-20). No own website was found.
 enabled: false
