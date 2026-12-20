@@ -30,6 +30,14 @@ engagement:
         2026-10-10 (a dropped secure connection, then HTTP 503), so its open data route is
         not yet known; it needs checking in a browser.
       evidence_url: https://libertycharge.co.uk/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Looked for a newer website on 2026-12-20. Search results named no rebrand, new owner
+        or new domain, and press and partner pages still point to libertycharge.co.uk.
+        libertycharge.co.uk answered HTTP 503 and libertycharge.com reset the secure
+        connection, so neither was read; the address is still taken as Liberty Charge's own.
+      evidence_url: https://libertycharge.co.uk/
 access_requested: null
 access_granted: null
 sources:
