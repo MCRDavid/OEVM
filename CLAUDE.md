@@ -170,7 +170,9 @@ decisions are in docs/adr/.
   through cheaper_direct in providers/<id>.yaml (ADR 0034): own words, never a price or a quote
   from its pages, dated, and only where the feed shows the price at the charger.
 - Show a tariff whose prices are all zero as "Price unknown" rather than "Free" only where the
-  operator file records the owner's decision in zero_price_tariffs, by exact tariff id (ADR 0022); never add one yourself.
+  operator file records the owner's decision in zero_price_tariffs, by exact tariff id (ADR 0022); never add one yourself,
+  except a tariff whose own name or description in the feed says it is a test, training, demo or trial
+  tariff, which the owner decided on 20 December 2026 may be added by exact id, quoted, with a finding (ADR 0038).
 - Show every price of a tariff whose elements give different prices with no conditions, as a
   range, only where the operator file records the owner's decision in untimed_price_elements
   (ADR 0036); otherwise only the first applies, as OCPI 2.2.1 says. Never add one yourself.
