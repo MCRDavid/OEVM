@@ -45,10 +45,13 @@ PUBLISHED_FEED_ADDRESSES = {
     "https://api.fuuse.io/opendata/933989b8-cae6-4d7e-a423-8b6584ffbc2d/",
 }
 # Record ids an operator publishes in its open data, named in an owner's decision in its
-# operator file (zero_price_tariffs in operators/scottishpower_recharge.yaml, ADR 0022, and
-# in operators/amey_ev_charging.yaml, ADR 0038).
+# operator file (zero_price_tariffs in operators/scottishpower_recharge.yaml, ADR 0022).
 PUBLISHED_RECORD_IDS = {
     "2bf0030b-e446-473f-96ef-76de022b87e9",
+}
+# Amey EV Charging's training tariff, whose prices are all zero, named in zero_price_tariffs
+# in operators/amey_ev_charging.yaml (ADR 0038).
+AMEY_ZERO_TARIFFS = {
     "e464bf13-3a88-42a8-b76c-bca7ca9adc62",
 }
 # Urban Fox's tariffs whose prices are all zero, named in zero_price_tariffs in
@@ -81,6 +84,7 @@ KEY_LIKE_ALLOWED = {
     *PUBLISHED_LOCATION_IDS,
     *PUBLISHED_EVSE_UIDS,
     *URBAN_FOX_ZERO_TARIFFS,
+    *AMEY_ZERO_TARIFFS,
 }
 # RFC 9116 fields, plus CSAF and Bug-Bounty, which IANA's registry added later.
 RFC_9116_FIELDS = {
