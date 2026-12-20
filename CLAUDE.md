@@ -161,6 +161,9 @@ decisions are in docs/adr/.
   operator file records the owner's decision in assumed_ac_phases (ADR 0031), only for the exact
   power_type values it names, saying so; never add one yourself.
 - Switch an operator on only after reading its own terms and filling in its licence section.
+  An operator's own API with no terms of its own, including the interface behind its public
+  map, may be used without asking; general website or app terms do not count, data or API
+  terms still go to the owner (owner, 20 December 2026, ADR 0040).
 - Price a connector from another operator's tariff only where the operator file records the
   owner's decision in tariffs_from, only by exact tariff id, never by name (ADR 0020); never add one yourself.
 - Hide a location as private only by the phrases in pipeline/access.py, and as taxi-only only
