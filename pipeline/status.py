@@ -402,7 +402,8 @@ def _covered_circle(row: CoveredRow, data: StatusFile) -> str:
     names = " and ".join(_feed_names(row, data)) if len(row.operators) <= 2 else "other feeds"
     if row.count == 0:
         return _circle(shade, f"{LABELS[shade]}: none of its locations are on the map")
-    return _circle(shade, f"{LABELS[shade]}, through {names}")
+    label = "Not fetched yet" if shade == GREY else LABELS[shade]
+    return _circle(shade, f"{label}, through {names}")
 
 
 def _covered_section(rows: Sequence[CoveredRow], data: StatusFile) -> str:
