@@ -43,6 +43,13 @@ engagement:
         holding page and alfapower.com redirected to a domain-for-sale page. Search results
         found only trade press from 2018 and third-party listings, no other site of its own.
       evidence_url: https://www.alfapower.co.uk/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Looked for a new operator of Alfa Power's known Leeds and Morley sites on 2026-12-20. No
+        sale or takeover was reported, none of those sites is on the map under another operator,
+        and Companies House search showed no company under that name. Who runs them now is unknown.
+      evidence_url: https://find-and-update.company-information.service.gov.uk/search/companies?q=alfa+power
 access_requested: null
 access_granted: null
 sources:
