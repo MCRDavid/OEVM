@@ -1,35 +1,95 @@
 # yaml-language-server: $schema=schema.json
 id: amey_ev_charging
 display_name: Amey EV Charging
-ocpi_country_code: unknown
+ocpi_country_code: unknown # The records read on 2026-12-20 carry no country_code or party_id.
 ocpi_party_id: unknown
-adapter: unknown
+adapter: ocpi_221
 base_url: unknown
-endpoints: {}
+endpoints:
+  locations:
+    url: https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/location
+    status: documented
+    note: >-
+      Trafford. Linked as "Location data" under Trafford on Amey's open data access page
+      (read 2026-12-20).
+  tariffs:
+    url: https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/tariff
+    status: documented
+    note: Trafford. Linked as "Tariff data" on the same page (read 2026-12-20).
+more_endpoints:
+  - locations:
+      url: https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/location
+      status: documented
+      note: >-
+        Manchester. Linked as "Location data" under Manchester on Amey's open data access
+        page (read 2026-12-20).
+    tariffs:
+      url: https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/tariff
+      status: documented
+      note: Manchester, from the same page (read 2026-12-20).
+  - locations:
+      url: https://api.fuuse.io/opendata/933989b8-cae6-4d7e-a423-8b6584ffbc2d/location
+      status: documented
+      note: >-
+        Walsall. Linked as "Location data" under Walsall on Amey's open data access page
+        (read 2026-12-20).
+    tariffs:
+      url: https://api.fuuse.io/opendata/933989b8-cae6-4d7e-a423-8b6584ffbc2d/tariff
+      status: documented
+      note: Walsall, from the same page (read 2026-12-20).
 auth:
-  method: unknown
+  method: none
   name: null
   secret_name: null
 rate_limit:
   min_seconds_between_requests: 31
   limits: []
-  limits_checked: unknown
+  limits_checked: 2026-12-20
   notes: >-
-    No feed found yet. Amey's network runs on Fuuse, whose open data host (api.fuuse.io) asks
-    for 30 seconds between requests, so any feed found there would use the same 31 second
-    gap as Arnold Clark Charge and ScottishPower Recharge.
+    Amey's open data access page states no rate limit. The gap is this project's own choice:
+    the files are on Fuuse's open data host (api.fuuse.io), which asks for 30 seconds between
+    requests (see arnold_clark_charge.yaml and three_ti.yaml), so this file uses the same 31
+    second gap as every other operator on that host, and the client keeps one timer for it.
+    Three areas are read, each with a location and a tariff file, so a run makes 6 requests
+    and takes about 3 minutes.
 supports_single_location: unknown
 cors: unknown
-attribution: null
-licence: null
+attribution: >-
+  Contains data from Amey EV Charging published under the Public Charge Point Regulations
+  2023, used in line with the Open Government Licence v3.0.
+licence:
+  name: OGL-3.0
+  url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+  basis: >-
+    Amey's open data access page says Amey makes reference and availability data for its
+    publicly accessible charge points "available free of charge and in a machine-readable
+    format, in accordance with the Public Charge Point Regulations 2023", and that the feed
+    is hosted and maintained on Amey's behalf by Fuuse. It states no licence or terms for
+    the data; it adds only that the information reflects the data held when it is accessed
+    and that Amey "does not guarantee that the feed will be uninterrupted or free from
+    errors". DfT's guidance (updated 21 October 2024) says "Data must be open in line with
+    the Open Government Licence". Amey's charging terms (read 2026-12-20) cover drivers'
+    accounts and charging; their intellectual property clause covers Amey's brand, logo and
+    related materials, and they say nothing about the charge point data. On 2026-10-10 the
+    repository owner decided, as a standing rule for operators whose data has no terms of
+    its own, to read general website or charging terms as not covering the open data, which
+    regulation 10(5) requires to be available without terms on its use. The same reading
+    applies to Arnold Clark Charge and 3ti, whose files are on the same host.
+  checked: 2026-12-20
 engagement:
-  status: no_public_feed_found
+  status: open_anonymous
   evidence:
     - date: 2026-10-22
       url: https://evc.amey.co.uk/charging
       note: >-
-        Amey's EV charging page, its sitemap and its charging terms have no open data page,
+        Amey's EV charging page, its sitemap and its charging terms had no open data page,
         feed link or route for requesting open data.
+    - date: 2026-12-20
+      url: https://evc.amey.co.uk/open-data-access
+      note: >-
+        Amey's open data access page, linked from its charging page as "Open data access",
+        gives a "Location data" and a "Tariff data" link for each of Trafford, Manchester and
+        Walsall on Fuuse's open data host, with no key.
   log:
     - date: 2026-10-22
       action: feed_searched
@@ -39,25 +99,63 @@ engagement:
       quote: >-
         Driving change nationwide, our journey begins in Trafford and the city of Manchester.
       evidence_url: https://evc.amey.co.uk/charging
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Amey's new open data access page was read; it links location and tariff data for its
+        Trafford, Manchester and Walsall charge points on Fuuse's open data host, with no key
+        and no licence or rate limit stated.
+      evidence_url: https://evc.amey.co.uk/open-data-access
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Amey's charging terms were read again; they cover accounts and charging, and their
+        intellectual property clause covers Amey's brand, not the charge point data.
+      evidence_url: https://evc.amey.co.uk/terms?hsLang=en-gb
 access_requested: null
 access_granted: null
 sources:
+  - url: https://evc.amey.co.uk/open-data-access
+    note: >-
+      Amey's open data access page (read 2026-12-20). Gives the six Fuuse addresses in
+      endpoints and more_endpoints, one location and one tariff address per council area,
+      and says the feed is hosted by Fuuse and updated near real time.
   - url: https://evc.amey.co.uk/charging
     note: >-
-      Amey's EV charging page (read 2026-10-22). Says Amey is installing charge points in
-      Trafford and Manchester, paid by card or the Amey EVC app.
+      Amey's EV charging page (read 2026-10-22 and 2026-12-20). On 2026-12-20 it links the
+      open data access page; on 2026-10-22 it did not.
   - url: https://evc.amey.co.uk/terms?hsLang=en-gb
     note: >-
-      Amey's charging terms (read 2026-10-22). Name Amey Highways Limited and say the app,
-      customer accounts and point of sale system are run by Fuuse.
+      Amey's charging terms (read 2026-10-22 and 2026-12-20). Name Amey Highways Limited and
+      say the app and customer accounts are run by Fuuse.
   - url: https://support.fuuse.io/hc/en-gb/articles/4696535102239-Open-Data-Access-ODA-Links-Overview
     note: >-
       Fuuse's help article on Open Data Access links (read 2026-10-17, recorded in
       wattstop.yaml). Each Fuuse customer is expected to publish its own location and tariff
       data links on its own website.
-findings: []
+findings:
+  - date: 2026-12-20
+    kind: documentation
+    summary: >-
+      Amey publishes its data per council area rather than as one feed: Trafford, Manchester
+      and Walsall each have their own location and tariff address on Fuuse's open data host.
+    handling: >-
+      The three pairs of addresses are read in turn and their records added together; each
+      record keeps the address it came from.
+    evidence_url: https://evc.amey.co.uk/open-data-access
+    status: open
+  - date: 2026-12-20
+    kind: spec_conformance
+    summary: >-
+      Locations carry no country_code or party_id, which OCPI 2.2.1 requires.
+    handling: >-
+      Record ids use "unknown" for the country and party, from this file, until the
+      operator's own data gives them.
+    evidence_url: https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/location
+    status: open
 notes: >-
-  Amey's public charging network, starting in Trafford and Manchester, on Fuuse's back
-  office. Like other Fuuse customers it would publish its own open data links; none were
-  found on 2026-10-22.
-enabled: false
+  Amey's public charging network on Fuuse's back office, in Trafford, Manchester and Walsall.
+  Its open data access page was first seen on 2026-12-20; on 2026-10-22 there was none. The
+  page also has hidden links that wrap the same addresses in another service's redirect;
+  only the plain api.fuuse.io addresses are used.
+enabled: true

@@ -1,0 +1,432 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/location"
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-total-count": "6",
+      "x-limit": "1000"
+    },
+    "body": {
+      "status_code": 1000,
+      "data": [
+        {
+          "id": "77b21e63-3fa5-4f31-aedd-0f0f5a047ef2",
+          "publish": true,
+          "name": "Manor Avenue - column 20",
+          "address": "Manor Avenue",
+          "city": "Sale",
+          "postal_code": "M33 5",
+          "state": "Cheshire",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.424400",
+            "longitude": "-2.353600"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "14fbbe4f-ce24-4e3b-b7bc-4aefdb3e9b7d",
+              "evse_id": "AMEYEV0147*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "d94d2943-5495-47d1-abb0-6d6644fdaf58",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "8275f30f-380d-4291-a16f-c35828295285"
+                  ],
+                  "last_updated": "2026-10-06T07:37:30.276Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.424400",
+                "longitude": "-2.353600"
+              },
+              "physical_reference": "AmeyEV-0147",
+              "last_updated": "2026-12-19T11:11:14.889Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Trafford"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-10-06T07:37:30.276Z"
+        },
+        {
+          "id": "ace9ecc9-b617-4579-a581-3aaae01c3aa4",
+          "publish": true,
+          "name": "Gatley Road column 6",
+          "address": "Gatley Road",
+          "city": "Sale",
+          "postal_code": "M33 2",
+          "state": "Cheshire",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.416000",
+            "longitude": "-2.299400"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "5c7eb03b-dd7e-4756-85bf-20225e117096",
+              "evse_id": "AMEYEV0157*1",
+              "status": "OUTOFORDER",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "b5b1b453-ae7a-44f8-8e2a-87d27ddfa636",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "8275f30f-380d-4291-a16f-c35828295285"
+                  ],
+                  "last_updated": "2026-12-13T13:30:57.932Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.416000",
+                "longitude": "-2.299400"
+              },
+              "physical_reference": "AmeyEV-0157",
+              "last_updated": "2026-12-18T14:32:01.637Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Trafford"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-13T13:30:57.932Z"
+        },
+        {
+          "id": "f34b96c3-34af-4d47-be6a-e986a0a1cb25",
+          "publish": true,
+          "name": "Princess Road",
+          "address": "Princess Road",
+          "city": "Manchester",
+          "postal_code": "M41 5SS",
+          "state": "Lancashire",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.451600",
+            "longitude": "-2.365300"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "30f8cd79-d0ad-461f-9d5b-35c275713b6c",
+              "evse_id": "RATIOIO77002522*2",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "a50c7952-4586-4b25-8fe4-5339e04102b5",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "max_voltage": 415,
+                  "max_amperage": 31,
+                  "max_electric_power": 22000,
+                  "tariff_ids": [
+                    "8275f30f-380d-4291-a16f-c35828295285"
+                  ],
+                  "last_updated": "2026-12-13T17:40:38.161Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.451600",
+                "longitude": "-2.365300"
+              },
+              "physical_reference": "AmeyEV-0070",
+              "last_updated": "2026-12-18T19:24:10.578Z"
+            },
+            {
+              "uid": "f21f22ca-c81c-4ec8-a736-3e27c1d627f2",
+              "evse_id": "RATIOIO77002522*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "aace2015-f9c7-45ef-bb12-263ccf6dd5d3",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "max_voltage": 415,
+                  "max_amperage": 31,
+                  "max_electric_power": 22000,
+                  "tariff_ids": [
+                    "8275f30f-380d-4291-a16f-c35828295285"
+                  ],
+                  "last_updated": "2026-11-23T08:59:14.983Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.451600",
+                "longitude": "-2.365300"
+              },
+              "physical_reference": "AmeyEV-0069",
+              "last_updated": "2026-12-18T19:24:10.578Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Trafford"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-13T17:40:38.161Z"
+        },
+        {
+          "id": "939b95fc-1cd7-4f83-9193-a3e1ef5781c7",
+          "publish": true,
+          "name": "Taylors Road",
+          "address": "Taylors Road",
+          "city": "Gorse Hill",
+          "postal_code": "M32 0JP",
+          "state": "Greater Manchester",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.456300",
+            "longitude": "-2.302700"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "7f95e437-6392-4d51-a348-7dc6007c5599",
+              "evse_id": "RATIOIO77001555*2",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "55ee77fb-ac84-45e7-ad3b-68761d2a3300",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "max_voltage": 415,
+                  "max_amperage": 31,
+                  "max_electric_power": 22000,
+                  "last_updated": "2026-12-18T12:29:46.460Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.456300",
+                "longitude": "-2.302700"
+              },
+              "physical_reference": "AmeyEV-0013",
+              "last_updated": "2026-12-19T15:38:35.484Z"
+            },
+            {
+              "uid": "92e67b48-e039-4d9a-9de4-b066f6cdee4c",
+              "evse_id": "RATIOIO77001555*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "f83a03c7-90da-4ab5-9c9b-fbf5e84403d0",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_3_PHASE",
+                  "max_voltage": 415,
+                  "max_amperage": 31,
+                  "max_electric_power": 22000,
+                  "tariff_ids": [
+                    "a8af0927-58a5-41bc-9532-a737de0a58ed"
+                  ],
+                  "last_updated": "2026-12-19T15:38:35.484Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.456300",
+                "longitude": "-2.302700"
+              },
+              "physical_reference": "AmeyEV-0012",
+              "last_updated": "2026-12-19T15:38:35.484Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Trafford"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-19T15:38:35.484Z"
+        },
+        {
+          "id": "72198525-fece-4cf5-b74a-ab9c220f4ce5",
+          "publish": true,
+          "name": "Helsby Road",
+          "address": "Helsby Road",
+          "city": "Sale",
+          "postal_code": "M33 2",
+          "state": "Cheshire",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.414200",
+            "longitude": "-2.294900"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "386b60c6-0caa-4eb3-8cd5-20ca984299a3",
+              "evse_id": "RATIOIO77001626*2",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "48b1c4f5-5f25-44bc-b58a-c92b94862e1a",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 30,
+                  "max_electric_power": 7000,
+                  "tariff_ids": [
+                    "8275f30f-380d-4291-a16f-c35828295285"
+                  ],
+                  "last_updated": "2026-12-19T15:58:09.161Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.414200",
+                "longitude": "-2.294900"
+              },
+              "physical_reference": "AmeyEV-0061",
+              "last_updated": "2026-12-20T07:22:15.793Z"
+            },
+            {
+              "uid": "ed8c7119-747a-4cc3-bcb4-1bc69461c350",
+              "evse_id": "RATIOIO77001626*1",
+              "status": "CHARGING",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "b3102798-9700-4b2c-ac22-18a9da475deb",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 30,
+                  "max_electric_power": 7000,
+                  "tariff_ids": [
+                    "8275f30f-380d-4291-a16f-c35828295285"
+                  ],
+                  "last_updated": "2026-12-20T02:11:35.542Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.414200",
+                "longitude": "-2.294900"
+              },
+              "physical_reference": "AmeyEV-0060",
+              "last_updated": "2026-12-20T07:22:15.793Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Trafford"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-20T02:11:35.542Z"
+        },
+        {
+          "id": "dfa5ee4d-15a6-4bf8-9259-8ee203aba5a4",
+          "publish": true,
+          "name": "Hermitage Road",
+          "address": "Hermitage Road",
+          "city": "Hale",
+          "postal_code": "WA15 8BG",
+          "state": "Greater Manchester",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.380100",
+            "longitude": "-2.331300"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "644d4468-1f12-4668-aa53-df9237eb6bb5",
+              "evse_id": "RATIOIO77001407*1",
+              "status": "CHARGING",
+              "capabilities": [
+                "RFID_READER",
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "59e9e4e9-e0a7-4c53-ba62-1380ee4e44d6",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 240,
+                  "max_amperage": 30,
+                  "max_electric_power": 7200,
+                  "last_updated": "2026-12-20T06:50:17.752Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.380100",
+                "longitude": "-2.331300"
+              },
+              "physical_reference": "AmeyEV-0011",
+              "last_updated": "2026-12-20T06:50:17.752Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Trafford"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-20T06:50:17.752Z"
+        }
+      ],
+      "timestamp": "2026-12-20T09:54:34.810Z"
+    }
+  }
+}

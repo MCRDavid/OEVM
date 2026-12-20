@@ -1,0 +1,403 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.fuuse.io/opendata/933989b8-cae6-4d7e-a423-8b6584ffbc2d/location"
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-total-count": "6",
+      "x-limit": "1000"
+    },
+    "body": {
+      "status_code": 1000,
+      "data": [
+        {
+          "id": "fc6111bd-54ab-40bb-99f8-e148f1e85fe7",
+          "publish": true,
+          "name": "Bath Street Car Park",
+          "address": "Bath Street Car Park",
+          "city": "Bloxwich",
+          "postal_code": "WS1 3DE",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "52.579900",
+            "longitude": "-1.981700"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "a414708c-2529-4372-82e3-a788a7e10ff9",
+              "evse_id": "AMEYEV0111*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "00b6e133-63b3-4f38-b89d-ebde40bf3e5d",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "440ad131-b740-4996-84df-9bd54f466665"
+                  ],
+                  "last_updated": "2026-11-25T09:25:16.029Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "52.579900",
+                "longitude": "-1.981700"
+              },
+              "physical_reference": "AmeyEV-0111",
+              "last_updated": "2026-12-18T09:28:42.958Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Walsall"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": false,
+            "regular_hours": [
+              {
+                "period_begin": "00:00",
+                "period_end": "23:59",
+                "weekday": 1
+              },
+              {
+                "period_begin": "00:00",
+                "period_end": "23:59",
+                "weekday": 2
+              },
+              {
+                "period_begin": "00:00",
+                "period_end": "23:59",
+                "weekday": 3
+              },
+              {
+                "period_begin": "00:00",
+                "period_end": "23:59",
+                "weekday": 4
+              },
+              {
+                "period_begin": "00:00",
+                "period_end": "23:59",
+                "weekday": 5
+              },
+              {
+                "period_begin": "00:00",
+                "period_end": "23:59",
+                "weekday": 6
+              },
+              {
+                "period_begin": "00:00",
+                "period_end": "23:59",
+                "weekday": 7
+              }
+            ]
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-11-29T20:12:55.504Z"
+        },
+        {
+          "id": "7bfadef1-fa7d-4726-aed5-6367ee2ddc16",
+          "publish": true,
+          "name": "Ashtree Road Long Stay Car Park",
+          "address": "Ashtree Road Long Stay Car Park",
+          "city": "Pelsall",
+          "postal_code": "WS3 4LR",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "52.628700",
+            "longitude": "-1.969300"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "8c26fefb-27ef-4dde-a48a-437af8a873fb",
+              "evse_id": "AMEYEV0108*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "66fc0e06-ac82-4735-9d49-743bcca7f4ff",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "440ad131-b740-4996-84df-9bd54f466665"
+                  ],
+                  "last_updated": "2026-12-13T09:10:42.392Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "52.628700",
+                "longitude": "-1.969300"
+              },
+              "physical_reference": "AmeyEV-0108",
+              "last_updated": "2026-12-18T19:16:18.848Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Walsall"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-13T09:10:42.392Z"
+        },
+        {
+          "id": "c794d2aa-90ec-4058-a40b-71709c38ee72",
+          "publish": true,
+          "name": "Church Road A Car Park",
+          "address": "Church Road A Car Park",
+          "city": "Bloxwich",
+          "postal_code": "WS8 6AA",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "52.647200",
+            "longitude": "-1.931800"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "68357cf8-8745-44cd-a3d3-e7a7c4cb46cc",
+              "evse_id": "AMEYEV0121*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "6c0a5439-c877-4d61-924d-7ce98e4542fd",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "440ad131-b740-4996-84df-9bd54f466665"
+                  ],
+                  "last_updated": "2026-12-16T09:47:12.671Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "52.647200",
+                "longitude": "-1.931800"
+              },
+              "physical_reference": "AmeyEV-0121",
+              "last_updated": "2026-12-18T11:09:39.595Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Walsall"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-16T09:47:12.671Z"
+        },
+        {
+          "id": "e9828209-2e63-4da4-a39a-0c68d0293e3e",
+          "publish": true,
+          "name": "Coltham Road Car Park",
+          "address": "Coltham Road, Willenhall",
+          "city": "Walsall",
+          "postal_code": "WV12 5QD",
+          "state": "West Midlands",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "52.607200",
+            "longitude": "-2.034600"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "e8fe158d-1497-4312-a47b-95594e151126",
+              "evse_id": "AMEYEV0122*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "714c8349-86cb-49dd-8111-dcf77e19bb48",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "last_updated": "2026-12-16T10:22:20.039Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "52.607200",
+                "longitude": "-2.034600"
+              },
+              "physical_reference": "AmeyEV-0122",
+              "last_updated": "2026-12-18T19:21:32.142Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Walsall"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-16T10:22:20.039Z"
+        },
+        {
+          "id": "c3588a25-3104-4be8-a96a-d3eeec2be533",
+          "publish": true,
+          "name": "Intown Row Long Stay Car Park",
+          "address": "Intown Row",
+          "city": "Walsall",
+          "postal_code": "WS1 2AD",
+          "state": "West Midlands",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "52.585700",
+            "longitude": "-1.976900"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "943d3d7f-2fcb-49c6-8660-efb3e918f64d",
+              "evse_id": "AMEYEV0112*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "96bdb3d4-145a-44c2-b5ab-565bc213848c",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "last_updated": "2026-12-18T16:54:03.707Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "52.585700",
+                "longitude": "-1.976900"
+              },
+              "physical_reference": "AmeyEV-0112",
+              "last_updated": "2026-12-18T16:54:03.707Z"
+            },
+            {
+              "uid": "ceb8c64d-b7c4-4bd4-8726-82d5096d830d",
+              "evse_id": "AMEYEV0113*1",
+              "status": "INOPERATIVE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "6f3bb7b7-5b7f-4ca7-948a-7e6497de2f3e",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "last_updated": "2026-12-05T12:49:34.603Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "52.585700",
+                "longitude": "-1.976900"
+              },
+              "physical_reference": "AmeyEV-0113",
+              "last_updated": "2026-12-05T13:03:42.095Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Walsall"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-18T16:54:03.707Z"
+        },
+        {
+          "id": "dccc7109-9ecd-4630-98d4-0c225ee80741",
+          "publish": true,
+          "name": "Rutter Street Car Park",
+          "address": "Rutter Street Car Park",
+          "city": "Darlaston",
+          "postal_code": "WS1 4HJ",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "52.576100",
+            "longitude": "-1.985400"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "371980af-4862-425f-8c1b-4719ea1dfaa3",
+              "evse_id": "AMEYEV0135*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "1ad93c46-b635-4b68-8dd8-3ccba2003679",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "440ad131-b740-4996-84df-9bd54f466665"
+                  ],
+                  "last_updated": "2026-12-19T21:32:38.946Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "52.576100",
+                "longitude": "-1.985400"
+              },
+              "physical_reference": "AmeyEV-0135",
+              "last_updated": "2026-12-19T21:32:38.946Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Walsall"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-19T21:32:38.946Z"
+        }
+      ],
+      "timestamp": "2026-12-20T09:55:38.268Z"
+    }
+  }
+}
