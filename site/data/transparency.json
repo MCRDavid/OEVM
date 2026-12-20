@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-12-03",
+  "last_reviewed": "2026-12-20",
   "disclaimer": "OEVM is a personal, experimental project for learning about AI tools. Much of its code and text was written with an AI assistant, and it will contain mistakes. Charger data comes from the operators and other sources credited on every record, and remains their work. Everything is provided \"as is\", with no warranty or guarantee of any kind. Always check prices and availability at the charger.",
   "regulation": {
     "summary": "The Public Charge Point Regulations 2023 set no limit on how often data users may request the data. Regulation 10(5) requires the data to be available free of charge without terms on its use. DfT's guidance allows terms covering the means of access, which is where operators' rate limits come from.",
@@ -9919,8 +9919,8 @@
       "engagement": {
         "status": "no_public_feed_found",
         "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-11-20)",
-        "as_of": "2026-11-20",
+        "headline": "No public feed found (as of 2026-12-20)",
+        "as_of": "2026-12-20",
         "last_request": null,
         "last_response": null,
         "last_response_text": "No request sent",
@@ -9940,6 +9940,17 @@
             "channel": null,
             "channel_label": null,
             "summary": "In a browser on 2026-11-20, alfapower.co.uk showed a web host's holding page and alfapower.com a domain-for-sale page, so no website, data route or contact channel of Alfa Power's own was found.",
+            "quote": null,
+            "evidence_url": "https://www.alfapower.co.uk/",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-20",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Looked for a newer website on 2026-12-20. alfapower.co.uk still served a web host's holding page and alfapower.com redirected to a domain-for-sale page. Search results found only trade press from 2018 and third-party listings, no other site of its own.",
             "quote": null,
             "evidence_url": "https://www.alfapower.co.uk/",
             "evidence_file": null
@@ -12851,8 +12862,8 @@
       "engagement": {
         "status": "requested_no_reply",
         "label": "Requested, no reply",
-        "headline": "Requested, no reply (as of 2026-12-01)",
-        "as_of": "2026-12-01",
+        "headline": "Requested, no reply (as of 2026-12-20)",
+        "as_of": "2026-12-20",
         "last_request": "2026-12-01",
         "last_response": null,
         "last_response_text": "None recorded",
@@ -12911,6 +12922,17 @@
             "summary": "Asked Joju where its open charge point data under the Public Charge Point Regulations is published, through a ticket on its support desk, which confirmed the ticket was created.",
             "quote": null,
             "evidence_url": "https://www.jojusolar.co.uk/contact-us/",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-20",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "On 2026-12-20 jojucharging.com still failed over https and over http served only a bare redirect page, so it no longer looks like Joju's charging site. Joju's charging pages now live under Joju Solar's site (jojusolar.co.uk/joju-charging/); they have no open data, regulations or map link. Its app is published by Paythru and joins the EVOpencard network (app store listings, pointers only).",
+            "quote": null,
+            "evidence_url": "https://www.jojusolar.co.uk/joju-charging/",
             "evidence_file": null
           }
         ]
@@ -13060,8 +13082,8 @@
       "engagement": {
         "status": "unknown",
         "label": "Not yet established",
-        "headline": "Not yet established (as of 2026-10-10)",
-        "as_of": "2026-10-10",
+        "headline": "Not yet established (as of 2026-12-20)",
+        "as_of": "2026-12-20",
         "last_request": null,
         "last_response": null,
         "last_response_text": "No request sent",
@@ -13074,6 +13096,17 @@
             "channel": null,
             "channel_label": null,
             "summary": "Liberty Charge's website could not be read by this project's automated checks on 2026-10-10 (a dropped secure connection, then HTTP 503), so its open data route is not yet known; it needs checking in a browser.",
+            "quote": null,
+            "evidence_url": "https://libertycharge.co.uk/",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-20",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Looked for a newer website on 2026-12-20. Search results named no rebrand, new owner or new domain, and press and partner pages still point to libertycharge.co.uk. libertycharge.co.uk answered HTTP 503 and libertycharge.com reset the secure connection, so neither was read; the address is still taken as Liberty Charge's own.",
             "quote": null,
             "evidence_url": "https://libertycharge.co.uk/",
             "evidence_file": null
