@@ -36,6 +36,13 @@ engagement:
         alfapower.com a domain-for-sale page, so no website, data route or contact channel of
         Alfa Power's own was found.
       evidence_url: https://www.alfapower.co.uk/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Looked for a newer website on 2026-12-20. alfapower.co.uk still served a web host's
+        holding page and alfapower.com redirected to a domain-for-sale page. Search results
+        found only trade press from 2018 and third-party listings, no other site of its own.
+      evidence_url: https://www.alfapower.co.uk/
 access_requested: null
 access_granted: null
 sources:

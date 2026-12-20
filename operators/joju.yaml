@@ -60,13 +60,23 @@ engagement:
       summary: >-
         Asked Joju where its open charge point data under the Public Charge Point Regulations is published, through a ticket on its support desk, which confirmed the ticket was created.
       evidence_url: https://www.jojusolar.co.uk/contact-us/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        On 2026-12-20 jojucharging.com still failed over https and over http served only a
+        bare redirect page, so it no longer looks like Joju's charging site. Joju's charging
+        pages now live under Joju Solar's site (jojusolar.co.uk/joju-charging/); they have no
+        open data, regulations or map link. Its app is published by Paythru and joins the
+        EVOpencard network (app store listings, pointers only).
+      evidence_url: https://www.jojusolar.co.uk/joju-charging/
 access_requested: 2026-12-01
 access_granted: null
 sources:
-  - url: https://jojucharging.com/
+  - url: https://www.jojusolar.co.uk/joju-charging/
     note: >-
-      Joju's home page. On 2026-10-10 the first automated check failed while setting up the
-      secure connection and a second answered HTTP 503, so it was not read.
+      Joju Charging's pages on Joju Solar's site (read 2026-12-20), which replace
+      jojucharging.com: on 2026-12-20 that address failed over https and over http served only
+      a bare redirect page. No open data page was found.
 findings: []
 notes: >-
   Joju says its installed chargers run on the Mer network. Mer UK's feed checked on 2026-10-23
