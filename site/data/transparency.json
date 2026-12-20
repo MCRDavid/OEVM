@@ -9954,6 +9954,17 @@
             "quote": null,
             "evidence_url": "https://www.alfapower.co.uk/",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-20",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Looked for a new operator of Alfa Power's known Leeds and Morley sites on 2026-12-20. No sale or takeover was reported, none of those sites is on the map under another operator, and Companies House search showed no company under that name. Who runs them now is unknown.",
+            "quote": null,
+            "evidence_url": "https://find-and-update.company-information.service.gov.uk/search/companies?q=alfa+power",
+            "evidence_file": null
           }
         ]
       },
@@ -12934,6 +12945,17 @@
             "quote": null,
             "evidence_url": "https://www.jojusolar.co.uk/joju-charging/",
             "evidence_file": null
+          },
+          {
+            "date": "2026-12-20",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Portsmouth City Council said in May 2025 that Zest is replacing and upgrading over 80 sites previously run by Joju and ubitricity (as reported by Government Technology). Zest is on the map, so Joju's Portsmouth sites are expected there; who runs its other sites, such as Eastleigh, is unknown.",
+            "quote": null,
+            "evidence_url": "https://governmenttechnology.co.uk/news/28052025/portsmouth-launch-new-ev-chargepoint-scheme",
+            "evidence_file": null
           }
         ]
       },
@@ -13109,6 +13131,17 @@
             "summary": "Looked for a newer website on 2026-12-20. Search results named no rebrand, new owner or new domain, and press and partner pages still point to libertycharge.co.uk. libertycharge.co.uk answered HTTP 503 and libertycharge.com reset the secure connection, so neither was read; the address is still taken as Liberty Charge's own.",
             "quote": null,
             "evidence_url": "https://libertycharge.co.uk/",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-20",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Trade press of 18 April 2023 reports that Liberty Charge rebranded as Believ, still owned by Liberty Global and Zouk Capital. Its chargers are therefore Believ's (operators/believ.yaml), not a separate network (press reports, not confirmed by Believ).",
+            "quote": null,
+            "evidence_url": "https://transportandenergy.com/2023/04/18/liberty-charge-rebrands-to-believ/",
             "evidence_file": null
           }
         ]
