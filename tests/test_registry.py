@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from pipeline import registry
 from schema.operator import ENGAGEMENT_LABELS, EngagementStatus, OperatorConfig
 from tests.test_security_files import (
+    AMEY_ZERO_TARIFFS,
     PUBLISHED_EVSE_UIDS,
     PUBLISHED_FEED_ADDRESSES,
     PUBLISHED_LOCATION_IDS,
@@ -218,7 +219,7 @@ def test_operator_files_contain_no_key_like_values():
     allowed |= PUBLISHED_EVSE_UIDS
     for path in sorted(OPERATORS_DIR.glob("*.yaml")):
         text = path.read_text(encoding="utf-8")
-        for published in allowed | URBAN_FOX_ZERO_TARIFFS:
+        for published in allowed | URBAN_FOX_ZERO_TARIFFS | AMEY_ZERO_TARIFFS:
             text = text.replace(published, "")
         assert not UUID_LIKE.search(text), path.name
 
@@ -938,12 +939,13 @@ def test_only_roam_leaves_single_evses_off_and_names_them_exactly():
     assert named == {"roam": sorted(PUBLISHED_EVSE_UIDS)}
 
 
-def test_only_scottishpower_recharge_and_urban_fox_carry_a_zero_price_tariffs_decision():
+def test_only_the_owners_named_operators_carry_a_zero_price_tariffs_decision():
     operators = registry.load_registry(OPERATORS_DIR)
     decisions = {
         i: c.zero_price_tariffs.tariff_ids for i, c in operators.items() if c.zero_price_tariffs
     }
     assert decisions == {
+        "amey_ev_charging": sorted(AMEY_ZERO_TARIFFS),
         "scottishpower_recharge": sorted(PUBLISHED_RECORD_IDS),
         "urban_fox": sorted(URBAN_FOX_ZERO_TARIFFS),
     }

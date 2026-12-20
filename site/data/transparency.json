@@ -619,6 +619,201 @@
       ]
     },
     {
+      "id": "amey_ev_charging",
+      "name": "Amey EV Charging",
+      "enabled": true,
+      "adapter": "ocpi_221",
+      "engagement": {
+        "status": "open_anonymous",
+        "label": "Open, no registration",
+        "headline": "Open, no registration (as of 2026-12-20)",
+        "as_of": "2026-12-20",
+        "last_request": null,
+        "last_response": null,
+        "last_response_text": "No request sent",
+        "evidence": [
+          {
+            "date": "2026-10-22",
+            "url": "https://evc.amey.co.uk/charging",
+            "file": null,
+            "note": "Amey's EV charging page, its sitemap and its charging terms had no open data page, feed link or route for requesting open data."
+          },
+          {
+            "date": "2026-12-20",
+            "url": "https://evc.amey.co.uk/open-data-access",
+            "file": null,
+            "note": "Amey's open data access page, linked from its charging page as \"Open data access\", gives a \"Location data\" and a \"Tariff data\" link for each of Trafford, Manchester and Walsall on Fuuse's open data host, with no key."
+          }
+        ],
+        "log": [
+          {
+            "date": "2026-10-22",
+            "action": "feed_searched",
+            "action_label": "Searched for a feed",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Amey's EV charging page, its sitemap and its charging terms were read, and no open data feed or route for requesting open data was found.",
+            "quote": "Driving change nationwide, our journey begins in Trafford and the city of Manchester.",
+            "evidence_url": "https://evc.amey.co.uk/charging",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-20",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Amey's new open data access page was read; it links location and tariff data for its Trafford, Manchester and Walsall charge points on Fuuse's open data host, with no key and no licence or rate limit stated.",
+            "quote": null,
+            "evidence_url": "https://evc.amey.co.uk/open-data-access",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-12-20",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "Amey's charging terms were read again; they cover accounts and charging, and their intellectual property clause covers Amey's brand, not the charge point data.",
+            "quote": null,
+            "evidence_url": "https://evc.amey.co.uk/terms?hsLang=en-gb",
+            "evidence_file": null
+          }
+        ]
+      },
+      "access_requested": null,
+      "access_granted": null,
+      "feeds": [
+        {
+          "kind": "locations",
+          "url": "https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/location",
+          "status": "documented"
+        },
+        {
+          "kind": "tariffs",
+          "url": "https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/tariff",
+          "status": "documented"
+        },
+        {
+          "kind": "locations",
+          "url": "https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/location",
+          "status": "documented"
+        },
+        {
+          "kind": "tariffs",
+          "url": "https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/tariff",
+          "status": "documented"
+        },
+        {
+          "kind": "locations",
+          "url": "https://api.fuuse.io/opendata/933989b8-cae6-4d7e-a423-8b6584ffbc2d/location",
+          "status": "documented"
+        },
+        {
+          "kind": "tariffs",
+          "url": "https://api.fuuse.io/opendata/933989b8-cae6-4d7e-a423-8b6584ffbc2d/tariff",
+          "status": "documented"
+        }
+      ],
+      "licence": {
+        "name": "OGL-3.0",
+        "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "checked": "2026-12-20"
+      },
+      "attribution": "Contains data from Amey EV Charging published under the Public Charge Point Regulations 2023, used in line with the Open Government Licence v3.0.",
+      "missing_publish_flag": null,
+      "swapped_coordinates": null,
+      "line_to_line_voltage": null,
+      "assumed_ac_phases": null,
+      "nonstandard_statuses": null,
+      "tariffs_from": null,
+      "nonstandard_parking_restrictions": null,
+      "zero_price_tariffs": {
+        "decided": "2026-12-20",
+        "basis": "The Manchester tariff file holds a tariff described as \"AmeyEV Training Free Tariff\" whose energy, flat and time prices are all zero; on 2026-12-20 one connector, at Pinewood Road, names it, while Amey's other tariffs charge 37.5p per kWh plus 20% VAT. The name suggests it may not be the price drivers pay there. On 2026-12-20 the repository owner decided, on a decision card, that this connector shows \"Price unknown\" rather than \"Free\", and asked for the rule to be recorded for future cases (ADR 0038).",
+        "evidence_url": "https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/tariff",
+        "tariffs": 1
+      },
+      "untimed_price_elements": null,
+      "vat_not_stated": null,
+      "vat_in_price": null,
+      "vat_unstated_in_price": null,
+      "socket_types": null,
+      "status_from_connectors": null,
+      "floor_level_not_read": null,
+      "own_feed_over_copies": null,
+      "covered_by": null,
+      "own_sites_over_old_records": null,
+      "relay": null,
+      "expired_certificate": null,
+      "excluded_locations": null,
+      "sent_copy": null,
+      "rate_limit": {
+        "our_gap_seconds": 31.0,
+        "our_max_per_hour": 117,
+        "ours": "At least 31 s between requests to the operator's host, measured from the end of the previous request (at most 117 in any hour), retries included.",
+        "published": [],
+        "limits_checked": "2026-12-20",
+        "comparison": "No limit published (checked 2026-12-20). The gap is our own choice.",
+        "difference_from_regulations": "Neither the operator nor the regulations set a limit.",
+        "notes": "Amey's open data access page states no rate limit. The gap is this project's own choice: the files are on Fuuse's open data host (api.fuuse.io), which asks for 30 seconds between requests (see arnold_clark_charge.yaml and three_ti.yaml), so this file uses the same 31 second gap as every other operator on that host, and the client keeps one timer for it. Three areas are read, each with a location and a tariff file, so a run makes 6 requests and takes about 3 minutes.",
+        "per_key": null,
+        "allowance": null
+      },
+      "findings": [
+        {
+          "date": "2026-12-20",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "The Manchester tariff file holds a tariff described as \"AmeyEV Training Free Tariff\" whose prices are all zero; one connector, at Pinewood Road, names it.",
+          "handling": "By the repository owner's decision in zero_price_tariffs (ADR 0022 and ADR 0038), that connector shows \"Price unknown\" rather than \"Free\" while every price in the tariff is zero.",
+          "evidence_url": "https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/tariff",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-20",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "6 of the 129 connectors read on 2026-12-20 name no tariff, at Taylors Road, South Lonsdale Street, Hermitage Road, Coltham Road Car Park and Intown Row Long Stay Car Park.",
+          "handling": "Those connectors show \"Price unknown\"; no price is taken from another source.",
+          "evidence_url": "https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/location",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-20",
+          "kind": "spec_conformance",
+          "kind_label": "Differs from OCPI 2.2.1",
+          "summary": "Tariff prices and VAT rates are sent as strings (for example \"0.3750\" and \"20.0000\") rather than numbers.",
+          "handling": "Read as the numbers they spell; the stated 20% VAT is added, so 0.3750 shows as 45p per kWh including VAT.",
+          "evidence_url": "https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/tariff",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-20",
+          "kind": "documentation",
+          "kind_label": "Documentation",
+          "summary": "Amey publishes its data per council area rather than as one feed: Trafford, Manchester and Walsall each have their own location and tariff address on Fuuse's open data host.",
+          "handling": "The three pairs of addresses are read in turn and their records added together; each record keeps the address it came from.",
+          "evidence_url": "https://evc.amey.co.uk/open-data-access",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-20",
+          "kind": "spec_conformance",
+          "kind_label": "Differs from OCPI 2.2.1",
+          "summary": "Locations carry no country_code or party_id, which OCPI 2.2.1 requires.",
+          "handling": "Record ids use \"unknown\" for the country and party, from this file, until the operator's own data gives them.",
+          "evidence_url": "https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/location",
+          "status": "open",
+          "resolved_date": null
+        }
+      ]
+    },
+    {
       "id": "arnold_clark_charge",
       "name": "Arnold Clark Charge",
       "enabled": true,
@@ -10056,82 +10251,6 @@
         "comparison": "The operator's pages have not been checked for limits yet.",
         "difference_from_regulations": "Not known yet.",
         "notes": null,
-        "per_key": null,
-        "allowance": null
-      },
-      "findings": []
-    },
-    {
-      "id": "amey_ev_charging",
-      "name": "Amey EV Charging",
-      "enabled": false,
-      "adapter": "unknown",
-      "engagement": {
-        "status": "no_public_feed_found",
-        "label": "No public feed found",
-        "headline": "No public feed found (as of 2026-10-22)",
-        "as_of": "2026-10-22",
-        "last_request": null,
-        "last_response": null,
-        "last_response_text": "No request sent",
-        "evidence": [
-          {
-            "date": "2026-10-22",
-            "url": "https://evc.amey.co.uk/charging",
-            "file": null,
-            "note": "Amey's EV charging page, its sitemap and its charging terms have no open data page, feed link or route for requesting open data."
-          }
-        ],
-        "log": [
-          {
-            "date": "2026-10-22",
-            "action": "feed_searched",
-            "action_label": "Searched for a feed",
-            "channel": null,
-            "channel_label": null,
-            "summary": "Amey's EV charging page, its sitemap and its charging terms were read, and no open data feed or route for requesting open data was found.",
-            "quote": "Driving change nationwide, our journey begins in Trafford and the city of Manchester.",
-            "evidence_url": "https://evc.amey.co.uk/charging",
-            "evidence_file": null
-          }
-        ]
-      },
-      "access_requested": null,
-      "access_granted": null,
-      "feeds": [],
-      "licence": null,
-      "attribution": null,
-      "missing_publish_flag": null,
-      "swapped_coordinates": null,
-      "line_to_line_voltage": null,
-      "assumed_ac_phases": null,
-      "nonstandard_statuses": null,
-      "tariffs_from": null,
-      "nonstandard_parking_restrictions": null,
-      "zero_price_tariffs": null,
-      "untimed_price_elements": null,
-      "vat_not_stated": null,
-      "vat_in_price": null,
-      "vat_unstated_in_price": null,
-      "socket_types": null,
-      "status_from_connectors": null,
-      "floor_level_not_read": null,
-      "own_feed_over_copies": null,
-      "covered_by": null,
-      "own_sites_over_old_records": null,
-      "relay": null,
-      "expired_certificate": null,
-      "excluded_locations": null,
-      "sent_copy": null,
-      "rate_limit": {
-        "our_gap_seconds": 31.0,
-        "our_max_per_hour": 117,
-        "ours": "At least 31 s between requests to the operator's host, measured from the end of the previous request (at most 117 in any hour), retries included.",
-        "published": [],
-        "limits_checked": "unknown",
-        "comparison": "The operator's pages have not been checked for limits yet.",
-        "difference_from_regulations": "Not known yet.",
-        "notes": "No feed found yet. Amey's network runs on Fuuse, whose open data host (api.fuuse.io) asks for 30 seconds between requests, so any feed found there would use the same 31 second gap as Arnold Clark Charge and ScottishPower Recharge.",
         "per_key": null,
         "allowance": null
       },

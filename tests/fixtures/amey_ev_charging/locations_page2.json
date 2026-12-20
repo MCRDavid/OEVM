@@ -1,0 +1,291 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/location"
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-total-count": "5",
+      "x-limit": "1000"
+    },
+    "body": {
+      "status_code": 1000,
+      "data": [
+        {
+          "id": "cf7a8ef1-e729-4127-9db7-b2c7b360c6df",
+          "publish": true,
+          "name": "Wayne Street",
+          "address": "Wayne Street",
+          "city": "Manchester",
+          "postal_code": "M11 1BW",
+          "state": "Lancashire",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.476000",
+            "longitude": "-2.165600"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "0df6a877-e9ed-4c50-96ee-c30463b96b69",
+              "evse_id": "AMEYEV0200*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "d147977a-9031-40d9-88f2-efdb0ca84087",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "b18041f7-03b9-4741-bcf4-f3724c23d8d8"
+                  ],
+                  "last_updated": "2026-06-29T13:17:00.142Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.476000",
+                "longitude": "-2.165600"
+              },
+              "physical_reference": "AmeyEV-0200",
+              "last_updated": "2026-12-20T07:10:32.785Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Manchester"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-06-29T13:17:00.142Z"
+        },
+        {
+          "id": "054cff40-8545-46b2-9589-2bd8e29e189e",
+          "publish": true,
+          "name": "Kilmington Drive",
+          "address": "Kilmington Drive",
+          "city": "Cheetham",
+          "postal_code": "M8 9BP",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.502600",
+            "longitude": "-2.245600"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "313b9307-0e0c-40da-8970-f13f5f3113bd",
+              "evse_id": "AMEYEV0186*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "10d16bd3-4008-4529-bb97-f4a24dd7f234",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "b18041f7-03b9-4741-bcf4-f3724c23d8d8"
+                  ],
+                  "last_updated": "2026-10-12T16:12:22.256Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.502600",
+                "longitude": "-2.245600"
+              },
+              "physical_reference": "AmeyEV-0186",
+              "last_updated": "2026-12-20T08:47:21.573Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Manchester"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-10-12T16:12:22.256Z"
+        },
+        {
+          "id": "31c244b2-43df-43c7-8d3e-3a5ad8d54451",
+          "publish": true,
+          "name": "Ilford Street",
+          "address": "Ilford Street",
+          "city": "Clayton & Openshaw",
+          "postal_code": "M11 4FL",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.485700",
+            "longitude": "-2.185200"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "8ea881b2-41bb-419d-929f-38dd6011e773",
+              "evse_id": "AMEYEV0175*1",
+              "status": "INOPERATIVE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "0be47848-b7b8-4309-86cd-e24f7787ef68",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "b18041f7-03b9-4741-bcf4-f3724c23d8d8"
+                  ],
+                  "last_updated": "2026-12-11T15:53:24.141Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.485700",
+                "longitude": "-2.185200"
+              },
+              "physical_reference": "AmeyEV-0175",
+              "last_updated": "2026-12-16T10:04:48.837Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Manchester"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-11T15:53:24.141Z"
+        },
+        {
+          "id": "a0a1623c-916d-41b4-8ce7-f88f322833e7",
+          "publish": true,
+          "name": "Pinewood Road",
+          "address": "Pinewood Road",
+          "city": "Chorlton",
+          "postal_code": "M21 9GT",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.437500",
+            "longitude": "-2.280200"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "5e3a66e9-9f15-46a2-b0c4-c0ef0841cf55",
+              "evse_id": "AMEYEV0131*1",
+              "status": "AVAILABLE",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "8cca30e8-de35-41e9-b685-8c5a12405034",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "e464bf13-3a88-42a8-b76c-bca7ca9adc62"
+                  ],
+                  "last_updated": "2026-12-18T13:53:08.534Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.437500",
+                "longitude": "-2.280200"
+              },
+              "physical_reference": "AmeyEV-0131",
+              "last_updated": "2026-12-18T19:16:26.455Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Manchester"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-18T13:53:08.534Z"
+        },
+        {
+          "id": "3681af74-d6ae-4139-a921-3c93e18a66d6",
+          "publish": true,
+          "name": "Tintern Avenue",
+          "address": "Tintern Avenue",
+          "city": "Didsbury West",
+          "postal_code": "M20 2LE",
+          "country": "GBR",
+          "coordinates": {
+            "latitude": "53.426200",
+            "longitude": "-2.244800"
+          },
+          "parking_type": "PARKING_LOT",
+          "evses": [
+            {
+              "uid": "e0fadcf5-5fa2-4547-8635-33dad287f791",
+              "evse_id": "AMEYEV0192*1",
+              "status": "CHARGING",
+              "capabilities": [
+                "REMOTE_START_STOP_CAPABLE"
+              ],
+              "connectors": [
+                {
+                  "id": "8b31654b-be62-412e-9ed7-c9426ab1dde8",
+                  "standard": "IEC_62196_T2",
+                  "format": "SOCKET",
+                  "power_type": "AC_1_PHASE",
+                  "max_voltage": 230,
+                  "max_amperage": 22,
+                  "max_electric_power": 5000,
+                  "tariff_ids": [
+                    "b18041f7-03b9-4741-bcf4-f3724c23d8d8"
+                  ],
+                  "last_updated": "2026-12-19T22:07:53.831Z"
+                }
+              ],
+              "coordinates": {
+                "latitude": "53.426200",
+                "longitude": "-2.244800"
+              },
+              "physical_reference": "AmeyEV-0192",
+              "last_updated": "2026-12-19T22:07:53.831Z"
+            }
+          ],
+          "operator": {
+            "name": "AmeyEV - Manchester"
+          },
+          "time_zone": "Europe/London",
+          "opening_times": {
+            "twentyfourseven": true
+          },
+          "charging_when_closed": false,
+          "last_updated": "2026-12-19T22:07:53.831Z"
+        }
+      ],
+      "timestamp": "2026-12-20T09:55:06.569Z"
+    }
+  }
+}
