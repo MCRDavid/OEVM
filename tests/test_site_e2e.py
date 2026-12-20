@@ -45,7 +45,7 @@ BROWSER_ARGS = [
 # In the fixtures (recorded, and Monta's made-up ones), without the two hidden unless
 # asked for (ADR 0023): Evolt Network's "Arthur House - Private Use Only" and PoGo
 # Charge's taxi-only "Swales Central Avenue".
-LOCATIONS = 234
+LOCATIONS = 251
 PRIVATE = "Arthur House - Private Use Only"
 TAXIS = "Swales Central Avenue"
 OUT_OF_SERVICE = 15  # fixture locations with every charger reported out of service
@@ -770,8 +770,8 @@ def test_a_ticked_plan_for_some_chargers_prices_only_the_chargers_it_is_for(visi
 
 
 def test_details_say_when_coordinates_were_swapped_back(visit):
-    page = visit().open("?view=list", map_ready=False)
-    expect(page.locator("#list-items li")).to_have_count(SHOWN)
+    # Only Clenergy EV's locations, so the name is among the first LIST_LIMIT in the list.
+    page = visit().open("?view=list&op=clenergy_ev", map_ready=False)
     page.locator("#list-items button", has_text="UBI 98 Southwell Road").click()
     note = page.locator("#detail-body .corrected")
     expect(note).to_contain_text("latitude and longitude the wrong way round")
@@ -1445,8 +1445,8 @@ def test_private_chargers_are_hidden_until_the_visitor_asks(visit):
     v = visit()
     page = v.open("?view=list", map_ready=False)
     expect(page.locator("#list-items li")).to_have_count(SHOWN)
+    # The taxi-only location sorts after the first LIST_LIMIT names, so the taxi test checks it.
     assert PRIVATE not in page.text_content("#list-items")
-    assert TAXIS not in page.text_content("#list-items")
     open_filters(page)
     assert not page.is_checked("#private")
     page.check("#private")
@@ -1454,9 +1454,6 @@ def test_private_chargers_are_hidden_until_the_visitor_asks(visit):
     expect(page.locator("#list-summary")).to_contain_text(f"{LOCATIONS + 2} charger locations")
     expect(page.locator("#list-items li")).to_have_count(min(LOCATIONS + 2, LIST_LIMIT))
     assert page.text_content("#toggle-filters") == "Filters (1)"
-    expect(page.locator("#list-items li", has_text=TAXIS)).to_contain_text(
-        "Taxis only: the operator marks every charge point here for taxis only"
-    )
     item = page.locator("#list-items li", has_text=PRIVATE)
     expect(item).to_contain_text(
         'Marked private or restricted: the operator\'s name for it includes "Private Use Only"'
@@ -1579,8 +1576,16 @@ def test_brightgreen_plugs_and_statuses_come_from_its_connectors(visit):
     expect(group).to_contain_text("Type 2 · 22 kW")
 
 
-def test_taxi_only_charge_points_are_labelled(visit):
-    page = visit().open("?view=list&priv=1", map_ready=False)
+def test_taxi_only_charge_points_are_hidden_until_asked_and_labelled(visit):
+    # Only PoGo Charge's locations, so the name is among the first LIST_LIMIT in the list.
+    v = visit()
+    page = v.open("?view=list&op=pogo_charge", map_ready=False)
+    expect(page.locator("#list-items li")).not_to_have_count(0)
+    assert TAXIS not in page.text_content("#list-items")
+    page = v.open("?view=list&priv=1&op=pogo_charge", map_ready=False)
+    expect(page.locator("#list-items li", has_text=TAXIS)).to_contain_text(
+        "Taxis only: the operator marks every charge point here for taxis only"
+    )
     page.locator("#list-items button", has_text=TAXIS).click()
     expect(page.locator("#detail-heading")).to_be_focused()
     expect(page.locator("#detail-body .private-note")).to_contain_text("Taxis only")
