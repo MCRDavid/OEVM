@@ -38,11 +38,18 @@ PUBLISHED_FEED_ADDRESSES = {
     "https://api.fuuse.io/opendata/6922c10c-4f17-4929-bf7a-32c4a6075277/",
     # Enfield Council's Fuuse feed, as its electric vehicle charging page links it.
     "https://api.fuuse.io/opendata/d73a73f9-d063-456c-9f25-b51765e5747f/",
+    # Amey EV Charging's three areas, as its open data access page links them
+    # (operators/amey_ev_charging.yaml).
+    "https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/",
+    "https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/",
+    "https://api.fuuse.io/opendata/933989b8-cae6-4d7e-a423-8b6584ffbc2d/",
 }
 # Record ids an operator publishes in its open data, named in an owner's decision in its
-# operator file (zero_price_tariffs in operators/scottishpower_recharge.yaml, ADR 0022).
+# operator file (zero_price_tariffs in operators/scottishpower_recharge.yaml, ADR 0022, and
+# in operators/amey_ev_charging.yaml, ADR 0038).
 PUBLISHED_RECORD_IDS = {
     "2bf0030b-e446-473f-96ef-76de022b87e9",
+    "e464bf13-3a88-42a8-b76c-bca7ca9adc62",
 }
 # Urban Fox's tariffs whose prices are all zero, named in zero_price_tariffs in
 # operators/urban_fox.yaml (ADR 0022).

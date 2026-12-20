@@ -76,6 +76,18 @@ licence:
     regulation 10(5) requires to be available without terms on its use. The same reading
     applies to Arnold Clark Charge and 3ti, whose files are on the same host.
   checked: 2026-12-20
+zero_price_tariffs:
+  decided: 2026-12-20
+  basis: >-
+    The Manchester tariff file holds a tariff described as "AmeyEV Training Free Tariff"
+    whose energy, flat and time prices are all zero; on 2026-12-20 one connector, at Pinewood
+    Road, names it, while Amey's other tariffs charge 37.5p per kWh plus 20% VAT. The name
+    suggests it may not be the price drivers pay there. On 2026-12-20 the repository owner
+    decided, on a decision card, that this connector shows "Price unknown" rather than
+    "Free", and asked for the rule to be recorded for future cases (ADR 0038).
+  evidence_url: https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/tariff
+  tariff_ids:
+    - e464bf13-3a88-42a8-b76c-bca7ca9adc62
 engagement:
   status: open_anonymous
   evidence:
@@ -134,6 +146,36 @@ sources:
       wattstop.yaml). Each Fuuse customer is expected to publish its own location and tariff
       data links on its own website.
 findings:
+  - date: 2026-12-20
+    kind: data_quality
+    summary: >-
+      The Manchester tariff file holds a tariff described as "AmeyEV Training Free Tariff"
+      whose prices are all zero; one connector, at Pinewood Road, names it.
+    handling: >-
+      By the repository owner's decision in zero_price_tariffs (ADR 0022 and ADR 0038), that
+      connector shows "Price unknown" rather than "Free" while every price in the tariff is
+      zero.
+    evidence_url: https://api.fuuse.io/opendata/7955a9cd-44c2-4b98-a79e-416a2afeda7b/tariff
+    status: open
+  - date: 2026-12-20
+    kind: data_quality
+    summary: >-
+      6 of the 129 connectors read on 2026-12-20 name no tariff, at Taylors Road, South
+      Lonsdale Street, Hermitage Road, Coltham Road Car Park and Intown Row Long Stay Car
+      Park.
+    handling: Those connectors show "Price unknown"; no price is taken from another source.
+    evidence_url: https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/location
+    status: open
+  - date: 2026-12-20
+    kind: spec_conformance
+    summary: >-
+      Tariff prices and VAT rates are sent as strings (for example "0.3750" and "20.0000")
+      rather than numbers.
+    handling: >-
+      Read as the numbers they spell; the stated 20% VAT is added, so 0.3750 shows as 45p
+      per kWh including VAT.
+    evidence_url: https://api.fuuse.io/opendata/75fadbe8-1873-473c-a901-5c2e8ccb0562/tariff
+    status: open
   - date: 2026-12-20
     kind: documentation
     summary: >-
