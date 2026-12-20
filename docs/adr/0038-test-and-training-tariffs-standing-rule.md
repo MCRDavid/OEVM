@@ -40,8 +40,7 @@ same case is handled the same way in future.
 - Threads no longer need a decision card for a zero-price tariff that names itself a test,
   training, demo or trial tariff. They still record it by exact id, so the map's behaviour
   stays visible and reviewable in the operator file and on the transparency page.
-- CLAUDE.md's zero_price_tariffs line still says "never add one yourself". The standing rule
-  above takes effect for threads once the owner adds a pointer to this ADR to that line;
-  until then threads keep asking, which is the safer reading.
+- The owner added the exception to CLAUDE.md's zero_price_tariffs line on 20 December 2026,
+  pointing to this ADR, so threads follow the standing rule from then on.
 - The key scans treat the tariff id like other record ids an operator publishes: it is
   listed in tests/test_security_files.py.
