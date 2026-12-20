@@ -534,6 +534,16 @@ def operator_view(config: OperatorConfig) -> dict:
             if config.own_feed_over_copies
             else None
         ),
+        "covered_by": (
+            {
+                "decided": str(config.covered_by.decided),
+                "basis": config.covered_by.basis,
+                "evidence_url": config.covered_by.evidence_url,
+                "operators": list(config.covered_by.operators),
+            }
+            if config.covered_by
+            else None
+        ),
         "own_sites_over_old_records": (
             {
                 "decided": str(config.own_sites_over_old_records.decided),
@@ -645,6 +655,7 @@ def last_reviewed(operators: dict[str, OperatorConfig]) -> str:
             config.status_from_connectors.decided if config.status_from_connectors else None,
             config.floor_level_not_read.decided if config.floor_level_not_read else None,
             config.own_feed_over_copies.decided if config.own_feed_over_copies else None,
+            config.covered_by.decided if config.covered_by else None,
             (
                 config.own_sites_over_old_records.decided
                 if config.own_sites_over_old_records
@@ -734,6 +745,19 @@ def _sources_table(data: dict) -> str:
                 f"{_e(copy['made_at'])}, read as sent on every run, with every charge point "
                 f"status shown as unknown, by the owner's decision of {_e(copy['decided'])}: "
                 f"{_e(copy['basis'])} ({message} of the message; files: {files})"
+            )
+        covered = op["covered_by"]
+        if not op["enabled"] and covered:
+            feeds = [_e(names_by_id.get(i, i)) for i in covered["operators"]]
+            if len(feeds) == 1:
+                through, whose = f"{feeds[0]}&rsquo;s feed", "that feed&rsquo;s"
+            else:
+                through, whose = f"the feeds of {', '.join(feeds)}", "their"
+            fetched = (
+                f"No. Its sites reach the map through {through}, so the feed health page "
+                f"shows it with {whose} colour, by the owner's decision of "
+                f"{_e(covered['decided'])}: {_e(covered['basis'])} "
+                f"({_link(covered['evidence_url'], 'evidence')})"
             )
         if op["enabled"] and relay:
             fetched += (
