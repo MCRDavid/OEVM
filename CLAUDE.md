@@ -54,7 +54,8 @@ decisions are in docs/adr/.
 - pipeline/transparency.py: site/transparency/. pipeline/publish.py: map files; schema/published.py.
 - pipeline/geography.py and pipeline/data/: whether a point is in the UK (Natural Earth outlines).
 - pipeline/access.py: names that mark a location private or restricted, hidden unless asked (ADR 0023).
-- pipeline/status.py: feed health page, with a green, yellow, red or grey circle per operator.
+- pipeline/status.py: feed health page, with a green, yellow, red or grey circle per operator;
+  a switched-off network covered by other feeds shows their colour (covered_by, ADR 0039).
   schema/runlog.py: run log format. pipeline/health.py: figures.
 - pipeline/documents.py: disclaimer, data licences, security, report and findings pages, written by build_site.
   findings/: blog-style findings posts, one dated Markdown file each (naming rules in pipeline/documents.py).
@@ -180,6 +181,9 @@ decisions are in docs/adr/.
 - Leave off another operator's copies of a network's locations (records under the network's own
   country and party codes) only where the network's operator file records the owner's decision in
   own_feed_over_copies, and only while its own locations are on the map (ADR 0027); never add one yourself.
+- Show a switched-off network on the feed health page with the colour of other operators' feeds
+  only where its operator file records the owner's decision in covered_by (ADR 0039), naming
+  switched-on operators whose feeds carry its sites; never add one yourself.
 - Leave off another operator's older records of a network's sites (records under the other
   operator's own codes, after the sites moved) only where the network's operator file records the
   owner's decision in own_sites_over_old_records, only the pairs it names by exact location id,

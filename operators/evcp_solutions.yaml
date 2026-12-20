@@ -19,6 +19,17 @@ supports_single_location: unknown
 cors: unknown
 attribution: null
 licence: null
+covered_by:
+  decided: 2026-12-20
+  basis: >-
+    Monta's open data feed, read daily, carries locations under the country and party codes
+    GB CAG, the operator ID the EV Roam ID register gives to EV Charger Points Ltd, whose
+    website is EVCP Solutions' own (2 on the map on 2026-12-20). Whether these are all of
+    its public sites is unknown.
+  evidence_url: https://evroam.org.uk/_functions/getRegister
+  operators: [monta]
+  country_code: GB
+  party_id: CAG
 engagement:
   status: no_public_feed_found
   evidence:
@@ -33,6 +44,12 @@ engagement:
       summary: >-
         Its home page and its sitemap (3 pages) were read once on 2026-10-23 and gave no open data link, feed or request route.
       evidence_url: https://www.evcps.uk/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Its own site was read again on 2026-12-20 and gave no open data route. Monta's open
+        data feed carried 2 locations under GB CAG, its operator ID, on the map that day.
+      evidence_url: https://www.evcps.uk/
 access_requested: null
 access_granted: null
 sources:
@@ -45,6 +62,11 @@ sources:
       EVCP Solutions's own website. Its home page and its sitemap (3 pages) were read once on 2026-10-23 and gave no open data link, feed or request route.
 findings: []
 notes: >-
-  Found through the EV Roam ID register on 2026-10-23 (operator ID GB*CAG; the OCPI country and
-  party codes stay unknown until read from a feed). Its home page and its sitemap (3 pages) were read once on 2026-10-23 and gave no open data link, feed or request route. The next step is a written request asking where its open data under regulation 10 is published.
+  Found through the EV Roam ID register on 2026-10-23 (operator ID GB*CAG; the OCPI
+  country and party codes stay unknown until read from a feed). Its home page and its
+  sitemap (3 pages) were read once on 2026-10-23 and gave no open data link, feed or
+  request route. On 2026-12-20, 2 of its sites were on the map through Monta's feed (GB
+  CAG), so the feed health page shows it with Monta's colour (covered_by); whether Monta's
+  feed has all its public sites is unknown. A written request could ask where its open
+  data under regulation 10 is published.
 enabled: false

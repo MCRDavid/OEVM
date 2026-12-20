@@ -19,8 +19,18 @@ supports_single_location: unknown
 cors: unknown
 attribution: null
 licence: null
+covered_by:
+  decided: 2026-12-20
+  basis: >-
+    Moto's own FAQ on open data for Moto CHARGE sends requests to Monta, and Monta's open
+    data feed, read daily, carries Moto CHARGE sites under the country and party codes GB
+    MOT (6 on the map on 2026-12-20).
+  evidence_url: https://moto-way.com/faq/how-can-i-access-open-data-for-moto-charge-public-charge-points/
+  operators: [monta]
+  country_code: GB
+  party_id: MOT
 engagement:
-  status: no_public_feed_found
+  status: key_on_request
   evidence:
     - date: 2026-10-22
       url: https://moto-way.com/moto-charge/
@@ -35,6 +45,13 @@ engagement:
         open data feed or route for requesting open data was found.
       quote: Charge your car with the newest EV charging brand on the motorway.
       evidence_url: https://moto-way.com/moto-charge/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Moto's site was read in a browser on 2026-12-20. Its FAQ on open data for Moto CHARGE
+        links to Monta's partner API page, which points to Monta's Public API, and Monta's
+        feed carried 6 Moto CHARGE sites under GB MOT that day.
+      evidence_url: https://moto-way.com/faq/how-can-i-access-open-data-for-moto-charge-public-charge-points/
 access_requested: null
 access_granted: null
 sources:
@@ -51,10 +68,15 @@ sources:
     note: Moto Charge's terms for charging services (read 2026-10-22). No open data section.
   - url: https://moto-way.com/page-sitemap.xml
     note: Moto's page sitemap (read 2026-10-22). No open data page.
+  - url: https://moto-way.com/faq/how-can-i-access-open-data-for-moto-charge-public-charge-points/
+    note: >-
+      Moto's FAQ on open data for Moto CHARGE public charge points (read 2026-12-20). Its
+      request link leads to Monta's API pages.
 findings: []
 notes: >-
   Moto's own charging network at its motorway services; its first news post about it is
-  dated December 2025. Other
-  operators' chargers at Moto services, such as GRIDSERVE's, are separate networks. No open
-  data route was found on Moto's site on 2026-10-22.
+  dated December 2025. Other operators' chargers at Moto services, such as GRIDSERVE's,
+  are separate networks. No open data route was found on Moto's site on 2026-10-22. On
+  2026-12-20 its FAQ on open data pointed to Monta, whose feed this project reads, and
+  Moto CHARGE sites reach the map through that feed (covered_by).
 enabled: false

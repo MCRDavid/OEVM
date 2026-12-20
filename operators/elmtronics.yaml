@@ -19,6 +19,15 @@ supports_single_location: unknown
 cors: unknown
 attribution: null
 licence: null
+covered_by:
+  decided: 2026-12-20
+  basis: >-
+    Mer's own news page of 5 January 2022 says Mer Fleet Services Ltd bought Elmtronics, and
+    trade press says Elmtronics' chargers moved to Mer's network on 25 April 2022. Mer UK's
+    feed, read daily, lists sites in the Derwent Valley around Consett, Elmtronics' former
+    base. Its locations cannot be told apart in that feed.
+  evidence_url: https://uk.mer.eco/news/mer-acquires-elmtronics-expandong-its-uk-ev-charging-business/
+  operators: [mer_uk]
 engagement:
   status: possibly_out_of_scope
   evidence: []
@@ -35,6 +44,13 @@ engagement:
       summary: >-
         In a browser on 2026-10-23, www.elmtronics.co.uk and elmtronics.co.uk timed out. Mer's own news page of 5 January 2022 says Mer Fleet Services Ltd acquired Elmtronics, and Mer UK's feed (one request that day) lists Mer Fleet Services sites at Consett Business Park.
       evidence_url: https://uk.mer.eco/news/mer-acquires-elmtronics-expandong-its-uk-ev-charging-business/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Trade press of 25 April 2022, read on 2026-12-20 as a pointer, says Elmtronics'
+        chargers moved to Mer's network that day. Mer UK's feed on the map that day lists
+        Derwent Valley sites around Consett.
+      evidence_url: https://www.evinfrastructurenews.com/emobility/mer-rebrands-elmtronics-ev-chargers-as-it-promises-back-office-software-investment
 access_requested: null
 access_granted: null
 sources:
@@ -42,7 +58,16 @@ sources:
     note: >-
       Elmtronics' home page. On 2026-10-10 the connection was reset on the first automated
       check and a second answered HTTP 503, so it was not read.
+  - url: https://www.evinfrastructurenews.com/emobility/mer-rebrands-elmtronics-ev-chargers-as-it-promises-back-office-software-investment
+    note: >-
+      Trade press of 25 April 2022 on Mer rebranding Elmtronics' chargers (read 2026-12-20),
+      used as a pointer only.
 findings: []
 notes: >-
-  Inferred on 2026-10-23, not confirmed by Elmtronics: its sites appear to be covered by Mer UK's feed, which is switched on. Mer's news page of 5 January 2022 says "The UK EV Charging company Mer Fleet Services Ltd acquires Elmtronics", and Mer UK's feed lists Mer Fleet Services sites at Consett Business Park, Elmtronics' former base.
+  Its sites are covered by Mer UK's feed, which is switched on, so the feed health page
+  shows it with that feed's colour (covered_by, 2026-12-20); not confirmed by Elmtronics,
+  whose site no longer answers. Trade press says its chargers moved to Mer's network on 25
+  April 2022. Mer's news page of 5 January 2022 says "The UK EV Charging company Mer Fleet
+  Services Ltd acquires Elmtronics", and Mer UK's feed lists Mer Fleet Services sites at
+  Consett Business Park, Elmtronics' former base.
 enabled: false

@@ -307,9 +307,13 @@ def test_every_operator_has_a_circle_and_switched_off_ones_are_listed(logs, tmp_
             assert re.search(
                 rf'<th scope="row"><span class="circle"[^>]*>.</span> {re.escape(name)}</th>', page
             )
-        else:
+        elif config.covered_by is None:
             assert operator_id not in data["operators"]  # status.json is unchanged
             assert f"{status.CIRCLES[status.GREY]}</span> {name}</li>" in page
+        else:
+            # Shown with the colour of the feeds that carry its sites (ADR 0039).
+            assert operator_id not in data["operators"]
+            assert re.search(rf"</span> {re.escape(name)} \(through [^)]+\)</li>", page)
     text, _ = text_of(page)
     assert f"Of {len(registry)} operators in the registry:" in text
     for shade in status.CIRCLES:
@@ -320,7 +324,8 @@ def test_every_operator_has_a_circle_and_switched_off_ones_are_listed(logs, tmp_
 
 
 OVERVIEW_ITEM = re.compile(
-    r'<li><span class="circle" role="img" aria-label="([^"]+)"[^>]*>(.)</span> (.*?)</li>'
+    r'<li><span class="circle" role="img" aria-label="([^"]+)"[^>]*>(.)</span> (.*?)'
+    r"(?: \((through [^)]+)\))?</li>"
 )
 
 
@@ -331,22 +336,32 @@ def test_the_overview_lists_every_operator_by_name_with_its_circle(logs, tmp_pat
     items = OVERVIEW_ITEM.findall(overview.group(1))
     registry = load_registry()
     names = sorted((c.display_name for c in registry.values()), key=str.casefold)
-    assert [html.unescape(name) for _, _, name in items] == names
+    assert [html.unescape(name) for _, _, name, _ in items] == names
     data = status.build(registry, status.load_runs(logs), None, NOW)
     by_name = {c.display_name: (i, c) for i, c in registry.items()}
-    for label, circle, name in items:
+    for label, circle, name, through in items:
         operator_id, config = by_name[html.unescape(name)]
         if config.enabled:
             shown = status.colour(data.operators[operator_id], NOW)
-            assert (circle, label) == (status.CIRCLES[shown], status.LABELS[shown])
+            assert (circle, label, through) == (status.CIRCLES[shown], status.LABELS[shown], "")
+        elif config.covered_by is None:
+            assert (circle, label, through) == (status.CIRCLES[status.GREY], "Switched off", "")
         else:
-            assert (circle, label) == (status.CIRCLES[status.GREY], "Switched off")
+            feeds = [data.operators[i] for i in config.covered_by.operators]
+            shades = {status.colour(feed, NOW) for feed in feeds}
+            shown = shades.pop() if len(shades) == 1 else status.YELLOW
+            assert circle == status.CIRCLES[shown]
+            assert label.startswith(status.LABELS[shown] + ", through ")
+            if len(feeds) <= 2:
+                assert through == "through " + " and ".join(html.escape(f.name) for f in feeds)
+            else:
+                assert through == f"through {len(feeds)} other feeds"
     # An operator switched on but not fetched yet is grey, and says so.
     empty = tmp_path / "empty"
     empty.mkdir()
     page, _ = render(empty, tmp_path / "out")
     overview = re.search(r'<ul class="off overview">(.*?)</ul>', page)
-    labels = [label for label, _, _ in OVERVIEW_ITEM.findall(overview.group(1))]
+    labels = [label for label, _, _, _ in OVERVIEW_ITEM.findall(overview.group(1))]
     assert labels.count("Not fetched yet") == sum(c.enabled for c in registry.values())
 
 
