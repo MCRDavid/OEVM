@@ -90,6 +90,13 @@ engagement:
         set.
       quote: If you would like access to a larger data set please fill in the form linked below
       evidence_url: https://www.believ.com/open-data/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Believ's public charging map, linked from its open data page, was read. It lists 980
+        locations and, for each location, its chargers with the labels the open data API asks
+        for. Believ's website terms, which name the map, were read the same day.
+      evidence_file: evidence/believ/2026-12-20-map-check.md
 access_requested: 2026-10-23
 access_granted: 2026-10-23
 sources:
@@ -117,6 +124,20 @@ sources:
       address, phone number, the purpose and use of the data, how it will be stored and
       secured, whether it will be shared or sent outside the UK or EEA, ISO 27001 or 27701
       certification and a data protection officer.
+  - url: https://charge.believ.com/map
+    note: >-
+      Believ's public charging map ("Find A charge point"), linked from its open data page, read
+      2026-12-20 without signing in. It lists every location with its address, coordinates and
+      connectors, and each location's chargers by label (evidence/believ/2026-12-20-map-check.md).
+  - url: https://www.believ.com/legal-notices/
+    note: >-
+      Believ's website legal notices, read 2026-12-20. They say the website and its content may
+      not be copied, published or distributed.
+  - url: https://www.believ.com/drivers/terms-conditions/
+    note: >-
+      Believ's customer terms, linked from the charging map, read 2026-12-20. Clause 11.2 says the
+      website, app and Believ Map may not be used in ways the terms do not permit, including
+      distribution of all or part of them.
 findings:
   - date: 2026-10-23
     kind: access
@@ -135,6 +156,16 @@ findings:
       address field holds the country code "GB" rather than a street address.
     handling: Recorded only; no Believ data is on the map.
     evidence_url: https://api.believ.com/1.0/evses/A1190
+  - date: 2026-12-20
+    kind: access
+    summary: >-
+      Believ's public charging map lists all 980 of its locations and the label of every charger,
+      which is what its open data API needs to answer. Believ's website terms, which name the map,
+      say its content may not be copied or distributed; the open data API states no terms.
+    handling: >-
+      Recorded only. Believ stays off the map while the repository owner decides whether to use
+      the map's labels to read chargers from the open data API.
+    evidence_url: https://charge.believ.com/map
 notes: >-
   Access to Believ's API is through a free self-serve account on its API portal, which gives
   a client id and secret and the documentation after registering (done 2026-10-23). The API
