@@ -60,17 +60,34 @@ engagement:
       summary: >-
         Asked Joju where its open charge point data under the Public Charge Point Regulations is published, through a ticket on its support desk, which confirmed the ticket was created.
       evidence_url: https://www.jojusolar.co.uk/contact-us/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        On 2026-12-20 jojucharging.com still failed over https and over http served only a
+        bare redirect page, so it no longer looks like Joju's charging site. Joju's charging
+        pages now live under Joju Solar's site (jojusolar.co.uk/joju-charging/); they have no
+        open data, regulations or map link. Its app is published by Paythru and joins the
+        EVOpencard network (app store listings, pointers only).
+      evidence_url: https://www.jojusolar.co.uk/joju-charging/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Portsmouth City Council said in May 2025 that Zest is replacing and upgrading over 80
+        sites previously run by Joju and ubitricity (as reported by Government Technology). Zest
+        is on the map, so Joju's Portsmouth sites are expected there; who runs its other sites,
+        such as Eastleigh, is unknown.
+      evidence_url: https://governmenttechnology.co.uk/news/28052025/portsmouth-launch-new-ev-chargepoint-scheme
 access_requested: 2026-12-01
 access_granted: null
 sources:
-  - url: https://jojucharging.com/
+  - url: https://www.jojusolar.co.uk/joju-charging/
     note: >-
-      Joju's home page. On 2026-10-10 the first automated check failed while setting up the
-      secure connection and a second answered HTTP 503, so it was not read.
+      Joju Charging's pages on Joju Solar's site (read 2026-12-20), which replace
+      jojucharging.com: on 2026-12-20 that address failed over https and over http served only
+      a bare redirect page. No open data page was found.
 findings: []
 notes: >-
-  Joju says its installed chargers run on the Mer network. Mer UK's feed checked on 2026-10-23
-  names no Joju sites and has none of Joju's Hampshire sites (Portsmouth, Eastleigh). Next
-  step: a written request to Joju (https://www.jojusolar.co.uk/) for its network's open data,
-  once the request wording is agreed.
+  Joju says its installed chargers run on the Mer network; Mer UK's feed (2026-10-23) names no
+  Joju sites. Its Portsmouth sites passed to Zest from May 2025 (council, as reported). Joju's
+  charging pages are now on jojusolar.co.uk; a request was sent on 2026-12-01 with no reply yet.
 enabled: false

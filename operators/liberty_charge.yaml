@@ -30,6 +30,21 @@ engagement:
         2026-10-10 (a dropped secure connection, then HTTP 503), so its open data route is
         not yet known; it needs checking in a browser.
       evidence_url: https://libertycharge.co.uk/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Looked for a newer website on 2026-12-20. Search results named no rebrand, new owner
+        or new domain, and press and partner pages still point to libertycharge.co.uk.
+        libertycharge.co.uk answered HTTP 503 and libertycharge.com reset the secure
+        connection, so neither was read; the address is still taken as Liberty Charge's own.
+      evidence_url: https://libertycharge.co.uk/
+    - date: 2026-12-20
+      action: page_checked
+      summary: >-
+        Trade press of 18 April 2023 reports that Liberty Charge rebranded as Believ, still
+        owned by Liberty Global and Zouk Capital. Its chargers are therefore Believ's
+        (operators/believ.yaml), not a separate network (press reports, not confirmed by Believ).
+      evidence_url: https://transportandenergy.com/2023/04/18/liberty-charge-rebrands-to-believ/
 access_requested: null
 access_granted: null
 sources:
@@ -40,6 +55,7 @@ sources:
       was not read.
 findings: []
 notes: >-
-  Liberty Charge's website could not be read on 2026-10-10. The next step is to read it in a
-  browser and look for an open data or regulations link.
+  Liberty Charge rebranded as Believ in April 2023 (trade press, not confirmed by Believ), so
+  its chargers are covered by operators/believ.yaml. This file is kept only as a record of the
+  old name; libertycharge.co.uk no longer answers.
 enabled: false
