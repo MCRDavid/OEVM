@@ -43,8 +43,8 @@ moving forward?"
   apart, counting the token call against the 100 a day, so about 72 chargers a day. The job
   keeps the time of its last request between runs, so the gap holds across runs. The API is
   Believ's documented open data, but it gives less than the map for some fields: on
-  23 October 2026 it gave one flat price per kWh with its VAT rate where the map gives a day
-  and a night price (evidence/believ/2026-10-23-api-check.md). How each answer is combined
+  23 October 2026 it gave a fast charger one flat price per kWh with its VAT rate, where the
+  map gives fast chargers a day and a night price (evidence/believ/2026-10-23-api-check.md). How each answer is combined
   with the copy is added to this record, with the owner's decision, when the job is built.
 - **New sites from a weekly look at the map's list.** In the same later change, once a week
   the map's site list alone is read again (two requests), and for each new site its
