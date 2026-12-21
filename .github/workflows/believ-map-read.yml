@@ -1,0 +1,48 @@
+name: Read Believ's map
+
+# Reads Believ's public map once and keeps the answers as an artifact (ADR 0041): every
+# site, charger and connector tariff on https://charge.believ.com/map, about 4,200 requests
+# one at a time, at least 2 seconds apart, with the project User-Agent and no key. Started
+# by hand only; nothing here runs on a schedule. The copy is then checked and committed to
+# read_copies/believ/ by a pull request, and the daily run reads it from there without
+# asking Believ anything.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never two reads of the map at once.
+concurrency:
+  group: believ-map-read
+  cancel-in-progress: false
+
+jobs:
+  read:
+    name: Read Believ's map once
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # About 4,200 requests at 2 seconds take about 2 hours 20 minutes, plus the answers'
+    # own time; GitHub's own limit for a job is 6 hours.
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v7
+
+      - name: Install dependencies from the lock file
+        run: uv sync --locked
+
+      - name: Read every site, charger and tariff, one request at a time
+        run: uv run python -m pipeline.believ_map --out believ-copy
+
+      - name: Keep the copy for the pull request that commits it
+        uses: actions/upload-artifact@v7
+        with:
+          name: believ-map-copy
+          path: believ-copy
+          retention-days: 30
+          if-no-files-found: error

@@ -10601,7 +10601,7 @@
       "id": "believ",
       "name": "Believ",
       "enabled": false,
-      "adapter": "unknown",
+      "adapter": "custom",
       "engagement": {
         "status": "key_on_request",
         "label": "Key issued on request",

@@ -3,7 +3,7 @@ id: believ
 display_name: Believ
 ocpi_country_code: unknown
 ocpi_party_id: unknown
-adapter: unknown
+adapter: custom
 base_url: unknown
 endpoints: {}
 auth:
