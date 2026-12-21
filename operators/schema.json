@@ -1021,6 +1021,58 @@
       "title": "LineToLineVoltage",
       "type": "object"
     },
+    "MapCopy": {
+      "additionalProperties": false,
+      "description": "The repository owner's recorded decision to show a copy of this operator's data read\nonce, as a whole, from the interface behind its own public map, because its documented\nAPI cannot list its charge points (ADR 0041, under ADR 0040). Used with its custom\nadapter.\n\nThe copy is kept in the repository exactly as read (gzipped) and read as it is on every\nrun, with no request to the operator. Its records carry the time of the read, never the\ntime of the run, and every charge point status is shown as unknown, because a status\nread once says nothing about now.",
+      "properties": {
+        "decided": {
+          "description": "Date the owner made the decision (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "basis": {
+          "description": "Why the copy may be shown.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "map_url": {
+          "description": "The operator's public map the copy was read from.",
+          "pattern": "^https?://\\S+$",
+          "title": "Map Url",
+          "type": "string"
+        },
+        "folder": {
+          "description": "The folder that holds the copy's files, read_copies/<operator id>.",
+          "pattern": "^read_copies/[a-z0-9_]+$",
+          "title": "Folder",
+          "type": "string"
+        },
+        "made_at": {
+          "description": "When the read finished, to the second, with its time zone: the time the copy's files carry. Shown as the date of the data.",
+          "format": "date-time",
+          "title": "Made At",
+          "type": "string"
+        },
+        "seconds_between_requests": {
+          "description": "Seconds between requests to the map's host while it is read. The map states no limit, so at least 2, above the project's minimum of 1.",
+          "minimum": 2,
+          "title": "Seconds Between Requests",
+          "type": "number"
+        }
+      },
+      "required": [
+        "decided",
+        "basis",
+        "map_url",
+        "folder",
+        "made_at",
+        "seconds_between_requests"
+      ],
+      "title": "MapCopy",
+      "type": "object"
+    },
     "MissingPublishFlag": {
       "additionalProperties": false,
       "description": "The repository owner's recorded decision to show locations that have no publish flag.\n\nOCPI 2.2.1 requires every location to have a publish flag, and a location with publish\nset to false may not be shown on a website or app. Without this decision, locations\nwith no flag are never kept. A flag set to false is always respected, whatever is\nrecorded here.",
@@ -2336,6 +2388,18 @@
       ],
       "default": null,
       "description": "Only by the repository owner's decision, with the sent_copy adapter: show a copy of the operator's data that it sent, dated as made, with every charge point status unknown (ADR 0029). Null means a sent copy is never shown."
+    },
+    "map_copy": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MapCopy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only by the repository owner's decision, with the operator's custom adapter: show a copy of the operator's data read once from its own public map, dated as read, with every charge point status unknown (ADR 0041). Null means no such copy is shown."
     },
     "covered_by": {
       "anyOf": [

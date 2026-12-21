@@ -884,9 +884,7 @@ class PoliteClient:
                 self.events.append(event)
                 self._notice(event)
 
-    def _send(
-        self, method: str, url: str, headers: dict[str, str], body: dict | None
-    ) -> httpx.Response:
+    def _send(self, method: str, url: str, headers: dict[str, str], body: object) -> httpx.Response:
         if self._request_ids:
             # OCPI 2.2.1 section 4.1.1: a new request ID for every request, and a
             # correlation ID; a plain GET starts its own chain, so the two are the same.
@@ -906,6 +904,16 @@ class PoliteClient:
         adapter that handles that error itself.
         """
         return self._request("GET", url, return_at_once=return_at_once)
+
+    def post_json(
+        self, url: str, body: object, *, headers: dict[str, str] | None = None
+    ) -> httpx.Response:
+        """POST body as JSON to url, retrying temporary failures as get() does. Only for a
+        read that takes its question in the body, such as the actions behind Believ's
+        public map (ADR 0041); it never sends a key."""
+        if self._secrets:
+            raise FeedError(f"not posting to {redact_url(url)} from a client that holds a key")
+        return self._request("POST", url, body=body, headers=headers)
 
     def connect_handshake(self, config: OperatorConfig) -> OperatorConfig:
         """Ask the handshake Worker for the operator's token and addresses (ADR 0025).
@@ -1013,7 +1021,7 @@ class PoliteClient:
         method: str,
         url: str,
         *,
-        body: dict | None = None,
+        body: object = None,
         return_at_once: frozenset[int] = frozenset(),
         headers: dict[str, str] | None = None,
         shown: str | None = None,

@@ -265,3 +265,14 @@ def test_the_site_is_built_from_the_newest_main():
     steps = _load("deploy.yml")["jobs"]["deploy"]["steps"]
     checkout = next(s for s in steps if s.get("uses", "").startswith("actions/checkout"))
     assert checkout["with"]["ref"] == "main"
+
+
+def test_believ_s_map_is_read_only_by_hand_from_main_one_read_at_a_time():
+    workflow = _load("believ-map-read.yml")
+    # PyYAML reads the key "on" as True.
+    assert set(workflow[True]) == {"workflow_dispatch"}
+    assert workflow["concurrency"]["cancel-in-progress"] is False
+    job = workflow["jobs"]["read"]
+    assert job["if"] == "github.ref == 'refs/heads/main'"
+    runs = [step.get("run", "") for step in job["steps"]]
+    assert "uv run python -m pipeline.believ_map --out believ-copy" in runs

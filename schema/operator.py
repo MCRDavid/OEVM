@@ -1214,6 +1214,44 @@ class SentCopy(_Model):
         return self
 
 
+class MapCopy(_Model):
+    """The repository owner's recorded decision to show a copy of this operator's data read
+    once, as a whole, from the interface behind its own public map, because its documented
+    API cannot list its charge points (ADR 0041, under ADR 0040). Used with its custom
+    adapter.
+
+    The copy is kept in the repository exactly as read (gzipped) and read as it is on every
+    run, with no request to the operator. Its records carry the time of the read, never the
+    time of the run, and every charge point status is shown as unknown, because a status
+    read once says nothing about now.
+    """
+
+    decided: dt.date = Field(description="Date the owner made the decision (YYYY-MM-DD).")
+    basis: NeutralText = Field(description="Why the copy may be shown.")
+    map_url: SafeUrl = Field(description="The operator's public map the copy was read from.")
+    folder: str = Field(
+        pattern=r"^read_copies/[a-z0-9_]+$",
+        description="The folder that holds the copy's files, read_copies/<operator id>.",
+    )
+    made_at: dt.datetime = Field(
+        description="When the read finished, to the second, with its time zone: the time "
+        "the copy's files carry. Shown as the date of the data."
+    )
+    seconds_between_requests: float = Field(
+        ge=2,
+        description="Seconds between requests to the map's host while it is read. The map "
+        "states no limit, so at least 2, above the project's minimum of 1.",
+    )
+
+    @model_validator(mode="after")
+    def _check(self) -> "MapCopy":
+        if self.made_at.tzinfo is None:
+            raise ValueError("made_at needs a time zone, for example 2026-12-21T20:00:00Z")
+        if self.decided > self.made_at.date():
+            raise ValueError("the copy was made before the owner decided to read it")
+        return self
+
+
 class ExcludedLocation(_Model):
     id: str = Field(min_length=1, description="The location's OCPI id, exactly as sent.")
     name: str = Field(min_length=1, description="The location's name as the feed sends it.")
@@ -1533,6 +1571,13 @@ class OperatorConfig(_Model):
         "show a copy of the operator's data that it sent, dated as made, with every charge "
         "point status unknown (ADR 0029). Null means a sent copy is never shown.",
     )
+    map_copy: MapCopy | None = Field(
+        default=None,
+        description="Only by the repository owner's decision, with the operator's custom "
+        "adapter: show a copy of the operator's data read once from its own public map, "
+        "dated as read, with every charge point status unknown (ADR 0041). Null means no "
+        "such copy is shown.",
+    )
     covered_by: CoveredBy | None = Field(
         default=None,
         description="Only by the repository owner's decision, for a switched-off operator: "
@@ -1593,6 +1638,7 @@ class OperatorConfig(_Model):
                 self.base_url == "unknown"
                 and not self.endpoints
                 and self.sent_copy is None
+                and self.map_copy is None
                 and self.ocpi_handshake is None
             ):
                 problems.append("an enabled operator needs a base_url or at least one endpoint")
@@ -1621,6 +1667,13 @@ class OperatorConfig(_Model):
                 problems.append("a sent copy is never fetched, so its auth method is none")
             if self.relay is not None or self.expired_certificate is not None:
                 problems.append("a sent copy is never fetched, so it has no relay or certificate")
+        if self.map_copy is not None:
+            if self.adapter != "custom":
+                problems.append("a map copy is read by the operator's custom adapter")
+            if self.map_copy.folder != f"read_copies/{self.id}":
+                problems.append(f"a map copy's folder must be read_copies/{self.id}")
+            if self.sent_copy is not None:
+                problems.append("an operator has a sent copy or a map copy, not both")
         if self.response_envelope != "ocpi" and self.adapter != "ocpi_221":
             problems.append("response_envelope only applies to the ocpi_221 adapter")
         if self.response_envelope == "by_module" and (

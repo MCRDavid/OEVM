@@ -20,6 +20,7 @@ decisions are in docs/adr/.
   then its status files for the site: uv run python -m pipeline.live_site --map build --live build
 - Daily run (workflows only, not locally): uv run python -m pipeline.run --live all --log-dir logs --publish build
 - Status refresh (the Refresh statuses workflow only, not locally): uv run python -m pipeline.refresh --live all
+- Believ's one-off map read (the Read Believ's map workflow only, not locally): uv run python -m pipeline.believ_map --out believ-copy
 - After changing a model: uv run python -m schema.export (CI runs it with --check)
 - After changing operators/*.yaml: uv run python -m pipeline.transparency (CI runs it with --check)
 - After changing the notice in docs/PRIVACY_AND_COOKIES.md: uv run python -m pipeline.privacy (CI runs it with --check)
@@ -39,6 +40,8 @@ decisions are in docs/adr/.
   lists in one response. Roam gives its OCPI 2.1.1 connectors their 2.2.1 names. Qwello's own JSON
   becomes OCPI 2.2.1; its prices come from the one file its tariff page reads.
   adapters/sent_copy.py: reads a copy an operator sent (sent_copies/<id>/, gzipped as received; ADR 0029).
+  adapters/believ.py: reads the copy of Believ's public map (read_copies/believ/, map_copy, ADR 0041);
+  pipeline/believ_map.py makes that copy, run only by the Read Believ's map workflow.
   adapters/connected_kerb.py: custom adapter for Connected Kerb's CPMS Public API (charging
   pools read as locations, paged by page and limit, stepSize read as step_size).
   adapters/eco_movement.py: Eco-Movement's PCPR API (adapter eco_movement_pcpr), ocpi_221 with pages of
@@ -196,6 +199,9 @@ decisions are in docs/adr/.
 - Show a copy of its data that an operator sent (sent_copies/<id>/) only where the operator file
   records the owner's decision in sent_copy (ADR 0029): kept exactly as received, dated when it was
   made, every status unknown, and said to be a copy wherever it is shown; never add one yourself.
+- Show a copy read once from an operator's public map (read_copies/<id>/) only where the operator
+  file records the owner's decision in map_copy (ADR 0041): kept exactly as read, dated when it was
+  read, every status unknown; never read a whole map again without the owner; never add one yourself.
 - Fetch through the relay (relay/worker.js) only when the operator file records the owner's
   decision in relay; only feeds that need no key; same User-Agent and rate limits; never
   rotate addresses or disguise the project. Cloudflare deploys relay/ from main (relay/wrangler.toml).
