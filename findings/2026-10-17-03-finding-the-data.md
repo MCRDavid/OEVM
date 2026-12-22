@@ -44,6 +44,10 @@ one. We found no terms, licence or rate limits on these pages, signed in or not.
 **Update, 23 October 2026:** the project has since added a small service of its own that can answer
 that exchange. It has not yet asked Tesla for an invitation.
 
+**Update, 22 December 2026:** the project sent Tesla's connection form on 1 December 2026, Tesla's
+system connected within a minute, and Tesla's UK sites have been on the map since that day. See [the
+post on five networks added in December](findings/five-networks-in-december/).
+
 ## Forms, phone lines and agreements
 
 - **Request forms.** 17 networks in our register are recorded as offering access on request: their
@@ -70,6 +74,10 @@ that exchange. It has not yet asked Tesla for an invitation.
 feed address or request route, and its page on the regulations is unchanged. No request had been
 sent to Osprey or FOR EV by 21 November 2026. See [the post on Go Zero's feed and networks with no
 data route](findings/go-zero-and-no-data-route/).
+
+**Update, 22 December 2026:** Osprey was asked on 1 December 2026 and sent an address, a username
+and a password the same day. See [the post on five networks added in
+December](findings/five-networks-in-december/).
 
 ## Terms on the data
 
@@ -117,6 +125,11 @@ through a full fetch three times on 8 and 9 October 2026, after 54 to 58 pages.
 **Update, 21 November 2026:** Go Zero's feed was found on 20 November 2026, on a newer host, read
 by a public dashboard that Go Zero's website links, and its 57 locations are now on the map. See
 [the post on Go Zero's feed](findings/go-zero-and-no-data-route/).
+
+**Update, 22 December 2026:** trade press of April 2023 reports that Liberty Charge was renamed
+Believ. See [the post on checking the missing networks
+again](findings/missing-networks-checked-again/). Many chargers have now left ChargePlace Scotland
+for EZO: see [the post on sites listed twice](findings/listed-twice/).
 
 A rename or move can break the links that data users rely on, and we found no complete public list
 of data addresses to update.

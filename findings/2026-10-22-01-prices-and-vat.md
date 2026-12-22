@@ -73,6 +73,12 @@ penny, half pennies rounding up, so that char.gy charger's "from 39p" is unchang
 prices](findings/pod-prices-exclude-vat/) and [the post on prices that said
 "from"](findings/prices-that-said-from/).
 
+**Update, 22 December 2026:** from 28 November 2026 a price with VAT added by this project is marked
+"including VAT*", with one footnote. Of the five networks added in December, Tesla, EZO and Qwello
+do not say whether their prices include VAT. The map adds it for Tesla and EZO, and reads Qwello's
+prices as already including it. See [the post on those
+networks](findings/five-networks-in-december/) for why.
+
 ## Other ways prices differ
 
 Prices also differ between feeds in ways that VAT does not explain, set out in [the post on data

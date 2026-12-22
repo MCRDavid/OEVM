@@ -88,11 +88,18 @@ Dragon Charging's, were read in a browser on 20 November 2026. EasyGo is now EZO
 Dragon Charging show no data route. See [the post on Go Zero's feed and networks with no data
 route](findings/go-zero-and-no-data-route/).
 
+**Update, 22 December 2026:** EZO's data has been on the map since 2 December 2026. See [the post on
+five networks added in December](findings/five-networks-in-december/).
+
 Some networks turn out to sit inside others. Joju says its chargers run "on the Mer network", but
 Mer UK's feed, checked on 23 October 2026, names no Joju site and has none in Portsmouth or
 Eastleigh, where Joju runs public chargers. Elmtronics' website did not load, and Mer's own [news
 page](https://uk.mer.eco/news/mer-acquires-elmtronics-expandong-its-uk-ev-charging-business/) of 5
 January 2022 says Mer Fleet Services Ltd acquired Elmtronics.
+
+**Update, 22 December 2026:** Joju's Portsmouth sites were passing to Zest from May 2025, as reported
+by Government Technology. See [the post on checking the missing networks
+again](findings/missing-networks-checked-again/).
 
 ## Requests sent
 
