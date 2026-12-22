@@ -9,6 +9,11 @@ near the end of its list for a day. Roam's locations address has answered HTTP 5
 Since 13 November 2026 every request that is tried again is listed, with its answer, in each run's
 log and on the [feed health page](status/).
 
+**Update, 22 December 2026:** Roam's address answered again on 24 November 2026, a day after its
+chargers left the map. Mer UK's feed was also refusing some hourly requests from 15 November 2026,
+which we had not noticed when this post was written. See [the post on refusals in
+December](findings/refusals-in-december/).
+
 ## Eco-Movement: refused within its published limits
 
 The map reads 23 networks through Eco-Movement's platform, each with its own token. Eco-Movement

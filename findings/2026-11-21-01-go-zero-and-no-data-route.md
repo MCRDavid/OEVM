@@ -5,6 +5,12 @@ up behind a public dashboard linked from Go Zero's own website, and by the daily
 2026 its 57 locations were on the map. The same day, checks of eleven other networks' websites in a
 browser found no open data route for any of them, and showed that EasyGo is now EZO.
 
+**Update, 22 December 2026:** all eleven except Alfa Power were asked on 1 December 2026, with EZO
+and Tesla. Osprey, Connected Kerb, Qwello, EZO and Tesla gave access the same day, and their
+chargers are on the map. See [the post on five networks added in
+December](findings/five-networks-in-december/) and [the post on checking the missing networks
+again](findings/missing-networks-checked-again/).
+
 ## Go Zero: the feed behind the dashboard
 
 In October Go Zero's open data page answered "page not found" (see [the post on finding the

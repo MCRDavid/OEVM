@@ -48,6 +48,9 @@ on 15 November 2026. Eight got a note:
 - ESB ecars: a membership.
 - ubitricity: a Shell Recharge subscription.
 
+**Update, 22 December 2026:** Osprey, on the map since 2 December 2026, has a note too: paying in its
+app is cheaper than contactless.
+
 Mer UK did not get one, because a registered user saves very little, and only at locations on its
 guest tariff, which the note cannot pick out. Neither did Arnold Clark Charge, whose subscription is
 already listed with its price as an Octopus Electroverse plan, or RAW Charging, which publishes no

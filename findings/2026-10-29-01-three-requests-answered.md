@@ -48,6 +48,9 @@ between requests to the host, so its daily read of the two addresses takes about
 answered HTTP 502 in every daily fetch, so the map shows Roam's chargers as they were that morning.
 See [the post on refusals and outages](findings/refusals-and-outages/).
 
+**Update, 22 December 2026:** Roam's chargers left the map on 23 November 2026 and came back the next
+day. See [the post on refusals in December](findings/refusals-in-december/).
+
 ### An older version of OCPI
 
 The records come in OCPI response objects but use OCPI 2.1.1 field names. Locations give type
