@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-12-20",
+  "last_reviewed": "2026-12-22",
   "disclaimer": "OEVM is a personal, experimental project for learning about AI tools. Much of its code and text was written with an AI assistant, and it will contain mistakes. Charger data comes from the operators and other sources credited on every record, and remains their work. Everything is provided \"as is\", with no warranty or guarantee of any kind. Always check prices and availability at the charger.",
   "regulation": {
     "summary": "The Public Charge Point Regulations 2023 set no limit on how often data users may request the data. Regulation 10(5) requires the data to be available free of charge without terms on its use. DfT's guidance allows terms covering the means of access, which is where operators' rate limits come from.",
@@ -6078,7 +6078,11 @@
       "own_feed_over_copies": null,
       "covered_by": null,
       "own_sites_over_old_records": null,
-      "relay": null,
+      "relay": {
+        "decided": "2026-12-22",
+        "reason": "From 20 December 2026 Cloudflare in front of Mer's site answered HTTP 403 to some requests from GitHub Actions runners and not others: the daily run was refused on 20 and 22 December and four hourly status refreshes in between, while other hours, and requests from another network, were answered normally. The repository owner decided to fetch the feed through the project's relay on Cloudflare Workers, with the project's User-Agent and the same rate limits.",
+        "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/50970668693"
+      },
       "expired_certificate": null,
       "excluded_locations": null,
       "sent_copy": null,
@@ -6132,6 +6136,16 @@
           "summary": "Each tariff gives one price per kWh as seven elements, one for each day of the week, each restricted to 00:00 to 23:59 and a max_duration of 86,400 seconds.",
           "handling": "Prices are shown as published, so a tariff's description names each day separately with the same price.",
           "evidence_url": "https://uk.mer.eco/wp-json/ozev/v1/data",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-22",
+          "kind": "access",
+          "kind_label": "Access",
+          "summary": "The feed answered HTTP 403 (server cloudflare) to the daily run from a GitHub Actions runner on 2 November, 28 November, 20 December and 22 December 2026, and to some hourly status refreshes from 20 to 22 December, while other refreshes and requests from another network the same mornings were answered normally.",
+          "handling": "Each time the map kept the last good copy, at most a day old. On 22 December 2026 the repository owner decided to fetch the feed through the project's relay (see relay above). The project did not contact Mer about the refusals.",
+          "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/50970668693",
           "status": "open",
           "resolved_date": null
         }

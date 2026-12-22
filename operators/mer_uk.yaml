@@ -50,6 +50,19 @@ licence:
     those general terms as not covering the open data, which Mer publishes under the
     regulations, and regulation 10(5) requires it to be available without terms on its use.
   checked: 2026-10-10
+relay:
+  decided: 2026-12-22
+  reason: >-
+    From 20 December 2026 Cloudflare in front of Mer's site answered HTTP 403 to some
+    requests from GitHub Actions runners and not others: the daily run was refused on 20
+    and 22 December and four hourly status refreshes in between, while other hours, and
+    requests from another network, were answered normally. The repository owner decided to
+    fetch the feed through the project's relay on Cloudflare Workers, with the project's
+    User-Agent and the same rate limits.
+  evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/50970668693
+  url_variable: OEVM_RELAY_URL
+  secret_name: OEVM_RELAY_TOKEN
+  path_prefix: /mer-uk
 engagement:
   status: open_anonymous
   evidence:
@@ -117,10 +130,22 @@ findings:
       Prices are shown as published, so a tariff's description names each day separately
       with the same price.
     evidence_url: https://uk.mer.eco/wp-json/ozev/v1/data
+  - date: 2026-12-22
+    kind: access
+    summary: >-
+      The feed answered HTTP 403 (server cloudflare) to the daily run from a GitHub Actions
+      runner on 2 November, 28 November, 20 December and 22 December 2026, and to some
+      hourly status refreshes from 20 to 22 December, while other refreshes and requests
+      from another network the same mornings were answered normally.
+    handling: >-
+      Each time the map kept the last good copy, at most a day old. On 22 December 2026 the
+      repository owner decided to fetch the feed through the project's relay (see relay
+      above). The project did not contact Mer about the refusals.
+    evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/50970668693
 notes: >-
   The response is OCPI 2.2.1 records in a different wrapper, read by the ocpi_221 adapter
   with response_envelope set to by_module. Since June 2026 the network has been run by Mer
   Fleet Services Ltd after a management buyout; the feed still names the operator "Mer".
-  Not yet fetched from a GitHub Actions runner; the first daily run will show whether the
-  host answers requests from there.
+  Fetched through the project's relay since 22 December 2026, after Cloudflare refused some
+  requests from GitHub Actions runners.
 enabled: true

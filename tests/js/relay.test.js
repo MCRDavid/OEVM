@@ -40,10 +40,11 @@ afterEach(() => {
   globalThis.fetch = realFetch;
 });
 
-test("only the listed GeniePoint files are relayed", () => {
+test("only the listed GeniePoint and Mer UK files are relayed", () => {
   assert.deepEqual(Object.values(ROUTES), [
     "https://opendata.geniepoint.co.uk/locations",
     "https://opendata.geniepoint.co.uk/tariffs",
+    "https://uk.mer.eco/wp-json/ozev/v1/data",
   ]);
 });
 

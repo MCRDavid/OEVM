@@ -23,6 +23,7 @@
 export const ROUTES = {
   "/geniepoint/locations": "https://opendata.geniepoint.co.uk/locations",
   "/geniepoint/tariffs": "https://opendata.geniepoint.co.uk/tariffs",
+  "/mer-uk/wp-json/ozev/v1/data": "https://uk.mer.eco/wp-json/ozev/v1/data",
 };
 
 // Retry-After matters: the daily run waits as long as the operator asks before trying again.
