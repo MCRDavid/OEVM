@@ -19,9 +19,9 @@ The other seven are APCOA, Dragon Charging, Joju, LEAP24, Rontec, TotalEnergies 
 from them had been recorded by 22 December 2026. The [transparency page](transparency/) has the date
 and channel of each request.
 
-In [the November post](findings/go-zero-and-no-data-route/) we had found no open data page for
-Osprey, Connected Kerb or Qwello, and when we last looked their websites still did not say where the
-data is. Asking was the only way we found to reach it.
+In November we found no open data page or feed address on the websites of Osprey, Connected Kerb or
+Qwello (see [the November post](findings/go-zero-and-no-data-route/)). Asking was the only way we
+found to reach their data.
 
 ## Tesla: connected within a minute
 
@@ -30,10 +30,10 @@ side must run a service that Tesla can call. The project built one in October 20
 the form on 1 December 2026, choosing UK sites, and Tesla's system connected within a minute. We
 found no terms, licence or rate limit on its developer pages.
 
-- **Prices.** The feed gives no VAT rate. At one site on 1 December 2026, Tesla's app showed 78p and
-  44p per kWh for drivers who are not members where the feed gave 0.65 and 0.37, which is those
-  prices with 20% added. By the owner's decision the map adds VAT. The overnight price came out a
-  penny higher than the app's, which we cannot explain.
+- **Prices.** The feed gives no VAT rate. At one site on 1 December 2026 it gave 0.65 and 0.37 per
+  kWh, and Tesla's app showed drivers who are not members 78p and 44p: the feed's prices with 20%
+  added. So, by the owner's decision, the map adds VAT. The overnight price then comes out a penny
+  higher than the app's, which we cannot explain.
 - **Congestion fee.** Tesla adds its own kind of charge to OCPI: a fee for staying on after the
   battery reaches a set level while the site is busy. The map shows it as an extra, with its
   conditions, and not as part of the price per kWh.
