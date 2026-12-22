@@ -4,7 +4,8 @@ Date: 2026-10-08. Status: accepted. (12 October 2026: ADR 0024 adds a timer to t
 Worker that starts the daily fetch on GitHub; the relay itself is unchanged. 16 October
 2026: ADR 0025, proposed, lets a separate Worker, not this relay, hold the tokens of an
 operator that connects by the OCPI credentials handshake; this relay still carries only
-feeds that need no key.)
+feeds that need no key. 22 December 2026: the owner decided to relay Mer UK too, after
+Cloudflare in front of its site refused some requests from GitHub's runners.)
 
 In the first daily run from GitHub Actions (8 October 2026), GeniePoint's open data files
 answered HTTP 403 to the first request, while the same files answered normally from
@@ -59,6 +60,8 @@ and to fetch the files from somewhere other than GitHub's servers.
 ## Needs testing
 
 - Whether GeniePoint answers requests from Cloudflare's network. Only a run can show it.
+  (It does: run 37860826824, 8 October 2026.) The same question is open for Mer UK, whose
+  site is itself behind Cloudflare (22 December 2026).
 - Whether the answer from the Worker is identical to a direct answer. The tests check the
   Worker passes status, body and paging headers through.
 

@@ -167,13 +167,13 @@ Source: https://docs.github.com/en/pages/getting-started-with-github-pages/confi
 
 ## 10. The relay (Cloudflare Workers)
 
-Some operators' servers refuse requests from GitHub's servers; GeniePoint is the first
-(see `operators/geniepoint.yaml`). The daily run fetches their files through one small
-Cloudflare Worker that you own. The Worker only fetches the files listed in it, only for
-requests carrying a secret token, and passes on the project's User-Agent unchanged. Each
-operator has its own path on it (for example `/geniepoint/...`), so a later operator only
-needs a new path in `relay/worker.js` and a decision in its file, not a new Worker or new
-secrets. The free plan allows up to 100 Workers, but one is enough for every relayed operator.
+Some operators' servers refuse requests from GitHub's servers; GeniePoint was the first
+(see `operators/geniepoint.yaml`) and Mer UK the second (`operators/mer_uk.yaml`). The
+daily run fetches their files through one small Cloudflare Worker that you own. The Worker
+only fetches the files listed in it, only for requests carrying a secret token, and passes
+on the project's User-Agent unchanged. Each operator has its own path on it (for example
+`/geniepoint/...`), so a later operator only needs a new path in `relay/worker.js` and a
+decision in its file, not a new Worker or new secrets. The free plan allows up to 100 Workers, but one is enough for every relayed operator.
 (Section 11's Worker is separate on purpose, because it holds an operator's token.) ADR 0010
 explains the decision.
 
@@ -293,9 +293,9 @@ the site with them, for the details screen. Nothing new needs setting up: the to
 Cloudflare's app posts a build result on commits and pull requests that change `relay/`.
 Menu names in Cloudflare's dashboard change from time to time; if a label differs, look
 for the nearest match. To stop using the relay, delete **both** GitHub secrets,
-`OEVM_RELAY_URL` and `OEVM_RELAY_TOKEN`: the daily run then asks GeniePoint directly again.
-Deleting only one stops GeniePoint's fetch with a message saying which is missing, on
-purpose, so a half-finished setup is noticed. To stop Cloudflare deploying from the
+`OEVM_RELAY_URL` and `OEVM_RELAY_TOKEN`: the daily run then asks GeniePoint and Mer UK
+directly again. Deleting only one stops their fetches with a message saying which is
+missing, on purpose, so a half-finished setup is noticed. To stop Cloudflare deploying from the
 repository, use **Disconnect** in the Worker's build settings.
 
 Sources: https://developers.cloudflare.com/workers/ci-cd/builds/ (with its configuration,

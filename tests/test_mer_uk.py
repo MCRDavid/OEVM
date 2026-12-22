@@ -74,3 +74,25 @@ def test_mer_uk_records_its_source_and_terms():
     assert any(
         source.url == "https://uk.mer.eco/live-charge-point-data/" for source in config.sources
     )
+
+
+def test_the_feed_goes_through_the_relay_with_the_same_path_and_user_agent(monkeypatch):
+    import httpx
+
+    from adapters.http import RELAY_TOKEN_HEADER, USER_AGENT
+
+    config = load_registry()["mer_uk"]
+    assert config.relay is not None and config.relay.decided.isoformat() == "2026-12-22"
+    monkeypatch.setenv(config.relay.url_variable, "https://relay.example.workers.dev")
+    monkeypatch.setenv(config.relay.secret_name, "test-relay-token-not-real")
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json={"data": {}})
+
+    with PoliteClient(config, transport=httpx.MockTransport(handler), sleep=lambda _s: None) as c:
+        c.get(FEED)
+    assert str(seen[0].url) == "https://relay.example.workers.dev/mer-uk/wp-json/ozev/v1/data"
+    assert seen[0].headers["User-Agent"] == USER_AGENT
+    assert seen[0].headers[RELAY_TOKEN_HEADER] == "test-relay-token-not-real"

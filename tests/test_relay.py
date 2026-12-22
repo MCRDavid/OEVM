@@ -160,3 +160,19 @@ def test_the_worker_settings_deploy_the_relay_and_nothing_else():
     # The only triggers are the timers that start Fetch daily and Refresh statuses
     # (ADR 0024 and ADR 0032, tests/test_daily_runs.py).
     assert set(settings.get("triggers", {})) == {"crons"}
+
+
+def test_every_relayed_feed_has_a_route_in_the_worker_and_nothing_else_does():
+    import re
+
+    source = (ROOT / "relay" / "worker.js").read_text(encoding="utf-8")
+    block = source.split("export const ROUTES = {", 1)[1].split("};", 1)[0]
+    routes = dict(re.findall(r'"(/[^"]+)":\s*"(https://[^"]+)"', block))
+    expected = {}
+    for config in load_registry().values():
+        if config.relay is None:
+            continue
+        for url in config.feed_urls():
+            path = httpx.URL(url).path
+            expected[config.relay.path_prefix + path] = url
+    assert routes == expected
