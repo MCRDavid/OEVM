@@ -40,6 +40,12 @@ asking: each request still carries the project's name and web address, at the sa
 is used only for feeds that need no key. The first daily fetch through it is due on 23 December
 2026. Whether Mer's address will answer the relay is not yet known.
 
+**Update, 23 December 2026:** Mer's address answers the relay. From 09:31 UTC on 22 December to 06:31
+UTC on 23 December 2026 it answered all 21 hourly refreshes and the daily fetch of 23 December, which
+put 180 locations on the map. It is too early to say the refusals have stopped: requests sent
+directly also had spells with none, the longest from 30 November to 5 December. One refresh, at 08:31
+UTC on 22 December, failed because the relay was not ready yet, not because Mer refused it.
+
 ## Roam: back in November, then two long waits
 
 [The post on November's refusals](findings/refusals-and-outages/) ended with Roam's locations
