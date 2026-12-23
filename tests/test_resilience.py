@@ -4,13 +4,15 @@ on the map when its fetch fails. No test touches the network."""
 
 import json
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import httpx
 import pytest
 
 from adapters import http
 from adapters.http import FeedError, rate_limit_state, server_hint
-from adapters.ocpi_221.client import fetch_module
+from adapters.ocpi_221 import AdapterResult
+from adapters.ocpi_221.client import ModuleFetch, fetch_module
 from pipeline import publish, run, status
 from pipeline.registry import load_registry
 from schema.runlog import RunLog
@@ -209,17 +211,25 @@ def replayed():
     return {r.operator_id: r for r in run.run_fixtures(load_registry())}
 
 
-def live_run(monkeypatch, replayed, tmp_path, name, failing=(), previous=None):
+def _empty(result, records=()):
+    """The same operator's answer with no sites: HTTP 200 and `records` for locations."""
+    locations = ModuleFetch("locations", URL, list(records), total_reported=0, complete=True)
+    return AdapterResult(result.operator_id, result.fetched_at, {"locations": locations})
+
+
+def live_run(monkeypatch, replayed, tmp_path, name, failing=(), previous=None, empty=()):
     def fake(config, **kwargs):
         if config.id in failing:
             raise FeedError(f"{config.id}: refused by the test")
+        if config.id in empty:
+            return _empty(replayed[config.id])
         return replayed[config.id]
 
     monkeypatch.setattr(run, "run_operator", fake)
     out, logs = tmp_path / name, tmp_path / f"{name}-logs"
     argv = ["--live", "all", "--publish", str(out), "--log-dir", str(logs)]
-    if previous is not None:
-        argv += ["--previous", str(previous)]
+    for folder in [previous] if isinstance(previous, Path) else previous or []:
+        argv += ["--previous", str(folder)]
     return run.main(argv), out, logs
 
 
@@ -266,6 +276,52 @@ def test_a_copy_kept_once_is_kept_again_with_its_first_date(monkeypatch, replaye
         for d in (first, second, third)
     ]
     assert len(set(dates)) == 1
+
+
+def test_an_answer_with_no_locations_keeps_the_last_good_copy(
+    monkeypatch, replayed, tmp_path, capsys
+):
+    # ubitricity's feed on 22 and 23 December 2026: HTTP 200 with no records.
+    _, before, _ = live_run(monkeypatch, replayed, tmp_path, "before")
+    code, after, logs = live_run(
+        monkeypatch, replayed, tmp_path, "after", previous=before, empty={"jolt"}
+    )
+    assert code == run.EXIT_KEPT_LAST_GOOD
+    assert _layer(after) == _layer(before)
+    log = RunLog.model_validate_json((logs / "jolt.json").read_text())
+    assert log.failed and log.kept_copy.locations > 0
+    assert "answered with no locations" in log.error
+    assert log.modules["locations"].records == 0
+    assert "the map shows the last good copy: jolt" in capsys.readouterr().err
+
+
+def test_an_answer_with_no_locations_stands_without_a_copy_to_keep(monkeypatch, replayed, tmp_path):
+    code, after, logs = live_run(monkeypatch, replayed, tmp_path, "after", empty={"jolt"})
+    assert code == 0
+    assert not any(f["properties"]["op"] == "jolt" for f in _layer(after)["features"])
+    assert not RunLog.model_validate_json((logs / "jolt.json").read_text()).failed
+    # Once it has left the map, the next empty answer has no sites to keep either.
+    code, _, logs = live_run(monkeypatch, replayed, tmp_path, "next", (), after, {"jolt"})
+    assert code == 0
+    assert not RunLog.model_validate_json((logs / "jolt.json").read_text()).failed
+
+
+def test_records_the_operator_does_not_publish_are_not_an_empty_answer(
+    monkeypatch, replayed, tmp_path
+):
+    _, before, _ = live_run(monkeypatch, replayed, tmp_path, "before")
+    withdrawn = _empty(replayed["jolt"], records=[{"id": "x", "publish": False}])
+    run.refuse_an_empty_answer(withdrawn, load_registry()["jolt"], [before])
+
+
+def test_older_files_bring_back_an_operator_the_newest_have_lost(monkeypatch, replayed, tmp_path):
+    _, older, _ = live_run(monkeypatch, replayed, tmp_path, "older")
+    _, newest, _ = live_run(monkeypatch, replayed, tmp_path, "newest", empty={"jolt"})
+    code, after, _ = live_run(
+        monkeypatch, replayed, tmp_path, "after", {"chargy"}, [newest, older], {"jolt"}
+    )
+    assert code == run.EXIT_KEPT_LAST_GOOD
+    assert _layer(after) == _layer(older)
 
 
 def test_an_old_or_replayed_copy_is_not_kept(monkeypatch, replayed, tmp_path):

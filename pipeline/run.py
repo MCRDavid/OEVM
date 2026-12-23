@@ -20,7 +20,8 @@ at the same time, until anything goes wrong there (where the owner has recorded
 slow_only_refused_key, an HTTP 429 that names no wait slows only its own key). If one
 operator fails, its failure is logged, the others are still fetched and published, and
 the map keeps showing the failed operator's last good copy from --previous (the files
-last published) when there is one (ADR 0018). The exit code is 3 when every failed
+last published) when there is one (ADR 0018). A feed that answers with no locations at all
+counts as failed while there is such a copy to show. The exit code is 3 when every failed
 operator kept its last good copy, and 2 when one was left off the map, so a failure is
 visible without holding back the rest. Live runs print how far each operator has got as
 they go (pipeline.progress).
@@ -344,6 +345,45 @@ def run_fixtures(operators: dict[str, OperatorConfig]) -> list[AdapterResult]:
     return results
 
 
+def last_good_copy(
+    previous: list[Path], config: OperatorConfig, now: datetime
+) -> tuple[publish.KeptCopy | None, str]:
+    """The operator's copy to keep from the first of the --previous folders that has its
+    sites, and why not when none has a copy. A copy with no sites, from a day the feed
+    answered with none, is kept only when no other folder has a better one."""
+    without_sites, reasons = None, []
+    for folder in previous:
+        copy, why = publish.last_good_copy(folder, config.id, config, now)
+        if copy is not None and copy.entry.mapped:
+            return copy, ""
+        without_sites = without_sites or copy
+        reasons += [why] if why else []
+    if without_sites is not None:
+        return without_sites, ""
+    return None, "; ".join(dict.fromkeys(reasons)) or "no --previous files were given"
+
+
+def refuse_an_empty_answer(
+    result: AdapterResult, config: OperatorConfig, previous: list[Path]
+) -> None:
+    """Raise FeedError when a feed answers with no location records at all while the map
+    has a copy of its sites to keep, so the copy stays, dated, for as long as any other
+    failed fetch would keep it (ADR 0018). Without such a copy the answer stands."""
+    locations = result.modules.get("locations")
+    if locations is None or locations.records or result.locations:
+        return
+    copy, _why = last_good_copy(previous, config, result.fetched_at)
+    if copy is None or not copy.entry.mapped:
+        return
+    error = FeedError(
+        f"{config.id}: the feed answered with no locations; it had {copy.entry.mapped:,} on "
+        f"the map when last read, {_stamp(copy.entry.fetched_at)}"
+    )
+    error.modules = result.modules
+    error.requests = result.requests
+    raise error
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.run", description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -371,8 +411,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--previous",
         type=Path,
+        action="append",
+        default=[],
         metavar="DIR",
-        help="the files last published (DIR/data); an operator that fails keeps its copy there",
+        help="the files last published (DIR/data); an operator that fails keeps its copy "
+        "there. Give it again to name older files, used where the earlier ones have none",
     )
     parser.add_argument(
         "--log-dir",
@@ -425,6 +468,7 @@ def main(argv: list[str] | None = None) -> int:
                         progress=reporter,
                         notice=lambda text, i=config.id: print(f"{i}: {text}", flush=True),
                     )
+                    refuse_an_empty_answer(result, config, args.previous)
                 except FeedError as exc:
                     progress.operator_failed(config.id)
                     when = datetime.now(UTC)
@@ -486,11 +530,7 @@ def main(argv: list[str] | None = None) -> int:
         generated_at = max(r.fetched_at for r in results)
         copies = []
         for operator_id in failed:
-            copy, why = (None, "no --previous files were given")
-            if args.previous is not None:
-                copy, why = publish.last_good_copy(
-                    args.previous, operator_id, operators[operator_id], generated_at
-                )
+            copy, why = last_good_copy(args.previous, operators[operator_id], generated_at)
             if copy is None:
                 print(f"{operator_id}: no last good copy to show: {why}", file=sys.stderr)
             else:

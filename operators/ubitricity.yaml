@@ -200,6 +200,18 @@ sources:
       loads with a script and has not been read yet (checked 2026-10-08). Whether it covers
       this operator needs testing.
 findings:
+  - date: 2026-12-23
+    kind: access
+    summary: >-
+      Since 08:30 UTC on 2026-12-22 the feed has answered HTTP 200 with no locations, and
+      in the daily fetch of 2026-12-23 with no tariffs either. At 07:30 UTC on 2026-12-22
+      it held 12,626 locations. Other networks on the same host were read as usual. The
+      reason is not known.
+    handling: >-
+      The daily fetch of 2026-12-23 took the network off the map. An answer with no
+      locations now counts as a failed fetch, so the map keeps the last good copy, with
+      its date, for at most 7 days (ADR 0018).
+    evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/51245523250
   - date: 2026-10-29
     kind: spec_conformance
     summary: >-

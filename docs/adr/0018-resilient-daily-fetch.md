@@ -44,6 +44,26 @@ char.gy states no limit.
 - **char.gy's gap goes back to 6 seconds,** as its operator file said it would if the
   feed refused again.
 
+## An answer with no locations (proposed 23 December 2026)
+
+From 08:30 UTC on 22 December 2026 ubitricity's feed answered HTTP 200 with no locations
+and no tariffs, where it had held 12,626 locations an hour before. That counted as a
+complete fetch, so the daily fetch of 23 December took all of them off the map, a third
+of its sites, with no last good copy shown.
+
+- **An empty answer is a failed fetch while there is a last good copy.** When a feed
+  answers with no location records at all and the files last published hold a copy that
+  can be kept, the fetch counts as failed and the copy stays, under the same rules as
+  any other: from a live fetch, at most 7 days old, with its own fetch time, yellow on
+  the feed health page. After 7 days, or with no copy, the empty answer stands and the
+  operator leaves the map.
+- **Only an answer with no records.** A feed that sends records which are not to be
+  published, or fewer than before, is read as it is.
+- **An older run's files can be named by hand.** Fetch daily has an `older_run` field
+  for a run started by hand: the run id of an earlier Fetch daily whose map files are
+  used only for an operator that fails and has no copy in the newest ones. The same
+  rules apply to that copy.
+
 ## Not done
 
 - **Smaller pages.** char.gy already serves at most 50 records a page and the limit

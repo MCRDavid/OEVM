@@ -24,6 +24,12 @@ on:
         type: choice
         options: [hand, timer]
         default: hand
+      older_run:
+        description: >-
+          Only to bring back an operator the newest map files have lost: the run id (the number
+          in its address) of an earlier Fetch daily, at most 7 days old, that still had it.
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -100,6 +106,15 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: .github/scripts/download-site-data.sh previous
 
+      # Used only for an operator that fails and has no copy in the newest files (ADR 0018).
+      - name: Get the map files of the older run named by hand
+        if: inputs.older_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OLDER_RUN: ${{ inputs.older_run }}
+        run: .github/scripts/download-run-artifact.sh "$OLDER_RUN" site-data older
+
       # A status refresh (Refresh statuses) may have asked the same hosts. It never runs
       # at the same time as this job, and this keeps each host's gap after it has ended:
       # seldom any wait. If the wait itself fails, the fetch still goes ahead, after a
@@ -157,9 +172,11 @@ jobs:
           OCPI_WORKER_URL: ${{ secrets.OCPI_WORKER_URL }}
           OCPI_PULL_TOKEN: ${{ secrets.OCPI_PULL_TOKEN }}
         run: |
+          older=()
+          if [ -d older ]; then older=(--previous older); fi
           set +e
           uv run python -m pipeline.run --live all --log-dir logs --publish build \
-            --previous previous
+            --previous previous "${older[@]}"
           code=$?
           set -e
           # 3: an operator failed, but the map still shows its last good copy (ADR 0018).

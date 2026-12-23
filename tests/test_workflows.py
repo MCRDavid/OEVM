@@ -102,6 +102,22 @@ def test_the_refresh_passes_every_key_a_refreshed_operator_needs_and_no_other():
     assert set(_refresh_step()["env"]) - set(given) == {"LAST_RUN_ENDED"}
 
 
+def test_an_older_runs_map_files_are_used_only_when_named_by_hand():
+    workflow = _load("fetch-daily.yml")
+    # PyYAML reads the key "on" as True. The timer and GitHub's schedule never set it.
+    assert workflow[True]["workflow_dispatch"]["inputs"]["older_run"]["default"] == ""
+    steps = workflow["jobs"]["fetch"]["steps"]
+    older = next(s for s in steps if "download-run-artifact.sh" in s.get("run", ""))
+    assert older["if"] == "inputs.older_run != ''"
+    # The run id reaches the shell as a variable, never as part of the command.
+    assert older["env"]["OLDER_RUN"] == "${{ inputs.older_run }}"
+    assert older["run"].endswith('"$OLDER_RUN" site-data older')
+    fetch = next(s for s in steps if s.get("id") == "fetch")
+    assert steps.index(older) < steps.index(fetch)
+    # The newest files come first; the older ones only fill in what those have lost.
+    assert '--previous previous "${older[@]}"' in fetch["run"]
+
+
 def test_a_refresh_reads_statuses_and_never_publishes_map_files():
     run = _refresh_step()["run"]
     assert "pipeline.refresh --live all --map build --out statuses" in run
