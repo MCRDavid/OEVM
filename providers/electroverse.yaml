@@ -116,7 +116,9 @@ plans:
     needs_testing: >-
       Electroverse's own help article (checked 2026-10-09) gives different figures: £7.99 a
       month for a 23% discount. The two Electroverse pages disagree, so this needs testing
-      in the app.
+      in the app. Since 2026-12-23 Shell Recharge's feed also holds on-street chargers that
+      were in ubitricity's own feed, and the page (read 2026-12-24) does not say whether
+      the subscription covers them.
     source:
       url: https://electroverse.com/community/electroverse-features/electroverse-subscriptions-what-are-they-and-how-to-sign-up
       quote: >-

@@ -39,6 +39,7 @@ COVERED = {
     "evcp_solutions": (["monta"], ("GB", "CAG")),
     "hubsta": (["mer_uk"], (None, None)),
     "moto_charge": (["monta"], ("GB", "MOT")),
+    "ubitricity": (["shell_recharge"], (None, None)),
 }
 
 
@@ -76,7 +77,8 @@ def test_only_the_recorded_networks_are_covered_and_all_are_switched_off():
     assert found == COVERED
     for operator_id in COVERED:
         assert not operators[operator_id].enabled
-        assert str(operators[operator_id].covered_by.decided) == "2026-12-20"
+        decided = "2026-12-24" if operator_id == "ubitricity" else "2026-12-20"
+        assert str(operators[operator_id].covered_by.decided) == decided
     assert registry._covered_problems(operators) == []
 
 
@@ -165,7 +167,7 @@ def test_the_page_shows_them_through_their_feeds_and_not_as_switched_off(logs, p
     text, _ = text_of(page)
     neutral_text(text)
     assert 'id="covered"' in page
-    assert "7 of them are networks whose sites reach the map through other operators" in text
+    assert "8 of them are networks whose sites reach the map through other operators" in text
     assert "Moto Charge Monta GB MOT 2" in text
     assert "EVCP Solutions Monta GB CAG 0" in text
     assert "Elmtronics Mer UK Not known Not counted" in text

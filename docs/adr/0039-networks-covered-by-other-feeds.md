@@ -47,6 +47,9 @@ green on the feed health page, or to be removed from its list.
   Hubsta and Electric Blue) move from grey to their feeds' colour. Trojan Energy is not
   included: the only sign that Connected Kerb bought it is press coverage, not confirmed by
   either company.
+- An eighth joined them on 24 December 2026, by the owner's decision: ubitricity, which had
+  been switched on. Its locations moved into Shell Recharge's feed on 23 December under Shell
+  Recharge's codes, so they are not counted apart, and its own feed then refused its token.
 - If a covered network moves to another platform, its count falls to zero and it shows red,
   which prompts a fresh check.
 - Whether a feed carries all of a covered network's public sites is not always known (EVCP

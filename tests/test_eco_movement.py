@@ -253,7 +253,6 @@ def test_the_networks_with_tokens_are_switched_on():
         "source_ev",
         "southampton_apartment_hotels",
         "travis_perkins",
-        "ubitricity",
         "volvo",
         "wccc_edgbaston",
     ]
