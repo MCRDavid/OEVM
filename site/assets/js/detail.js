@@ -328,7 +328,8 @@ function groupItem({ offer, points }, detail) {
 // tariff, to quote when reporting a fault or a mistake. Last under "More about this data".
 function referenceNote(detail) {
   const location = detail.location;
-  const site = location.id.split(":").slice(3).join(":");
+  // Where a feed gives two places one id, ours adds an EVSE uid (adapters/ocpi_221).
+  const site = location.id.split(":").slice(3).join(":").split("#evse=")[0];
   const network = location.operator?.name ?? "the operator";
   const renamed = (detail.tariff_options ?? []).filter((option) => option.original_name);
   return h(

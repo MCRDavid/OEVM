@@ -211,6 +211,28 @@ sources:
       loads with a script; the repository owner read it in a browser on 2026-10-09 (see
       engagement), and the token it led to covers this operator (2026-10-28).
 findings:
+  - date: 2026-12-24
+    kind: access
+    summary: >-
+      Between 07:30 and 08:30 UTC on 2026-12-23 the feed grew from 270 to 12,850
+      locations. By id, 12,620 of them are locations that ubitricity's own feed held until
+      2026-12-22, now under the codes GB TNM.
+    handling: >-
+      The locations are shown under Shell Recharge, as the feed gives them, from the daily
+      fetch of 2026-12-24.
+    evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/51507737891
+  - date: 2026-12-24
+    kind: data_quality
+    summary: >-
+      49 location ids are each used for two different places: one of ubitricity's former
+      locations and one of Shell Recharge's own. The feed has 12,899 records under 12,850
+      ids.
+    handling: >-
+      In the daily fetch of 2026-12-24 only the last record with each id was kept. Since
+      then both places are shown when two records with one id list different EVSEs at
+      different coordinates; the second has one of its EVSE uids added to its id on this
+      map.
+    evidence_url: https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/
   - date: 2026-10-29
     kind: data_quality
     summary: >-

@@ -28,7 +28,7 @@ from adapters.ocpi_221.normalise import (
     tariff_from_ocpi,
 )
 from adapters.progress import NO_PROGRESS, PageProgress
-from schema.models import Location, Tariff
+from schema.models import SHARED_ID_MARK, Location, Tariff
 from schema.operator import OperatorConfig
 
 MODULES = ("locations", "tariffs")
@@ -100,7 +100,7 @@ def _describe(exc: Exception) -> str:
 
 
 def _latest_by_id(records: list[dict], kind: str, issues: IssueLog) -> list[dict]:
-    """Keep one copy of each record; a later copy replaces an earlier one."""
+    """Keep one copy of each record with an id; a later copy replaces an earlier one."""
     latest: dict[tuple, dict] = {}
     for raw in records:
         key = (raw.get("country_code"), raw.get("party_id"), raw.get("id"))
@@ -108,6 +108,52 @@ def _latest_by_id(records: list[dict], kind: str, issues: IssueLog) -> list[dict
             issues.add(f"duplicate {kind} record; kept the last copy")
         latest[key] = raw
     return list(latest.values())
+
+
+def _evse_uids(raw: dict) -> set[str]:
+    evses = raw.get("evses")
+    return {
+        str(evse["uid"])
+        for evse in (evses if isinstance(evses, list) else [])
+        if isinstance(evse, dict) and evse.get("uid") not in (None, "")
+    }
+
+
+def _same_place(raw: dict, other: dict) -> bool:
+    """False only when two records are clearly two places: both list EVSEs, none is in
+    both, and their coordinates differ."""
+    uids, others = _evse_uids(raw), _evse_uids(other)
+    if not uids or not others or uids & others:
+        return True
+    return raw.get("coordinates") == other.get("coordinates")
+
+
+def _locations_to_keep(records: list[dict], issues: IssueLog) -> list[tuple[dict, str]]:
+    """Each location record once, with what to add to its id: nothing, but for a shared id.
+
+    A later copy replaces an earlier one. Two places that a feed gives the same id are
+    both kept (Shell Recharge's feed, 24 December 2026, for 49 ids). The one whose EVSE
+    uid sorts first keeps the id as published, and the others get their own first EVSE
+    uid added, so an id never depends on the order the feed sends the records in.
+    """
+    places: dict[tuple, list[dict]] = {}
+    for raw in records:
+        key = (raw.get("country_code"), raw.get("party_id"), raw.get("id"))
+        found = places.setdefault(key, [])
+        copy_of = next((n for n, other in enumerate(found) if _same_place(raw, other)), None)
+        if copy_of is None:
+            if found:
+                issues.add("location id also used for another place; both kept")
+            found.append(raw)
+        else:
+            issues.add("duplicate location record; kept the last copy")
+            found[copy_of] = raw
+    kept = []
+    for found in places.values():
+        first, *rest = sorted(found, key=lambda raw: min(_evse_uids(raw), default=""))
+        kept.append((first, ""))
+        kept += [(raw, f"{SHARED_ID_MARK}{min(_evse_uids(raw))}") for raw in rest]
+    return kept
 
 
 def fetch(
@@ -202,10 +248,10 @@ def fetch_feed(
     return result
 
 
-def _dropped(result: AdapterResult, raw: dict, config: OperatorConfig) -> None:
+def _dropped(result: AdapterResult, raw: dict, config: OperatorConfig, added: str) -> None:
     record_id = location_record_id(raw, config)
     if record_id is not None:
-        result.dropped_location_ids.append(record_id)
+        result.dropped_location_ids.append(record_id + added)
 
 
 def convert_records(
@@ -225,20 +271,21 @@ def convert_records(
     per site); otherwise each record's source is its module's endpoint.
     """
     endpoint = result.modules["locations"].endpoint
-    for raw in _latest_by_id(locations, "location", issues):
+    for raw, added in _locations_to_keep(locations, issues):
         if not publish_allowed(raw, config, issues) or excluded_by_owner(raw, config, issues):
-            _dropped(result, raw, config)
+            _dropped(result, raw, config, added)
             continue
         source = (location_sources or {}).get(str(raw.get("id")), endpoint)
         try:
+            location = location_from_ocpi(
+                raw, config, source_url=source, fetched_at=result.fetched_at, issues=issues
+            )
             result.locations.append(
-                location_from_ocpi(
-                    raw, config, source_url=source, fetched_at=result.fetched_at, issues=issues
-                )
+                location.model_copy(update={"id": location.id + added}) if added else location
             )
         except (AttributeError, KeyError, TypeError, ValueError) as exc:
             issues.add(f"location {raw.get('id')!r} skipped: {_describe(exc)}")
-            _dropped(result, raw, config)
+            _dropped(result, raw, config, added)
 
     if "tariffs" not in result.modules:
         return  # a status refresh reads no tariffs

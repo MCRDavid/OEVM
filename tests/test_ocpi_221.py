@@ -811,6 +811,47 @@ def test_duplicate_records_keep_the_last_copy():
     assert "duplicate location record; kept the last copy" in result.issues
 
 
+def _place(uid: str, latitude: str, name: str) -> dict:
+    raw = raw_location("5010", name=name)
+    raw["coordinates"] = {"latitude": latitude, "longitude": "-0.52417"}
+    raw["evses"][0]["uid"] = uid
+    return raw
+
+
+def test_two_places_with_one_id_are_both_kept_in_any_order():
+    # Shell Recharge's feed on 24 December 2026, for 49 ids.
+    hub, lamp_post = _place("712d2e54-1", "52.392622", "Hub"), _place("5225", "53.389834", "Post")
+    for records in ([hub, lamp_post], [lamp_post, hub]):
+        result = run_with_locations(records)
+        assert {loc.id: loc.name for loc in result.locations} == {
+            "example_operator:GB:EXA:5010": "Post",
+            "example_operator:GB:EXA:5010#evse=712d2e54-1": "Hub",
+        }
+        assert result.issues == ["location id also used for another place; both kept"]
+
+
+@pytest.mark.parametrize(
+    "second",
+    [
+        _place("5225", "52.392622", "moved, with the same EVSE"),
+        _place("9999", "53.389834", "at the same point, with a new EVSE"),
+        _place("5225", "52.392622", "with no EVSEs") | {"evses": []},
+    ],
+    ids=lambda raw: raw["name"],
+)
+def test_a_repeat_that_may_be_the_same_place_still_replaces_the_first(second):
+    result = run_with_locations([_place("5225", "53.389834", "first"), second])
+    assert [loc.name for loc in result.locations] == [second["name"]]
+    assert "duplicate location record; kept the last copy" in result.issues
+
+
+def test_a_withheld_place_does_not_withdraw_the_other_with_its_id():
+    hub, lamp_post = _place("712d2e54-1", "52.392622", "Hub"), _place("5225", "53.389834", "Post")
+    result = run_with_locations([hub | {"publish": False}, lamp_post])
+    assert [loc.name for loc in result.locations] == ["Post"]
+    assert result.dropped_location_ids == ["example_operator:GB:EXA:5010#evse=712d2e54-1"]
+
+
 def test_three_phase_power_and_stated_power():
     issues = IssueLog()
     config = make_config()

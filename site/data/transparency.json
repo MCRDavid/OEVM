@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-12-22",
+  "last_reviewed": "2026-12-24",
   "disclaimer": "OEVM is a personal, experimental project for learning about AI tools. Much of its code and text was written with an AI assistant, and it will contain mistakes. Charger data comes from the operators and other sources credited on every record, and remains their work. Everything is provided \"as is\", with no warranty or guarantee of any kind. Always check prices and availability at the charger.",
   "regulation": {
     "summary": "The Public Charge Point Regulations 2023 set no limit on how often data users may request the data. Regulation 10(5) requires the data to be available free of charge without terms on its use. DfT's guidance allows terms covering the means of access, which is where operators' rate limits come from.",
@@ -8587,6 +8587,26 @@
       },
       "findings": [
         {
+          "date": "2026-12-24",
+          "kind": "access",
+          "kind_label": "Access",
+          "summary": "Between 07:30 and 08:30 UTC on 2026-12-23 the feed grew from 270 to 12,850 locations. By id, 12,620 of them are locations that ubitricity's own feed held until 2026-12-22, now under the codes GB TNM.",
+          "handling": "The locations are shown under Shell Recharge, as the feed gives them, from the daily fetch of 2026-12-24.",
+          "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/51507737891",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-12-24",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "49 location ids are each used for two different places: one of ubitricity's former locations and one of Shell Recharge's own. The feed has 12,899 records under 12,850 ids.",
+          "handling": "In the daily fetch of 2026-12-24 only the last record with each id was kept. Since then both places are shown when two records with one id list different EVSEs at different coordinates; the second has one of its EVSE uids added to its id on this map.",
+          "evidence_url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
           "date": "2026-10-29",
           "kind": "data_quality",
           "kind_label": "Data quirk",
@@ -9513,6 +9533,16 @@
         }
       },
       "findings": [
+        {
+          "date": "2026-12-24",
+          "kind": "access",
+          "kind_label": "Access",
+          "summary": "This feed held 12,626 locations at 07:30 UTC on 2026-12-22 and none at 08:30. On 2026-12-24 it answered HTTP 401 to the token sent on 2026-10-26. From 08:30 UTC on 2026-12-23 Shell Recharge's feed, from the same supplier, held 12,620 of the locations.",
+          "handling": "The map had none of these locations from the daily fetch of 2026-12-23 until that of 2026-12-24, which shows them under Shell Recharge.",
+          "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/51507737891",
+          "status": "open",
+          "resolved_date": null
+        },
         {
           "date": "2026-10-29",
           "kind": "spec_conformance",

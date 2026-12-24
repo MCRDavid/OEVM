@@ -31,7 +31,7 @@ from pipeline.publish import location_key
 from pipeline.registry import ROOT, load_registry
 from pipeline.run import run_fixtures
 from schema.live import LiveEvse, LiveSnapshot
-from schema.models import Location
+from schema.models import SHARED_ID_MARK, Location
 from schema.operator import OperatorConfig
 
 
@@ -158,9 +158,14 @@ class Laid:
     ambiguous: int
 
 
+def _published_id(record_id: str) -> str:
+    """A location's id without the EVSE uid added when its feed gives two places one id."""
+    return record_id.partition(SHARED_ID_MARK)[0]
+
+
 def _ocpi_id(record_id: str) -> str:
     """The OCPI id in a location id of the form operator:country:party:id."""
-    return record_id.split(":", 3)[-1]
+    return _published_id(record_id).split(":", 3)[-1]
 
 
 def from_statuses(
@@ -189,7 +194,9 @@ def from_statuses(
         raise SnapshotError(f"{config.id}: the refresh did not finish; keep the last snapshot")
     if result.ocpi_ids:
         # Statuses that name a location by its OCPI id alone: match it to the one
-        # location on the map with that id, and to none when two share it.
+        # location on the map with that id, and to none when two parties' locations share
+        # it. Two places one party gives the same id both get the record, which lists the
+        # EVSEs of both: each EVSE's status is matched by its uid (site/assets/js/live.js).
         by_ocpi_id: dict[str, list[str]] = {}
         for record_id in shown:
             by_ocpi_id.setdefault(_ocpi_id(record_id), []).append(record_id)
@@ -200,12 +207,14 @@ def from_statuses(
     locations: dict[str, list[LiveEvse]] = {}
     not_on_map = ambiguous = 0
     for sent, record_ids in sorted(matches.items()):
-        if len(record_ids) > 1:
-            ambiguous += 1
-        elif not record_ids:
+        if not record_ids:
             not_on_map += 1
-        elif record_ids[0] not in dropped:
-            locations[shown[record_ids[0]]] = list(result.statuses[sent])
+        elif len({_published_id(record_id) for record_id in record_ids}) > 1:
+            ambiguous += 1
+        else:
+            for record_id in record_ids:
+                if record_id not in dropped:
+                    locations[shown[record_id]] = list(result.statuses[sent])
     snapshot = LiveSnapshot(
         operator=config.id,
         fetched_at=result.fetched_at,
