@@ -133,7 +133,6 @@ jobs:
           SOURCE_EV_TOKEN: ${{ secrets.SOURCE_EV_TOKEN }}
           SOUTHAMPTON_APARTMENT_HOTELS_TOKEN: ${{ secrets.SOUTHAMPTON_APARTMENT_HOTELS_TOKEN }}
           TRAVIS_PERKINS_TOKEN: ${{ secrets.TRAVIS_PERKINS_TOKEN }}
-          UBITRICITY_TOKEN: ${{ secrets.UBITRICITY_TOKEN }}
           VOLVO_TOKEN: ${{ secrets.VOLVO_TOKEN }}
           WCCC_EDGBASTON_TOKEN: ${{ secrets.WCCC_EDGBASTON_TOKEN }}
           OEVM_RELAY_URL: ${{ secrets.OEVM_RELAY_URL }}

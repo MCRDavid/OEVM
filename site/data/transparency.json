@@ -9358,224 +9358,6 @@
       ]
     },
     {
-      "id": "ubitricity",
-      "name": "ubitricity",
-      "enabled": true,
-      "adapter": "eco_movement_pcpr",
-      "engagement": {
-        "status": "key_on_request",
-        "label": "Key issued on request",
-        "headline": "Key issued on request (as of 2026-10-28)",
-        "as_of": "2026-10-28",
-        "last_request": "2026-10-23",
-        "last_response": {
-          "date": "2026-10-28",
-          "action": "reply_received"
-        },
-        "last_response_text": "2026-10-28 (Reply received)",
-        "evidence": [
-          {
-            "date": "2026-10-09",
-            "url": "https://ubitricity.com/en/pcpr-data-request/",
-            "file": null,
-            "note": "ubitricity's PCPR data request page asks for contact details and the data needed through a request form. It names no licence, terms, key or agreement."
-          },
-          {
-            "date": "2026-10-26",
-            "url": null,
-            "file": "evidence/ubitricity/2026-10-26-token-email.md",
-            "note": "Eco-Movement's email with an expiring link to this network's token for its PCPR API, sent as an \"Authorization: Token\" header to its OCPI 2.2.1 endpoints. The token itself is not kept here."
-          }
-        ],
-        "log": [
-          {
-            "date": "2026-10-09",
-            "action": "page_checked",
-            "action_label": "Operator's page checked",
-            "channel": null,
-            "channel_label": null,
-            "summary": "ubitricity's PCPR data request page was read. It offers a request form and says the data will be provided in a suitable format, with questions going to an Eco-Movement address.",
-            "quote": null,
-            "evidence_url": "https://ubitricity.com/en/pcpr-data-request/",
-            "evidence_file": null
-          },
-          {
-            "date": "2026-10-23",
-            "action": "request_sent",
-            "action_label": "Access requested",
-            "channel": "web_form",
-            "channel_label": "Web form",
-            "summary": "Requested access to ubitricity's PCPR data through its Google form, which is shared with Eco-Movement.",
-            "quote": null,
-            "evidence_url": null,
-            "evidence_file": null
-          },
-          {
-            "date": "2026-10-26",
-            "action": "key_granted",
-            "action_label": "Key issued",
-            "channel": "email",
-            "channel_label": "Email",
-            "summary": "Eco-Movement sent a token for this network's PCPR data by email, through an expiring link, to be sent as an \"Authorization: Token\" header to its OCPI 2.2.1 endpoints. The token is kept as a GitHub Actions secret.",
-            "quote": null,
-            "evidence_url": null,
-            "evidence_file": "evidence/ubitricity/2026-10-26-token-email.md"
-          },
-          {
-            "date": "2026-10-28",
-            "action": "reply_received",
-            "action_label": "Reply received",
-            "channel": "email",
-            "channel_label": "Email",
-            "summary": "Eco-Movement's reply to the request for all Shell networks also gave a token for ubitricity. The token of 2026-10-26 is still used and the second was not saved.",
-            "quote": null,
-            "evidence_url": null,
-            "evidence_file": "evidence/ubitricity/2026-10-28-token-email.md"
-          }
-        ]
-      },
-      "access_requested": "2026-10-23",
-      "access_granted": "2026-10-26",
-      "feeds": [
-        {
-          "kind": "locations",
-          "url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/",
-          "status": "documented"
-        },
-        {
-          "kind": "tariffs",
-          "url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/",
-          "status": "documented"
-        },
-        {
-          "kind": "statuses",
-          "url": "https://open-chargepoints.com/api/statuses/",
-          "status": "documented"
-        }
-      ],
-      "licence": {
-        "name": "OGL-3.0",
-        "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-        "checked": "2026-10-29"
-      },
-      "attribution": "Contains data from ubitricity published under the Public Charge Point Regulations 2023, used in line with the Open Government Licence v3.0.",
-      "missing_publish_flag": null,
-      "swapped_coordinates": null,
-      "line_to_line_voltage": null,
-      "assumed_ac_phases": null,
-      "nonstandard_statuses": null,
-      "tariffs_from": null,
-      "nonstandard_parking_restrictions": null,
-      "zero_price_tariffs": null,
-      "untimed_price_elements": null,
-      "vat_not_stated": null,
-      "vat_in_price": null,
-      "vat_unstated_in_price": null,
-      "socket_types": null,
-      "status_from_connectors": null,
-      "floor_level_not_read": null,
-      "own_feed_over_copies": null,
-      "covered_by": null,
-      "own_sites_over_old_records": null,
-      "relay": null,
-      "expired_certificate": null,
-      "excluded_locations": null,
-      "sent_copy": null,
-      "rate_limit": {
-        "our_gap_seconds": 125.0,
-        "our_max_per_hour": 29,
-        "ours": "Each published limit is kept as an allowance for the operator's own key, by the owner's decisions of 2026-10-29 (limits per key) and 2026-10-29 (an allowance): no period of a limit's length plus 1 s holds more than one request fewer than it allows, retries included, and each request with the key starts at least 2 s after its last one finished. At most 5 requests go to the host at the same time, started at least 1 s apart. Any retry, wait the server asks for or refusal brings back 125 s between requests with each key (at most 29 in any hour with it), one request at a time at the host, for the rest of the run.",
-        "published": [
-          {
-            "text": "30 per 1 hour for the locations endpoint",
-            "publisher": "Eco-Movement",
-            "quote": "The `locations` endpoint has a rate limit of 30 requests per 1 hour.",
-            "source_url": "https://developers.eco-movement.com/v2.2.1/reference/get-all-locations-pcpr-api",
-            "checked": "2026-10-26"
-          },
-          {
-            "text": "30 per 1 hour for the locations endpoint (single location)",
-            "publisher": "Eco-Movement",
-            "quote": "The `locations/{id}` endpoint has a rate limit of 30 requests per 1 hour.",
-            "source_url": "https://developers.eco-movement.com/v2.2.1/reference/get-specific-location-pcpr-api",
-            "checked": "2026-10-26"
-          },
-          {
-            "text": "30 per 1 hour for the tariffs endpoint",
-            "publisher": "Eco-Movement",
-            "quote": "The `tariffs` endpoint has a rate limit of 30 requests per 1 hour.",
-            "source_url": "https://developers.eco-movement.com/reference/get-tariffs-pcpr-api",
-            "checked": "2026-10-26"
-          },
-          {
-            "text": "1 per 30 seconds for the statuses endpoint",
-            "publisher": "Eco-Movement",
-            "quote": "The `statuses` endpoint has a rate limit of 1 request per 30 seconds.",
-            "source_url": "https://developers.eco-movement.com/reference/get-statuses-pcpr-api",
-            "checked": "2026-10-26"
-          }
-        ],
-        "limits_checked": "2026-10-26",
-        "comparison": "Within every published limit, keeping one request in hand in each limit's period as a safety margin; after any sign of trouble, 125 s between requests, which includes a safety margin.",
-        "difference_from_regulations": "The operator sets a limit; the regulations set none. DfT guidance allows such terms on access.",
-        "notes": "By the repository owner's decisions of 2026-10-29 the limits are read as applying to each network's own token (limits_per_key) and as an allowance rather than a spacing (limits_as_allowance). With this network's token, no period of an hour and a second holds more than 29 requests to an endpoint limited to 30 an hour, and each request starts at least 2 seconds after the last one finished. At most 5 requests are sent to open-chargepoints.com at the same time, whichever network they are for, started at least 1 second apart. Any retry, wait the server asks for or refusal puts every network back to a gap of 125 seconds (the 120 seconds the strictest limit needs, plus a safety margin) and one request at a time for the rest of the run. By the owner's decision of 2026-11-15 (slow_only_refused_key), an HTTP 429 that names no wait puts only the network that got it back to that gap, and the others keep their allowance. Eco-Movement \"strongly recommends limiting simultaneous GET requests to a maximum of 5\". It recommends retrieving the entire dataset once a day.",
-        "per_key": {
-          "decided": "2026-10-29",
-          "basis": "Eco-Movement publishes a limit of 30 requests an hour for each of the locations and tariffs endpoints and gives each network its own token, but does not say whether the limits count per token or per address. The repository owner decided on 2026-10-29 that they are read as applying to each token, so each network keeps its own 125 second gap, while requests to open-chargepoints.com are still sent one at a time.",
-          "evidence_url": "https://developers.eco-movement.com/v2.2.1/docs/eco-movement-pcpr-api-user-guide"
-        },
-        "allowance": {
-          "decided": "2026-10-29",
-          "basis": "Eco-Movement publishes its limits as a number of requests an hour (30 for each of the locations and tariffs endpoints) and does not say they must be spread evenly. The repository owner decided on 2026-10-29 that each network's token may use that allowance close together once a day, as the whole dataset fits within it (the largest network, ubitricity, took 14 requests on 2026-10-29), keeping one request in hand as the margin.",
-          "at_once": 5,
-          "at_once_source": "Eco-Movement's PCPR API user guide \"strongly recommends limiting simultaneous GET requests to a maximum of 5\". It does not say whether that counts per token or in total; the owner chose 5 in total, which keeps within either reading.",
-          "evidence_url": "https://developers.eco-movement.com/v2.2.1/docs/eco-movement-pcpr-api-user-guide"
-        }
-      },
-      "findings": [
-        {
-          "date": "2026-12-24",
-          "kind": "access",
-          "kind_label": "Access",
-          "summary": "This feed held 12,626 locations at 07:30 UTC on 2026-12-22 and none at 08:30. On 2026-12-24 it answered HTTP 401 to the token sent on 2026-10-26. From 08:30 UTC on 2026-12-23 Shell Recharge's feed, from the same supplier, held 12,620 of the locations.",
-          "handling": "The map had none of these locations from the daily fetch of 2026-12-23 until that of 2026-12-24, which shows them under Shell Recharge.",
-          "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/51507737891",
-          "status": "open",
-          "resolved_date": null
-        },
-        {
-          "date": "2026-10-29",
-          "kind": "spec_conformance",
-          "kind_label": "Differs from OCPI 2.2.1",
-          "summary": "75 EVSEs give parking_restrictions as a single string, such as \"ev_only\", where OCPI 2.2.1 has a list of values.",
-          "handling": "Until 2026-10-29 the value was not read. From 2026-10-30 it is read as the list of the values it names, in upper case as OCPI 2.2.1 writes them (EV_ONLY), and shown with each charge point; a word that is not an OCPI 2.2.1 value is still ignored. Nothing else in the record changes.",
-          "evidence_url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/",
-          "status": "open",
-          "resolved_date": null
-        },
-        {
-          "date": "2026-10-07",
-          "kind": "documentation",
-          "kind_label": "Documentation",
-          "summary": "Eco-Movement's PCPR API documentation gives two different defaults for the page size (1000 on the getting started page, 1 in the endpoint reference), and its user guide says date_from works for locations only while the tariffs reference lists it.",
-          "handling": "This project will always send an explicit page size and test date_from before relying on it.",
-          "evidence_url": "https://developers.eco-movement.com/v2.2.1/reference/getting-started-pcpr-api",
-          "status": "open",
-          "resolved_date": null
-        },
-        {
-          "date": "2026-10-07",
-          "kind": "documentation",
-          "kind_label": "Documentation",
-          "summary": "The rate limits are published, but the documentation does not say whether they apply per key or per address, what kind of time window is used, or what response is sent when a limit is reached.",
-          "handling": "Until 2026-10-29 this project assumed the strictest reading: one allowance shared by every endpoint and every operator on this host, so 125 seconds between any two requests to it. Since then, by the repository owner's decision recorded in limits_per_key, each token keeps its own 125 second gap, shared by its endpoints, with requests to the host still sent one at a time.",
-          "evidence_url": "https://developers.eco-movement.com/v2.2.1/docs/eco-movement-pcpr-api-user-guide",
-          "status": "open",
-          "resolved_date": null
-        }
-      ]
-    },
-    {
       "id": "urban_fox",
       "name": "Urban Fox",
       "enabled": true,
@@ -14742,6 +14524,231 @@
         "allowance": null
       },
       "findings": []
+    },
+    {
+      "id": "ubitricity",
+      "name": "ubitricity",
+      "enabled": false,
+      "adapter": "eco_movement_pcpr",
+      "engagement": {
+        "status": "key_on_request",
+        "label": "Key issued on request",
+        "headline": "Key issued on request (as of 2026-10-28)",
+        "as_of": "2026-10-28",
+        "last_request": "2026-10-23",
+        "last_response": {
+          "date": "2026-10-28",
+          "action": "reply_received"
+        },
+        "last_response_text": "2026-10-28 (Reply received)",
+        "evidence": [
+          {
+            "date": "2026-10-09",
+            "url": "https://ubitricity.com/en/pcpr-data-request/",
+            "file": null,
+            "note": "ubitricity's PCPR data request page asks for contact details and the data needed through a request form. It names no licence, terms, key or agreement."
+          },
+          {
+            "date": "2026-10-26",
+            "url": null,
+            "file": "evidence/ubitricity/2026-10-26-token-email.md",
+            "note": "Eco-Movement's email with an expiring link to this network's token for its PCPR API, sent as an \"Authorization: Token\" header to its OCPI 2.2.1 endpoints. The token itself is not kept here."
+          }
+        ],
+        "log": [
+          {
+            "date": "2026-10-09",
+            "action": "page_checked",
+            "action_label": "Operator's page checked",
+            "channel": null,
+            "channel_label": null,
+            "summary": "ubitricity's PCPR data request page was read. It offers a request form and says the data will be provided in a suitable format, with questions going to an Eco-Movement address.",
+            "quote": null,
+            "evidence_url": "https://ubitricity.com/en/pcpr-data-request/",
+            "evidence_file": null
+          },
+          {
+            "date": "2026-10-23",
+            "action": "request_sent",
+            "action_label": "Access requested",
+            "channel": "web_form",
+            "channel_label": "Web form",
+            "summary": "Requested access to ubitricity's PCPR data through its Google form, which is shared with Eco-Movement.",
+            "quote": null,
+            "evidence_url": null,
+            "evidence_file": null
+          },
+          {
+            "date": "2026-10-26",
+            "action": "key_granted",
+            "action_label": "Key issued",
+            "channel": "email",
+            "channel_label": "Email",
+            "summary": "Eco-Movement sent a token for this network's PCPR data by email, through an expiring link, to be sent as an \"Authorization: Token\" header to its OCPI 2.2.1 endpoints. The token is kept as a GitHub Actions secret.",
+            "quote": null,
+            "evidence_url": null,
+            "evidence_file": "evidence/ubitricity/2026-10-26-token-email.md"
+          },
+          {
+            "date": "2026-10-28",
+            "action": "reply_received",
+            "action_label": "Reply received",
+            "channel": "email",
+            "channel_label": "Email",
+            "summary": "Eco-Movement's reply to the request for all Shell networks also gave a token for ubitricity. The token of 2026-10-26 is still used and the second was not saved.",
+            "quote": null,
+            "evidence_url": null,
+            "evidence_file": "evidence/ubitricity/2026-10-28-token-email.md"
+          }
+        ]
+      },
+      "access_requested": "2026-10-23",
+      "access_granted": "2026-10-26",
+      "feeds": [
+        {
+          "kind": "locations",
+          "url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/",
+          "status": "documented"
+        },
+        {
+          "kind": "tariffs",
+          "url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/",
+          "status": "documented"
+        },
+        {
+          "kind": "statuses",
+          "url": "https://open-chargepoints.com/api/statuses/",
+          "status": "documented"
+        }
+      ],
+      "licence": {
+        "name": "OGL-3.0",
+        "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "checked": "2026-10-29"
+      },
+      "attribution": "Contains data from ubitricity published under the Public Charge Point Regulations 2023, used in line with the Open Government Licence v3.0.",
+      "missing_publish_flag": null,
+      "swapped_coordinates": null,
+      "line_to_line_voltage": null,
+      "assumed_ac_phases": null,
+      "nonstandard_statuses": null,
+      "tariffs_from": null,
+      "nonstandard_parking_restrictions": null,
+      "zero_price_tariffs": null,
+      "untimed_price_elements": null,
+      "vat_not_stated": null,
+      "vat_in_price": null,
+      "vat_unstated_in_price": null,
+      "socket_types": null,
+      "status_from_connectors": null,
+      "floor_level_not_read": null,
+      "own_feed_over_copies": null,
+      "covered_by": {
+        "decided": "2026-12-24",
+        "basis": "ubitricity is part of Shell Recharge. On 2026-12-23 its locations moved from its own feed to Shell Recharge's, which Eco-Movement also serves: 12,620 of the 12,626 it held on 2026-12-22 were in Shell Recharge's feed on 2026-12-24, under the same location ids and the codes GB TNM. Its own feed then answered HTTP 401. They share Shell Recharge's codes there, so they are not counted apart.",
+        "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/51507737891",
+        "operators": [
+          "shell_recharge"
+        ]
+      },
+      "own_sites_over_old_records": null,
+      "relay": null,
+      "expired_certificate": null,
+      "excluded_locations": null,
+      "sent_copy": null,
+      "rate_limit": {
+        "our_gap_seconds": 125.0,
+        "our_max_per_hour": 29,
+        "ours": "Each published limit is kept as an allowance for the operator's own key, by the owner's decisions of 2026-10-29 (limits per key) and 2026-10-29 (an allowance): no period of a limit's length plus 1 s holds more than one request fewer than it allows, retries included, and each request with the key starts at least 2 s after its last one finished. At most 5 requests go to the host at the same time, started at least 1 s apart. Any retry, wait the server asks for or refusal brings back 125 s between requests with each key (at most 29 in any hour with it), one request at a time at the host, for the rest of the run.",
+        "published": [
+          {
+            "text": "30 per 1 hour for the locations endpoint",
+            "publisher": "Eco-Movement",
+            "quote": "The `locations` endpoint has a rate limit of 30 requests per 1 hour.",
+            "source_url": "https://developers.eco-movement.com/v2.2.1/reference/get-all-locations-pcpr-api",
+            "checked": "2026-10-26"
+          },
+          {
+            "text": "30 per 1 hour for the locations endpoint (single location)",
+            "publisher": "Eco-Movement",
+            "quote": "The `locations/{id}` endpoint has a rate limit of 30 requests per 1 hour.",
+            "source_url": "https://developers.eco-movement.com/v2.2.1/reference/get-specific-location-pcpr-api",
+            "checked": "2026-10-26"
+          },
+          {
+            "text": "30 per 1 hour for the tariffs endpoint",
+            "publisher": "Eco-Movement",
+            "quote": "The `tariffs` endpoint has a rate limit of 30 requests per 1 hour.",
+            "source_url": "https://developers.eco-movement.com/reference/get-tariffs-pcpr-api",
+            "checked": "2026-10-26"
+          },
+          {
+            "text": "1 per 30 seconds for the statuses endpoint",
+            "publisher": "Eco-Movement",
+            "quote": "The `statuses` endpoint has a rate limit of 1 request per 30 seconds.",
+            "source_url": "https://developers.eco-movement.com/reference/get-statuses-pcpr-api",
+            "checked": "2026-10-26"
+          }
+        ],
+        "limits_checked": "2026-10-26",
+        "comparison": "Within every published limit, keeping one request in hand in each limit's period as a safety margin; after any sign of trouble, 125 s between requests, which includes a safety margin.",
+        "difference_from_regulations": "The operator sets a limit; the regulations set none. DfT guidance allows such terms on access.",
+        "notes": "By the repository owner's decisions of 2026-10-29 the limits are read as applying to each network's own token (limits_per_key) and as an allowance rather than a spacing (limits_as_allowance). With this network's token, no period of an hour and a second holds more than 29 requests to an endpoint limited to 30 an hour, and each request starts at least 2 seconds after the last one finished. At most 5 requests are sent to open-chargepoints.com at the same time, whichever network they are for, started at least 1 second apart. Any retry, wait the server asks for or refusal puts every network back to a gap of 125 seconds (the 120 seconds the strictest limit needs, plus a safety margin) and one request at a time for the rest of the run. By the owner's decision of 2026-11-15 (slow_only_refused_key), an HTTP 429 that names no wait puts only the network that got it back to that gap, and the others keep their allowance. Eco-Movement \"strongly recommends limiting simultaneous GET requests to a maximum of 5\". It recommends retrieving the entire dataset once a day.",
+        "per_key": {
+          "decided": "2026-10-29",
+          "basis": "Eco-Movement publishes a limit of 30 requests an hour for each of the locations and tariffs endpoints and gives each network its own token, but does not say whether the limits count per token or per address. The repository owner decided on 2026-10-29 that they are read as applying to each token, so each network keeps its own 125 second gap, while requests to open-chargepoints.com are still sent one at a time.",
+          "evidence_url": "https://developers.eco-movement.com/v2.2.1/docs/eco-movement-pcpr-api-user-guide"
+        },
+        "allowance": {
+          "decided": "2026-10-29",
+          "basis": "Eco-Movement publishes its limits as a number of requests an hour (30 for each of the locations and tariffs endpoints) and does not say they must be spread evenly. The repository owner decided on 2026-10-29 that each network's token may use that allowance close together once a day, as the whole dataset fits within it (the largest network, ubitricity, took 14 requests on 2026-10-29), keeping one request in hand as the margin.",
+          "at_once": 5,
+          "at_once_source": "Eco-Movement's PCPR API user guide \"strongly recommends limiting simultaneous GET requests to a maximum of 5\". It does not say whether that counts per token or in total; the owner chose 5 in total, which keeps within either reading.",
+          "evidence_url": "https://developers.eco-movement.com/v2.2.1/docs/eco-movement-pcpr-api-user-guide"
+        }
+      },
+      "findings": [
+        {
+          "date": "2026-12-24",
+          "kind": "access",
+          "kind_label": "Access",
+          "summary": "This feed held 12,626 locations at 07:30 UTC on 2026-12-22 and none at 08:30. On 2026-12-24 it answered HTTP 401 to the token sent on 2026-10-26. From 08:30 UTC on 2026-12-23 Shell Recharge's feed, from the same supplier, held 12,620 of the locations.",
+          "handling": "The map had none of these locations from the daily fetch of 2026-12-23 until that of 2026-12-24, which shows them under Shell Recharge. By the repository owner's decision of 2026-12-24 this feed is no longer fetched, and the feed health page shows the network with Shell Recharge's colour (covered_by).",
+          "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/51507737891",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-10-29",
+          "kind": "spec_conformance",
+          "kind_label": "Differs from OCPI 2.2.1",
+          "summary": "75 EVSEs give parking_restrictions as a single string, such as \"ev_only\", where OCPI 2.2.1 has a list of values.",
+          "handling": "Until 2026-10-29 the value was not read. From 2026-10-30 it is read as the list of the values it names, in upper case as OCPI 2.2.1 writes them (EV_ONLY), and shown with each charge point; a word that is not an OCPI 2.2.1 value is still ignored. Nothing else in the record changes.",
+          "evidence_url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/locations/",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-10-07",
+          "kind": "documentation",
+          "kind_label": "Documentation",
+          "summary": "Eco-Movement's PCPR API documentation gives two different defaults for the page size (1000 on the getting started page, 1 in the endpoint reference), and its user guide says date_from works for locations only while the tariffs reference lists it.",
+          "handling": "This project will always send an explicit page size and test date_from before relying on it.",
+          "evidence_url": "https://developers.eco-movement.com/v2.2.1/reference/getting-started-pcpr-api",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
+          "date": "2026-10-07",
+          "kind": "documentation",
+          "kind_label": "Documentation",
+          "summary": "The rate limits are published, but the documentation does not say whether they apply per key or per address, what kind of time window is used, or what response is sent when a limit is reached.",
+          "handling": "Until 2026-10-29 this project assumed the strictest reading: one allowance shared by every endpoint and every operator on this host, so 125 seconds between any two requests to it. Since then, by the repository owner's decision recorded in limits_per_key, each token keeps its own 125 second gap, shared by its endpoints, with requests to the host still sent one at a time.",
+          "evidence_url": "https://developers.eco-movement.com/v2.2.1/docs/eco-movement-pcpr-api-user-guide",
+          "status": "open",
+          "resolved_date": null
+        }
+      ]
     },
     {
       "id": "voltempo",

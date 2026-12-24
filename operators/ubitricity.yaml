@@ -130,6 +130,16 @@ licence:
     whose data has no terms of its own, that such operators can be switched on without
     asking again.
   checked: 2026-10-29
+covered_by:
+  decided: 2026-12-24
+  basis: >-
+    ubitricity is part of Shell Recharge. On 2026-12-23 its locations moved from its own
+    feed to Shell Recharge's, which Eco-Movement also serves: 12,620 of the 12,626 it held
+    on 2026-12-22 were in Shell Recharge's feed on 2026-12-24, under the same location ids
+    and the codes GB TNM. Its own feed then answered HTTP 401. They share Shell Recharge's
+    codes there, so they are not counted apart.
+  evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/51507737891
+  operators: [shell_recharge]
 engagement:
   status: key_on_request
   evidence:
@@ -209,7 +219,9 @@ findings:
       locations.
     handling: >-
       The map had none of these locations from the daily fetch of 2026-12-23 until that of
-      2026-12-24, which shows them under Shell Recharge.
+      2026-12-24, which shows them under Shell Recharge. By the repository owner's decision
+      of 2026-12-24 this feed is no longer fetched, and the feed health page shows the
+      network with Shell Recharge's colour (covered_by).
     evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/51507737891
   - date: 2026-10-29
     kind: spec_conformance
@@ -244,11 +256,13 @@ findings:
       endpoints, with requests to the host still sent one at a time.
     evidence_url: https://developers.eco-movement.com/v2.2.1/docs/eco-movement-pcpr-api-user-guide
 notes: >-
-  Its regulation 10 data is served by Eco-Movement's PCPR API (eco_movement_pcpr adapter),
+  Switched off on 2026-12-24, by the repository owner's decision: its locations are now in
+  Shell Recharge's feed (covered_by). Until then its regulation 10 data was read from
+  Eco-Movement's PCPR API (eco_movement_pcpr adapter),
   with a token Eco-Movement sent on 2026-10-26, kept as the GitHub Actions secret
   UBITRICITY_TOKEN. Every response on 2026-10-29 linked to a next page past the last
   record, which the adapter does not follow. Eco-Movement's user guide says it creates the
   location ids and may change them when it merges locations. On 2026-10-29 the feed
   reported 12,531 locations, in 13 pages of 1000, and 7 tariffs, each price with VAT 20.
   Most are on-street chargers in lamp posts.
-enabled: true
+enabled: false
