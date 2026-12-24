@@ -200,6 +200,17 @@ sources:
       loads with a script and has not been read yet (checked 2026-10-08). Whether it covers
       this operator needs testing.
 findings:
+  - date: 2026-12-24
+    kind: access
+    summary: >-
+      This feed held 12,626 locations at 07:30 UTC on 2026-12-22 and none at 08:30. On
+      2026-12-24 it answered HTTP 401 to the token sent on 2026-10-26. From 08:30 UTC on
+      2026-12-23 Shell Recharge's feed, from the same supplier, held 12,620 of the
+      locations.
+    handling: >-
+      The map had none of these locations from the daily fetch of 2026-12-23 until that of
+      2026-12-24, which shows them under Shell Recharge.
+    evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/51507737891
   - date: 2026-10-29
     kind: spec_conformance
     summary: >-

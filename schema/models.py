@@ -43,6 +43,10 @@ SourceId = Annotated[
         "source such as 'osm', 'ocm' or 'reports'.",
     ),
 ]
+# Between a location's published OCPI id and one of its EVSE uids, where a feed gives the
+# same id to two places and both are kept (adapters.ocpi_221, _locations_to_keep).
+SHARED_ID_MARK = "#evse="
+
 RecordId = Annotated[
     str,
     Field(

@@ -21,6 +21,7 @@ from pipeline.live_snapshot import SnapshotError, from_statuses
 from pipeline.publish import location_key
 from pipeline.registry import ROOT, load_registry
 from schema.live import LiveEvse, LiveSnapshot, RefreshEntry, RefreshLog
+from schema.models import SHARED_ID_MARK
 from schema.operator import LIMIT_MARGIN_SECONDS, MIN_SECONDS_BETWEEN_REQUESTS
 
 OPERATORS = load_registry()
@@ -329,6 +330,19 @@ def test_an_id_two_locations_on_the_map_share_gets_no_status():
     snapshot, laid = from_statuses(result, OPERATORS["aldi"], shown)
     assert laid.ambiguous == 1 and laid.locations == 2
     assert shown[first] not in snapshot.locations and shown[twin] not in snapshot.locations
+
+
+def test_two_places_one_party_gives_the_same_id_both_get_its_status_record():
+    # The statuses endpoint lists the EVSEs of both under the one id, and the page matches
+    # each EVSE by its uid (Shell Recharge's feed, 24 December 2026).
+    result = REFRESHED["aldi"]
+    shown = shown_for("aldi")
+    first = next(iter(shown))
+    twin = f"{first}{SHARED_ID_MARK}5225"
+    shown = shown | {twin: location_key(twin)}
+    snapshot, laid = from_statuses(result, OPERATORS["aldi"], shown)
+    assert laid.ambiguous == 0 and laid.not_in_feed == 0
+    assert snapshot.locations[shown[twin]] == snapshot.locations[shown[first]]
 
 
 def test_a_location_the_feed_withdraws_is_left_out_at_once():
