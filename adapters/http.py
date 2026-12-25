@@ -25,7 +25,8 @@
   wait puts only the key that got it back to its gap, and the others keep their
   allowance.
 - Retries connection errors, timeouts, HTTP 429 and HTTP 5xx with exponential backoff,
-  and says so in the run's logged problems, with what the server answered.
+  and says so in the run's logged problems, with what the server answered. A server gets
+  60 seconds to answer, or the operator file's answer_timeout_seconds.
 - Honours every Retry-After header, in seconds or as an HTTP date, on any attempt and
   on any answer, retried or not. One that cannot be read is treated as a long wait. If
   the wait is longer than this project waits, nothing more is sent to that host until
@@ -612,7 +613,6 @@ class PoliteClient:
         wall_clock: Callable[[], datetime] = lambda: datetime.now(UTC),
         max_retries: int = 3,
         backoff_seconds: float = 5.0,
-        timeout_seconds: float = 60.0,
         key: str | None = None,
         notice: Callable[[str], None] = lambda _text: None,
     ):
@@ -641,7 +641,7 @@ class PoliteClient:
         self._own_transport = transport is None
         self._client = httpx.Client(
             headers={"User-Agent": USER_AGENT, "Accept": "application/json", **headers},
-            timeout=timeout_seconds,
+            timeout=httpx.Timeout(60.0, read=config.answer_timeout_seconds),
             transport=transport,
             follow_redirects=False,
             verify=(

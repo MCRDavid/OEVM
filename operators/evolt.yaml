@@ -27,6 +27,7 @@ rate_limit:
     this project's own choice, shared with PoGo Charge and ChargePlace Scotland, whose feeds
     are on the same host and are fetched one after another. Each response holds every
     record, so a full run makes two requests.
+answer_timeout_seconds: 120 # See the finding of 2026-12-25.
 supports_single_location: unknown
 cors: needs_testing
 attribution: >-
@@ -146,6 +147,17 @@ sources:
       2026-10-10). Clause 8.1 lets EVOLT publish public charge point information, including
       under the Public Charge Point Regulations 2023; the terms set nothing for reusers.
 findings:
+  - date: 2026-12-25
+    kind: access
+    summary: >-
+      In the hourly status refreshes from 2026-12-23 to 2026-12-25, 19 of 71 requests for the
+      locations had no answer after 60 seconds, and 4 of 52 refreshes got none in four
+      attempts. The feed is on the same host as ChargePlace Scotland's.
+    handling: >-
+      This project now waits up to 120 seconds for each answer instead of 60, so that it
+      asks less often and gives up less often. When a status refresh gets no answer, the
+      statuses last read stay on the map with their time. The daily fetch was not affected.
+    evidence_url: https://info.smartcharging.uk/public_feed/locations/3666
   - date: 2026-10-10
     kind: spec_conformance
     summary: >-

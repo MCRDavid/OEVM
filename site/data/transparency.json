@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-12-24",
+  "last_reviewed": "2026-12-25",
   "disclaimer": "OEVM is a personal, experimental project for learning about AI tools. Much of its code and text was written with an AI assistant, and it will contain mistakes. Charger data comes from the operators and other sources credited on every record, and remains their work. Everything is provided \"as is\", with no warranty or guarantee of any kind. Always check prices and availability at the charger.",
   "regulation": {
     "summary": "The Public Charge Point Regulations 2023 set no limit on how often data users may request the data. Regulation 10(5) requires the data to be available free of charge without terms on its use. DfT's guidance allows terms covering the means of access, which is where operators' rate limits come from.",
@@ -1964,6 +1964,16 @@
       },
       "findings": [
         {
+          "date": "2026-12-25",
+          "kind": "access",
+          "kind_label": "Access",
+          "summary": "In the hourly status refreshes from 2026-12-23 to 2026-12-25, 89 of 130 requests for the locations had no answer after 60 seconds, and 11 of 52 refreshes got none in four attempts. A request at 06:54 UTC on 2026-12-25 was answered in full in 33 seconds.",
+          "handling": "This project now waits up to 120 seconds for each answer instead of 60, so that it asks less often and gives up less often. When a status refresh gets no answer, the statuses last read stay on the map with their time. The daily fetch was not affected.",
+          "evidence_url": "https://info.smartcharging.uk/public_feed/locations/2463",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
           "date": "2026-12-01",
           "kind": "data_quality",
           "kind_label": "Data quirk",
@@ -3818,6 +3828,16 @@
         "allowance": null
       },
       "findings": [
+        {
+          "date": "2026-12-25",
+          "kind": "access",
+          "kind_label": "Access",
+          "summary": "In the hourly status refreshes from 2026-12-23 to 2026-12-25, 19 of 71 requests for the locations had no answer after 60 seconds, and 4 of 52 refreshes got none in four attempts. The feed is on the same host as ChargePlace Scotland's.",
+          "handling": "This project now waits up to 120 seconds for each answer instead of 60, so that it asks less often and gives up less often. When a status refresh gets no answer, the statuses last read stay on the map with their time. The daily fetch was not affected.",
+          "evidence_url": "https://info.smartcharging.uk/public_feed/locations/3666",
+          "status": "open",
+          "resolved_date": null
+        },
         {
           "date": "2026-10-10",
           "kind": "spec_conformance",

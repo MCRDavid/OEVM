@@ -1418,6 +1418,15 @@ class OperatorConfig(_Model):
     )
     auth: Auth
     rate_limit: RateLimit = Field(default_factory=RateLimit)
+    answer_timeout_seconds: float = Field(
+        default=60,
+        ge=60,
+        le=120,
+        description="How long this project waits for the server to answer a request before "
+        "giving up on it and trying again. More than the usual 60 seconds only for a server "
+        "seen to take longer, recorded as a finding. At most 120, so that several slow "
+        "operators on one host still fit in an hourly status refresh.",
+    )
     supports_single_location: Support
     cors: Support
     attribution: str | None = Field(
