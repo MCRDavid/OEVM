@@ -79,6 +79,10 @@ rate_limit:
   limits_checked: unknown
   notes: null
 
+# Only for a server seen to take longer than 60 seconds to answer: how long to wait for it,
+# at most 120, with a finding that gives the evidence (see operators/evolt.yaml).
+# answer_timeout_seconds: 120
+
 # One of: supported, not_supported, needs_testing, unknown.
 supports_single_location: unknown
 cors: unknown

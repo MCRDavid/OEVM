@@ -25,6 +25,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+import yaml
 from pydantic import ValidationError
 
 from adapters import http
@@ -1157,3 +1158,45 @@ def test_the_live_run_never_fetches_one_host_twice_at_once(monkeypatch, capsys):
     # Results are reported in registry order, whatever order the groups finish in.
     reported = [line.split(":")[0] for line in shown.out.splitlines() if ": fetched " in line]
     assert reported == sorted(replayed)
+
+
+@pytest.mark.parametrize("seconds", [None, 120])
+def test_a_slow_server_gets_the_time_its_operator_file_gives(seconds):
+    """A server that takes longer than a minute is waited for, not asked again."""
+    waits = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        waits.append(request.extensions["timeout"])
+        return httpx.Response(200, json={})
+
+    config = make_config(gap=2)
+    if seconds:
+        config = config.model_copy(update={"answer_timeout_seconds": seconds})
+    with PoliteClient(config, transport=httpx.MockTransport(answer)) as client:
+        client.get(EXAMPLE)
+    assert waits[0]["read"] == (seconds or 60)
+    assert waits[0]["connect"] == 60
+
+
+@pytest.mark.parametrize("seconds", [30, 121])
+def test_the_time_to_answer_stays_between_one_and_two_minutes(seconds):
+    values = OPERATORS["chargy"].model_dump(mode="json") | {"answer_timeout_seconds": seconds}
+    with pytest.raises(ValidationError, match="answer_timeout_seconds"):
+        OperatorConfig.model_validate(values)
+
+
+def test_slow_operators_on_one_host_fit_in_a_status_refresh():
+    """Even if none of a slow host's operators is answered, all their attempts end in time."""
+    workflow = Path(__file__).parent.parent / ".github" / "workflows" / "refresh-statuses.yml"
+    job = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["refresh"]
+    enabled = [config for config in OPERATORS.values() if config.enabled]
+    slow = [config for config in enabled if config.answer_timeout_seconds > 60]
+    assert slow
+    attempts, backoff = 4, 5 + 10 + 20
+    for host in set().union(*(operator_hosts(config) for config in slow)):
+        seconds = sum(
+            attempts * config.answer_timeout_seconds + backoff
+            for config in enabled
+            if host in operator_hosts(config)
+        )
+        assert seconds < (job["timeout-minutes"] - 10) * 60, host
