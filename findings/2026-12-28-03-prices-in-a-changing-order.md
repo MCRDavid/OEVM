@@ -2,8 +2,8 @@
 
 Some networks send the same tariff with its parts in a different order from one day to the next. The
 order matters, because the first part that fits is the price. So the price on our map can change
-overnight when the network has changed nothing. On 27 December 2026 this affected about 1,600
-locations, most of them on-street chargers in Shell Recharge's feed.
+overnight, even when the network's own record says the tariff has not been updated. On 27 December
+2026 this affected about 1,600 locations, most of them on-street chargers in Shell Recharge's feed.
 
 **If you use one of these chargers, check the price before you start.** A single low price on the
 map may be the night price only.
