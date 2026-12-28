@@ -349,9 +349,10 @@ def test_ezos_prices_have_vat_added_and_its_overstay_fee_is_shown(tmp_path):
     # 0.4583 and 0.54 per kWh with 20% added (owner's decision, 1 December 2026).
     added = "including VAT*"
     assert f"65p per kWh, plus £0.29 per session {added}" in shown
+    # The fee ends after 45 minutes (narrower_elements_first, ADR 0043).
     assert (
         f"55p per kWh, plus £0.25 per session, plus £46.80 per hour charging after 735 minutes "
-        f"{added}" in shown
+        f"until 780 minutes {added}" in shown
     )
     assert any("after 1455 minutes" in text for text in shown)  # slow AC, 24 h 15 min
     assert all(added in text for text in shown)

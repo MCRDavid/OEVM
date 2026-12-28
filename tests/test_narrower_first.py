@@ -3,11 +3,13 @@
 from datetime import UTC, date, datetime
 from functools import cache
 from itertools import permutations
+from pathlib import Path
 
 import pytest
 
 from adapters.ocpi_221.normalise import IssueLog, tariff_from_ocpi
-from pipeline import transparency
+from adapters.replay import ReplayTransport
+from pipeline import run, transparency
 from pipeline.pricing import describe_tariff, energy_range, week_prices
 from pipeline.registry import load_registry
 from pipeline.tariffs import lowest_energy
@@ -15,6 +17,7 @@ from schema.models import Tariff, TariffElement
 from schema.operator import NarrowerElementsFirst, OperatorConfig
 from schema.overlaps import Reach, decided_by_width, narrower_first, overlapping, without_repeats
 
+FIXTURES = Path(__file__).parent / "fixtures"
 URL = "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/"
 WHEN = datetime(2026, 12, 27, 4, 18, tzinfo=UTC)
 DECISION = NarrowerElementsFirst(decided=date(2026, 12, 28), basis="Test.", evidence_url=URL)
@@ -220,3 +223,32 @@ def test_the_transparency_page_shows_the_decision():
     assert "the one that applies in fewer cases is used" in page
     plain = transparency.render_html(transparency.build({"shell_recharge": config(False)}))
     assert "the one that applies in fewer cases is used" not in plain
+
+
+def test_only_the_networks_the_owner_decided_on_carry_the_decision():
+    """Never add one without the owner's decision (ADR 0043)."""
+    decided = {
+        i: str(c.narrower_elements_first.decided)
+        for i, c in load_registry().items()
+        if c.narrower_elements_first
+    }
+    networks = "allego chargepoint esb_ecars esb_energy ezo pod raw_charging shell_recharge"
+    assert decided == dict.fromkeys(networks.split(), "2026-12-28")
+
+
+@pytest.mark.parametrize(
+    ("network", "text"),
+    [
+        ("allego", "after 45 minutes until 345 minutes"),
+        ("esb_ecars", "per hour charging after 10 hours"),
+        ("chargepoint", "plus £4.17 per hour parked after 4 hours"),
+    ],
+)
+def test_recorded_tariffs_show_the_fee_after_a_set_time(network, text):
+    result = run.run_operator(
+        load_registry()[network],
+        transport=ReplayTransport(FIXTURES / network),
+        sleep=lambda _s: None,
+        key=run.FIXTURE_KEY,
+    )
+    assert any(t.narrower_first and text in describe_tariff(t).text for t in result.tariffs)

@@ -1,6 +1,6 @@
 # 0043: The narrower part of a tariff first, where the feed's order changes
 
-Date: 2026-12-28. Status: proposed, waiting for the repository owner's decision.
+Date: 2026-12-28. Status: accepted.
 
 OCPI 2.2.1 lists a tariff's parts (elements) in order and uses the first whose conditions
 hold. Nine networks, all sent through Eco-Movement's platform, sent some tariffs with the
@@ -22,6 +22,11 @@ locations:
 | ChargePoint | 2 | 42p excluding VAT at all times | 45p on weekdays from 06:00 to 18:00 |
 | RAW Charging, Allego, ChargePoint | 128, 37, 12 | no parking fee | a fee after 45 minutes or more |
 
+The other five locations use a Shell Recharge tariff of the same shape as the first row.
+
+On 28 December 2026 the repository owner chose, on a decision card, to use the narrower part
+first, rather than show a range or leave the order as sent.
+
 ## What the networks say
 
 - ubitricity's price page, read on 28 December 2026, gives the same three prices as the first
@@ -41,13 +46,14 @@ the narrower one is already listed first.
 
 - **Opt-in per operator, by the owner only.** `narrower_elements_first` in the operator file
   records the date, the basis and evidence. Without it, tariffs are read in the order sent.
+  It is recorded for the eight networks above that are switched on, not for others.
 - **Narrower means inside the other.** One part is narrower than another when every case it
   covers (time of the week, length of the session, energy, power, current, dates) is also
   covered by the other, and not the reverse (schema/overlaps.py).
 - **Only when that settles it.** The converter marks a tariff `narrower_first` only when two
   parts can apply at the same time and the narrower one always decides. Any other overlap at
   different prices is read in the order sent and noted in the run log. None was found in the
-  nine fetches.
+  nine fetches, or in that of 28 December.
 - **The same words every day.** For a marked tariff, parts that change nothing are left out
   of the text, and its order comes from the parts themselves. Prices by time are laid out
   like opening hours even when a feed leaves out the minute between 06:59 and 07:00, because
