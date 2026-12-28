@@ -66,6 +66,19 @@ sources:
       MFG's EV Power page, read 2026-10-09. Its open data FAQ gives the two download links.
       States no licence, terms or rate limits.
 findings:
+  - date: 2026-12-27
+    kind: access
+    summary: >-
+      The TLS certificate of opendata.motorfuelgroup.net ended at 23:59 UTC on 2026-12-26, so
+      this project did not read the feed from 00:30 to 11:30 UTC on 2026-12-27. The status
+      refresh at 12:30 UTC that day read it again, and the certificate seen on 2026-12-28 is
+      valid until 2027-07-13.
+    handling: >-
+      The map kept the locations and prices last read on 2026-12-26. Nothing else was
+      needed once the certificate was renewed.
+    evidence_url: https://opendata.motorfuelgroup.net/locations
+    status: resolved
+    resolved_date: 2026-12-27
   - date: 2026-10-09
     kind: spec_conformance
     summary: >-
