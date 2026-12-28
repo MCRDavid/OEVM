@@ -78,9 +78,9 @@ PLUGS = {
 STYLE = """
 <style>
 td.n, th.n { text-align: right; white-space: nowrap; }
-td.p { white-space: nowrap; }
 .lead { font-size: 1.1rem; }
 .sites td, .sites th { padding: 0.3rem 0.5rem; }
+@media (max-width: 40rem) { th, td, .sites th, .sites td { padding: 0.3rem; font-size: 0.85rem; } }
 </style>
 """
 
@@ -586,16 +586,13 @@ def _speed_table(network: Network, sites: Sequence[Site]) -> str:
     for speed, prices in network.prices.items():
         if not prices.sites:
             continue
-        typical, widest = prices.typical, prices.widest
         rows.append(
             [
                 _e(speed.name),
                 f"{prices.sites:,}",
                 f"{_points(sites, speed):,}",
                 _price_cell(network, prices),
-                "the same at every site"
-                if typical and widest == typical and not prices.free
-                else (_e(map_price_span(*widest)) if widest else "unknown"),
+                _e(map_price_span(*prices.widest)) if prices.widest else "unknown",
             ]
         )
     return _table(
