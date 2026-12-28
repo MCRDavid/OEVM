@@ -71,6 +71,7 @@ def test_the_map_page_shows_the_short_disclaimer(page):
 
 def test_the_map_page_links_to_the_required_documents(page):
     for path in (
+        "networks/",
         "disclaimer/",
         "data-licences/",
         "get-the-data/",
@@ -308,8 +309,11 @@ def test_every_link_between_pages_of_the_built_site_finds_a_page(node_modules, t
             target = (path.parent / urlsplit(href).path).resolve()
             if target.is_dir():
                 target = target / "index.html"
-            # status/ and data/ come from the daily run, not from the build.
-            if target.is_relative_to((out / "status").resolve()):
+            # status/ and data/ come from the daily run, not from the build, and networks/ is
+            # built from data/ (tests/test_networks.py).
+            if any(
+                target.is_relative_to((out / name).resolve()) for name in ("status", "networks")
+            ):
                 continue
             assert target.exists(), f"{path.relative_to(out)} links to missing {href}"
 

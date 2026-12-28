@@ -26,7 +26,6 @@ Rules:
 - Text from feeds is escaped, and the pages have no scripts and no cookies.
 """
 
-import re
 import statistics
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
@@ -38,7 +37,7 @@ from zoneinfo import ZoneInfo
 from pydantic import ValidationError
 
 from pipeline import documents
-from pipeline.pricing import map_price_gap, map_price_span, vat_footnote
+from pipeline.pricing import map_price_gap, map_price_span, vat_footnote, vat_words
 from pipeline.registry import ROOT
 from pipeline.transparency import _e, _link
 from schema.operator import OperatorConfig
@@ -138,7 +137,9 @@ class SpeedPrices:
 
     @property
     def typical(self) -> Span | None:
-        if not self.spans:
+        """The typical site's prices, or None when most of the sites that are not free have
+        no known price: the few that do may not be typical."""
+        if not self.spans or len(self.spans) * 2 < self.sites - self.free:
             return None
         # A real site's price, never one halfway between two.
         return (
@@ -183,6 +184,9 @@ class Network:
     prices: Mapping[Speed, SpeedPrices]
     # The VAT rate this project adds to its prices (vat_not_stated), if any.
     vat_added: float | None
+    # Whether the owner decided its published prices already include VAT (vat_in_price or
+    # vat_unstated_in_price).
+    vat_read_in_price: bool
 
     @property
     def name(self) -> str:
@@ -192,8 +196,10 @@ class Network:
     def compared(self) -> bool:
         return self.entry.sent_copy is None
 
-    def span_text(self, span: Span) -> str:
-        return map_price_span(*span, vat_added=self.vat_added is not None)
+    @property
+    def with_vat(self) -> str:
+        """ "including VAT", marked when this project added it (vat_footnote says so)."""
+        return vat_words(self.vat_added is not None)
 
 
 def read_networks(
@@ -220,6 +226,9 @@ def read_networks(
             hidden=len(every) - len(shown),
             prices={speed: speed_prices(shown, speed) for speed in SPEEDS},
             vat_added=added,
+            vat_read_in_price=bool(
+                config and (config.vat_in_price or config.vat_unstated_in_price)
+            ),
         )
     return networks
 
@@ -229,7 +238,7 @@ def compared(networks: Mapping[str, Network], speed: Speed) -> dict[str, Span]:
     found = {}
     for network in networks.values():
         prices = network.prices[speed]
-        if network.compared and len(prices.spans) >= MIN_SITES:
+        if network.compared and len(prices.spans) >= MIN_SITES and prices.typical:
             found[network.id] = prices.typical
     return found
 
@@ -383,12 +392,17 @@ def _table(
     )
 
 
-def _price_cell(network: Network, prices: SpeedPrices) -> str:
-    """A network's typical price at one speed, for the table of every network."""
+def _price_cell(network: Network, prices: SpeedPrices, *, marked: bool = False) -> str:
+    """A typical price at one speed. marked puts the mark for VAT this project added beside
+    it, for a table where only some networks have it."""
     if not prices.sites:
         return "none"
-    parts = [network.span_text(prices.typical)] if prices.typical else []
-    if prices.vat_not_stated and not parts:
+    parts = []
+    if prices.typical:
+        parts.append(map_price_span(*prices.typical, vat_added=marked and bool(network.vat_added)))
+    elif prices.spans:
+        parts.append("mostly unknown")
+    elif prices.vat_not_stated:
         parts.append("VAT not stated")
     if prices.free:
         parts.append(f"free at {_count(prices.free, 'site')}")
@@ -405,14 +419,18 @@ def _read(network: Network) -> str:
 
 MEASURE = (
     "Each price is for a typical site: the middle one when a network&rsquo;s sites are put in "
-    "order of price. Where two prices are shown, they are the lowest price at any time and the "
-    "highest price for paying at the charger. All are per kWh and include VAT."
+    "order of price. Where two prices are shown, they are the lowest price at any time or on any "
+    "socket, and the highest price for paying at the charger. All are per kWh and include VAT."
 )
 
 
 def _vat_notes(networks: Iterable[Network]) -> str:
+    networks = list(networks)
     footnote = vat_footnote(network.vat_added for network in networks)
-    return f"<p>{_e(footnote)}</p>" if footnote else ""
+    read = [_e(network.name) for network in networks if network.vat_read_in_price]
+    return (f"<p>{_e(footnote)}</p>" if footnote else "") + (
+        f"<p>Prices from {_listed(read)} are read as already including VAT.</p>" if read else ""
+    )
 
 
 def _extremes(networks: Mapping[str, Network], found: Mapping[str, Span]) -> tuple[str, str]:
@@ -441,8 +459,12 @@ def index_page(networks: Mapping[str, Network], pages: Sequence[str], generated:
             continue
         middle = statistics.median_low(high for _, high in found.values())
         summary_rows.append(
-            [_e(speed.name), str(len(found)), _e(map_price_span(middle, middle))]
-            + list(_extremes(networks, found))
+            [
+                _e(speed.name),
+                str(len(found)),
+                _e(map_price_span(middle, middle)),
+                *_extremes(networks, found),
+            ]
         )
     summary = ""
     if summary_rows:
@@ -462,7 +484,7 @@ def index_page(networks: Mapping[str, Network], pages: Sequence[str], generated:
         [
             _page_link(network, pages, ""),
             f"{len(network.features):,}",
-            *(_price_cell(network, network.prices[speed]) for speed in SPEEDS),
+            *(_price_cell(network, network.prices[speed], marked=True) for speed in SPEEDS),
             _read(network),
         ]
         for network in networks.values()
@@ -500,7 +522,8 @@ each charger.</li>
 <h2>How this page is made</h2>
 <p>A program rebuilds this page after each daily fetch, from the open data charge point operators
 publish under the Public Charge Point Regulations 2023. Every price and count comes from that data,
-worked out the same way for every network. No AI writes or changes the figures.</p>"""
+worked out the same way for every network. The program was written with an AI assistant&rsquo;s
+help, but no AI writes or changes the figures.</p>"""
     return documents.page(
         TITLE,
         body,
@@ -572,11 +595,11 @@ def _speed_table(network: Network, sites: Sequence[Site]) -> str:
                 _price_cell(network, prices),
                 "the same at every site"
                 if typical and widest == typical and not prices.free
-                else (_e(network.span_text(widest)) if widest else "unknown"),
+                else (_e(map_price_span(*widest)) if widest else "unknown"),
             ]
         )
     return _table(
-        f"{_e(network.name)} prices per kWh, including VAT",
+        f"{_e(network.name)} prices per kWh, {network.with_vat}",
         ("Charger speed", "Sites", "Charge points", "Typical site", "All sites"),
         rows,
         numbers=(1, 2),
@@ -597,10 +620,11 @@ def _comparison(network: Network, networks: Mapping[str, Network]) -> str:
         rows.append(
             [
                 _e(speed.name),
-                _e(network.span_text((own[1], own[1]))),
+                _e(map_price_span(own[1], own[1])),
                 _e(map_price_span(middle, middle)),
                 _e(map_price_gap(own[1], middle)),
-                f"{lower} charge less, {same} the same, {len(others) - lower - same} more",
+                f"{lower} lower, {len(others) - lower - same} higher"
+                + (f", {same} the same" if same else ""),
             ]
         )
     if not rows:
@@ -611,7 +635,7 @@ def _comparison(network: Network, networks: Mapping[str, Network]) -> str:
         f"with at least {MIN_SITES} priced sites at that speed. "
         f'<a href="../">Compare every network</a>.</p>'
         + _table(
-            "Highest price per kWh at a typical site, including VAT",
+            f"Highest price per kWh at a typical site, {network.with_vat}",
             ("Charger speed", _e(network.name), "Middle network", "Difference", "Other networks"),
             rows,
         )
@@ -630,16 +654,16 @@ def _through_the_day(network: Network, sites: Sequence[Site]) -> str:
     every_day = all(week.same_every_day for week in weeks)
 
     def price(value: float) -> str:
-        return _e(network.span_text((value, value)))
+        return _e(map_price_span(value, value))
 
     return (
         "<h2>Prices by time of day</h2>"
-        f"<p>{_count(len(weeks), 'site')} of the {len(priced)} with a price charge different "
-        f"amounts at different times{'' if every_day else ', and some differ by day'}. The middle "
+        f"<p>{len(weeks)} of the {_count(len(priced), 'site')} with a price charge more at some "
+        f"times than at others{'' if every_day else ', and some differ by day'}. The middle "
         f"site charges {price(low.middle)} per kWh at its cheapest and {price(high.middle)} at "
         "its dearest.</p>"
         + _table(
-            "Price per kWh including VAT, UK time, "
+            f"Price per kWh {network.with_vat}, UK time, "
             + ("every day" if every_day else "on a Wednesday"),
             ("Time", "Middle site", "Lowest site", "Highest site"),
             [
@@ -671,18 +695,20 @@ def _cheapest_and_dearest(network: Network, sites: Sequence[Site]) -> str:
         ("Highest prices at any time", 1, -1),
     ):
         # Every site at the same price as the last one listed is listed too.
+        timed = index == 0 and any(site.week for site in priced)
         ranked = sorted(priced, key=lambda s: order * spans[id(s)][index])
         cut = spans[id(ranked[SITES_LISTED - 1])][index]
         chosen = [s for s in ranked if order * spans[id(s)][index] <= order * cut]
         parts.append(
             _table(
-                title,
-                ("Price per kWh", "Site", "Town"),
+                f"{title}, {network.with_vat}",
+                ("Price per kWh", "Site", "Town", *(["Cheapest time"] if timed else [])),
                 [
                     [
-                        _e(network.span_text((spans[id(s)][index],) * 2)),
+                        _e(map_price_span(*(spans[id(s)][index],) * 2)),
                         _site_link(s),
                         _e(s.town),
+                        *([_e(cheapest_time(s.week)) if s.week else ""] if timed else []),
                     ]
                     for s in chosen
                 ],
@@ -717,9 +743,8 @@ def _other_ways_to_pay(network: Network, plans: PlansFile) -> str:
     if roaming:
         names = _listed([_e(name) for name in sorted(roaming, key=str.casefold)])
         items.append(
-            f"<li><strong>Apps for several networks</strong>: {names} say they work here. Their "
-            'prices can differ. The <a href="../../">map</a> compares the ones that publish '
-            "them.</li>"
+            f"<li><strong>Apps for several networks</strong>: {names}. Their prices can differ, "
+            'and the <a href="../../">map</a> compares the ones that publish them.</li>'
         )
     if not items:
         return ""
@@ -785,7 +810,7 @@ def _sites_table(network: Network, sites: Sequence[Site]) -> str:
         "with its full tariff and latest reported status."
         f"{_towns(sites)}</p>"
         + _table(
-            "Price per kWh including VAT, by charger speed. Empty where there are none.",
+            f"Price per kWh {network.with_vat}, by charger speed. Empty where there are none.",
             heads + (["Cheapest time"] if timed else []),
             rows,
             numbers=(3,),
@@ -794,15 +819,15 @@ def _sites_table(network: Network, sites: Sequence[Site]) -> str:
     )
 
 
-def _headline(network: Network) -> str:
+def _headline(network: Network, vat: str) -> str:
     """One sentence on what the network charges, for the page's opening and description."""
     spans = [span for prices in network.prices.values() for span in prices.spans]
     if not spans:
         return "Its feed gives no price including VAT."
     low, high = min(s[0] for s in spans), max(s[1] for s in spans)
     if low == high:
-        return f"It charges {map_price_span(low, high)} per kWh including VAT at every site."
-    return f"It charges {map_price_span(low, high)} per kWh including VAT."
+        return f"It charges {map_price_span(low, high)} per kWh {vat} at every site."
+    return f"It charges {map_price_span(low, high)} per kWh {vat}."
 
 
 def network_page(
@@ -838,7 +863,7 @@ def network_page(
     facts = f"{_count(len(sites), 'site')} and {_count(points, 'charge point')}"
     body = f"""{STYLE}
 <p class="lead">{name} has {facts} on OEVM&rsquo;s map of UK public chargers.
-{_e(_headline(network))}</p>
+{_e(_headline(network, network.with_vat))}</p>
 <p>Read from {name}&rsquo;s own open data on {_day(entry.fetched_at)}.{kept}{hidden}
 <a href="{up}?op={network.id}">See {name} on the map</a> or
 <a href="#sites">go to the list of sites</a>.</p>
@@ -854,16 +879,17 @@ def network_page(
 {_plugs_and_hours(sites)}
 <h2>How this page is made</h2>
 <p>A program rebuilds this page after each daily fetch from the open data {name} publishes under
-the Public Charge Point Regulations 2023. Every price, count and site comes from that data, and no
-AI writes or changes them. The notes under &ldquo;Good to know&rdquo; were written with an AI
-assistant&rsquo;s help and checked by the person who runs this site. {name} does not run, check or
-endorse this page.</p>
+the Public Charge Point Regulations 2023. Every price, count and site comes from that data. The
+program was written with an AI assistant&rsquo;s help, but no AI writes or changes the figures. The
+notes under &ldquo;Good to know&rdquo; were written the same way and checked by the person who runs
+this site. {name} does not run, check or endorse this page.</p>
 <p class="note">{_e(entry.attribution)} Licence: {licence}. The prices are worked out from it as
 <a href="../">the comparison page</a> explains.</p>
 {_sites_table(network, sites)}
 <p>{f"Other networks: {_listed(others)}. " if others else ""}<a href="../">Compare every
 network&rsquo;s prices</a>.</p>"""
-    heading = f"{network.name} charging prices and UK sites"
+    named = network.name.casefold().endswith("charging")
+    heading = f"{network.name}{'' if named else ' charging'} prices and UK sites"
     return documents.page(
         heading,
         body,
@@ -871,8 +897,8 @@ network&rsquo;s prices</a>.</p>"""
         back=f'Back to the <a href="{up}">map</a>.',
         path=f"{FOLDER}/{slug(network.id)}/",
         summary=documents.seo.description(
-            f"{network.name}: {facts} in the UK. {_headline(network).replace('It charges ', '')}"
-            " By charger speed and site, compared with other networks."
+            f"{network.name} has {facts} on this UK map. {_headline(network, 'including VAT')} "
+            "See every site and how it compares."
         ),
     )
 

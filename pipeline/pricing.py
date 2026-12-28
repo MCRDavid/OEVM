@@ -967,6 +967,12 @@ def map_price_span(low: float, high: float, *, vat_added: bool = False) -> str:
     return f"{text}{ADDED_MARK}" if vat_added else text
 
 
+def vat_words(vat_added: bool) -> str:
+    """ "including VAT", or "including VAT*" where this project added it and vat_footnote
+    explains the mark."""
+    return ADDED_NOTE if vat_added else "including VAT"
+
+
 def map_price_gap(price: float, other: float) -> str:
     """How far one price per kWh from the map files is from another, in pence: "5p more",
     "3p less" or "the same"."""
