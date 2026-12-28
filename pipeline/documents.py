@@ -11,8 +11,11 @@ have no scripts and no cookies.
 
 The findings are blog-style posts in findings/, one Markdown file each, named
 YYYY-MM-DD-name.md (or YYYY-MM-DD-NN-name.md, where NN orders posts of the same day). They
-are published at findings/, newest first with each post's first paragraph as its summary,
-and each at findings/<name>/. findings/README.md holds the title and introduction.
+are published at findings/, newest first with the opening sentences of each post, and each
+at findings/<name>/. A post's first paragraph sums it up. A paragraph added later starts
+"**Update, 28 December 2026:**", and the newest of those dates shows as the date the post
+was updated. findings/README.md holds what comes above the list: the introduction, the
+main points and the posts by subject, where every post must be listed.
 
 Only the Markdown these files use is understood: headings, paragraphs, quotes, lists,
 tables, bold, code and links. Text is escaped before any of it becomes HTML, and links
@@ -21,7 +24,7 @@ as their folder, such as [the transparency page](transparency/).
 """
 
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import yaml
@@ -66,6 +69,11 @@ DESCRIPTIONS = {
 ISSUE_FORMS = ROOT / ".github" / "ISSUE_TEMPLATE"
 FINDINGS = ROOT / "findings"
 FINDINGS_FOLDER = "findings"
+# How a later addition to a post starts, such as "Update, 28 December 2026:".
+UPDATE = re.compile(r"\bUpdate,\s+(\d{1,2}\s+[A-Z][a-z]+\s+\d{4}):")
+SENTENCE_END = re.compile(r"(?<=[.?!])\s+")
+# The findings page shows whole sentences of a post's summary up to about this length.
+TEASER_LENGTH = 240
 POST_NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-(?:\d{2}-)?([a-z0-9]+(?:-[a-z0-9]+)*)\.md$")
 # The site's own pages, which a document may link to by folder, such as transparency/.
 SITE_PAGES = (
@@ -95,7 +103,8 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 4px solid var(-
   background: var(--note); }
 code { font-size: 0.9em; overflow-wrap: anywhere; }
 .date { color: var(--muted); margin-top: 0; }
-article h2 { margin-bottom: 0.25rem; }
+article h3, article .date { margin-bottom: 0.25rem; }
+article p { margin-top: 0; }
 """
 
 
@@ -145,7 +154,14 @@ def inline(text: str, up: str = "../") -> str:
 
 
 def _starts_block(line: str) -> bool:
-    return bool(HEADING.match(line) or BULLET.match(line) or NUMBER.match(line) or line[:1] in ">|")
+    """Whether a line ends the paragraph above it.
+
+    A numbered list does so only from its item 1, as in CommonMark, so that a paragraph
+    with a line starting "2026. " stays whole.
+    """
+    return bool(
+        HEADING.match(line) or BULLET.match(line) or line.startswith("1. ") or line[:1] in ">|"
+    )
 
 
 def _cells(row: str) -> list[str]:
@@ -241,12 +257,14 @@ def page(
     path: str,
     summary: str,
     published: date | None = None,
+    updated: date | None = None,
 ) -> str:
     """A page with the site's disclaimer and footer links, like the other pages.
 
     up leads from the page to the top of the site; back replaces "Back to the map". path
     is the page's folder, such as "findings/", and summary its description, for search
-    engines and link previews (pipeline/seo.py), with the date a findings post was published.
+    engines and link previews (pipeline/seo.py), with the dates a findings post was
+    published and last updated.
     """
     links = "".join(
         f"<li>{_link(up + url.removeprefix('../') if url.startswith('../') else url, text)}</li>"
@@ -264,7 +282,7 @@ def page(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_e(title)}: OEVM</title>
-{seo.head(path, title, summary, published)}
+{seo.head(path, title, summary, published, updated)}
 <style>{STYLE}{EXTRA_STYLE}</style>
 </head>
 <body>
@@ -346,7 +364,7 @@ def _long_date(day: date) -> str:
 
 
 def _summary(markdown: str) -> str:
-    """A post's first paragraph, which the findings page shows under its title."""
+    """The Markdown of a post's first paragraph, which sums the post up."""
     _, lines = _split_title(markdown)
     while lines and not lines[0].strip():
         lines.pop(0)
@@ -357,7 +375,30 @@ def _summary(markdown: str) -> str:
         paragraph.append(line.strip())
     if not paragraph:
         raise DocumentError("a post must start with a paragraph that sums it up")
-    return inline(" ".join(paragraph))
+    return " ".join(paragraph)
+
+
+def _teaser(summary: str, limit: int = TEASER_LENGTH) -> str:
+    """The whole sentences of a summary that fit in limit characters, and at least the first."""
+    first, *rest = SENTENCE_END.split(summary)
+    teaser = first
+    for sentence in rest:
+        if len(teaser) + 1 + len(sentence) > limit:
+            break
+        teaser += f" {sentence}"
+    return teaser
+
+
+def _updated(markdown: str, published: date) -> date | None:
+    """The date of a post's newest update, if it has one from after the day it was published."""
+    days = []
+    for text in UPDATE.findall(markdown):
+        try:
+            days.append(datetime.strptime(text, "%d %B %Y").date())
+        except ValueError:
+            raise DocumentError(f"Update, {text}: is not a date") from None
+    newest = max(days, default=published)
+    return newest if newest > published else None
 
 
 def posts(folder: Path = FINDINGS) -> list[dict]:
@@ -381,12 +422,15 @@ def posts(folder: Path = FINDINGS) -> list[dict]:
         names.add(name.group(2))
         markdown = path.read_text(encoding="utf-8")
         title, body = render_document(markdown, up="../../")
+        summary = _summary(markdown)
         found.append(
             {
                 "date": published,
+                "updated": _updated(markdown, published),
                 "name": name.group(2),
                 "title": title,
-                "summary": _summary(markdown),
+                "summary": inline(summary),
+                "teaser": inline(_teaser(summary)),
                 "body": body,
                 "source": f"{FINDINGS_FOLDER}/{path.name}",
             }
@@ -394,40 +438,48 @@ def posts(folder: Path = FINDINGS) -> list[dict]:
     return sorted(found, key=lambda post: post["date"], reverse=True)
 
 
+def _time(day: date) -> str:
+    return f'<time datetime="{day.isoformat()}">{_long_date(day)}</time>'
+
+
 def findings_page(folder: Path = FINDINGS) -> str:
-    """The list of posts, newest first, under the introduction in findings/README.md."""
+    """The introduction in findings/README.md, then the list of posts, newest first."""
     readme = (folder / "README.md").read_text(encoding="utf-8")
     title, intro = render_document(readme)
     entries = "".join(
-        f'<article><h2><a href="{post["name"]}/">{_e(post["title"])}</a></h2>'
-        f'<p class="date"><time datetime="{post["date"].isoformat()}">'
-        f"{_long_date(post['date'])}</time></p><p>{post['summary']}</p></article>"
+        f'<article><h3><a href="{post["name"]}/">{_e(post["title"])}</a></h3>'
+        f'<p class="date">{_time(post["date"])}'
+        + (f", updated {_time(post['updated'])}" if post["updated"] else "")
+        + f"</p><p>{post['teaser']}</p></article>"
         for post in posts(folder)
     )
     return page(
         title,
-        intro + (entries or "<p>No posts yet.</p>"),
+        f"{intro}\n<h2>All posts, newest first</h2>\n" + (entries or "<p>No posts yet.</p>"),
         f"{FINDINGS_FOLDER}/README.md",
         path=f"{FINDINGS_FOLDER}/",
-        summary=seo.description(_summary(readme)),
+        summary=seo.description(inline(_summary(readme))),
     )
 
 
 def post_page(post: dict) -> str:
-    published = (
-        f'<p class="date">Published <time datetime="{post["date"].isoformat()}">'
-        f"{_long_date(post['date'])}</time>.</p>"
+    updated = post["updated"]
+    dates = f"Published {_time(post['date'])}." + (
+        f" Last updated {_time(updated)}: later additions start with the word Update."
+        if updated
+        else ""
     )
     back = 'Back to <a href="../">all findings</a> or the <a href="../../">map</a>.'
     return page(
         post["title"],
-        published + post["body"],
+        f'<p class="date">{dates}</p>{post["body"]}',
         post["source"],
         "../../",
         back,
         path=f"{FINDINGS_FOLDER}/{post['name']}/",
         summary=seo.description(post["summary"]),
         published=post["date"],
+        updated=updated,
     )
 
 

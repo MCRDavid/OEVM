@@ -1,6 +1,7 @@
 # 0042: Pages on what each network charges
 
-Date: 2026-12-28. Status: proposed, waiting for the repository owner to approve the first pages.
+Date: 2026-12-28. Status: accepted. The repository owner approved the first
+five pages on 28 December 2026, from a preview.
 
 Prices and chargers only appear inside the map, which a script draws, so a search engine finds
 little to read on the site. Someone who searches for one network's prices is not shown it. On 28

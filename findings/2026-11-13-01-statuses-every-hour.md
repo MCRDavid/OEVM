@@ -6,6 +6,10 @@ reads a statuses endpoint, which in a test on 10 November 2026 sent a whole netw
 one response. In that test, 2,272 of ubitricity's 14,215 matched charge points had a different
 status from the daily fetch 23 hours earlier.
 
+**Update, 28 December 2026:** an hourly read helps only when a feed gives a status. Most of Evolt
+Network's chargers have had none since 1 December 2026: see [the post on missing
+statuses](findings/missing-statuses-and-slow-answers/).
+
 ## Statuses every hour
 
 On 12 November 2026 the project owner decided that statuses are read again every hour and served

@@ -74,11 +74,18 @@ def description(text: str, limit: int = DESCRIPTION_LENGTH) -> str:
     return words[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
 
 
-def head(path: str, title: str, summary: str, published: date | None = None) -> str:
+def head(
+    path: str,
+    title: str,
+    summary: str,
+    published: date | None = None,
+    updated: date | None = None,
+) -> str:
     """The tags for a page's head: description, canonical link and Open Graph.
 
     title is the page's own title, without ": OEVM". A findings post passes the date it
-    was published, so link previews can show it as an article.
+    was published, so link previews can show it as an article, and the date of its newest
+    update if it has one.
     """
     url = address(path)
     width, height = SHARE_IMAGE_SIZE
@@ -99,6 +106,8 @@ def head(path: str, title: str, summary: str, published: date | None = None) -> 
     ]
     if published:
         tags.append(f'<meta property="article:published_time" content="{published.isoformat()}">')
+    if updated:
+        tags.append(f'<meta property="article:modified_time" content="{updated.isoformat()}">')
     return "\n".join(tags)
 
 

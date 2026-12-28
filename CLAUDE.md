@@ -64,6 +64,8 @@ decisions are in docs/adr/.
   GET_THE_DATA.md: how people get the data from operators themselves, with our own files last;
   it lists every network switched on by how to get it, and a test checks the list.
   findings/: blog-style findings posts, one dated Markdown file each (naming rules in pipeline/documents.py).
+  findings/README.md is the top of the findings page: a new post needs a link there under "Posts by
+  subject" (a test checks), and its dated main points are brought up to date when they change.
 - pipeline/networks.py: networks/ (what every network charges, side by side) and a page for each
   network with checked notes in networks/<operator id>.md, written by build_site from the map
   files (ADR 0042). Add a page by adding its notes, a few at a time, never one for every network

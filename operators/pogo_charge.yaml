@@ -127,6 +127,18 @@ sources:
   - url: https://pogocharge.com/privacy-notice/
     note: PoGo Charge's privacy notice (read 2026-10-10). It covers personal data only.
 findings:
+  - date: 2026-12-12
+    kind: data_quality
+    summary: >-
+      In the daily fetches of 2026-12-12 to 2026-12-15, every EVSE had the status UNKNOWN,
+      against 94.3% with another status on 2026-12-11 and 95.4% on 2026-12-16. The two other
+      feeds on the same host, ChargePlace Scotland's and Evolt Network's, gave almost no
+      statuses on the same days.
+    handling: >-
+      They were shown with status unknown on those days. The cause is unknown.
+    evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/48929880667
+    status: resolved
+    resolved_date: 2026-12-16
   - date: 2026-10-10
     kind: spec_conformance
     summary: >-
