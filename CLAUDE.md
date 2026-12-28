@@ -60,9 +60,11 @@ decisions are in docs/adr/.
 - pipeline/status.py: feed health page, with a green, yellow, red or grey circle per operator;
   a switched-off network covered by other feeds shows their colour (covered_by, ADR 0039).
   schema/runlog.py: run log format. pipeline/health.py: figures.
-- pipeline/documents.py: disclaimer, data licences, security, data guide, report and findings pages, written by build_site.
+- pipeline/documents.py: disclaimer, data licences, security, data guide, roadmap, report and findings pages, written by build_site.
   GET_THE_DATA.md: how people get the data from operators themselves, with our own files last;
   it lists every network switched on by how to get it, and a test checks the list.
+  ROADMAP.md: what is planned, undecided and ruled out. A change that finishes or drops something
+  on it moves or removes the line and updates its date.
   findings/: blog-style findings posts, one dated Markdown file each (naming rules in pipeline/documents.py).
   findings/README.md is the top of the findings page: a new post needs a link there under "Posts by
   subject" (a test checks), and its dated main points are brought up to date when they change.

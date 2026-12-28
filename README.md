@@ -11,7 +11,8 @@ charge point operators must publish under the Public Charge Point Regulations 20
 (regulation 10, OCPI 2.2.1). The aim is prices and availability from operators' own
 data, with a data health page and a dated log of how each operator provides access.
 
-The full plan is in [docs/BLUEPRINT.md](docs/BLUEPRINT.md).
+What comes next is in [ROADMAP.md](ROADMAP.md), and the original brief is in
+[docs/BLUEPRINT.md](docs/BLUEPRINT.md).
 
 ## Status
 
