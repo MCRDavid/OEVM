@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-12-27",
+  "last_reviewed": "2026-12-28",
   "disclaimer": "OEVM is a personal, experimental project for learning about AI tools. Much of its code and text was written with an AI assistant, and it will contain mistakes. Charger data comes from the operators and other sources credited on every record, and remains their work. Everything is provided \"as is\", with no warranty or guarantee of any kind. Always check prices and availability at the charger.",
   "regulation": {
     "summary": "The Public Charge Point Regulations 2023 set no limit on how often data users may request the data. Regulation 10(5) requires the data to be available free of charge without terms on its use. DfT's guidance allows terms covering the means of access, which is where operators' rate limits come from.",
@@ -576,6 +576,16 @@
         }
       },
       "findings": [
+        {
+          "date": "2026-12-28",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "Between the daily fetches of 2026-12-24 and 2026-12-27, its one tariff with several elements came with the same elements in a different order from one day to the next, with the same last updated time.",
+          "handling": "The map uses the first element whose conditions hold, as OCPI 2.2.1 says, so where elements overlap the price or idle fee shown can change from one daily fetch to the next although the tariff itself has not. The tariffs are published in the order received. Which order is meant needs confirming by the network.",
+          "evidence_url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/",
+          "status": "open",
+          "resolved_date": null
+        },
         {
           "date": "2026-10-29",
           "kind": "data_quality",
@@ -1974,6 +1984,16 @@
           "resolved_date": null
         },
         {
+          "date": "2026-12-12",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "In the daily fetches of 2026-12-12 to 2026-12-15, 0.9% of EVSEs had a status other than UNKNOWN, against 55.0% on 2026-12-11 and 54.3% on 2026-12-16. The two other feeds on the same host, Evolt Network's and PoGo Charge's, gave almost none on the same days.",
+          "handling": "They were shown with status unknown on those days. The cause is unknown.",
+          "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/48929880667",
+          "status": "resolved",
+          "resolved_date": "2026-12-16"
+        },
+        {
           "date": "2026-12-01",
           "kind": "data_quality",
           "kind_label": "Data quirk",
@@ -2244,6 +2264,16 @@
         }
       },
       "findings": [
+        {
+          "date": "2026-12-28",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "Between the daily fetches of 2026-12-24 and 2026-12-27, 28 of its 68 tariffs with several elements came with the same elements in a different order from one day to the next, with the same last updated time.",
+          "handling": "The map uses the first element whose conditions hold, as OCPI 2.2.1 says, so where elements overlap the price or idle fee shown can change from one daily fetch to the next although the tariff itself has not. The tariffs are published in the order received. Which order is meant needs confirming by the network.",
+          "evidence_url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/",
+          "status": "open",
+          "resolved_date": null
+        },
         {
           "date": "2026-10-29",
           "kind": "data_quality",
@@ -3495,6 +3525,16 @@
       },
       "findings": [
         {
+          "date": "2026-12-28",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "Between the daily fetches of 2026-12-24 and 2026-12-27, all 3 of its tariffs with several elements came with the same elements in a different order from one day to the next, with the same last updated time.",
+          "handling": "The map uses the first element whose conditions hold, as OCPI 2.2.1 says, so where elements overlap the price or idle fee shown can change from one daily fetch to the next although the tariff itself has not. The tariffs are published in the order received. Which order is meant needs confirming by the network.",
+          "evidence_url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
           "date": "2026-10-29",
           "kind": "spec_conformance",
           "kind_label": "Differs from OCPI 2.2.1",
@@ -3687,6 +3727,16 @@
       },
       "findings": [
         {
+          "date": "2026-12-28",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "Between the daily fetches of 2026-12-24 and 2026-12-27, 3 of its 4 tariffs with several elements came with the same elements in a different order from one day to the next, with the same last updated time. At 18 locations the price shown went from \"41p to 68p\" to \"41p\" per kWh including VAT.",
+          "handling": "The map uses the first element whose conditions hold, as OCPI 2.2.1 says, so where elements overlap the price or idle fee shown can change from one daily fetch to the next although the tariff itself has not. The tariffs are published in the order received. Which order is meant needs confirming by the network.",
+          "evidence_url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/",
+          "status": "open",
+          "resolved_date": null
+        },
+        {
           "date": "2026-10-29",
           "kind": "spec_conformance",
           "kind_label": "Differs from OCPI 2.2.1",
@@ -3828,6 +3878,16 @@
         "allowance": null
       },
       "findings": [
+        {
+          "date": "2026-12-28",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "The share of EVSEs with a status other than UNKNOWN fell from 82.3% in the daily fetch of 2026-11-30 to 21.5% on 2026-12-01 and 11.4% on 2026-12-10. It was 0.1% from 2026-12-12 to 2026-12-15 and 11.1% (390 of 3,520) on 2026-12-27. Hourly status refreshes from 2026-12-25 to 2026-12-28 gave the same share at every time of day.",
+          "handling": "They are shown with status unknown. Locations and prices are not affected. The cause is unknown and needs confirming by Evolt.",
+          "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/52055697871",
+          "status": "open",
+          "resolved_date": null
+        },
         {
           "date": "2026-12-25",
           "kind": "access",
@@ -7532,6 +7592,16 @@
       },
       "findings": [
         {
+          "date": "2026-12-12",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "In the daily fetches of 2026-12-12 to 2026-12-15, every EVSE had the status UNKNOWN, against 94.3% with another status on 2026-12-11 and 95.4% on 2026-12-16. The two other feeds on the same host, ChargePlace Scotland's and Evolt Network's, gave almost no statuses on the same days.",
+          "handling": "They were shown with status unknown on those days. The cause is unknown.",
+          "evidence_url": "https://github.com/MCRDavid/OEVM/actions/runs/48929880667",
+          "status": "resolved",
+          "resolved_date": "2026-12-16"
+        },
+        {
           "date": "2026-10-10",
           "kind": "spec_conformance",
           "kind_label": "Differs from OCPI 2.2.1",
@@ -7982,6 +8052,16 @@
         }
       },
       "findings": [
+        {
+          "date": "2026-12-28",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "Between the daily fetches of 2026-12-24 and 2026-12-27, 29 of its 56 tariffs with several elements came with the same elements in a different order from one day to the next, with the same last updated time.",
+          "handling": "The map uses the first element whose conditions hold, as OCPI 2.2.1 says, so where elements overlap the price or idle fee shown can change from one daily fetch to the next although the tariff itself has not. The tariffs are published in the order received. Which order is meant needs confirming by the network.",
+          "evidence_url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/",
+          "status": "open",
+          "resolved_date": null
+        },
         {
           "date": "2026-10-29",
           "kind": "data_quality",
@@ -8616,6 +8696,16 @@
         }
       },
       "findings": [
+        {
+          "date": "2026-12-28",
+          "kind": "data_quality",
+          "kind_label": "Data quirk",
+          "summary": "Some tariffs come with the same elements in a different order from one daily fetch to the next. One, named at 1,437 locations on 2026-12-27, gives 0.4583 pounds per kWh from 07:00 to 23:59 and 0.325 from 00:00 to 23:59, before VAT. The first was listed first on 2026-12-22 and 2026-12-24, and the second on 2026-12-20, 2026-12-21, 2026-12-25, 2026-12-26 and 2026-12-27 (in ubitricity's own feed until 2026-12-22).",
+          "handling": "The map uses the first element whose conditions hold, as OCPI 2.2.1 says, so where elements overlap the price or idle fee shown can change from one daily fetch to the next although the tariff itself has not. The tariffs are published in the order received. Which order is meant needs confirming by the network.",
+          "evidence_url": "https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/",
+          "status": "open",
+          "resolved_date": null
+        },
         {
           "date": "2026-12-24",
           "kind": "access",
