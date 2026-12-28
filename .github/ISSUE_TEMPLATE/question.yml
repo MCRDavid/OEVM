@@ -1,0 +1,31 @@
+name: Ask a question
+description: Ask about the map or its data. This is a hobby project, so a reply may take a while or may not come at all. Issues are public.
+title: "Question: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your interest in this project. Your answer may already be on one of these pages:
+
+        - [Get the data](https://mcrdavid.github.io/OEVM/get-the-data/): how to get charger data from the operators yourself, and when you may use our files.
+        - [Transparency](https://mcrdavid.github.io/OEVM/transparency/): where each network's data comes from, and which networks are missing.
+        - [Feed health](https://mcrdavid.github.io/OEVM/status/): how well each network's data is reaching the map.
+
+        **This is one person's hobby project.** We read questions when we can, but a reply may take a while or may not come at all. If you need help at a charger, please contact its operator.
+
+        **Issues are public.** Please do not include personal information, keys or passwords. Report security problems privately instead (see SECURITY.md).
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: If it is about one charger or network, please say which.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you post
+      options:
+        - label: I understand this issue is public and I have not included personal information.
+          required: true
