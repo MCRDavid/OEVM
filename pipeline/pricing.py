@@ -258,9 +258,7 @@ def _as_read(element: TariffElement, read_on: date) -> TariffElement:
 
 def _charging_elements(tariff: Tariff) -> list[TariffElement]:
     read_on = _read_on(tariff)
-    elements = [
-        e for e in tariff.elements if not (e.restrictions and e.restrictions.reservation)
-    ]
+    elements = [e for e in tariff.elements if not (e.restrictions and e.restrictions.reservation)]
     if tariff.narrower_first:
         elements = without_repeats(narrower_first(elements))
     elements = [_as_read(e, read_on) for e in elements]
@@ -646,9 +644,7 @@ def _laid_out(week: tuple[WeekPrices, bool] | None, minute_gaps: bool = False) -
     if week is None:
         return False
     ends = [start for start, _ in week[0][1:]] + [MINUTES_IN_WEEK]
-    gaps = [
-        end - start for (start, price), end in zip(week[0], ends, strict=True) if price is None
-    ]
+    gaps = [end - start for (start, price), end in zip(week[0], ends, strict=True) if price is None]
     if any(gap > 1 or not minute_gaps for gap in gaps):
         return False
     return len({price for _, price in week[0] if price is not None}) > 1
