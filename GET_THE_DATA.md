@@ -10,7 +10,7 @@ about their public chargers available to the public:
 
 - free of charge;
 - in a form a computer can read; and
-- without asking you to agree to terms about how you use it.
+- without making you agree to terms about how you use it before you get it.
 
 It covers where a charger is, its connectors, its price, how to pay, when it is closed and
 whether it is working. You do not need to be a company, and you do not need our permission.
@@ -19,6 +19,24 @@ Operators may still set rules for access, such as keeping a key private or limit
 often you ask. Read [regulation 10](https://www.legislation.gov.uk/uksi/2023/1168/regulation/10)
 and [the government's guidance](https://www.gov.uk/government/publications/the-public-charge-point-regulations-2023-guidance/public-charge-point-regulations-2023-guidance).
 This is general information, not legal advice.
+
+## A licence still applies
+
+Not having to agree to terms does not mean there are none. The government's guidance says
+the data must be open in line with the
+[Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+It lets you copy, share, adapt and use the data, even commercially, as long as you:
+
+- credit the operator, in its own words if it gives any, and link to the licence where you
+  can;
+- do not suggest that the operator endorses you, or that your project is official; and
+- do not use logos, trade marks or personal data, which the licence does not cover.
+
+Most operators state no licence themselves. We treat their data as being on these terms,
+which is our reading of the guidance, not settled law. A few set their own: Zest uses
+[Creative Commons CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and Fastned has
+its own policy. Both also want you to say if you changed the data. Check each operator's page
+before you use its data. [Data sources and licences](DATA_LICENCES.md) lists what we found.
 
 ## Where to get it
 
