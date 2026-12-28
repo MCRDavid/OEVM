@@ -1,11 +1,15 @@
 # What arrives: quirks in the data we can read
 
-Twelve networks' data can be collected today, and none of it is perfect. Sites abroad sit in UK
-feeds, coordinates point into the sea, test sites are published, and in one feed almost no connector
-names a tariff. Every case below is recorded, with its date, on the [transparency
+On 17 October 2026 we could collect twelve networks' data, and none of it was perfect. Sites abroad
+sit in UK feeds, coordinates point into the sea, test sites are published, and in one feed almost no
+connector names a tariff. Every case below is recorded, with its date, on the [transparency
 page](transparency/); items without a date here were found between 7 and 12 October 2026. The map
 never replaces an operator's figures with someone else's; a value that cannot be trusted is shown as
 unknown or left off the map, apart from the obvious coordinate corrections described below.
+
+**Update, 28 December 2026:** the map now reads 52 networks, and some of the items below have
+changed since. The [transparency page](transparency/) has the current record for each network, and
+[the post on where things stand](findings/where-things-stand/) sums up prices and statuses.
 
 ## Out of date
 
@@ -92,6 +96,9 @@ wrong.
 
 On 10 October 2026, 2,145 of ChargePlace Scotland's 5,263 charge points and 645 of Evolt Network's
 3,421 reported their status as UNKNOWN.
+
+**Update, 28 December 2026:** far more of Evolt Network's chargers have had no status since 1
+December 2026. See [the post on missing statuses](findings/missing-statuses-and-slow-answers/).
 
 ## Limits that are not written down
 

@@ -5,6 +5,10 @@ data links in a website footer, in FAQ answers and in a blog post. Other operato
 phone line or an agreement in front of their data, and Tesla's only route we found is an
 invitation-only portal on its developer website.
 
+**Update, 28 December 2026:** this post describes the search as it was in October. For where to get
+each network's data today, use [our guide](get-the-data/). Tesla's data has been on the map since 1
+December 2026.
+
 ## Where the links were
 
 Here is where some of the networks whose data the map uses with no key put their links when we found

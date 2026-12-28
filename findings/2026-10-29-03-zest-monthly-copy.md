@@ -7,6 +7,8 @@ dated and with every charger's status unknown. The files repeat 42 locations, gi
 hour where the tariff's own words say per minute, and carry web page markup in their tariff
 descriptions.
 
+**Update, 28 December 2026:** the map still shows the copy of 26 October 2026. We have no newer one.
+
 ## How the data comes
 
 Zest's [open data page](https://www.zest.uk.com/charge-point-open-data) offers the data "as per the

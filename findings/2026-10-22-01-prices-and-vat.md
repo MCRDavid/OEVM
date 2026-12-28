@@ -1,7 +1,7 @@
 # Prices and VAT: ten networks state it, two do not
 
-Ten of the twelve networks whose data the map uses give a VAT rate with their prices. char.gy and
-Clenergy EV give none, so their prices could not be compared directly with anyone else's. By the
+On 22 October 2026 ten of the twelve networks on the map gave a VAT rate with their prices. char.gy
+and Clenergy EV gave none, so their prices could not be compared directly with anyone else's. By the
 project owner's decision of 22 October 2026, the map adds VAT at 20% to those two networks' prices,
 so that every price on the map includes VAT. This post sets out what the feeds say and how the map
 shows it.

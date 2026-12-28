@@ -58,3 +58,7 @@ If any are missing, it reads every page again, up to eight times, and keeps the 
 if that is not enough. On 5 December 2026 it took four reads to see all 2,651. On 22 December 2026
 the first read found 2,643 of 2,659, and a second found the rest. The API's documentation gives no
 way to ask for a fixed order, which would remove the need.
+
+**Update, 28 December 2026:** another kind of double turned up when ubitricity's sites moved into
+Shell Recharge's feed: 49 pairs of different places shared one id. See [the post on the
+move](findings/ubitricity-moved-to-shell-recharge/).

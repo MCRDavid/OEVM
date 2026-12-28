@@ -5,6 +5,12 @@ it their data on request. None of those reports has to be made public. On 17 Oct
 no published enforcement action under the Public Charge Point Regulations 2023, on any of its
 requirements.
 
+**Update, 28 December 2026:** we read the enforcement lists again and still found nothing published
+under these regulations. The government has since published [its first figures on how many operators
+comply](findings/government-figures-on-open-data/), including on open data. Its guidance, updated on
+23 December 2026, now has a template for the reliability report, and still says that the report need
+not be public.
+
 ## What operators send the government
 
 The Department for Transport's
