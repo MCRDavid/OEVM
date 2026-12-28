@@ -1,11 +1,15 @@
 # Refusals in December: Mer UK, Roam and MFG EV Power
 
-Mer UK's feed has refused about one in ten of this project's hourly requests since mid November
-2026, and refused the daily fetch on 20 and 22 December 2026. The refusals come from Cloudflare, the
-service in front of Mer's website, and the same address answers normally from elsewhere. On 22
-December 2026 the project owner decided to fetch Mer's feed another way. Roam's feed came back in
-November but twice asked for a long wait in December, and MFG EV Power's refused requests for one
-night.
+Between mid November and 22 December 2026 Mer UK's feed refused about one in ten of this project's
+hourly requests, and it refused the daily fetch on 20 and 22 December. The refusals come from
+Cloudflare, the service in front of Mer's website, and the same address answers normally from
+elsewhere. On 22 December 2026 the project owner decided to fetch Mer's feed another way. Roam's
+feed came back in November but twice asked for a long wait in December, and MFG EV Power's refused
+requests for one night.
+
+**Update, 28 December 2026:** Mer UK has not refused a request sent the new way, Roam asked for one
+more long wait, and MFG EV Power's security certificate ran out for half a day. Details are under
+each network below.
 
 ## Mer UK: refused by Cloudflare, but not every time
 
@@ -46,6 +50,10 @@ put 180 locations on the map. It is too early to say the refusals have stopped: 
 directly also had spells with none, the longest from 30 November to 5 December. One refresh, at 08:31
 UTC on 22 December, failed because the relay was not ready yet, not because Mer refused it.
 
+**Update, 28 December 2026:** still no refusals. Mer's address answered all 96 hourly refreshes from
+09:31 UTC on 22 December to 01:30 UTC on 28 December 2026, and all five daily fetches from 23 to 27
+December.
+
 ## Roam: back in November, then two long waits
 
 [The post on November's refusals](findings/refusals-and-outages/) ended with Roam's locations
@@ -60,9 +68,19 @@ copy. Both times the project was within Roam's limit of five requests an hour. T
 an hour that began when the project had sent nothing, so the allowance may be shared with others who
 use the same addresses (inferred). The fetches of 20 and 22 December 2026 read Roam in full.
 
+**Update, 28 December 2026:** it happened a third time on 26 December 2026, with a wait of 40
+minutes. The map kept the copy of 25 December for a day, and the fetch of 27 December read Roam in
+full.
+
 ## MFG EV Power: one night
 
 On 4 December 2026 MFG EV Power's prices address answered HTTP 429, "too many requests", four times
 in the daily fetch, asking for waits of 4 to 6 seconds, which the fetch kept to. The map kept the
 copy of 3 December for a day. One request at 06:55 UTC the same morning was answered normally, and so
 has every daily fetch since. MFG states no rate limit that we have found.
+
+**Update, 28 December 2026:** MFG's feed failed again on 27 December 2026, for another reason. The
+security certificate for its address ran out at the end of 26 December (23:59 UTC), and the map does
+not read from an address it cannot verify. Eleven hourly refreshes and the daily fetch of 27
+December failed, so the map kept the 608 locations of 26 December. The address had a new
+certificate, valid until 13 July 2027, when the map next read it at 12:30 UTC.

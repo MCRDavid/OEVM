@@ -201,6 +201,18 @@ sources:
       Pod's public charging page (read 2026-10-10). It covers how drivers use the network and
       says nothing about open data.
 findings:
+  - date: 2026-12-28
+    kind: data_quality
+    summary: >-
+      Between the daily fetches of 2026-12-24 and 2026-12-27, 18 of its 33 tariffs with
+      several elements came with the same elements in a different order from one day to the
+      next, with the same last updated time.
+    handling: >-
+      The map uses the first element whose conditions hold, as OCPI 2.2.1 says, so where
+      elements overlap the price or idle fee shown can change from one daily fetch to the next
+      although the tariff itself has not. The tariffs are published in the order received.
+      Which order is meant needs confirming by the network.
+    evidence_url: https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/
   - date: 2026-10-29
     kind: spec_conformance
     summary: >-

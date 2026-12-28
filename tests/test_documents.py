@@ -2,6 +2,7 @@
 
 import html
 import re
+from datetime import date
 from html.parser import HTMLParser
 
 import pytest
@@ -227,7 +228,8 @@ def test_the_findings_page_lists_every_post_newest_first(pages):
     dates = [post["date"] for post in documents.posts()]
     assert dates == sorted(dates, reverse=True)
     for post in documents.posts():
-        assert html.escape(post["title"]) in page and post["summary"] in page
+        assert html.escape(post["title"]) in page and post["teaser"] in page
+        assert post["summary"].startswith(post["teaser"])
     assert f'<a href="{REPOSITORY_URL}/blob/main/findings/README.md">' in page
 
 
@@ -242,11 +244,66 @@ def test_posts_are_ordered_newest_first_then_by_their_number(tmp_path):
         (tmp_path / name).write_text(f"# {title}\n\nSummary of {title}.\n\nMore.\n", "utf-8")
     found = documents.posts(tmp_path)
     assert [post["name"] for post in found] == ["later", "first", "second", "older"]
-    assert found[1]["summary"] == "Summary of First."
+    assert found[1]["summary"] == found[1]["teaser"] == "Summary of First."
     assert found[1]["source"] == "findings/2026-10-17-01-first.md"
     page = documents.findings_page(tmp_path)
     assert page.index('href="later/"') < page.index('href="first/"') < page.index('href="older/"')
     assert '<time datetime="2026-09-30">30 September 2026</time>' in page
+
+
+def test_the_findings_page_lists_every_post_by_subject():
+    """A new post also needs a link in findings/README.md, under "Posts by subject"."""
+    readme = (documents.FINDINGS / "README.md").read_text(encoding="utf-8")
+    subjects = readme.split("## Posts by subject")[1].split("\n## ")[0]
+    linked = re.findall(r"\]\(findings/([a-z0-9-]+)/\)", subjects)
+    assert sorted(set(linked)) == sorted(post["name"] for post in documents.posts())
+
+
+@pytest.mark.parametrize("file", ["README.md", *POSTS])
+def test_links_between_posts_lead_to_a_post(file):
+    markdown = (documents.FINDINGS / file).read_text(encoding="utf-8")
+    linked = set(re.findall(r"\]\(findings/([a-z0-9-]+)/\)", markdown))
+    assert linked <= {post["name"] for post in documents.posts()}
+
+
+def test_a_line_that_starts_with_a_year_stays_in_its_paragraph():
+    whole = ["<p>It began on 1 December 2026. It has not ended.</p>"]
+    assert documents.blocks(["It began on 1 December", "2026. It has not ended."]) == whole
+    lists = documents.blocks(["Two steps:", "1. Ask.", "2. Wait."])
+    assert lists == ["<p>Two steps:</p>", "<ol><li>Ask.</li><li>Wait.</li></ol>"]
+
+
+def test_the_findings_page_shows_whole_sentences_of_a_long_summary():
+    first, second, third = "One, at 2.2.1.", "Is it two?", "x" * 240 + "."
+    assert documents._teaser(f"{first} {second} {third}") == f"{first} {second}"
+    assert documents._teaser(third) == third  # never less than one sentence
+
+
+def test_a_post_shows_the_date_of_its_newest_update(tmp_path):
+    (tmp_path / "README.md").write_text("# Findings\n\nIntro.\n", encoding="utf-8")
+    text = (
+        "# Title\n\nSummary.\n\n**Update, 17 October 2026:** the same day.\n\n{}"
+        "- An item. Update, 22 October 2026: in a list.\n"
+    )
+    later = "**Update, 3 November\n2026:** later.\n\n"
+    (tmp_path / "2026-10-17-updated.md").write_text(text.format(later), "utf-8")
+    (tmp_path / "2026-10-22-same-day.md").write_text(text.format(""), "utf-8")
+    same_day, updated = documents.posts(tmp_path)
+    assert (same_day["updated"], updated["updated"]) == (None, date(2026, 11, 3))
+    newest = '<time datetime="2026-11-03">3 November 2026</time>'
+    page = documents.findings_page(tmp_path)
+    assert f'<time datetime="2026-10-17">17 October 2026</time>, updated {newest}' in page
+    assert page.count(", updated ") == 1
+    assert f"Last updated {newest}" in documents.post_page(updated)
+    assert "article:modified_time" in documents.post_page(updated)
+    assert "Last updated" not in documents.post_page(same_day)
+
+
+def test_an_update_needs_a_real_date(tmp_path):
+    text = "# Title\n\nSummary.\n\n**Update, 31 November 2026:** x.\n"
+    (tmp_path / "2026-10-17-post.md").write_text(text, encoding="utf-8")
+    with pytest.raises(documents.DocumentError, match="31 November 2026: is not a date"):
+        documents.posts(tmp_path)
 
 
 @pytest.mark.parametrize(

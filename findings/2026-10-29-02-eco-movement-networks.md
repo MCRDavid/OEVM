@@ -8,6 +8,11 @@ nearly an hour a day. The feeds show three different ways of handling VAT, price
 tariffs in US dollars, a field in the wrong shape and time zones from far outside the UK. This post
 sets out what we found.
 
+**Update, 28 December 2026:** ubitricity's sites have moved into Shell Recharge's feed, and its own
+feed is no longer read (see [the post on the move](findings/ubitricity-moved-to-shell-recharge/)).
+Seven networks on this platform send some tariffs with their parts in a changing order, which can
+change the price shown (see [the post on that](findings/prices-in-a-changing-order/)).
+
 ## The networks
 
 Locations each feed listed on 29 October 2026 (its X-Total-Count), before the map's own checks:
