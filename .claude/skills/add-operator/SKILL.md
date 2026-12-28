@@ -191,6 +191,8 @@ fixtures, checked licence terms and a `DATA_LICENCES.md` row.
 - Add a row to the Sources table in `DATA_LICENCES.md`, starting `| <display_name> |`,
   matching the existing rows: data URLs, licence, attribution, what the terms said and
   when, and what the data is used for.
+- Add the network to its list in `GET_THE_DATA.md` (no key, key on request or sent by
+  email), linked to the operator's own page, and correct the counts. A test checks this.
 - Regenerate the transparency page:
 
   ```bash
