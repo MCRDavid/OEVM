@@ -1000,6 +1000,29 @@ def plan_label(
     return f"from {text}" if only_at_some_times else text
 
 
+def map_price_span(low: float, high: float, *, vat_added: bool = False) -> str:
+    """Prices per kWh from the map files, in pence including VAT, for the network pages
+    (ADR 0042): "84p", or "31p to 78p" when they differ. vat_added marks a price this
+    project added VAT to, whose footnote is vat_footnote."""
+    text = _span([_decimal(value) / 100 for value in (low, high)], pence)
+    return f"{text}{ADDED_MARK}" if vat_added else text
+
+
+def vat_words(vat_added: bool) -> str:
+    """ "including VAT", or "including VAT*" where this project added it and vat_footnote
+    explains the mark."""
+    return ADDED_NOTE if vat_added else "including VAT"
+
+
+def map_price_gap(price: float, other: float) -> str:
+    """How far one price per kWh from the map files is from another, in pence: "5p more",
+    "3p less" or "the same"."""
+    gap = _decimal(price) - _decimal(other)
+    if gap == 0:
+        return "the same"
+    return f"{pence(abs(gap) / 100)} {'more' if gap > 0 else 'less'}"
+
+
 def plan_fee_text(monthly_fee: Decimal | None) -> str:
     """ "£9.99 a month", "No monthly fee" or "Monthly fee not published"."""
     if monthly_fee is None:
