@@ -32,7 +32,7 @@ are no dates. Last updated 28 December 2026.
 - **Chargers that are in no operator's data**, such as those run by very small firms, which the
   rules leave out. They could come from OpenStreetMap or Open Charge Map, kept apart and clearly
   marked. Today the map shows only what operators publish.
-- **Asking the government for its list of feeds.** There is no public list of where operators
+- **Asking the government for its list of feeds.** We have found no public list of where operators
   publish their data, so we could make a freedom of information request.
 
 ## Not planned

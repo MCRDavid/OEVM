@@ -57,8 +57,8 @@ POSTS = sorted(p.name for p in documents.FINDINGS.glob("*.md") if p.name != "REA
 def test_each_document_the_report_page_and_the_findings_are_published(pages):
     names = {post["name"] for post in documents.posts()}
     assert len(names) == len(POSTS) > 0
-    folders = {"disclaimer", "data-licences", "security", "get-the-data", "report", "findings"}
-    assert set(pages) == folders | names
+    folders = {"disclaimer", "data-licences", "security", "get-the-data", "roadmap"}
+    assert set(pages) == folders | {"report", "findings"} | names
 
 
 @pytest.mark.parametrize("name", sorted(documents.DOCUMENTS))
@@ -75,7 +75,7 @@ def test_every_word_of_each_document_is_on_its_page(pages, name):
 
 
 @pytest.mark.parametrize(
-    "folder", ["disclaimer", "data-licences", "security", "get-the-data", "report"]
+    "folder", ["disclaimer", "data-licences", "security", "get-the-data", "roadmap", "report"]
 )
 def test_each_page_has_the_disclaimer_and_footer_links_and_no_scripts(pages, folder):
     page = pages[folder]
@@ -115,6 +115,14 @@ def test_the_data_guide_lists_every_network_on_the_map_by_how_to_get_it():
         assert int(found.group(1)) == len(names), f"correct the count for {title!r}"
     total = sum(len(names) for names in expected.values())
     assert f"each of the {total} networks on our map" in guide
+
+
+def test_the_roadmap_says_when_it_was_updated_and_links_only_to_pages_of_the_site():
+    roadmap = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+    assert re.search(r"Last\s+updated\s+\d{1,2}\s+[A-Z][a-z]+\s+\d{4}\.", roadmap)
+    slugs = {f"findings/{post['name']}/" for post in documents.posts()}
+    pages = {f"{page}/" for page in documents.SITE_PAGES} | slugs
+    assert set(re.findall(r"\]\(([^)]*)\)", roadmap)) <= pages
 
 
 def test_the_footer_links_stay_on_the_site_except_source_code():
