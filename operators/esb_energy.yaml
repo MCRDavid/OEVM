@@ -130,6 +130,17 @@ licence:
     whose data has no terms of its own, that such operators can be switched on without
     asking again.
   checked: 2026-10-29
+narrower_elements_first:
+  decided: 2026-12-28
+  basis: >-
+    Eco-Movement's platform sent this network's tariffs with the same elements in a different
+    order on different days between 2026-12-19 and 2026-12-27, so the order does not show which
+    is meant. One tariff, which the feed names a night tariff, gives 0.68 pounds per kWh from
+    07:00 to 20:59 and 0.41 all day. The first matches the pay as you go price for fast charging
+    on its price page (read 2026-12-28), so the all-day price is read as the one for the other
+    hours. The repository owner chose on a decision card on 2026-12-28 to use the element that
+    applies in fewer cases.
+  evidence_url: https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/
 vat_in_price:
   decided: 2026-10-29
   basis: >-
@@ -208,12 +219,13 @@ findings:
       Between the daily fetches of 2026-12-24 and 2026-12-27, 3 of its 4 tariffs with several
       elements came with the same elements in a different order from one day to the next, with
       the same last updated time. At 18 locations the price shown went from "41p to 68p" to
-      "41p" per kWh including VAT.
+      "41p" per kWh including VAT. The tariff concerned was named at 39 locations on 2026-12-27.
     handling: >-
-      The map uses the first element whose conditions hold, as OCPI 2.2.1 says, so where
-      elements overlap the price or idle fee shown can change from one daily fetch to the next
-      although the tariff itself has not. The tariffs are published in the order received.
-      Which order is meant needs confirming by the network.
+      By the repository owner's decision of 2026-12-28 (narrower_elements_first, ADR 0043),
+      where two elements can apply at the same time the map uses the one that applies in fewer
+      cases, so the price and any fee shown no longer depend on the order. Until then it used
+      the first element whose conditions hold, as OCPI 2.2.1 says. The tariffs are published in
+      the order received. Which order is meant needs confirming by the network.
     evidence_url: https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/
   - date: 2026-10-29
     kind: spec_conformance

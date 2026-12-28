@@ -1122,6 +1122,37 @@
       "title": "MoreEndpoints",
       "type": "object"
     },
+    "NarrowerElementsFirst": {
+      "additionalProperties": false,
+      "description": "The repository owner's recorded decision that where elements of this operator's\ntariffs can apply at the same time, the one that applies in fewer cases is used,\nwhatever order the feed lists them in (ADR 0043).\n\nOCPI 2.2.1 reads a tariff's elements in order and uses the first whose conditions\nhold. A feed that lists the same elements in a different order from day to day gives\na different price each time by that rule, and an element listed after one that covers\nall its cases never applies. Without this decision the order in the feed is used.\nWith it, 67p from 16:00 to 19:59 is used before 56p from 07:00 to 23:59. A tariff\nwhose elements overlap in a way width does not decide is read in the feed's order. The\ntariffs themselves are published unchanged, in the order received, marked\nnarrower_first.",
+      "properties": {
+        "decided": {
+          "description": "Date the owner made the decision (YYYY-MM-DD).",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "basis": {
+          "description": "Why the narrower element is the one meant.",
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_url": {
+          "description": "Where the tariffs can be seen in the feed.",
+          "pattern": "^https?://\\S+$",
+          "title": "Evidence Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decided",
+        "basis",
+        "evidence_url"
+      ],
+      "title": "NarrowerElementsFirst",
+      "type": "object"
+    },
     "NonstandardParkingRestrictions": {
       "additionalProperties": false,
       "description": "The repository owner's recorded decision on how EVSE parking restrictions that are\nnot OCPI 2.2.1 values are read (ADR 0023).\n\nWithout this decision such values are ignored and logged. A value may only be read as\n\"taxis_only\": the charge point is labelled \"Taxis only\", and a location where every\ncharge point is taxis only is hidden on the map with private ones unless a visitor asks\nto see them.",
@@ -2240,6 +2271,18 @@
       ],
       "default": null,
       "description": "Only by the repository owner's decision: a tariff whose elements give different prices with no conditions shows every one of them, as a range (ADR 0036). Null means only the first, which OCPI 2.2.1 says is the one that applies."
+    },
+    "narrower_elements_first": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NarrowerElementsFirst"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Only by the repository owner's decision: where a tariff's elements can apply at the same time, the one that applies in fewer cases is used (ADR 0043). Null means the first one listed, as OCPI 2.2.1 says."
     },
     "vat_not_stated": {
       "anyOf": [

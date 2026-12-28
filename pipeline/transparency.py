@@ -464,6 +464,15 @@ def operator_view(config: OperatorConfig) -> dict:
             if config.untimed_price_elements
             else None
         ),
+        "narrower_elements_first": (
+            {
+                "decided": str(config.narrower_elements_first.decided),
+                "basis": config.narrower_elements_first.basis,
+                "evidence_url": config.narrower_elements_first.evidence_url,
+            }
+            if config.narrower_elements_first
+            else None
+        ),
         "vat_not_stated": (
             {
                 "decided": str(config.vat_not_stated.decided),
@@ -650,6 +659,7 @@ def last_reviewed(operators: dict[str, OperatorConfig]) -> str:
             config.tariffs_from.decided if config.tariffs_from else None,
             config.zero_price_tariffs.decided if config.zero_price_tariffs else None,
             config.untimed_price_elements.decided if config.untimed_price_elements else None,
+            config.narrower_elements_first.decided if config.narrower_elements_first else None,
             config.vat_not_stated.decided if config.vat_not_stated else None,
             config.vat_in_price.decided if config.vat_in_price else None,
             config.vat_unstated_in_price.decided if config.vat_unstated_in_price else None,
@@ -849,6 +859,15 @@ def _sources_table(data: dict) -> str:
                 f"from the lowest to the highest, by the owner's decision of "
                 f"{_e(untimed['decided'])}: {_e(untimed['basis'])} "
                 f"({_link(untimed['evidence_url'], 'evidence')})"
+            )
+        narrower = op["narrower_elements_first"]
+        if op["enabled"] and narrower:
+            fetched = fetched.rstrip(".")
+            fetched += (
+                f". Where parts of a tariff can apply at the same time, the one that applies in "
+                f"fewer cases is used, whatever order the feed lists them in, by the owner's "
+                f"decision of {_e(narrower['decided'])}: {_e(narrower['basis'])} "
+                f"({_link(narrower['evidence_url'], 'evidence')})"
             )
         vat = op["vat_not_stated"]
         if op["enabled"] and vat:

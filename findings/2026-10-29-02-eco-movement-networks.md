@@ -10,8 +10,9 @@ sets out what we found.
 
 **Update, 28 December 2026:** ubitricity's sites have moved into Shell Recharge's feed, and its own
 feed is no longer read (see [the post on the move](findings/ubitricity-moved-to-shell-recharge/)).
-Seven networks on this platform send some tariffs with their parts in a changing order, which can
-change the price shown (see [the post on that](findings/prices-in-a-changing-order/)).
+Nine networks on this platform, ubitricity included, sent some tariffs with their parts in a changing
+order, which could change the price shown (see [the post on
+that](findings/prices-in-a-changing-order/)).
 
 ## The networks
 

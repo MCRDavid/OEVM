@@ -563,6 +563,12 @@
       "title": "Untimed Elements",
       "type": "boolean"
     },
+    "narrower_first": {
+      "default": false,
+      "description": "True only where the operator file records the owner's narrower_elements_first decision (ADR 0043) and the tariff has elements that can apply at the same time: of two such elements, the one that applies in fewer cases is used, whatever order they are listed in. The elements stay in the order the feed gave. False means the first element that applies is used, as OCPI 2.2.1 says.",
+      "title": "Narrower First",
+      "type": "boolean"
+    },
     "price_state": {
       "default": "unknown",
       "description": "Derived from the price components and min_price; never set by hand. 'free_confirmed' only when every component is zero and there is no minimum charge.",
@@ -591,6 +597,7 @@
     "end_date_time",
     "last_updated",
     "untimed_elements",
+    "narrower_first",
     "price_state",
     "provenance"
   ],

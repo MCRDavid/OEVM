@@ -191,6 +191,10 @@ decisions are in docs/adr/.
 - Show every price of a tariff whose elements give different prices with no conditions, as a
   range, only where the operator file records the owner's decision in untimed_price_elements
   (ADR 0036); otherwise only the first applies, as OCPI 2.2.1 says. Never add one yourself.
+- Use the narrower of two parts of a tariff that can apply at the same time (67p from 16:00 to
+  19:59 before 56p from 07:00 to 23:59), whatever order the feed lists them in, only where the
+  operator file records the owner's decision in narrower_elements_first (ADR 0043,
+  schema/overlaps.py); otherwise the first listed applies, as OCPI 2.2.1 says. Never add one yourself.
 - Read Tesla's congestion fee (price component CONGESTION_TIME, restrictions min_vehicle_soc and
   min_congestion_threshold) only where the operator file records the owner's decision in
   congestion_fees (ADR 0025), shown as an extra; never add one yourself.
