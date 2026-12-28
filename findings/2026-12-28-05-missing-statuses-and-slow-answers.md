@@ -31,8 +31,18 @@ Share of chargers with a status other than unknown, in the daily fetch:
 - **It is not only at night.** Fourteen hourly refreshes between 25 and 28 December, spread over the
   day, all gave Evolt 11% or 12%.
 
-The cause is unknown. We only noticed on 28 December, because the [feed health page](status/) does not
-change a network's colour when its statuses go missing.
+Evolt may be moving its chargers to a new system. Its [FAQ
+page](https://evoltnetwork.co.uk/faqs/), last changed on 8 December 2026, now links a feed at a new
+address. On 28 December the new feed had 1,348 tariffs but no locations, so reading it would take
+every Evolt site off the map. In the old feed, 627 of 723 sites have no known status at all, 82 have
+one for every charger and only 14 are mixed. That would fit a move made one site at a time, with
+statuses stopping in the old feed as each site goes (inferred). Evolt's page does not say so, and it
+would not explain 12 to 15 December, when all three networks were affected.
+
+The map keeps reading the old feed, and the project checks the new one each day.
+
+We only noticed on 28 December, because the [feed health page](status/) does not change a network's
+colour when its statuses go missing.
 
 ## Answers that took a minute or more
 

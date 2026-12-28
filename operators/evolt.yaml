@@ -123,6 +123,13 @@ engagement:
         Evolt Network's terms of use, privacy notice and cookie policy were read; none
         mentions the open data.
       evidence_url: https://evoltnetwork.co.uk/terms-of-use/
+    - date: 2026-12-28
+      action: page_checked
+      summary: >-
+        Evolt Network's FAQ page was read again; it now links a locations feed and a tariffs
+        feed at a new address, info-ecp.smartcharging.uk, whose locations feed was empty that
+        day.
+      evidence_url: https://evoltnetwork.co.uk/faqs/
 access_requested: null
 access_granted: null
 sources:
@@ -133,6 +140,7 @@ sources:
   - url: https://evoltnetwork.co.uk/faqs/
     note: >-
       Evolt Network's FAQ page (read 2026-10-10). Links the locations and tariffs feeds.
+      Read again on 2026-12-28, it links feeds at another address instead (see the findings).
   - url: https://evoltnetwork.co.uk/terms-of-use/
     note: >-
       Evolt Charging Terms and Conditions 02/2023 (read 2026-10-10). They say the network is
@@ -155,9 +163,24 @@ findings:
       2026-12-12 to 2026-12-15 and 11.1% (390 of 3,520) on 2026-12-27. Hourly status refreshes
       from 2026-12-25 to 2026-12-28 gave the same share at every time of day.
     handling: >-
-      They are shown with status unknown. Locations and prices are not affected. The cause is
-      unknown and needs confirming by Evolt.
+      They are shown with status unknown. Locations and prices are not affected. The cause
+      needs confirming by Evolt; the finding below on its new address may explain part of it.
     evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/52055697871
+  - date: 2026-12-28
+    kind: access
+    summary: >-
+      Evolt Network's FAQ page, whose own data says it was last changed on 2026-12-08, now
+      links locations and tariffs feeds on info-ecp.smartcharging.uk and no longer links the
+      ones this project reads. On 2026-12-28 the new locations address answered with no
+      locations. The new tariffs address held 1,348 tariffs, none with an id that the feed
+      this project reads uses.
+    handling: >-
+      This project keeps reading the address recorded here, because reading the new one now
+      would take every Evolt Network site off the map. It checks the new one once a day. That
+      chargers are moving to a new system a site at a time, and lose their status in the old
+      feed when they move, is inferred: in the old feed most sites have no known status at all,
+      few have some, and the rest have all of them.
+    evidence_url: https://evoltnetwork.co.uk/faqs/
   - date: 2026-12-25
     kind: access
     summary: >-
