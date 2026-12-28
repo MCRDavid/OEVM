@@ -73,6 +73,7 @@ def test_the_map_page_links_to_the_required_documents(page):
     for path in (
         "disclaimer/",
         "data-licences/",
+        "get-the-data/",
         "privacy/",
         "security/",
         "transparency/",
@@ -250,10 +251,12 @@ def test_build_copies_the_site_maplibre_and_notices(node_modules, tmp_path):
     }
     assert not (out / "assets" / "offline-style.json").exists()
     assert f"map style: {build_site.STYLE_URL}" in report
-    for folder in ("disclaimer", "data-licences", "security", "report", "findings"):
+    for folder in ("disclaimer", "data-licences", "security", "get-the-data", "report", "findings"):
         assert "<h1>" in (out / folder / "index.html").read_text(encoding="utf-8")
     published = report[-2]
-    assert published.startswith("published disclaimer/, data-licences/, security/, report/, ")
+    assert published.startswith(
+        "published disclaimer/, data-licences/, security/, get-the-data/, report/, "
+    )
     assert published.endswith(f"findings/ and {len(documents.posts())} findings posts")
     assert report[-1] == f"wrote sitemap.xml listing {len(seo.pages(out))} pages"
 

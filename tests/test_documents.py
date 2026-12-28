@@ -9,7 +9,7 @@ import yaml
 
 from pipeline import documents
 from pipeline.project import REPOSITORY_URL
-from pipeline.registry import ROOT
+from pipeline.registry import ROOT, load_registry
 from pipeline.transparency import LINKS, short_disclaimer
 
 
@@ -56,7 +56,8 @@ POSTS = sorted(p.name for p in documents.FINDINGS.glob("*.md") if p.name != "REA
 def test_each_document_the_report_page_and_the_findings_are_published(pages):
     names = {post["name"] for post in documents.posts()}
     assert len(names) == len(POSTS) > 0
-    assert set(pages) == {"disclaimer", "data-licences", "security", "report", "findings"} | names
+    folders = {"disclaimer", "data-licences", "security", "get-the-data", "report", "findings"}
+    assert set(pages) == folders | names
 
 
 @pytest.mark.parametrize("name", sorted(documents.DOCUMENTS))
@@ -72,7 +73,9 @@ def test_every_word_of_each_document_is_on_its_page(pages, name):
     assert f'<a href="{REPOSITORY_URL}/blob/main/{name}">{name}</a>' in page
 
 
-@pytest.mark.parametrize("folder", ["disclaimer", "data-licences", "security", "report"])
+@pytest.mark.parametrize(
+    "folder", ["disclaimer", "data-licences", "security", "get-the-data", "report"]
+)
 def test_each_page_has_the_disclaimer_and_footer_links_and_no_scripts(pages, folder):
     page = pages[folder]
     parsed = parse(page)
@@ -83,6 +86,34 @@ def test_each_page_has_the_disclaimer_and_footer_links_and_no_scripts(pages, fol
     assert not {"script", "img", "iframe"} & set(parsed.tags)
     assert loads_nothing_else(page)
     assert "../" in parsed.hrefs  # back to the map
+
+
+# Which list of GET_THE_DATA.md an operator belongs in, by its engagement status.
+GUIDE_LISTS = {
+    "open_anonymous": "No key of your own needed",
+    "open_shared_key": "No key of your own needed",
+    "key_on_request": "Ask for your own key",
+    "no_public_feed_found": "Sent by email when you ask",
+}
+
+
+def test_the_data_guide_lists_every_network_on_the_map_by_how_to_get_it():
+    guide = (ROOT / "GET_THE_DATA.md").read_text(encoding="utf-8")
+    expected: dict[str, set[str]] = {}
+    for operator in load_registry().values():
+        if operator.enabled:
+            # "ESB ecars (Northern Ireland)" is listed inside brackets already.
+            name = operator.display_name.split(" (")[0]
+            expected.setdefault(GUIDE_LISTS[operator.engagement.status], set()).add(name)
+    for title, names in expected.items():
+        found = re.search(rf"\*\*{title} \((\d+)\)\.\*\*(.+?)\n\n", guide, re.DOTALL)
+        assert found, f"GET_THE_DATA.md has no list called {title!r}"
+        listed = " ".join(re.sub(r"\]\([^)]*\)", "]", found.group(2)).split())
+        missing = sorted(name for name in names if not re.search(rf"\b{re.escape(name)}\b", listed))
+        assert not missing, f"add to {title!r} in GET_THE_DATA.md: {missing}"
+        assert int(found.group(1)) == len(names), f"correct the count for {title!r}"
+    total = sum(len(names) for names in expected.values())
+    assert f"each of the {total} networks on our map" in guide
 
 
 def test_the_footer_links_stay_on_the_site_except_source_code():

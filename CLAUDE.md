@@ -60,7 +60,9 @@ decisions are in docs/adr/.
 - pipeline/status.py: feed health page, with a green, yellow, red or grey circle per operator;
   a switched-off network covered by other feeds shows their colour (covered_by, ADR 0039).
   schema/runlog.py: run log format. pipeline/health.py: figures.
-- pipeline/documents.py: disclaimer, data licences, security, report and findings pages, written by build_site.
+- pipeline/documents.py: disclaimer, data licences, security, data guide, report and findings pages, written by build_site.
+  GET_THE_DATA.md: how people get the data from operators themselves, with our own files last;
+  it lists every network switched on by how to get it, and a test checks the list.
   findings/: blog-style findings posts, one dated Markdown file each (naming rules in pipeline/documents.py).
 - pipeline/project.py: repository URL (also in site/index.html, site/.well-known/security.txt,
   .github/ISSUE_TEMPLATE, relay/worker.js and ocpi/worker.js).
@@ -236,5 +238,5 @@ decisions are in docs/adr/.
 ## Adding an operator
 Copy operators/_template.yaml to operators/<id>.yaml, pick an adapter, set secret_name, read the
 operator's terms and fill in licence, then run the registry validator. Record a trimmed fixture with
---save-raw, add tests, add a row to DATA_LICENCES.md and an evidence entry. The /add-operator skill
+--save-raw, add tests, add a row to DATA_LICENCES.md, the network to GET_THE_DATA.md and an evidence entry. The /add-operator skill
 (.claude/skills/add-operator/SKILL.md) walks through each step, including when a key arrives.

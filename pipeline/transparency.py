@@ -144,6 +144,7 @@ FINDING_KINDS = {
 LINKS = (
     ("Disclaimer", "../disclaimer/"),
     ("Data sources and licences", "../data-licences/"),
+    ("Get the data", "../get-the-data/"),
     ("Privacy and cookies", "../privacy/"),
     ("Security policy", "../security/"),
     ("Transparency", "../transparency/"),
