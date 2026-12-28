@@ -66,6 +66,10 @@ decisions are in docs/adr/.
   findings/: blog-style findings posts, one dated Markdown file each (naming rules in pipeline/documents.py).
   findings/README.md is the top of the findings page: a new post needs a link there under "Posts by
   subject" (a test checks), and its dated main points are brought up to date when they change.
+- pipeline/networks.py: networks/ (what every network charges, side by side) and a page for each
+  network with checked notes in networks/<operator id>.md, written by build_site from the map
+  files (ADR 0042). Add a page by adding its notes, a few at a time, never one for every network
+  at once; the owner reads each notes file before it is merged.
 - pipeline/project.py: repository URL (also in site/index.html, site/.well-known/security.txt,
   .github/ISSUE_TEMPLATE, relay/worker.js and ocpi/worker.js).
 - pipeline/seo.py: what search engines and link previews read: each page's description, canonical
