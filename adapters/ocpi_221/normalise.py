@@ -31,6 +31,7 @@ from schema.models import (
     TariffRestrictions,
 )
 from schema.operator import OperatorConfig
+from schema.overlaps import decided_by_width, overlapping
 
 EVSE_STATUSES = {
     "AVAILABLE": "available",
@@ -676,6 +677,30 @@ def _untimed(elements: list[TariffElement], config: OperatorConfig, issues: Issu
     return True
 
 
+def _narrower_first(
+    elements: list[TariffElement], config: OperatorConfig, issues: IssueLog
+) -> bool:
+    """Whether the tariff is read under the owner's narrower_elements_first decision (ADR
+    0043): elements for charging that can apply at the same time, where the one that applies
+    in fewer cases always settles the price."""
+    if config.narrower_elements_first is None:
+        return False
+    charging = [e for e in elements if not (e.restrictions and e.restrictions.reservation)]
+    if not overlapping(charging) or not any(e.restrictions for e in charging):
+        return False
+    if not decided_by_width(charging):
+        issues.add(
+            "tariff elements overlap at different prices with neither inside the other; read "
+            "in the order sent, as OCPI 2.2.1 says"
+        )
+        return False
+    issues.add(
+        "tariff elements overlap; the one that applies in fewer cases is used first under the "
+        "decision recorded in the operator file"
+    )
+    return True
+
+
 def tariff_from_ocpi(
     raw: dict,
     config: OperatorConfig,
@@ -722,6 +747,7 @@ def tariff_from_ocpi(
         type=TARIFF_TYPES.get(tariff_type) if tariff_type else None,
         elements=elements,
         untimed_elements=untimed,
+        narrower_first=not untimed and _narrower_first(elements, config, issues),
         min_price=(raw.get("min_price") or {}).get("excl_vat"),
         max_price=(raw.get("max_price") or {}).get("excl_vat"),
         alt_text=_english_text(raw.get("tariff_alt_text")),

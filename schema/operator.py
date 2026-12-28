@@ -673,6 +673,26 @@ class UntimedPriceElements(_Model):
     evidence_url: SafeUrl = Field(description="Where the tariffs can be seen in the feed.")
 
 
+class NarrowerElementsFirst(_Model):
+    """The repository owner's recorded decision that where elements of this operator's
+    tariffs can apply at the same time, the one that applies in fewer cases is used,
+    whatever order the feed lists them in (ADR 0043).
+
+    OCPI 2.2.1 reads a tariff's elements in order and uses the first whose conditions
+    hold. A feed that lists the same elements in a different order from day to day gives
+    a different price each time by that rule, and an element listed after one that covers
+    all its cases never applies. Without this decision the order in the feed is used.
+    With it, 67p from 16:00 to 19:59 is used before 56p from 07:00 to 23:59. A tariff
+    whose elements overlap in a way width does not decide is read in the feed's order. The
+    tariffs themselves are published unchanged, in the order received, marked
+    narrower_first.
+    """
+
+    decided: dt.date = Field(description="Date the owner made the decision (YYYY-MM-DD).")
+    basis: NeutralText = Field(description="Why the narrower element is the one meant.")
+    evidence_url: SafeUrl = Field(description="Where the tariffs can be seen in the feed.")
+
+
 class VatNotStated(_Model):
     """The repository owner's recorded decision that this operator's prices exclude VAT
     although its feed gives no VAT figure, so VAT is added at add_percent (ADR 0003,
@@ -1501,6 +1521,12 @@ class OperatorConfig(_Model):
         description="Only by the repository owner's decision: a tariff whose elements give "
         "different prices with no conditions shows every one of them, as a range (ADR 0036). "
         "Null means only the first, which OCPI 2.2.1 says is the one that applies.",
+    )
+    narrower_elements_first: NarrowerElementsFirst | None = Field(
+        default=None,
+        description="Only by the repository owner's decision: where a tariff's elements can "
+        "apply at the same time, the one that applies in fewer cases is used (ADR 0043). "
+        "Null means the first one listed, as OCPI 2.2.1 says.",
     )
     vat_not_stated: VatNotStated | None = Field(
         default=None,
