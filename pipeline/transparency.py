@@ -142,6 +142,7 @@ FINDING_KINDS = {
 # Footer links on every page. All stay on the site except "Source code" (the owner's
 # request, 11 October 2026); pipeline/documents.py publishes the documents as pages.
 LINKS = (
+    ("Prices by network", "../networks/"),
     ("Disclaimer", "../disclaimer/"),
     ("Data sources and licences", "../data-licences/"),
     ("Get the data", "../get-the-data/"),
