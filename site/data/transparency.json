@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-12-25",
+  "last_reviewed": "2026-12-27",
   "disclaimer": "OEVM is a personal, experimental project for learning about AI tools. Much of its code and text was written with an AI assistant, and it will contain mistakes. Charger data comes from the operators and other sources credited on every record, and remains their work. Everything is provided \"as is\", with no warranty or guarantee of any kind. Always check prices and availability at the charger.",
   "regulation": {
     "summary": "The Public Charge Point Regulations 2023 set no limit on how often data users may request the data. Regulation 10(5) requires the data to be available free of charge without terms on its use. DfT's guidance allows terms covering the means of access, which is where operators' rate limits come from.",
@@ -6253,6 +6253,16 @@
         "allowance": null
       },
       "findings": [
+        {
+          "date": "2026-12-27",
+          "kind": "access",
+          "kind_label": "Access",
+          "summary": "The TLS certificate of opendata.motorfuelgroup.net ended at 23:59 UTC on 2026-12-26, so this project did not read the feed from 00:30 to 11:30 UTC on 2026-12-27. The status refresh at 12:30 UTC that day read it again, and the certificate seen on 2026-12-28 is valid until 2027-07-13.",
+          "handling": "The map kept the locations and prices last read on 2026-12-26. Nothing else was needed once the certificate was renewed.",
+          "evidence_url": "https://opendata.motorfuelgroup.net/locations",
+          "status": "resolved",
+          "resolved_date": "2026-12-27"
+        },
         {
           "date": "2026-10-09",
           "kind": "spec_conformance",
