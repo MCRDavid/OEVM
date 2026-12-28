@@ -52,6 +52,11 @@ def test_a_post_is_an_article_with_its_date():
     tags = seo.head("findings/a-post/", "A post", "Summary.", date(2026, 11, 13))
     assert '<meta property="og:type" content="article">' in tags
     assert '<meta property="article:published_time" content="2026-11-13">' in tags
+    assert "article:modified_time" not in tags
+    tags = seo.head(
+        "findings/a-post/", "A post", "Summary.", date(2026, 11, 13), date(2026, 12, 28)
+    )
+    assert '<meta property="article:modified_time" content="2026-12-28">' in tags
 
 
 def test_the_dataset_gives_no_licence_of_its_own():
