@@ -1,9 +1,9 @@
-"""Publish the disclaimer, data licences, security policy, data guide and findings on the site.
+"""Publish the disclaimer, data licences, security policy, data guide, roadmap and findings.
 
     uv run python -m pipeline.build_site --out build    # writes these pages too
 
-DISCLAIMER.md, DATA_LICENCES.md, SECURITY.md and GET_THE_DATA.md stay the only copy of each
-document. The site build turns each into a page with the same disclaimer and footer links
+DISCLAIMER.md, DATA_LICENCES.md, SECURITY.md, GET_THE_DATA.md and ROADMAP.md stay the only
+copy of each document. The site build turns each into a page with the same disclaimer and footer links
 as the other pages, so the site's own links stay on the site and only "Source code" goes to GitHub
 (the owner's request, 11 October 2026). It also writes a "Report a mistake" page from the
 issue forms in .github/ISSUE_TEMPLATE, whose links open the forms on GitHub. The pages
@@ -40,6 +40,7 @@ DOCUMENTS = {
     "DATA_LICENCES.md": "data-licences",
     "SECURITY.md": "security",
     "GET_THE_DATA.md": "get-the-data",
+    "ROADMAP.md": "roadmap",
 }
 REPORT_FOLDER = "report"
 # What search results and shared links say about each page (pipeline/seo.py). Findings
@@ -60,6 +61,10 @@ DESCRIPTIONS = {
     "get-the-data": (
         "How to get UK charge point data from the operators themselves: your right to it under "
         "the Public Charge Point Regulations 2023, where to ask and what to write."
+    ),
+    "roadmap": (
+        "What this project would like to add to its map of UK public EV chargers next, the ideas "
+        "it has not decided on, and what it does not plan to do."
     ),
     REPORT_FOLDER: (
         "Report a wrong price, location or other mistake on the map with a form on GitHub, or "
@@ -82,6 +87,7 @@ SITE_PAGES = (
     "privacy",
     "security",
     "get-the-data",
+    "roadmap",
     "report",
     "transparency",
     "status",

@@ -150,6 +150,7 @@ LINKS = (
     ("Transparency", "../transparency/"),
     ("Feed health", "../status/"),
     ("Findings", "../findings/"),
+    ("Roadmap", "../roadmap/"),
     ("Report a mistake", "../report/"),
     ("Source code", REPOSITORY_URL),
 )
