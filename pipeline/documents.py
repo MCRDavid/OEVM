@@ -5,9 +5,9 @@
 DISCLAIMER.md, DATA_LICENCES.md, SECURITY.md, GET_THE_DATA.md and ROADMAP.md stay the only
 copy of each document. The site build turns each into a page with the same disclaimer and
 footer links as the other pages, so the site's own links stay on the site and only "Source
-code" goes to GitHub (the owner's request, 11 October 2026). It also writes a "Report a mistake" page from the
-issue forms in .github/ISSUE_TEMPLATE, whose links open the forms on GitHub. The pages
-have no scripts and no cookies.
+code" goes to GitHub (the owner's request, 11 October 2026). It also writes a "Report a
+mistake" page from the issue forms in .github/ISSUE_TEMPLATE, whose links open the forms on
+GitHub. The pages have no scripts and no cookies.
 
 The findings are blog-style posts in findings/, one Markdown file each, named
 YYYY-MM-DD-name.md (or YYYY-MM-DD-NN-name.md, where NN orders posts of the same day). They
