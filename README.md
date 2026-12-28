@@ -181,8 +181,9 @@ every field.
   [docs/GITHUB_SETTINGS.md](docs/GITHUB_SETTINGS.md)).
 - To report a security problem, see [SECURITY.md](SECURITY.md). GitHub settings that
   protect the repository are listed in [docs/GITHUB_SETTINGS.md](docs/GITHUB_SETTINGS.md).
-- Privacy questions and data corrections go through GitHub issue forms. Issues are public,
-  so never include personal information.
+- Questions, privacy questions and data corrections go through GitHub issue forms. Issues are
+  public, so never include personal information. This is a hobby project, so a reply may take a
+  while or may not come at all.
 
 ## Licences
 

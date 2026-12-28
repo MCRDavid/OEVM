@@ -1,10 +1,11 @@
 name: Something else
-description: A bug, a question or an idea that is not a data correction or privacy request. Issues are public.
+description: A bug, an idea or anything the other forms do not cover. Issues are public.
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you. This is a personal, experimental project, so replies may be slow.
+        Thank you. This is one person's hobby project, so a reply may take a while or may not
+        come at all.
 
         **Issues are public.** Please do not include personal information, keys or
         passwords. Report security problems privately instead (see SECURITY.md).

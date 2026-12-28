@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 from pipeline import documents
-from pipeline.project import REPOSITORY_URL
+from pipeline.project import REPOSITORY_URL, SITE_URL
 from pipeline.registry import ROOT, load_registry
 from pipeline.transparency import LINKS, short_disclaimer
 
@@ -135,6 +135,15 @@ def test_the_report_page_lists_every_issue_form_and_the_private_route(pages):
     assert 'href="../security/"' in page
     assert page.index("template=other.yml") > page.index("template=correction.yml")
     assert "Reports are public" in page
+
+
+def test_the_question_form_points_to_the_guide_and_promises_no_reply():
+    form = yaml.safe_load((documents.ISSUE_FORMS / "question.yml").read_text(encoding="utf-8"))
+    intro = form["body"][0]["attributes"]["value"]
+    assert f"({SITE_URL}get-the-data/)" in intro
+    for text in (form["description"], intro):
+        assert "hobby project" in text
+        assert "a reply may take a while or may not come at all" in text
 
 
 def test_text_is_escaped_and_only_https_and_repository_links_are_made():

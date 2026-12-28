@@ -116,8 +116,9 @@ Source: https://docs.github.com/en/repositories/configuring-branches-and-merges-
 
 ## 7. Labels for the issue forms
 
-The issue forms add the labels `privacy` and `correction`. GitHub leaves out labels that
-do not exist yet, so create them once:
+The issue forms add the labels `privacy`, `correction` and `question`. GitHub makes `question`
+itself for a new repository. It leaves out labels that do not exist yet, so create the other
+two once:
 
 1. Open the labels page directly: add `/labels` to the end of the repository's address,
    for example `https://github.com/<owner>/<repository>/labels`. (It can also be reached
