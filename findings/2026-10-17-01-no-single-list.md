@@ -5,6 +5,12 @@ openly. We have found no complete public list of where each operator publishes i
 government buys its own picture of the network from a commercial aggregator. This post sets out what
 the rules say, what replaced the national register, and how far this project has got.
 
+**Update, 28 December 2026:** there is still no public list that we have found. The map now shows
+37,868 locations from 52 networks (see [where things stand](findings/where-things-stand/)), and [our
+guide](get-the-data/) lists where to get each one's data. The government has published [its first
+figures on open data](findings/government-figures-on-open-data/), which name no operator and give no
+address.
+
 ## What the rules say
 
 Regulation 10(5) of the [Public Charge Point Regulations

@@ -51,6 +51,10 @@ on 15 November 2026. Eight got a note:
 **Update, 22 December 2026:** Osprey, on the map since 2 December 2026, has a note too: paying in its
 app is cheaper than contactless.
 
+**Update, 28 December 2026:** the note about a Shell Recharge subscription no longer shows at
+ubitricity's chargers, because they now come through Shell Recharge's own feed. See [the post on the
+move](findings/ubitricity-moved-to-shell-recharge/).
+
 Mer UK did not get one, because a registered user saves very little, and only at locations on its
 guest tariff, which the note cannot pick out. Neither did Arnold Clark Charge, whose subscription is
 already listed with its price as an Octopus Electroverse plan, or RAW Charging, which publishes no

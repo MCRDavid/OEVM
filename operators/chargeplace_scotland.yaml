@@ -145,6 +145,17 @@ findings:
       asks less often and gives up less often. When a status refresh gets no answer, the
       statuses last read stay on the map with their time. The daily fetch was not affected.
     evidence_url: https://info.smartcharging.uk/public_feed/locations/2463
+  - date: 2026-12-12
+    kind: data_quality
+    summary: >-
+      In the daily fetches of 2026-12-12 to 2026-12-15, 0.9% of EVSEs had a status other than
+      UNKNOWN, against 55.0% on 2026-12-11 and 54.3% on 2026-12-16. The two other feeds on the
+      same host, Evolt Network's and PoGo Charge's, gave almost none on the same days.
+    handling: >-
+      They were shown with status unknown on those days. The cause is unknown.
+    evidence_url: https://github.com/MCRDavid/OEVM/actions/runs/48929880667
+    status: resolved
+    resolved_date: 2026-12-16
   - date: 2026-12-01
     kind: data_quality
     summary: >-

@@ -3,8 +3,9 @@
 Between 13 and 21 November 2026 three feeds refused requests or failed in ways their published
 documents do not explain. Eco-Movement's platform answered some requests with HTTP 429, "too many
 requests", while every network's token was within its published limits. Monta's server timed out
-near the end of its list for a day. Roam's locations address has answered HTTP 502 since 16 November
-2026, so the map still shows Roam's chargers as they were that morning.
+near the end of its list for a day. Roam's locations address answered HTTP 502 from 16 November
+2026, so on 21 November the map still showed Roam's chargers as they were on the morning of the
+16th.
 
 Since 13 November 2026 every request that is tried again is listed, with its answer, in each run's
 log and on the [feed health page](status/).
