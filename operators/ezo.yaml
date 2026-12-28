@@ -317,6 +317,16 @@ own_sites_over_old_records:
     "10017288": "3284710"  # Westhill Swimming Pool / Westhill Pool
     "613199": "3069866"  # Wick Police Station, Wick / Wick Police Station
     "613166": "3284698"  # Woodhill House, Aberdeen / Woodhill House
+narrower_elements_first:
+  decided: 2026-12-28
+  basis: >-
+    Eco-Movement's platform sent this network's tariffs with the same elements in a different
+    order on different days between 2026-12-19 and 2026-12-27, so the order does not show which
+    is meant. Its two tariffs with an overstay fee start it after a set time and end it 45
+    minutes later, which matches the most a driver pays for overstaying on its Scotland tariff
+    page (read 2026-12-01). The repository owner chose on a decision card on 2026-12-28 to use
+    the element that applies in fewer cases.
+  evidence_url: https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/
 vat_not_stated:
   decided: 2026-12-01
   basis: >-
@@ -435,6 +445,20 @@ sources:
       5 October 2026, read 2026-10-22). It lists Aberdeen City, Aberdeenshire, Moray and The
       Highland councils as moving to EZO.
 findings:
+  - date: 2026-12-28
+    kind: data_quality
+    summary: >-
+      Its two tariffs with an overstay fee, named at 181 locations on 2026-12-27, came with the
+      same elements in a different order on different days between the daily fetches of
+      2026-12-19 and 2026-12-27, with the same last updated times. On 2026-12-19 the element
+      that ends the fee came after the one that charges it.
+    handling: >-
+      By the repository owner's decision of 2026-12-28 (narrower_elements_first, ADR 0043),
+      where two elements can apply at the same time the map uses the one that applies in fewer
+      cases, so the price and any fee shown no longer depend on the order. Until then it used
+      the first element whose conditions hold, as OCPI 2.2.1 says. The tariffs are published in
+      the order received. Which order is meant needs confirming by the network.
+    evidence_url: https://open-chargepoints.com/api/ocpi/cpo/2.2.1/tariffs/
   - date: 2026-12-01
     kind: documentation
     summary: >-

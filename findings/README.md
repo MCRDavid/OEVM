@@ -21,8 +21,8 @@ behind them.
 - **The government says most operators have a feed, but not where.** Its first figures say 95% of
   the operators inspected had one. [What the figures say](findings/government-figures-on-open-data/).
 - **Prices need care.** Some feeds leave out VAT without saying so, some give only the dearest way
-  to pay, and some list the parts of a price in an order that changes. [How the
-  order matters](findings/prices-in-a-changing-order/).
+  to pay, and some list the parts of a price in an order that changes, which the map now allows
+  for. [How the order matters](findings/prices-in-a-changing-order/).
 - **"Status unknown" does not mean broken.** It means the feed does not say whether the charger is
   working. [Where statuses are missing](findings/missing-statuses-and-slow-answers/).
 - **Feeds move, fail and refuse.** A third of the map vanished for a day in December. [What

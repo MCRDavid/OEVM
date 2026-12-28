@@ -403,6 +403,14 @@ class Tariff(_Model):
         "applies, so every one is shown as a price that may apply. False means the elements "
         "are read as OCPI 2.2.1 reads them.",
     )
+    narrower_first: bool = Field(
+        default=False,
+        description="True only where the operator file records the owner's "
+        "narrower_elements_first decision (ADR 0043) and the tariff has elements that can apply "
+        "at the same time: of two such elements, the one that applies in fewer cases is used, "
+        "whatever order they are listed in. The elements stay in the order the feed gave. "
+        "False means the first element that applies is used, as OCPI 2.2.1 says.",
+    )
     price_state: PriceState = Field(
         default="unknown",
         description="Derived from the price components and min_price; never set by hand. "
@@ -426,5 +434,7 @@ class Tariff(_Model):
             len(self.elements) < 2 or any(e.restrictions for e in self.elements)
         ):
             raise ValueError("untimed_elements needs two or more elements with no conditions")
+        if self.narrower_first and not any(e.restrictions for e in self.elements):
+            raise ValueError("narrower_first needs an element with conditions")
         self.price_state = derived
         return self

@@ -42,6 +42,12 @@ regulations describe the price in reference data as "the price in pence per kilo
   price that may apply, such as "59p to 69p per kWh", and the tariff's price "depends on
   conditions the feed does not give". Its label is marked "from", and it has no prices by
   time of the week.
+- A tariff marked narrower_first, under the owner's narrower_elements_first decision (ADR
+  0043), has elements that can apply at the same time: the one that applies in fewer cases
+  is used, whatever order the feed lists them in, so 67p from 16:00 to 19:59 is used
+  before 56p from 07:00 to 23:59. Prices that change nothing are left out, a minute that
+  no element covers between two times (06:59 to 07:00) is left out of its opening-hours
+  lines, and a charge that stops says so ("after 45 minutes until 345 minutes").
 - Sums are done in exact decimal arithmetic, so half pennies round up as expected.
 - A price that includes VAT is shown to the whole penny, half pennies rounding up, by the
   owner's decision of 14 November 2026 (ADR 0003): drivers are charged whole pence, and a
@@ -84,6 +90,7 @@ from typing import Literal, Protocol
 from zoneinfo import ZoneInfo
 
 from schema.models import PriceComponent, Tariff, TariffElement, TariffRestrictions
+from schema.overlaps import ALL_DAY, narrower_first, without_repeats
 
 DISPLAY_CURRENCY = "GBP"
 NON_ENERGY_UNITS = (
@@ -155,11 +162,6 @@ def pounds(amount: float | Decimal) -> str:
 def _span(values: list[Decimal], fmt) -> str:
     low, high = min(values), max(values)
     return fmt(low) if low == high else f"{fmt(low)} to {fmt(high)}"
-
-
-# Times of day that cover the whole day: midnight to midnight, or midnight to 23:59,
-# which several feeds give for a price that applies all day (owner, 16 November 2026).
-ALL_DAY = (("00:00", "00:00"), ("00:00", "23:59"))
 
 
 def _clock(value: str) -> str:
@@ -256,11 +258,10 @@ def _as_read(element: TariffElement, read_on: date) -> TariffElement:
 
 def _charging_elements(tariff: Tariff) -> list[TariffElement]:
     read_on = _read_on(tariff)
-    elements = [
-        _as_read(e, read_on)
-        for e in tariff.elements
-        if not (e.restrictions and e.restrictions.reservation)
-    ]
+    elements = [e for e in tariff.elements if not (e.restrictions and e.restrictions.reservation)]
+    if tariff.narrower_first:
+        elements = without_repeats(narrower_first(elements))
+    elements = [_as_read(e, read_on) for e in elements]
     if tariff.untimed_elements:
         # Every element may apply (ADR 0036), so none is left out as never reached.
         return elements
@@ -622,6 +623,8 @@ def _schedule(week: WeekPrices, fmt, unit: str) -> list[str]:
             continue
         lines.append(f"{_day_group(first, day - 1)}:")
         for start, end, price in days[first]:
+            if price is None and end - start <= 1:
+                continue  # Between a time that ends at 06:59 and one that starts at 07:00.
             when = (
                 "all day"
                 if (start, end) == (0, MINUTES_IN_DAY)
@@ -633,13 +636,18 @@ def _schedule(week: WeekPrices, fmt, unit: str) -> list[str]:
     return lines
 
 
-def _laid_out(week: tuple[WeekPrices, bool] | None) -> bool:
+def _laid_out(week: tuple[WeekPrices, bool] | None, minute_gaps: bool = False) -> bool:
     # Laid out like opening hours only when every time of the week has a price and there is
-    # more than one; gaps and a single price read better in a sentence.
+    # more than one; gaps and a single price read better in a sentence. With minute_gaps
+    # (a tariff marked narrower_first, whose overlapping times would contradict each other
+    # in a sentence) single minutes with no price are allowed.
     if week is None:
         return False
-    prices = [price for _, price in week[0]]
-    return None not in prices and len(set(prices)) > 1
+    ends = [start for start, _ in week[0][1:]] + [MINUTES_IN_WEEK]
+    gaps = [end - start for (start, price), end in zip(week[0], ends, strict=True) if price is None]
+    if any(gap > 1 or not minute_gaps for gap in gaps):
+        return False
+    return len({price for _, price in week[0] if price is not None}) > 1
 
 
 def _hhmm(minutes: int) -> str:
@@ -662,6 +670,33 @@ def _free_start(elements: list[TariffElement], kind: str) -> dict[int, int]:
         same = r.model_copy(update={"min_duration": None, "max_duration": None})
         if nxt.restrictions is not None and nxt.restrictions == same:
             found[i + 1] = r.max_duration
+    return found
+
+
+def _free_end(elements: list[TariffElement], kind: str) -> dict[int, str]:
+    # A charge that stops after some time, in a tariff marked narrower_first: an element
+    # with a price, and before it one with none under the same other conditions that starts
+    # later in the session. The index of the priced element and when it ends, in the unit its
+    # start is given in ("after 735 minutes until 780 minutes").
+    found = {}
+    for i, element in enumerate(elements):
+        r = element.restrictions
+        if r is None or not r.min_duration or r.max_duration:
+            continue
+        if not any(c.type == kind and c.price > 0 for c in element.price_components):
+            continue
+        ends = [
+            other.restrictions.min_duration
+            for other in elements[:i]
+            if any(c.type == kind and c.price == 0 for c in other.price_components)
+            and other.restrictions is not None
+            and (other.restrictions.min_duration or 0) > r.min_duration
+            and other.restrictions.model_copy(update={"min_duration": r.min_duration}) == r
+        ]
+        if ends:
+            end = min(ends)
+            in_minutes = r.min_duration % 3600 and not end % 60
+            found[i] = f"{end // 60} minutes" if in_minutes else _duration(end)
     return found
 
 
@@ -700,17 +735,21 @@ def describe_tariff(
         ("congestion_time", CONGESTION_UNIT, per_minute),
     ):
         reached = _reachable(elements, kind, tariff.untimed_elements)
-        if kind == "energy" and _laid_out(week) and any(when for _, when in reached):
+        laid_out = kind == "energy" and _laid_out(week, tariff.narrower_first)
+        if laid_out and any(when for _, when in reached):
             # Prices by time of day and day of the week, laid out like opening hours.
             schedule = _schedule(week[0], fmt, unit)
             continue
         free = _free_start(elements, kind)
+        stops = _free_end(elements, kind) if tariff.narrower_first else {}
         starts = {}
+        ends = {}
         index = 0
         for position, element in enumerate(elements):
             for c in element.price_components:
                 if c.type == kind:
                     starts[index] = free.get(position)
+                    ends[index] = stops.get(position)
                     index += 1
         found = []
         for i, (c, when) in enumerate(reached):
@@ -718,6 +757,8 @@ def describe_tariff(
                 continue
             if starts.get(i):
                 when = f"after the first {_duration(starts[i])} {when}".strip()
+            if ends.get(i):
+                when = f"{when} until {ends[i]}"
             found.append((_amount(c, vat_stated, added_vat), when))
         pieces = [f"{fmt(amount)} {unit} {when}" for amount, when in found if when]
         plain = [amount for amount, when in found if not when]

@@ -5,6 +5,11 @@ order matters, because the first part that fits is the price. So the price on ou
 overnight, even when the network's own record says the tariff has not been updated. On 27 December
 2026 this affected about 1,600 locations, most of them on-street chargers in Shell Recharge's feed.
 
+**Update, 28 December 2026:** a closer look found more, about 12,700 locations, and the map now has a
+way to read these tariffs that does not depend on the order. From the daily fetch of 29 December
+2026 it uses the part with the narrower time, whatever order the parts come in. The last section says
+what we found.
+
 **If you use one of these chargers, check the price before you start.** A single low price on the
 map may be the night price only.
 
@@ -53,3 +58,25 @@ Fees for staying too long can be affected in the same way. Why the order changes
 The map follows the order each feed gives, as OCPI 2.2.1 says, and publishes the tariffs as they
 arrive. Whether it should read these tariffs another way is for the project owner to decide. Each
 case is a dated finding on the [transparency page](transparency/).
+
+## What a closer look found
+
+**Update, 28 December 2026:** we compared the daily fetches of 19 to 27 December, and looked for every
+part of a tariff that comes after a wider one with another price.
+
+- **Nine networks, not seven.** EZO's tariffs also changed order, on earlier days, and ubitricity's
+  did in its own feed.
+- **Shell Recharge's most common tariff is affected too.** At 10,831 locations it gives 56p from 07:00
+  to 23:59 and 67p from 16:00 to 19:59. With the 56p part first, the map listed both prices for the
+  same hours, and its label said "from 45p" at any time of day.
+- **Some fees for staying too long were not shown**, at 177 locations of RAW Charging, Allego and
+  ChargePoint.
+
+Where a network describes its prices in words, the words agree with the narrower part. ubitricity's
+price page has its highest price from 16:00 to 20:00, and the feed's own descriptions of these
+parking fees say they start after a number of minutes. So the project owner chose to use the
+narrower part first for these networks: 67p from 16:00 to 19:59, and 56p for the rest of the day.
+Read this way, each of these tariffs gave the same price on every day we checked.
+
+For the 39p and 55p tariff in the example, we found no page that confirms the reading. It is still
+inferred, so check the price before you start.
