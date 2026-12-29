@@ -70,6 +70,8 @@ regulations describe the price in reference data as "the price in pence per kilo
   conditions, read as OCPI 2.2.1 section 11 describes them: for each kind of charge, the
   first tariff element whose restrictions match applies, and an element with no
   restrictions after the others is the price "otherwise".
+- A price said again under conditions that change nothing, or once for each day of the
+  week, is said once (ADR 0003, 29 December 2026).
 - When a site lists several tariffs, each is shown with how it is paid for (its OCPI
   type), what its price depends on, and, when energy prices can be compared on the same
   VAT basis, which listed tariff has the lowest energy price. Other charges are never
@@ -90,7 +92,7 @@ from typing import Literal, Protocol
 from zoneinfo import ZoneInfo
 
 from schema.models import PriceComponent, Tariff, TariffElement, TariffRestrictions
-from schema.overlaps import ALL_DAY, narrower_first, without_repeats
+from schema.overlaps import ALL_DAY, days_joined, narrower_first, without_repeats
 
 DISPLAY_CURRENCY = "GBP"
 NON_ENERGY_UNITS = (
@@ -260,11 +262,13 @@ def _charging_elements(tariff: Tariff) -> list[TariffElement]:
     read_on = _read_on(tariff)
     elements = [e for e in tariff.elements if not (e.restrictions and e.restrictions.reservation)]
     if tariff.narrower_first:
-        elements = without_repeats(narrower_first(elements))
+        elements = narrower_first(elements)
     elements = [_as_read(e, read_on) for e in elements]
     if tariff.untimed_elements:
         # Every element may apply (ADR 0036), so none is left out as never reached.
         return elements
+    # A price said again under conditions that change nothing is said once (ADR 0003).
+    elements = days_joined(without_repeats(elements))
     return _one_price(_drop_unreached(elements))
 
 
