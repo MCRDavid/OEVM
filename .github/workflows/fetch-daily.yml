@@ -185,6 +185,21 @@ jobs:
             echo "::warning::At least one of DfT's tables could not be read; the UK charging in numbers page keeps its last copy. See the log above."
           fi
 
+      # One record a day of what this map holds, kept for good (ADR 0046). The file grows by a
+      # day each run, so if this fails the last run's file is carried on as it is: the day can
+      # still be added from this run's files within 30 days.
+      - name: Add today to this map's own statistics
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          if ! uv run python -m pipeline.our_statistics --map build \
+            --previous previous/data/our-statistics.json --out build/data/our-statistics.json; then
+            echo "::warning::Today could not be added to this map's own statistics; the days kept before are unchanged. See the log above."
+            if [ -f previous/data/our-statistics.json ]; then
+              cp previous/data/our-statistics.json build/data/our-statistics.json
+            fi
+          fi
+
       - name: Read how the daily fetch started over the last 30 days
         env:
           GH_TOKEN: ${{ github.token }}

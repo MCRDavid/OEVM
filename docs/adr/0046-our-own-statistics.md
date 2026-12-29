@@ -1,0 +1,34 @@
+# 0046: This map's own statistics, kept for good
+
+Date: 2026-12-29. Status: accepted, on the repository owner's request of 29 December 2026.
+
+The repository owner asked for this map's own statistics to be saved over time, to show numbers and
+charts like those on the page of DfT's figures (ADR 0045), and to compare the two sources. Until
+now each daily fetch replaced the map files. The feed health page kept 30 days of locations for
+each network, and GitHub keeps each run's files for 30 days, so older figures were lost.
+
+## Decisions
+
+- **One record a day, in one file.** After the map files are written, Fetch daily runs
+  `pipeline/our_statistics.py`. It counts the day and adds it to `data/our-statistics.json`, which
+  is published with the map files. Each day has, for each network: locations, chargers, chargers by
+  speed and by status, and the typical site's prices by speed. It holds nothing about single
+  locations.
+- **No day is dropped.** Each run starts from the last run's file and the committed copy in
+  `pipeline/data/`, and keeps every day in either. Where a date has two runs, the later one counts.
+- **Trouble never shortens the record.** If a day cannot be counted, or the last file cannot be
+  read, nothing is written over it: the last file is carried on and the run gives a warning. A
+  missed day can be added for 30 days, from that run's files.
+- **Chargers planned or removed are left out** of the totals, as in the findings, because DfT counts
+  chargers reported as working. They stay in the counts by status.
+- **Copies are marked.** A network whose fetch failed that day, or whose data is a copy it sent, is
+  counted from that copy and marked so.
+- **The first 30 days were rebuilt** from the files of the daily runs of 29 November to 28 December
+  2026, before GitHub deleted them, with the same counting code.
+
+## Where the record is kept
+
+Workflows here cannot write to the repository, on purpose, so the newest days are on the site and in
+the daily runs' files, not in git. They would be lost only if no fetch worked for 30 days and the
+site's copy was also gone. The committed copy guards against that, and is renewed now and then from
+the live file. The file grows by about 14 KB a day, about 5 MB a year.
