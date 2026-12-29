@@ -16,11 +16,11 @@ HEADER = (
 )
 NAMES = """\
 1,u,York,,,,populatedPlace,City,460250,451900,25000,,,York,Yorkshire and the Humber,England
-2,u,Caerdydd,cym,Cardiff,eng,populatedPlace,City,318300,176500,25000,,,Caerdydd - Cardiff,Wales,Wales
+2,u,Caerdydd,cym,Cardiff,eng,populatedPlace,City,318300,176500,25000,,,Cardiff,Wales,Wales
 3,u,Heworth,,,,populatedPlace,Suburban Area,461500,452500,25000,York,,York,Yorkshire,England
 4,u,Tiny End,,,,populatedPlace,Hamlet,461500,452500,25000,,,York,Yorkshire,England
 5,u,Little Stead,,,,populatedPlace,Other Settlement,461500,452500,25000,,,York,Yorkshire,England
-6,u,Croydon,,,,populatedPlace,Other Settlement,532300,165500,60000,,Croydon,Greater London,London,England
+6,u,Croydon,,,,populatedPlace,Other Settlement,532300,165500,60000,,Croydon,Greater London,London,
 7,u,A1036,,,,transportNetwork,Numbered Road,461500,452500,25000,,,York,Yorkshire,England
 """
 CODES = """\
@@ -59,7 +59,7 @@ def test_the_file_is_made_from_the_three_sources(tmp_path):
     # A postcode with no position is left out, and no whole postcode is kept.
     assert {k: sorted(v) for k, v in made["postcodes"].items()} == {"YO1": ["", "7", "9"]}
     assert made["postcodes"]["YO1"]["7"] == pytest.approx([53.962, -1.081, 14], abs=0.002)
-    # Hamlets, settlements as small and roads are left out; a name in English comes first, the other after it.
+    # Hamlets, settlements as small and roads are left out; a name in English comes first.
     assert [(area, p[0], p[1], *p[4:]) for area, ps in made["places"].items() for p in ps] == [
         ("Greater London", "Croydon", 1),
         ("Northern Ireland", "Londonderry", 0, "Derry"),

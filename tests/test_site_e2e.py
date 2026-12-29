@@ -1251,10 +1251,10 @@ def test_searching_for_a_place_moves_the_map_and_sends_nothing(visit, viewport):
     # A whole postcode, with the button; then a press on a suggestion.
     box.fill("yo17hh")
     page.click("#place-search button")
-    page.wait_for_url("**#14/53.9*")
+    page.wait_for_url(re.compile(r"#14/53\.9"))
     box.fill("inverness")
     page.get_by_role("option", name="Inverness (Inbhir Nis), Highland").click()
-    page.wait_for_url("**#11/57.4*")
+    page.wait_for_url(re.compile(r"#11/57\.4"))
     assert sum("places.json" in url for url in asked) == 1
     assert not any(re.search("caerd|yo17|inverness", url, re.I) for url in [*asked, page.url])
     assert v.stored() == {} and v.outside == []
@@ -1287,7 +1287,7 @@ def test_if_the_places_cannot_load_the_box_says_so_and_tries_again(visit):
     expect(page.locator("#place-message")).to_contain_text("could not be loaded")
     page.unroute("**/assets/places.json")
     page.press("#place", "Enter")
-    page.wait_for_url("**#11/53.9*")
+    page.wait_for_url(re.compile(r"#11/53\.9"))
 
 
 def test_searching_from_the_list_sorts_it_and_moves_the_map_when_shown(visit):
