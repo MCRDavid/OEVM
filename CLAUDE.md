@@ -19,6 +19,7 @@ decisions are in docs/adr/.
 - Status refresh from fixtures (after the map files): uv run python -m pipeline.refresh --fixtures --map build --out build,
   then its status files for the site: uv run python -m pipeline.live_site --map build --live build
 - Daily run (workflows only, not locally): uv run python -m pipeline.run --live all --log-dir logs --publish build
+- DfT's statistics (the Fetch daily workflow only, or by hand to renew the committed copy): uv run python -m pipeline.dft --out pipeline/data/dft-statistics.json
 - Status refresh (the Refresh statuses workflow only, not locally): uv run python -m pipeline.refresh --live all
 - Believ's one-off map read (the Read Believ's map workflow only, not locally): uv run python -m pipeline.believ_map --out believ-copy
 - After changing a model: uv run python -m schema.export (CI runs it with --check)
@@ -70,6 +71,11 @@ decisions are in docs/adr/.
   network with checked notes in networks/<operator id>.md, written by build_site from the map
   files (ADR 0042). Add a page by adding its notes, a few at a time, never one for every network
   at once; the owner reads each notes file before it is merged.
+- pipeline/dft.py: DfT's statistics on public chargers, read from GOV.UK once a day by fetch-daily
+  (ADR 0045) into data/dft-statistics.json; the committed copy in pipeline/data/ is the last resort.
+  read_ods, GovUk and Spec can read other DfT tables. pipeline/uk_numbers.py: the
+  uk-charging-in-numbers/ page. DfT's figures are never mixed or compared with operator data, and
+  its notes on them are always shown, word for word.
 - pipeline/project.py: repository URL (also in site/index.html, site/.well-known/security.txt,
   .github/ISSUE_TEMPLATE, relay/worker.js and ocpi/worker.js).
 - pipeline/seo.py: what search engines and link previews read: each page's description, canonical

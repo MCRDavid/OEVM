@@ -158,6 +158,16 @@ credits" and in every detail file.
 |---|---|---|---|
 | Land outlines of the UK and its neighbours (`pipeline/data/uk_and_neighbours.json`) | Natural Earth 1:10m Cultural Vectors, Admin 0 Countries, version 5.1.2, from https://github.com/nvkelso/natural-earth-vector, trimmed to the UK, Ireland, the Isle of Man, the Channel Islands, France, Belgium and the Netherlands near the UK | Public domain. Its licence file says "All versions of Natural Earth raster + vector map data found on this website are in the public domain" and "No permission is needed to use Natural Earth. Crediting the authors is unnecessary." (read 9 October 2026) | Made with Natural Earth. Used only to decide which charger locations are in the UK; nothing from it is shown on the map or added to charger records |
 
+## Official statistics shown on their own page
+
+The [UK charging in numbers page](uk-charging-in-numbers/) shows the Department for
+Transport's own figures (ADR 0045). They are kept in their own file, `data/dft-statistics.json`,
+and never mixed with the operator data on the map.
+
+| Item | Source | Licence | Credit |
+|---|---|---|---|
+| Department for Transport (DfT) statistics on public EV chargers: monthly by country and region, and quarterly by power, kind of place, near England's main roads (EVCI0201, EVCI0301, EVCI0303) and electric vehicles per charger (EVCI0401) | Spreadsheets listed at https://www.gov.uk/government/statistics/developing-faster-indicators-of-transport-activity and https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci. DfT names Zapmap as the source of the charger figures, with the Office for National Statistics (population), Ordnance Survey and National Highways (roads) and the Driver and Vehicle Licensing Agency (vehicles) | OGL v3.0. GOV.UK says "All content is available under the Open Government Licence v3.0, except where otherwise stated", and the two pages and the spreadsheets state nothing else (read 29 December 2026) | Source: Department for Transport. Contains public sector information licensed under the Open Government Licence v3.0. The page names DfT and Zapmap, links to each table and quotes DfT's notes. Zapmap's own site is not read |
+
 ## Other material this repository quotes
 
 - **Legislation and government guidance:** short extracts from legislation.gov.uk and

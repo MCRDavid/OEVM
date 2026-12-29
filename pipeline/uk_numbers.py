@@ -179,7 +179,10 @@ def _headline(statistics: Statistics) -> str:
     monthly = statistics.monthly
     newest = monthly.newest
     total = monthly.on(newest)[UK, CHARGERS]
-    text = f"By the Department for Transport&rsquo;s (DfT&rsquo;s) count, the UK had {_n(total)} public EV chargers on {_day(newest)}"
+    text = (
+        "By the Department for Transport&rsquo;s (DfT&rsquo;s) count, the UK had "
+        f"{_n(total)} public EV chargers on {_day(newest)}"
+    )
     before = monthly.on(_year_before(newest)).get((UK, CHARGERS))
     if not total or not before:
         return f"{text}."
@@ -458,28 +461,22 @@ def _vehicles(vehicles: Table) -> str:
 
 
 def _sources(statistics: Statistics) -> str:
-    rows = []
+    items = []
     for name in dft.SPECS:
         table: Table = getattr(statistics, name)
-        rows.append(
-            (
-                f"{_link(table.page_url, table.title)} ({_link(table.file_url, 'spreadsheet')})",
-                f"<td>{_e('; '.join(table.sources))}</td>",
-                f"<td>{_day(table.published)}</td>",
-                f"<td>{_e(table.next_update or 'not stated')}</td>",
-            )
+        planned = f", next one planned for {_e(table.next_update)}" if table.next_update else ""
+        items.append(
+            f"<li>{_link(table.page_url, table.title)} "
+            f"({_link(table.file_url, 'spreadsheet')}). Published {_day(table.published)}"
+            f"{planned}. Sources DfT names: {_e('; '.join(table.sources))}.</li>"
         )
-    listed = _table(
-        "The tables these figures come from",
-        ("DfT&rsquo;s table", "Sources DfT names", "Published", "Next one planned"),
-        rows,
-    ).replace(" class=n", "")
     return (
         "<h2>Sources and credit</h2>"
         "<p>Source: Department for Transport. Contains public sector information licensed "
-        f"under the {_link(statistics.licence_url, statistics.licence)}. DfT names "
-        "Zapmap as the source of every charger figure. Neither has checked or endorses this page. "
-        f"DfT&rsquo;s {_link(COLLECTION_URL, 'own reports')} say more about what the figures show.</p>{listed}"
+        f"under the {_link(statistics.licence_url, statistics.licence)}. DfT names Zapmap as the "
+        "source of every charger figure. Neither has checked or endorses this page. "
+        f"DfT&rsquo;s {_link(COLLECTION_URL, 'own reports')} say more about what the figures "
+        f"show.</p><ul>{''.join(items)}</ul>"
     )
 
 
@@ -488,10 +485,11 @@ def render(statistics: Statistics) -> str:
     monthly = statistics.monthly
     body = f"""{STYLE}
 <p class="lead">{_headline(statistics)}{_corrections(statistics.monthly)}</p>
-<p class="note"><strong>These are DfT&rsquo;s figures, not this map&rsquo;s.</strong> DfT takes them from Zapmap, which collects them from the main charging
-networks, and estimates that they cover over 95% of the network. The <a href="../">map</a> on this
-site is separate. It shows chargers from the operators&rsquo; own open data, and not every operator
-is on it, so its count is different.</p>
+<p class="note"><strong>These are DfT&rsquo;s figures, not this map&rsquo;s.</strong> DfT takes
+them from Zapmap, which collects them from the main charging networks, and estimates that they
+cover over 95% of the network. The <a href="../">map</a> on this site is separate. It shows
+chargers from the operators&rsquo; own open data, and not every operator is on it, so its count is
+different.</p>
 {_tiles(statistics)}
 {_growth(statistics)}
 {_areas(monthly)}

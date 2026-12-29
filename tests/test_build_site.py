@@ -72,6 +72,7 @@ def test_the_map_page_shows_the_short_disclaimer(page):
 def test_the_map_page_links_to_the_required_documents(page):
     for path in (
         "networks/",
+        "uk-charging-in-numbers/",
         "disclaimer/",
         "data-licences/",
         "get-the-data/",
@@ -268,7 +269,7 @@ def test_build_copies_the_site_maplibre_and_notices(node_modules, tmp_path):
     assert f"map style: {build_site.STYLE_URL}" in report
     for folder in ("disclaimer", "data-licences", "security", "get-the-data", "report", "findings"):
         assert "<h1>" in (out / folder / "index.html").read_text(encoding="utf-8")
-    published = report[-2]
+    published = next(line for line in report if "disclaimer/" in line)
     assert published.startswith(
         "published disclaimer/, data-licences/, security/, get-the-data/, report/, "
     )
