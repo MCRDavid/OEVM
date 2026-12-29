@@ -12,6 +12,8 @@ workflow: the file is committed, so the site build needs no outside service.
   about the postcode someone typed.
 - Ordnance Survey's OS Open Names: cities, towns, villages and suburbs of Great Britain,
   each with the area it is in. Hamlets are left out to keep the file small.
+  Its "Other Settlement" is both hamlets and places as big as Croydon or Leith, so the
+  ones it shows on maps as small in scale as a town's are kept, as towns.
 - OSNI Open Data, Gazetteer, Place Names: towns and villages of Northern Ireland. Its
   postcodes are not open data, so there are none.
 
@@ -39,6 +41,8 @@ OUT = ROOT / "site" / "assets" / "places.json"
 # What each kind of place is called in the file, most important first; the order decides
 # which of two places with the same name is offered first (site/assets/js/places.js).
 KINDS = {"City": 0, "Town": 1, "Suburban Area": 2, "Village": 3}
+# LEAST_DETAIL_VIEW_RES of a large "Other Settlement"; the hamlet-sized ones have 25000.
+LARGE = 60000
 # Code-Point Open's positional quality 90 means it has no position.
 NO_POSITION = "90"
 NORTHERN_IRELAND = "Northern Ireland"
@@ -153,15 +157,21 @@ def _area(row: dict[str, str]) -> str:
     return row["COUNTRY"]
 
 
+def _kind(row: dict[str, str]) -> int | None:
+    if row["LOCAL_TYPE"] == "Other Settlement" and int(row["LEAST_DETAIL_VIEW_RES"]) >= LARGE:
+        return KINDS["Town"]
+    return KINDS.get(row["LOCAL_TYPE"])
+
+
 def british_places(rows: Iterable[dict[str, str]]) -> Iterator[tuple[str, list]]:
     for row in rows:
-        if row["TYPE"] != "populatedPlace" or row["LOCAL_TYPE"] not in KINDS:
+        if row["TYPE"] != "populatedPlace" or (kind := _kind(row)) is None:
             continue
         name, other = row["NAME1"], row["NAME2"]
         if row["NAME1_LANG"] in ("cym", "gla") and other:
             name, other = other, name
         lat, lon = wgs84(float(row["GEOMETRY_X"]), float(row["GEOMETRY_Y"]))
-        place = [name, KINDS[row["LOCAL_TYPE"]], round(lat, 3), round(lon, 3)]
+        place = [name, kind, round(lat, 3), round(lon, 3)]
         yield _area({**row, "NAME1": name}), [*place, other] if other else place
 
 

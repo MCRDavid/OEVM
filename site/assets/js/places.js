@@ -77,6 +77,8 @@ function fit(place, typed, words) {
     } else if (words.every((word) => ` ${name}`.includes(` ${word}`))) score = 2;
     if (score !== null && (best === null || score < best)) best = score;
   }
+  // "Westminster" is the City of Westminster, but "London" is not first the City of London.
+  if (place.names[0] === `city of ${typed}`) return 0.5;
   return best;
 }
 

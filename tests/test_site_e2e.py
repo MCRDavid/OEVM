@@ -1223,6 +1223,97 @@ def test_lighthouse_accessibility_and_search_scores_on_a_phone(site, tmp_path):
     assert result["categories"]["seo"]["score"] == 1, failed
 
 
+def _position(page) -> tuple[float, ...]:
+    return tuple(float(n) for n in page.url.split("#")[1].split("/")[:3])
+
+
+@pytest.mark.parametrize("viewport", [PHONE, WIDE], ids=["phone", "wide"])
+def test_searching_for_a_place_moves_the_map_and_sends_nothing(visit, viewport):
+    v = visit(viewport)
+    asked = []
+    v.page.on("request", lambda request: asked.append(request.url))
+    page = v.open()
+    assert not any("places.json" in url for url in asked), "fetched only once it is needed"
+    box = page.get_by_role("combobox", name="Find a postcode or place")
+    box.press_sequentially("caerd")
+    option = page.get_by_role("option", name="Cardiff (Caerdydd), Wales")
+    expect(option).to_be_visible()
+    expect(box).to_have_attribute("aria-expanded", "true")
+    page.keyboard.press("ArrowDown")
+    expect(option).to_have_attribute("aria-selected", "true")
+    expect(box).to_have_attribute("aria-activedescendant", option.get_attribute("id"))
+    page.keyboard.press("Enter")
+    page.wait_for_url("**#11/51.48/-3.177")
+    expect(page.locator("#place-options")).to_be_hidden()
+    expect(page.locator("#place-message")).to_have_text(
+        "Showing chargers near Cardiff (Caerdydd), Wales."
+    )
+    # A whole postcode, with the button; then a press on a suggestion.
+    box.fill("yo17hh")
+    page.click("#place-search button")
+    page.wait_for_url("**#14/53.9*")
+    box.fill("inverness")
+    page.get_by_role("option", name="Inverness (Inbhir Nis), Highland").click()
+    page.wait_for_url("**#11/57.4*")
+    assert sum("places.json" in url for url in asked) == 1
+    assert not any(re.search("caerd|yo17|inverness", url, re.I) for url in [*asked, page.url])
+    assert v.stored() == {} and v.outside == []
+
+
+def test_a_search_with_no_match_says_why(visit):
+    page = visit().open()
+    before = page.url
+    message = page.locator("#place-message")
+    page.fill("#place", "BT1 1AA")
+    page.press("#place", "Enter")
+    expect(message).to_contain_text("Northern Ireland postcodes are not open data")
+    page.fill("#place", "zzzz")
+    expect(message).to_have_text("")
+    page.press("#place", "Enter")
+    expect(message).to_contain_text("No postcode or place found")
+    assert page.url == before
+    page.fill("#place", "york")
+    expect(page.locator("#place-options")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator("#place-options")).to_be_hidden()
+    assert page.input_value("#place") == "york"
+
+
+def test_if_the_places_cannot_load_the_box_says_so_and_tries_again(visit):
+    v = visit()
+    v.page.route("**/assets/places.json", lambda route: route.fulfill(status=503))
+    page = v.open()
+    page.fill("#place", "york")
+    expect(page.locator("#place-message")).to_contain_text("could not be loaded")
+    page.unroute("**/assets/places.json")
+    page.press("#place", "Enter")
+    page.wait_for_url("**#11/53.9*")
+
+
+def test_searching_from_the_list_sorts_it_and_moves_the_map_when_shown(visit):
+    page = visit().open("?view=list", map_ready=False)
+    expect(page.locator("#list-items li")).to_have_count(SHOWN)
+    page.fill("#place", "inverness")
+    page.press("#place", "Enter")
+    expect(page.locator("#list-summary")).to_contain_text(
+        "nearest to Inverness (Inbhir Nis), Highland first"
+    )
+    expect(page.locator("#list-items li")).to_have_count(SHOWN)
+    page.click("#show-map")
+    page.wait_for_url(re.compile(r"#11/57\.4"))
+    assert _position(page)[2] == pytest.approx(-4.2, abs=0.1)
+
+
+def test_searching_without_a_map_sorts_the_list(visit):
+    page = visit(WIDE, init_script=NO_WEBGL).open(map_ready=False)
+    expect(page.locator("#notice")).to_contain_text("could not start in this browser")
+    names = page.locator("#list-items li").all_text_contents()
+    page.fill("#place", "inverness")
+    page.press("#place", "Enter")
+    expect(page.locator("#list-summary")).to_contain_text("nearest to Inverness")
+    assert page.locator("#list-items li").all_text_contents() != names
+
+
 def test_quick_filters_match_the_form_and_the_address(visit):
     v = visit()
     page = v.open()

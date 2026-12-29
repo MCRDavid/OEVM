@@ -11,15 +11,17 @@ from pipeline.geography import UK_LATITUDE, UK_LONGITUDE
 from pipeline.registry import ROOT
 
 HEADER = (
-    "ID,NAMES_URI,NAME1,NAME1_LANG,NAME2,NAME2_LANG,TYPE,LOCAL_TYPE,GEOMETRY_X,GEOMETRY_Y,"
+    "ID,NAMES_URI,NAME1,NAME1_LANG,NAME2,NAME2_LANG,TYPE,LOCAL_TYPE,GEOMETRY_X,GEOMETRY_Y,LEAST_DETAIL_VIEW_RES,"
     "POPULATED_PLACE,DISTRICT_BOROUGH,COUNTY_UNITARY,REGION,COUNTRY"
 )
 NAMES = """\
-1,u,York,,,,populatedPlace,City,460250,451900,,,York,Yorkshire and the Humber,England
-2,u,Caerdydd,cym,Cardiff,eng,populatedPlace,City,318300,176500,,,Caerdydd - Cardiff,Wales,Wales
-3,u,Heworth,,,,populatedPlace,Suburban Area,461500,452500,York,,York,Yorkshire,England
-4,u,Tiny End,,,,populatedPlace,Hamlet,461500,452500,,,York,Yorkshire,England
-5,u,A1036,,,,transportNetwork,Numbered Road,461500,452500,,,York,Yorkshire,England
+1,u,York,,,,populatedPlace,City,460250,451900,25000,,,York,Yorkshire and the Humber,England
+2,u,Caerdydd,cym,Cardiff,eng,populatedPlace,City,318300,176500,25000,,,Caerdydd - Cardiff,Wales,Wales
+3,u,Heworth,,,,populatedPlace,Suburban Area,461500,452500,25000,York,,York,Yorkshire,England
+4,u,Tiny End,,,,populatedPlace,Hamlet,461500,452500,25000,,,York,Yorkshire,England
+5,u,Little Stead,,,,populatedPlace,Other Settlement,461500,452500,25000,,,York,Yorkshire,England
+6,u,Croydon,,,,populatedPlace,Other Settlement,532300,165500,60000,,Croydon,Greater London,London,England
+7,u,A1036,,,,transportNetwork,Numbered Road,461500,452500,25000,,,York,Yorkshire,England
 """
 CODES = """\
 "YO1 7HH",10,460300,452200,"E92000001","","","","",""
@@ -57,8 +59,9 @@ def test_the_file_is_made_from_the_three_sources(tmp_path):
     # A postcode with no position is left out, and no whole postcode is kept.
     assert {k: sorted(v) for k, v in made["postcodes"].items()} == {"YO1": ["", "7", "9"]}
     assert made["postcodes"]["YO1"]["7"] == pytest.approx([53.962, -1.081, 14], abs=0.002)
-    # Hamlets and roads are left out; a name in English comes first, the other after it.
+    # Hamlets, settlements as small and roads are left out; a name in English comes first, the other after it.
     assert [(area, p[0], p[1], *p[4:]) for area, ps in made["places"].items() for p in ps] == [
+        ("Greater London", "Croydon", 1),
         ("Northern Ireland", "Londonderry", 0, "Derry"),
         ("Northern Ireland", "McGregor's Corner", 1),
         ("Northern Ireland", "Six Road End", 1),
