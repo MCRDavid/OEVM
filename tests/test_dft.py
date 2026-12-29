@@ -97,6 +97,9 @@ def test_the_figures_are_the_ones_dft_published(statistics):
     july = statistics.vehicles.on(date(2026, 7, 1))
     assert july[("Number of BEVs",)] == 2_169_425 and july[("BEVs per public EV charger",)] == 18
     assert statistics.vehicles.on(october)[("Number of BEVs",)] is None
+    councils = statistics.councils
+    assert councils.dates == [october]
+    assert councils.on(october)["E08000035", "Leeds", "EV chargers"] == 1_135
 
 
 def test_every_table_adds_up_to_the_same_total(statistics):

@@ -5,9 +5,10 @@
 
 DfT publishes how many public chargers the UK has as spreadsheets on GOV.UK: one a month
 (chargers by country and region) and several a quarter (by speed, kind of place, near
-main roads, and electric vehicles per charger). These are DfT's own figures, compiled by
-Zapmap from operators' data. They are kept in their own file, never mixed with the
-operator data on the map. pipeline/uk_numbers.py makes a page from them.
+main roads, by council area, and electric vehicles per charger). These are DfT's own
+figures, compiled by Zapmap from operators' data. They are kept in their own file, never
+mixed with the operator data on the map. pipeline/uk_numbers.py makes a page from them, and
+pipeline/council_areas.py shows the count for a council area beside this map's own.
 
 A spreadsheet's address changes with every release, so each run asks the GOV.UK Content
 API for the two pages that list them, and downloads only a spreadsheet whose address is
@@ -166,6 +167,7 @@ class Statistics(_Model):
     places: Table
     roads: Table
     vehicles: Table
+    councils: Table
 
 
 @dataclass(frozen=True)
@@ -213,6 +215,24 @@ SPECS = {
     ),
     "roads": Spec(TABLES_PAGE, "evci0303_", ("Key",), frozenset((k,) for k in NEAR_ROADS)),
     "vehicles": Spec(TABLES_PAGE, "evci0401_", ("Key",), frozenset((k,) for k in VEHICLES)),
+    # Every council area, by its code from the Office for National Statistics. One in each
+    # country must be there.
+    "councils": Spec(
+        TABLES_PAGE,
+        "evci0102_",
+        ("Local authority code", "Local authority", "Key"),
+        frozenset(
+            (code, name, key)
+            for code, name in (
+                ("E08000035", "Leeds"),
+                ("N09000003", "Belfast"),
+                ("S12000036", "City of Edinburgh"),
+                ("W06000015", "Cardiff"),
+            )
+            for key in (CHARGERS, RAPID_CHARGERS)
+        ),
+        lambda figure, newest: figure.date == newest and figure.of[2] in (CHARGERS, RAPID_CHARGERS),
+    ),
 }
 
 
