@@ -58,6 +58,13 @@ the narrower one is already listed first.
   of the text, and its order comes from the parts themselves. Prices by time are laid out
   like opening hours even when a feed leaves out the minute between 06:59 and 07:00, because
   overlapping times in one sentence contradict each other. A fee that stops says when.
+- **No line for a stray minute** (added 29 December 2026). A time that ends at 23:59 or 06:59
+  can leave one minute at another price, such as "23:59 to midnight: 39p". Prices laid out like
+  opening hours give that minute no line when its price is on another line. This changes the
+  layout only: the price, the map label and the lowest and highest price stay as they were. A
+  minute whose price is on no other line keeps it (one Shell Recharge tariff, 203 locations,
+  where 44p applies only at 06:59 and 23:59). Reading such ends as the next whole minute would
+  change that lowest price, and needs the owner's decision (ADR 0026).
 - **The data is not changed.** The tariff is published in the order received, with
   `narrower_first` true.
 - **Visible.** The transparency page shows the decision.
