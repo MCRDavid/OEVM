@@ -94,3 +94,25 @@ never to an OCPI 2.2.1 power type, and each connector says its phases were assum
 On 2 December 2026 the owner checked Qwello's public map, which lists its Type 2 AC chargers
 as 22 kW, which is 32 A on three phases. The owner then chose three phase instead: 22 kW for
 the sockets and 11 kW for the cables, still marked as worked out by this project.
+
+## Amended 29 December 2026: the government's names for speeds and chargers
+
+The owner asked for the site to use the terms in the Department for Transport's
+[charging statistics FAQ](https://www.gov.uk/government/publications/electric-vehicle-charging-device-statistics-information/electric-vehicle-charging-infrastructure-statistics-frequently-asked-questions)
+(read 29 December 2026). The department welcomes others using its terms and does not
+require it. The seven bands, their colours and their shapes do not change.
+
+- **Speed names.** Standard is 3 kW to under 8 kW, standard plus 8 kW to under 50 kW, rapid
+  50 kW to under 150 kW and ultra-rapid 150 kW or more. The key had no name for 100 to
+  149 kW, which is rapid. The names go beside the key's own figures, which stay because AC
+  bands split at 6 and 11 kW. On the map file of 28 December 2026, 7 locations of 37,868
+  took their colour from an AC connector of 8 kW to under 11 kW, so "usually 7 kW (standard)"
+  fits that band, and 424 from one under 3 kW, which the department does not name.
+- **Charger, not charge point.** A charger (an OCPI EVSE) charges one vehicle at a time. The
+  department does not count "charge points", because people use the words for different
+  things and in law they mean the whole unit. Counts and statuses on the site say "charger",
+  and a place with one or more is a "location" or "site". "Charge point operator" and the
+  name of the regulations stay, as do dated findings posts.
+- **"Slow" and "fast"** are not used as names for speeds. An operator's or provider's own
+  name for a tariff or plan is shown as published.
+- **Charging times are not copied** from the FAQ, whose figures were worked out by Zapmap.

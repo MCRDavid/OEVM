@@ -86,6 +86,10 @@ the site goes live.
    used to move the map and is never saved or sent anywhere by the site. Moving the map
    there makes the browser fetch map files for that area, as for any area, and the map
    position then appears in the page address after the #. The notice says both.
+   The search box (added 29 December 2026, ADR 0044) keeps to the same rule: what is typed
+   is matched in the page against `assets/places.json`, a list on this site that the
+   browser fetches whole when the box is first used. No request, address or stored setting
+   holds the words typed. Moving the map there has the same two effects as above.
 7. **No cookie banner is needed while rules 1 to 6 hold**, because nothing optional is
    stored until the visitor asks for it. Check what the hosting service itself stores when
    the site is deployed, and update this page if it stores anything.
@@ -135,6 +139,12 @@ anything changes, and update the date.
 > fetches map files for the area around you from OpenFreeMap, and the map's position
 > appears in the page address. Check the address before you share a link.
 >
+> **Searching for a place.** What you type in the search box is looked up in your own
+> browser, in a list of postcodes and places that comes from this site. It is not sent
+> anywhere or saved. When the map moves there, your browser fetches map files for that area
+> from OpenFreeMap, and the map's position appears in the page address, as when you move
+> the map by hand.
+>
 > **Links you share.** When you change a filter or turn off grouping, your choices appear in the page address,
 > and the map's position appears after the # sign, so you can bookmark or share them.
 > Filters you saved on this device are not added to the address until you change one.
@@ -162,7 +172,7 @@ anything changes, and update the date.
 > vulnerability" button on the repository's Security and quality tab (called Security on
 > older pages). Both routes need a GitHub account.
 >
-> Last updated: 21 November 2026.
+> Last updated: 29 December 2026.
 
 The OpenFreeMap statements come from its privacy page and response headers as read on
 8 October 2026 (ADR 0008). Re-check them before publishing and from time to time, because

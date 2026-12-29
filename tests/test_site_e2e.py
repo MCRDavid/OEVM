@@ -286,7 +286,7 @@ def test_details_colour_charge_point_statuses_with_words_and_the_time_read(visit
     expect(page.locator("#list-items li")).to_have_count(SHOWN)
     _open_details_containing(page, "● ")  # a location with a charge point available
     summary = page.text_content("#detail-body .status-summary")
-    assert re.fullmatch(r"\d+ of \d+ charge points? available", summary)
+    assert re.fullmatch(r"\d+ of \d+ chargers? available", summary)
     chip = page.locator("#detail-body .status-chips .status-available")
     expect(chip).to_have_count(1)
     assert re.fullmatch(r"● \d+ available", chip.text_content())
@@ -807,10 +807,10 @@ def test_details_of_a_copy_an_operator_sent_give_its_date_and_no_status(visit):
     # about this data" (ADR 0029, amended 15 November 2026).
     short = body.locator(".copy-note")
     expect(short).to_contain_text("A copy Connekt Charging sent, made 26 Oct 2026")
-    expect(short).to_contain_text("not updated since. Charge point status is not shown.")
+    expect(short).to_contain_text("not updated since. Charger status is not shown.")
     note = body.locator(".sent-copy")
     expect(note).to_contain_text("Connekt sent this data by email on 26 October 2026")
-    expect(note).to_contain_text("charge point status is not shown")
+    expect(note).to_contain_text("charger status is not shown")
     expect(body.locator(".status-chips")).to_have_count(0)
     expect(body.locator(".charge-points .status")).to_have_count(0)
     expect(body).to_contain_text("Prices are as in the copy the operator sent")
@@ -990,7 +990,7 @@ def test_details_show_statuses_a_refresh_read_since_the_daily_fetch(visit):
     page = v.open(REFRESHED_LIST, map_ready=False)
     _open_details_of(page, REFRESHED)
     # The refresh's statuses, not the detail file's.
-    assert page.text_content("#detail-body .status-summary") == "0 of 6 charge points available"
+    assert page.text_content("#detail-body .status-summary") == "0 of 6 chargers available"
     chips = page.locator("#detail-body .status-chips > *").all_text_contents()
     assert chips == ["◐ 5 in use", "✕ 1 reported out of service"]
     statuses = page.locator("#detail-body .charge-points .status").all_text_contents()
@@ -1000,7 +1000,7 @@ def test_details_show_statuses_a_refresh_read_since_the_daily_fetch(visit):
     page.locator("#detail-body details.about summary").click()
     again = page.text_content("#status-read")
     read = re.fullmatch(
-        r"Charge point statuses were read from the operator's feed again (.+); "
+        r"Charger statuses were read from the operator's feed again (.+); "
         r"everything else is as fetched above\.",
         again,
     ).group(1)
@@ -1025,7 +1025,7 @@ def test_details_without_newer_statuses_keep_the_daily_fetch_and_say_nothing_mor
     assert page.locator("#status-read").count() == 0
     body = page.text_content("#detail-body")
     fetched = re.search(r"Fetched (.+?) from the operator's feed", body).group(1)
-    if "Charge point status" in body:
+    if "Charger status" in body:
         assert f"Status from the operator's feed, read {fetched}." in body
     assert v.errors == []
 
@@ -1038,7 +1038,7 @@ def test_details_still_open_when_the_status_file_cannot_be_read(visit):
     # The statuses of the daily fetch, with its time.
     assert page.locator("#status-read").count() == 0
     assert "Status from the operator's feed, read " in page.text_content("#detail-body")
-    assert page.text_content("#detail-body .status-summary") != "0 of 6 charge points available"
+    assert page.text_content("#detail-body .status-summary") != "0 of 6 chargers available"
     page.keyboard.press("Escape")
     v.page.unroute("**/data/live/*.json")
     v.page.route("**/data/live/*.json", lambda route: route.abort())
@@ -1221,6 +1221,97 @@ def test_lighthouse_accessibility_and_search_scores_on_a_phone(site, tmp_path):
     assert result["categories"]["accessibility"]["score"] >= 0.9, failed
     # Search engines: title, description, canonical address, crawlable links and so on.
     assert result["categories"]["seo"]["score"] == 1, failed
+
+
+def _position(page) -> tuple[float, ...]:
+    return tuple(float(n) for n in page.url.split("#")[1].split("/")[:3])
+
+
+@pytest.mark.parametrize("viewport", [PHONE, WIDE], ids=["phone", "wide"])
+def test_searching_for_a_place_moves_the_map_and_sends_nothing(visit, viewport):
+    v = visit(viewport)
+    asked = []
+    v.page.on("request", lambda request: asked.append(request.url))
+    page = v.open()
+    assert not any("places.json" in url for url in asked), "fetched only once it is needed"
+    box = page.get_by_role("combobox", name="Find a postcode or place")
+    box.press_sequentially("caerd")
+    option = page.get_by_role("option", name="Cardiff (Caerdydd), Wales")
+    expect(option).to_be_visible()
+    expect(box).to_have_attribute("aria-expanded", "true")
+    page.keyboard.press("ArrowDown")
+    expect(option).to_have_attribute("aria-selected", "true")
+    expect(box).to_have_attribute("aria-activedescendant", option.get_attribute("id"))
+    page.keyboard.press("Enter")
+    page.wait_for_url("**#11/51.48/-3.177")
+    expect(page.locator("#place-options")).to_be_hidden()
+    expect(page.locator("#place-message")).to_have_text(
+        "Showing chargers near Cardiff (Caerdydd), Wales."
+    )
+    # A whole postcode, with the button; then a press on a suggestion.
+    box.fill("yo17hh")
+    page.click("#place-search button")
+    page.wait_for_url(re.compile(r"#14/53\.9"))
+    box.fill("inverness")
+    page.get_by_role("option", name="Inverness (Inbhir Nis), Highland").click()
+    page.wait_for_url(re.compile(r"#11/57\.4"))
+    assert sum("places.json" in url for url in asked) == 1
+    assert not any(re.search("caerd|yo17|inverness", url, re.I) for url in [*asked, page.url])
+    assert v.stored() == {} and v.outside == []
+
+
+def test_a_search_with_no_match_says_why(visit):
+    page = visit().open()
+    before = page.url
+    message = page.locator("#place-message")
+    page.fill("#place", "BT1 1AA")
+    page.press("#place", "Enter")
+    expect(message).to_contain_text("Northern Ireland postcodes are not open data")
+    page.fill("#place", "zzzz")
+    expect(message).to_have_text("")
+    page.press("#place", "Enter")
+    expect(message).to_contain_text("No postcode or place found")
+    assert page.url == before
+    page.fill("#place", "york")
+    expect(page.locator("#place-options")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator("#place-options")).to_be_hidden()
+    assert page.input_value("#place") == "york"
+
+
+def test_if_the_places_cannot_load_the_box_says_so_and_tries_again(visit):
+    v = visit()
+    v.page.route("**/assets/places.json", lambda route: route.fulfill(status=503))
+    page = v.open()
+    page.fill("#place", "york")
+    expect(page.locator("#place-message")).to_contain_text("could not be loaded")
+    page.unroute("**/assets/places.json")
+    page.press("#place", "Enter")
+    page.wait_for_url(re.compile(r"#11/53\.9"))
+
+
+def test_searching_from_the_list_sorts_it_and_moves_the_map_when_shown(visit):
+    page = visit().open("?view=list", map_ready=False)
+    expect(page.locator("#list-items li")).to_have_count(SHOWN)
+    page.fill("#place", "inverness")
+    page.press("#place", "Enter")
+    expect(page.locator("#list-summary")).to_contain_text(
+        "nearest to Inverness (Inbhir Nis), Highland first"
+    )
+    expect(page.locator("#list-items li")).to_have_count(SHOWN)
+    page.click("#show-map")
+    page.wait_for_url(re.compile(r"#11/57\.4"))
+    assert _position(page)[2] == pytest.approx(-4.2, abs=0.1)
+
+
+def test_searching_without_a_map_sorts_the_list(visit):
+    page = visit(WIDE, init_script=NO_WEBGL).open(map_ready=False)
+    expect(page.locator("#notice")).to_contain_text("could not start in this browser")
+    names = page.locator("#list-items li").all_text_contents()
+    page.fill("#place", "inverness")
+    page.press("#place", "Enter")
+    expect(page.locator("#list-summary")).to_contain_text("nearest to Inverness")
+    assert page.locator("#list-items li").all_text_contents() != names
 
 
 def test_quick_filters_match_the_form_and_the_address(visit):
@@ -1482,8 +1573,8 @@ def test_details_list_each_charge_point_with_its_label_id_and_status(visit):
     expect(page.locator("#detail-heading")).to_be_focused()
     points = page.locator("#detail-body .charge-points > li")
     expect(points).to_have_count(6)
-    heading = page.locator("#detail-body h3", has_text="Charge points")
-    expect(heading).to_have_text("Charge points (6)")
+    heading = page.locator("#detail-body h3", has_text="Chargers")
+    expect(heading).to_have_text("Chargers (6)")
     # Charge points that offer the same are in one box, which names the connector once.
     group = page.locator("#detail-body .charge-point-groups > li").first
     expect(group.locator(".plug")).to_have_count(1)
@@ -1584,7 +1675,7 @@ def test_taxi_only_charge_points_are_hidden_until_asked_and_labelled(visit):
     assert TAXIS not in page.text_content("#list-items")
     page = v.open("?view=list&priv=1&op=pogo_charge", map_ready=False)
     expect(page.locator("#list-items li", has_text=TAXIS)).to_contain_text(
-        "Taxis only: the operator marks every charge point here for taxis only"
+        "Taxis only: the operator marks every charger here for taxis only"
     )
     page.locator("#list-items button", has_text=TAXIS).click()
     expect(page.locator("#detail-heading")).to_be_focused()

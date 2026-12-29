@@ -79,6 +79,8 @@ PUBLISHED_EVSE_UIDS = {
 KEY_LIKE_ALLOWED = {
     "https://www.contractsfinder.service.gov.uk/Notice/9b22d88e-38ba-4055-8e0e-84c58a196aa0",
     "https://www.contractsfinder.service.gov.uk/Notice/Attachment/3f6da4fd-2533-4289-a49e-ebad9a25c086",
+    # Northern Ireland's place names on data.gov.uk (ADR 0044).
+    "https://www.data.gov.uk/dataset/4ad70f94-c874-452c-94ee-2b2c39f57006",
     *PUBLISHED_FEED_ADDRESSES,
     *PUBLISHED_RECORD_IDS,
     *PUBLISHED_LOCATION_IDS,

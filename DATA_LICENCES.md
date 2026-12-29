@@ -168,6 +168,19 @@ and never mixed with the operator data on the map.
 |---|---|---|---|
 | Department for Transport (DfT) statistics on public EV chargers: monthly by country and region, and quarterly by power, kind of place, near England's main roads (EVCI0201, EVCI0301, EVCI0303) and electric vehicles per charger (EVCI0401) | Spreadsheets listed at https://www.gov.uk/government/statistics/developing-faster-indicators-of-transport-activity and https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci. DfT names Zapmap as the source of the charger figures, with the Office for National Statistics (population), Ordnance Survey and National Highways (roads) and the Driver and Vehicle Licensing Agency (vehicles) | OGL v3.0. GOV.UK says "All content is available under the Open Government Licence v3.0, except where otherwise stated", and the two pages and the spreadsheets state nothing else (read 29 December 2026) | Source: Department for Transport. Contains public sector information licensed under the Open Government Licence v3.0. The page names DfT and Zapmap, links to each table and quotes DfT's notes. Zapmap's own site is not read |
 
+## Postcodes and places in the search box
+
+`site/assets/places.json` is made by `pipeline/places.py` (ADR 0044). It only moves the map:
+nothing from it is added to charger records. Read on 29 December 2026.
+
+| Item | Source | Licence | Credit shown in the page footer |
+|---|---|---|---|
+| Middle points of postcode districts and sectors in Great Britain, worked out from the position of each postcode | Ordnance Survey, Code-Point Open, November 2026, from https://api.os.uk/downloads/v1/products/CodePointOpen | OGL v3.0 (https://www.ordnancesurvey.co.uk/opendata/licence) | Contains OS data © Crown copyright and database rights 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026. |
+| Cities, towns, suburbs and villages in Great Britain | Ordnance Survey, OS Open Names, October 2026, from https://api.os.uk/downloads/v1/products/OpenNames | OGL v3.0, as above | As above |
+| Towns and villages in Northern Ireland | Land & Property Services, OSNI Open Data, Gazetteer, Place Names, listed at https://www.data.gov.uk/dataset/4ad70f94-c874-452c-94ee-2b2c39f57006. The listing's own download links gave no file on 29 December 2026, so the names were read from a public copy on ArcGIS Online (item 7c096ad1390042f7b6e9884833dff29c) with the same number of places, 336. Who keeps that copy is not confirmed | OGL v3.0, as the listing says | Places in Northern Ireland: OSNI Open Data, Gazetteer, Place Names, Land & Property Services. |
+
+Northern Ireland postcodes are not open data, so none are included.
+
 ## Other material this repository quotes
 
 - **Legislation and government guidance:** short extracts from legislation.gov.uk and

@@ -160,6 +160,33 @@ def test_the_map_page_says_in_words_what_it_does_and_does_not_do():
         assert said in words.group(1)
 
 
+def test_the_map_page_names_speeds_as_the_government_does():
+    # ADR 0031: the Department for Transport's names, beside this map's own bands.
+    text = INDEX.read_text(encoding="utf-8")
+    key = re.search(r'<details class="legend".+?</details>', text, re.DOTALL)
+    words = re.search(r'<details class="can-do" id="words">.+?</details>', text, re.DOTALL)
+    assert key and words
+    names = {
+        "dc150": "ultra-rapid",
+        "dc100": "rapid",
+        "dc50": "rapid",
+        "dc": "standard plus",
+        "ac11": "standard plus",
+        "ac7": "standard",
+        "ac": "standard",
+    }
+    shown = dict(re.findall(r'class="dot (\w+)" [^>]*></i> [^<]*\(([a-z -]+)\)</li>', key.group()))
+    assert shown == names
+    for meaning in (
+        "Standard:</strong> 3 kW to under 8 kW",
+        "Standard plus:</strong> 8 kW to under 50 kW",
+        "Rapid:</strong> 50 kW to under 150 kW",
+        "Ultra-rapid:</strong> 150 kW or more",
+        "charges one vehicle at a time",
+    ):
+        assert meaning in words.group()
+
+
 def test_the_link_preview_picture_is_a_png_of_the_stated_size():
     data = (ROOT / "site" / seo.SHARE_IMAGE).read_bytes()
     assert data[:8] == b"\x89PNG\r\n\x1a\n"

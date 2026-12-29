@@ -21,11 +21,12 @@ stand](https://mcrdavid.github.io/OEVM/findings/where-things-stand/) has the fig
 
 What it does:
 
+- finds a postcode or place, in the visitor's browser, without sending what was typed anywhere;
 - shows prices for now, or for any day and time, where a network charges by time of day;
 - lists every tariff the operators publish, with fees for staying too long, and charging plans
   and roaming discounts whose terms allow it;
 - lets visitors add their own rates and charge cards, kept in their browser only;
-- shows each charge point's status, read from the operators' feeds about once an hour.
+- shows each charger's status, read from the operators' feeds about once an hour.
 
 What it does not do: take payments, carry driver reviews, or read prices more than once a day.
 
@@ -149,6 +150,7 @@ pipeline/pricing.py   how prices are shown (pounds and pence only)
 pipeline/tariffs.py   the price for each connector, from its tariffs
 pipeline/publish.py   writes the map files (GeoJSON layer, detail files, manifest)
 pipeline/status.py    builds the feed health page from run logs
+pipeline/places.py    makes the search box's list of postcodes and places (run by hand)
 pipeline/transparency.py  builds the transparency page
 pipeline/build_site.py  assembles the website in a build folder, with MapLibre
 relay/                the relay Worker for feeds that refuse GitHub's servers (ADR 0010)

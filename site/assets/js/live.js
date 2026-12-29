@@ -1,6 +1,6 @@
-// Charge point status on the details screen (Phase 3, docs/PHASE3_PLAN.md and ADR 0032).
+// Charger status on the details screen (Phase 3, docs/PHASE3_PLAN.md and ADR 0032).
 //
-// The details screen (detail.js) shows how many charge points are in each group below,
+// The details screen (detail.js) shows how many chargers are in each group below,
 // coloured, with the time the operator's feed was read. The statuses come from the daily
 // fetch, in the location's detail file, unless a status refresh read them again since:
 // then they come from a status file beside the map files on this site (liveUrl), and the
@@ -31,7 +31,7 @@ export function groupOf(status) {
   return "other";
 }
 
-// How many charge points (OCPI EVSEs, each charging one vehicle at a time) are in each group.
+// How many chargers (OCPI EVSEs, each charging one vehicle at a time) are in each group.
 // "unknown" also counts statuses the map does not know, which groupOf puts in "other".
 export function countByGroup(evses) {
   const counts = { available: 0, in_use: 0, out: 0, other: 0, unknown: 0, working: 0, total: 0 };
@@ -45,19 +45,19 @@ export function countByGroup(evses) {
   return counts;
 }
 
-function chargePoints(n) {
-  return n === 1 ? "1 charge point" : `${n} charge points`;
+function chargers(n) {
+  return n === 1 ? "1 charger" : `${n} chargers`;
 }
 
-// One line for the top of the details screen, such as "2 of 4 charge points available".
+// One line for the top of the details screen, such as "2 of 4 chargers available".
 export function summaryText(counts) {
-  if (!counts.total) return "No charge points listed by the operator";
-  if (counts.unknown === counts.total) return `Status unknown for ${chargePoints(counts.total)}`;
+  if (!counts.total) return "No chargers listed by the operator";
+  if (counts.unknown === counts.total) return `Status unknown for ${chargers(counts.total)}`;
   // A feed that says only "working" cannot say how many are free, so do not count them.
   if (counts.working && !counts.available) {
-    return `${counts.working} of ${chargePoints(counts.total)} working (free or in use, not stated)`;
+    return `${counts.working} of ${chargers(counts.total)} working (free or in use, not stated)`;
   }
-  return `${counts.available} of ${chargePoints(counts.total)} available`;
+  return `${counts.available} of ${chargers(counts.total)} available`;
 }
 
 // The groups to show as coloured chips, in order, leaving out empty ones. Working charge
@@ -113,7 +113,7 @@ function uidCounts(evses) {
 // A detail file with the statuses of a later refresh laid over it, and status_read_at set
 // to when the refresh read the feed. Only statuses and their times change. The detail
 // file is returned as it is when the refresh is not newer than it, is for another
-// operator, or the operator's data is a copy it sent (ADR 0029). A charge point the
+// operator, or the operator's data is a copy it sent (ADR 0029). A charger the
 // refresh did not list, or could not tell from another with the same uid, has no status
 // at that time, so it shows as unknown rather than keeping an older one under a newer time.
 export function withLiveStatuses(detail, entry) {
@@ -124,7 +124,7 @@ export function withLiveStatuses(detail, entry) {
   if (operator && entry.operator !== operator) return detail;
   const listed = location.evses ?? [];
   const fresh = entry.evses.filter((evse) => typeof evse?.uid === "string");
-  // The same charge points in the same order: match by position, which also tells apart
+  // The same chargers in the same order: match by position, which also tells apart
   // two that a feed gives the same uid.
   const sameOrder = fresh.length === listed.length && listed.every((evse, i) => evse.uid === fresh[i].uid);
   const inDetail = uidCounts(listed);

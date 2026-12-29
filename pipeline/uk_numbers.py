@@ -48,9 +48,9 @@ STATUS_URL = (
 )
 # The power each of DfT's names covers (its note 2 on table EVCI0201).
 POWER = {
-    "Standard": "3 kW to less than 8 kW",
-    "Standard plus": "8 kW to less than 50 kW",
-    "Rapid": "50 kW to less than 150 kW",
+    "Standard": "3 kW to under 8 kW",
+    "Standard plus": "8 kW to under 50 kW",
+    "Rapid": "50 kW to under 150 kW",
     "Ultra-rapid": "150 kW or more",
 }
 ENGLISH_REGIONS = frozenset(dft.AREAS[2:11])
