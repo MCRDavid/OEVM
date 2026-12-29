@@ -45,9 +45,10 @@ regulations describe the price in reference data as "the price in pence per kilo
 - A tariff marked narrower_first, under the owner's narrower_elements_first decision (ADR
   0043), has elements that can apply at the same time: the one that applies in fewer cases
   is used, whatever order the feed lists them in, so 67p from 16:00 to 19:59 is used
-  before 56p from 07:00 to 23:59. Prices that change nothing are left out, a minute that
-  no element covers between two times (06:59 to 07:00) is left out of its opening-hours
-  lines, and a charge that stops says so ("after 45 minutes until 345 minutes").
+  before 56p from 07:00 to 23:59. Prices that change nothing are left out, and
+  a charge that stops says so ("after 45 minutes until 345 minutes"). A minute that no
+  element covers between two times (06:59 to 07:00) is left out of its opening-hours lines,
+  as is, for any tariff, a single minute whose price is on another line.
 - Sums are done in exact decimal arithmetic, so half pennies round up as expected.
 - A price that includes VAT is shown to the whole penny, half pennies rounding up, by the
   owner's decision of 14 November 2026 (ADR 0003): drivers are charged whole pence, and a
@@ -597,7 +598,9 @@ def _day_group(first: int, last: int) -> str:
 def _schedule(week: WeekPrices, fmt, unit: str) -> list[str]:
     """Prices through the week laid out like opening hours (owner, 1 December 2026): a line
     for each run of days with the same prices, then a line for each time of day, with
-    neighbouring times at the same price joined."""
+    neighbouring times at the same price joined. A single minute, left between a time that
+    ends at 23:59 or 06:59 and the next one, gets no line of its own when it has no price or
+    its price is on another line; the price itself is unchanged (ADR 0043)."""
     days = []
     current = None
     points = iter(week)
@@ -620,6 +623,7 @@ def _schedule(week: WeekPrices, fmt, unit: str) -> list[str]:
                 break
             minute = upcoming[0]
         days.append([tuple(band) for band in bands])
+    longer = {price for bands in days for start, end, price in bands if end - start > 1}
     lines = []
     first = 0
     for day in range(1, 8):
@@ -627,8 +631,8 @@ def _schedule(week: WeekPrices, fmt, unit: str) -> list[str]:
             continue
         lines.append(f"{_day_group(first, day - 1)}:")
         for start, end, price in days[first]:
-            if price is None and end - start <= 1:
-                continue  # Between a time that ends at 06:59 and one that starts at 07:00.
+            if end - start <= 1 and (price is None or price in longer):
+                continue
             when = (
                 "all day"
                 if (start, end) == (0, MINUTES_IN_DAY)

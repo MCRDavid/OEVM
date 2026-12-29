@@ -90,7 +90,7 @@ NIGHT_TARIFF = [
         (
             NIGHT_AND_DAY,
             "Every day:\nmidnight to 07:00: 39p per kWh\n07:00 to 23:59: 55p per kWh\n"
-            "23:59 to midnight: 39p per kWh\nPrices including VAT",
+            "Prices including VAT",
         ),
         (
             THREE_PRICES,
@@ -145,6 +145,18 @@ def test_the_lowest_and_highest_price_and_the_price_by_time_follow_the_narrower_
     assert week_prices(read(THREE_PRICES, decided=False)[0]) is None
     assert week_prices(read(THREE_PRICES)[0]) is not None
     assert any("fewer cases is used first" in line for line in issues.lines())
+
+
+def test_a_stray_minute_gets_a_line_only_when_its_price_is_on_no_other():
+    # 39p is on the line for the night, so 23:59 to midnight needs none. Its price stays.
+    tariff, _ = read(NIGHT_AND_DAY)
+    assert "23:59 to midnight" not in describe_tariff(tariff).text
+    assert week_prices(tariff)[0][2][0] == 23 * 60 + 59
+    # Here 44p applies only for a minute at 06:59 and at 23:59, and it is the lowest price.
+    tariff, _ = read([part(ALL_DAY, kwh=0.3667), *THREE_PRICES])
+    text = describe_tariff(tariff).text
+    assert "06:59 to 07:00: 44p per kWh" in text and "23:59 to midnight: 44p per kWh" in text
+    assert str(energy_range(tariff)[0]) == "0.44"
 
 
 def test_a_tariff_whose_parts_never_overlap_is_read_as_before():
