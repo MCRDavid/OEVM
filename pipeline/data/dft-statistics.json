@@ -1,0 +1,2382 @@
+{
+ "about": "Department for Transport statistics on public EV chargers in the UK, not this project's data. Compiled by Zapmap from charge point operators' data.",
+ "licence": "Open Government Licence v3.0",
+ "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+ "checked_at": "2026-12-29T01:21:15Z",
+ "monthly": {
+  "title": "Monthly public EV chargers by country and region: United Kingdom, 1 December 2026",
+  "page_url": "https://www.gov.uk/government/statistics/developing-faster-indicators-of-transport-activity",
+  "file_url": "https://assets.publishing.service.gov.uk/media/6b17fe092272dd0224bc7f0b/Monthly_public_EV_chargers_by_region_and_country_UK.ods",
+  "published": "2026-12-09",
+  "next_update": "13 January 2027",
+  "sources": [
+   "Zapmap (EV chargers)",
+   "Office for National Statistics (population estimates)"
+  ],
+  "notes": {
+   "1": "All figures in these tables are representative of the number of EV chargers reported operational at 00:00 on the reporting date.",
+   "2": "The term \"50kW+\" refers to rapid and ultra-rapid chargers.",
+   "3": "Population estimates used to calculate the per 100,000 population figures were sourced from the Office for National Statistics Mid-Year Estimates 2024.",
+   "5": "The quality of granular EV charger data reporting has improved since the open data requirement of the Public Charge Point Regulations 2023 has been enforced (from November 2024). EV charger data is summarised at the regional level from January 2025 to provide an indication of growth over time, but more granular data summaries start from January 2026 where confidence in data quality is higher.",
+   "6": "Statistics as of 1 July 2026 show a smaller total count of EV chargers compared to statistics as of 1 June 2026. One charge point operator (CPO) removed approximately 1,270 EV chargers from their publicly available open charging data in June. These were private access chargers reported improperly as public chargers in this CPO's data feed. This does not reflect an increase in the number of chargers being uninstalled or decommissioned and instead it reflects an improvement to the quality of reporting.",
+   "7": "Statistics as of 1 December 2026 show a larger than usual change in the count of EV chargers compared to statistics as of 1 November 2026. One charge point operator (CPO) reclassified the connector configuration of approximately 1,200 EV chargers in their open charging data feed, where paired chargers at an individual charging device had been incorrectly recorded as one charger and are now correctly recorded as two. This reflects an improvement to the quality of reporting."
+  },
+  "table_notes": [
+   1,
+   2,
+   3
+  ],
+  "figures": [
+   {
+    "date": "2025-01-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 102771.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-02-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 103928.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-03-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 105242.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-04-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 105771.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-05-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 108819.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-06-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 108530.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-07-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 110132.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-08-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 112043.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-09-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 114068.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-10-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 114486.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-11-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 115092.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-12-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 116016.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 116052.0,
+    "notes": []
+   },
+   {
+    "date": "2026-02-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 116729.0,
+    "notes": []
+   },
+   {
+    "date": "2026-03-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 118321.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 119080.0,
+    "notes": []
+   },
+   {
+    "date": "2026-05-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 120388.0,
+    "notes": []
+   },
+   {
+    "date": "2026-06-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 121262.0,
+    "notes": []
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 121171.0,
+    "notes": [
+     6
+    ]
+   },
+   {
+    "date": "2026-08-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 122724.0,
+    "notes": []
+   },
+   {
+    "date": "2026-09-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 123677.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 124738.0,
+    "notes": []
+   },
+   {
+    "date": "2026-11-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 126140.0,
+    "notes": []
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers"
+    ],
+    "value": 128430.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "England",
+     "EV chargers"
+    ],
+    "value": 107597.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "North East",
+     "EV chargers"
+    ],
+    "value": 4393.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "North West",
+     "EV chargers"
+    ],
+    "value": 9304.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Yorkshire and The Humber",
+     "EV chargers"
+    ],
+    "value": 6670.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "East Midlands",
+     "EV chargers"
+    ],
+    "value": 6719.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "West Midlands",
+     "EV chargers"
+    ],
+    "value": 10531.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "East of England",
+     "EV chargers"
+    ],
+    "value": 10646.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "London",
+     "EV chargers"
+    ],
+    "value": 32192.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "South East",
+     "EV chargers"
+    ],
+    "value": 17345.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "South West",
+     "EV chargers"
+    ],
+    "value": 9797.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Wales",
+     "EV chargers"
+    ],
+    "value": 6441.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Scotland",
+     "EV chargers"
+    ],
+    "value": 13143.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Northern Ireland",
+     "EV chargers"
+    ],
+    "value": 1249.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2025-01-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 22997.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-02-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 23289.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-03-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 23799.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-04-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 23880.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-05-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 24437.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-06-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 24209.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-07-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 24813.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-08-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 25094.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-09-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 25384.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-10-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 25590.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-11-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 26016.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-12-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 26737.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 26378.0,
+    "notes": []
+   },
+   {
+    "date": "2026-02-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 26557.0,
+    "notes": []
+   },
+   {
+    "date": "2026-03-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 27009.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 27372.0,
+    "notes": []
+   },
+   {
+    "date": "2026-05-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 28089.0,
+    "notes": []
+   },
+   {
+    "date": "2026-06-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 28374.0,
+    "notes": []
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 28887.0,
+    "notes": []
+   },
+   {
+    "date": "2026-08-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 29246.0,
+    "notes": []
+   },
+   {
+    "date": "2026-09-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 29534.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 29722.0,
+    "notes": []
+   },
+   {
+    "date": "2026-11-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 30060.0,
+    "notes": []
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "United Kingdom",
+     "50kW+ EV chargers"
+    ],
+    "value": 30468.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "England",
+     "50kW+ EV chargers"
+    ],
+    "value": 25149.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "North East",
+     "50kW+ EV chargers"
+    ],
+    "value": 1127.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "North West",
+     "50kW+ EV chargers"
+    ],
+    "value": 3239.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Yorkshire and The Humber",
+     "50kW+ EV chargers"
+    ],
+    "value": 2203.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "East Midlands",
+     "50kW+ EV chargers"
+    ],
+    "value": 2472.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "West Midlands",
+     "50kW+ EV chargers"
+    ],
+    "value": 3035.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "East of England",
+     "50kW+ EV chargers"
+    ],
+    "value": 3353.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "London",
+     "50kW+ EV chargers"
+    ],
+    "value": 2742.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "South East",
+     "50kW+ EV chargers"
+    ],
+    "value": 3993.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "South West",
+     "50kW+ EV chargers"
+    ],
+    "value": 2985.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Wales",
+     "50kW+ EV chargers"
+    ],
+    "value": 1501.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Scotland",
+     "50kW+ EV chargers"
+    ],
+    "value": 3455.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Northern Ireland",
+     "50kW+ EV chargers"
+    ],
+    "value": 363.0,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2025-01-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 148.3,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-02-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 150.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-03-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 151.9,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-04-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 152.7,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-05-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 157.1,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-06-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 156.7,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-07-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 159.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-08-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 161.7,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-09-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 164.6,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-10-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 165.2,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-11-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 166.1,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2025-12-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 167.5,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 167.5,
+    "notes": []
+   },
+   {
+    "date": "2026-02-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 168.5,
+    "notes": []
+   },
+   {
+    "date": "2026-03-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 170.8,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 171.9,
+    "notes": []
+   },
+   {
+    "date": "2026-05-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 173.8,
+    "notes": []
+   },
+   {
+    "date": "2026-06-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 175.0,
+    "notes": []
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 174.9,
+    "notes": [
+     6
+    ]
+   },
+   {
+    "date": "2026-08-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 177.1,
+    "notes": []
+   },
+   {
+    "date": "2026-09-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 178.5,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 180.0,
+    "notes": []
+   },
+   {
+    "date": "2026-11-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 182.1,
+    "notes": []
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "United Kingdom",
+     "EV chargers per 100k"
+    ],
+    "value": 185.4,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "England",
+     "EV chargers per 100k"
+    ],
+    "value": 183.5,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "North East",
+     "EV chargers per 100k"
+    ],
+    "value": 159.1,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "North West",
+     "EV chargers per 100k"
+    ],
+    "value": 120.2,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Yorkshire and The Humber",
+     "EV chargers per 100k"
+    ],
+    "value": 117.6,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "East Midlands",
+     "EV chargers per 100k"
+    ],
+    "value": 132.7,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "West Midlands",
+     "EV chargers per 100k"
+    ],
+    "value": 170.2,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "East of England",
+     "EV chargers per 100k"
+    ],
+    "value": 161.9,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "London",
+     "EV chargers per 100k"
+    ],
+    "value": 354.2,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "South East",
+     "EV chargers per 100k"
+    ],
+    "value": 179.9,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "South West",
+     "EV chargers per 100k"
+    ],
+    "value": 166.3,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Wales",
+     "EV chargers per 100k"
+    ],
+    "value": 202.1,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Scotland",
+     "EV chargers per 100k"
+    ],
+    "value": 236.9,
+    "notes": [
+     7
+    ]
+   },
+   {
+    "date": "2026-12-01",
+    "of": [
+     "Northern Ireland",
+     "EV chargers per 100k"
+    ],
+    "value": 64.8,
+    "notes": [
+     7
+    ]
+   }
+  ]
+ },
+ "speeds": {
+  "title": "Public electric vehicle chargers by power band: United Kingdom, 1 October 2026",
+  "page_url": "https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci",
+  "file_url": "https://assets.publishing.service.gov.uk/media/6aff2973e715e1cb9d5d5055/evci0201_2026-10_EV_chargers_by_power_band_UK.ods",
+  "published": "2026-11-25",
+  "next_update": "February 2027",
+  "sources": [
+   "Zapmap (EV chargers)",
+   "Office for National Statistics (population estimates)"
+  ],
+  "notes": {
+   "1": "All figures in these tables are representative of the number of EV chargers reported operational at 00:00 on the reporting date.",
+   "2": "Power bands are defined based on the maximum power output of EV chargers and are named \"standard\" (from 3 kW up to less than 8kW), \"standard plus\" (from 8kW up to less than 50kW), \"rapid\" (from 50kW to less than 150kW) and \"ultra-rapid\" (150kW and above).",
+   "3": "A reduction in chargers categorised as standard plus between 1 January 2026 and 1 April 2026 is likely to be due to an error in a data feed from one chargepoint operator who reclassified a number of standard plus chargers as standard.",
+   "4": "One charge point operator (CPO) removed chargers that were previously reported in error from their publicly available open charging data feed which has been corrected in the statistics from July 2026 onwards.",
+   "5": "One charge point operator (CPO) reclassified approximately 450 EV chargers from rapid to ultra-rapid in their open charging data feed which resulted in a larger than usual changes in the number of EV chargers rated as rapid and ultra-rapid in the October update of these statistics. This represents an improvement to the accuracy of reporting."
+  },
+  "table_notes": [
+   1,
+   2
+  ],
+  "figures": [
+   {
+    "date": "2026-03-01",
+    "of": [
+     "Standard"
+    ],
+    "value": 57675.0,
+    "notes": []
+   },
+   {
+    "date": "2026-03-01",
+    "of": [
+     "Standard plus"
+    ],
+    "value": 33637.0,
+    "notes": []
+   },
+   {
+    "date": "2026-03-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 14545.0,
+    "notes": []
+   },
+   {
+    "date": "2026-03-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 12464.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Standard"
+    ],
+    "value": 60039.0,
+    "notes": [
+     3
+    ]
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Standard plus"
+    ],
+    "value": 31669.0,
+    "notes": [
+     3
+    ]
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 14451.0,
+    "notes": [
+     3
+    ]
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 12921.0,
+    "notes": [
+     3
+    ]
+   },
+   {
+    "date": "2026-05-01",
+    "of": [
+     "Standard"
+    ],
+    "value": 60178.0,
+    "notes": []
+   },
+   {
+    "date": "2026-05-01",
+    "of": [
+     "Standard plus"
+    ],
+    "value": 32121.0,
+    "notes": []
+   },
+   {
+    "date": "2026-05-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 14743.0,
+    "notes": []
+   },
+   {
+    "date": "2026-05-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 13346.0,
+    "notes": []
+   },
+   {
+    "date": "2026-06-01",
+    "of": [
+     "Standard"
+    ],
+    "value": 60376.0,
+    "notes": []
+   },
+   {
+    "date": "2026-06-01",
+    "of": [
+     "Standard plus"
+    ],
+    "value": 32512.0,
+    "notes": []
+   },
+   {
+    "date": "2026-06-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 14922.0,
+    "notes": []
+   },
+   {
+    "date": "2026-06-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 13452.0,
+    "notes": []
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Standard"
+    ],
+    "value": 59587.0,
+    "notes": [
+     4
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Standard plus"
+    ],
+    "value": 32697.0,
+    "notes": [
+     4
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 14891.0,
+    "notes": [
+     4
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 13996.0,
+    "notes": [
+     4
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Standard"
+    ],
+    "value": 61339.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Standard plus"
+    ],
+    "value": 33677.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 14387.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 15335.0,
+    "notes": [
+     5
+    ]
+   }
+  ]
+ },
+ "places": {
+  "title": "Public electric vehicle chargers by location category: United Kingdom, 1 October 2026",
+  "page_url": "https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci",
+  "file_url": "https://assets.publishing.service.gov.uk/media/6aff29a2b42780af162078e3/evci0301_2026-10_EV_chargers_by_location_category_UK.ods",
+  "published": "2026-11-25",
+  "next_update": "February 2027",
+  "sources": [
+   "Zapmap (EV chargers)",
+   "Office for National Statistics (population estimates)"
+  ],
+  "notes": {
+   "1": "All figures in these tables are representative of the number of EV chargers reported operational at 00:00 on the reporting date.",
+   "2": "The term \"50kW+\" refers to rapid and ultra-rapid chargers.",
+   "3": "Motorway services comprises EV chargers located at services next to motorways in the United Kingdom, using Zapmap defined sites and methods."
+  },
+  "table_notes": [
+   1,
+   2,
+   3
+  ],
+  "figures": [
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Accommodation",
+     "EV chargers"
+    ],
+    "value": 10082.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Accommodation",
+     "50kW+ EV chargers"
+    ],
+    "value": 1341.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Car Park",
+     "EV chargers"
+    ],
+    "value": 22765.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Car Park",
+     "50kW+ EV chargers"
+    ],
+    "value": 4928.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Dealership",
+     "EV chargers"
+    ],
+    "value": 1602.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Dealership",
+     "50kW+ EV chargers"
+    ],
+    "value": 809.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Education",
+     "EV chargers"
+    ],
+    "value": 2361.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Education",
+     "50kW+ EV chargers"
+    ],
+    "value": 87.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Fuel Forecourt",
+     "EV chargers"
+    ],
+    "value": 4652.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Fuel Forecourt",
+     "50kW+ EV chargers"
+    ],
+    "value": 4532.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Health Services",
+     "EV chargers"
+    ],
+    "value": 2657.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Health Services",
+     "50kW+ EV chargers"
+    ],
+    "value": 76.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Leisure",
+     "EV chargers"
+    ],
+    "value": 5860.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Leisure",
+     "50kW+ EV chargers"
+    ],
+    "value": 959.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Motorway Services",
+     "EV chargers"
+    ],
+    "value": 3199.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Motorway Services",
+     "50kW+ EV chargers"
+    ],
+    "value": 2882.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "On-Street",
+     "EV chargers"
+    ],
+    "value": 41374.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "On-Street",
+     "50kW+ EV chargers"
+    ],
+    "value": 1592.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Other",
+     "EV chargers"
+    ],
+    "value": 1.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Other",
+     "50kW+ EV chargers"
+    ],
+    "value": 1.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Park and Ride",
+     "EV chargers"
+    ],
+    "value": 1188.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Park and Ride",
+     "50kW+ EV chargers"
+    ],
+    "value": 236.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Public Services",
+     "EV chargers"
+    ],
+    "value": 2404.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Public Services",
+     "50kW+ EV chargers"
+    ],
+    "value": 213.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Restaurant/Pub/Cafe",
+     "EV chargers"
+    ],
+    "value": 6024.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Restaurant/Pub/Cafe",
+     "50kW+ EV chargers"
+    ],
+    "value": 4083.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Retail Car Park",
+     "EV chargers"
+    ],
+    "value": 6389.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Retail Car Park",
+     "50kW+ EV chargers"
+    ],
+    "value": 3594.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Supermarket",
+     "EV chargers"
+    ],
+    "value": 8630.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Supermarket",
+     "50kW+ EV chargers"
+    ],
+    "value": 3827.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Travel Interchange",
+     "EV chargers"
+    ],
+    "value": 2131.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Travel Interchange",
+     "50kW+ EV chargers"
+    ],
+    "value": 223.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Workplace Car Park",
+     "EV chargers"
+    ],
+    "value": 3419.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Workplace Car Park",
+     "50kW+ EV chargers"
+    ],
+    "value": 339.0,
+    "notes": []
+   }
+  ]
+ },
+ "roads": {
+  "title": "Public electric vehicle chargers within one mile of the strategic road network: England, 1 October 2026",
+  "page_url": "https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci",
+  "file_url": "https://assets.publishing.service.gov.uk/media/6b0445a2129747e2b52cc246/evci0303_2026-10_EV_chargers_by_1_mile_SRN_EN.ods",
+  "published": "2026-11-25",
+  "next_update": "February 2027",
+  "sources": [
+   "Zapmap (EV chargers)",
+   "Ordnance Survey, National Highways"
+  ],
+  "notes": {
+   "1": "All figures in these tables are representative of the number of EV chargers reported operational at 00:00 on the reporting date.",
+   "2": "The statistics in these tables show the number of public EV chargers located within one mile of the SRN, measured by driving routes from junctions rather than straight line measurements.",
+   "3": "The term \"open-access\" is used in these statistics to describe public EV chargers with connectors that are not limited to specific vehicle makes. For example, Tesla-only Superchargers are excluded from the open access statistics as they can only be used to charge Tesla vehicles. The term \"open-access\" does not convey any information about the landowner's permission, nor the hours of availability or accessibility of the charger.",
+   "4": "Power bands are defined based on the maximum power output of EV chargers and are named \"standard\" (from 3 kW up to less than 8kW), \"standard plus\" (from 8kW up to less than 50kW), \"rapid\" (from 50kW to less than 150kW) and \"ultra-rapid\" (150kW and above). Statistics in these tables include only public EV chargers that are rated rapid and ultra-rapid. This is to reflect the purpose of these statistics in measuring the provision of the type of public charging users need on longer journeys away from home.",
+   "5": "One charge point operator (CPO) removed chargers that were previously reported in error from their publicly available open charging data feed which has been corrected in the statistics from July 2026 onwards.",
+   "6": "One charge point operator (CPO) reclassified approximately 450 EV chargers from rapid to ultra-rapid in their open charging data feed which resulted in a larger than usual changes in the number of EV chargers rated as rapid and ultra-rapid in the October update of these statistics. This represents an improvement to the accuracy of reporting."
+  },
+  "table_notes": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "figures": [
+   {
+    "date": "2026-01-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 3191.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 5310.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "Total rapid and ultra-rapid"
+    ],
+    "value": 8501.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "Rapid open-access"
+    ],
+    "value": 3071.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "Ultra-rapid open-access"
+    ],
+    "value": 4676.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "Total rapid and ultra-rapid open-access"
+    ],
+    "value": 7747.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 3174.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 5607.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Total rapid and ultra-rapid"
+    ],
+    "value": 8781.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Rapid open-access"
+    ],
+    "value": 3054.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Ultra-rapid open-access"
+    ],
+    "value": 4973.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Total rapid and ultra-rapid open-access"
+    ],
+    "value": 8027.0,
+    "notes": []
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 3254.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 6048.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Total rapid and ultra-rapid"
+    ],
+    "value": 9302.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Rapid open-access"
+    ],
+    "value": 3144.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Ultra-rapid open-access"
+    ],
+    "value": 5416.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Total rapid and ultra-rapid open-access"
+    ],
+    "value": 8560.0,
+    "notes": [
+     5
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Rapid"
+    ],
+    "value": 3108.0,
+    "notes": [
+     6
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Ultra-rapid"
+    ],
+    "value": 6508.0,
+    "notes": [
+     6
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Total rapid and ultra-rapid"
+    ],
+    "value": 9616.0,
+    "notes": [
+     6
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Rapid open-access"
+    ],
+    "value": 2990.0,
+    "notes": [
+     6
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Ultra-rapid open-access"
+    ],
+    "value": 5867.0,
+    "notes": [
+     6
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Total rapid and ultra-rapid open-access"
+    ],
+    "value": 8857.0,
+    "notes": [
+     6
+    ]
+   }
+  ]
+ },
+ "vehicles": {
+  "title": "Licensed road-using plug-in and battery electric vehicles per public EV charger: United Kingdom, 1 October 2026",
+  "page_url": "https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci",
+  "file_url": "https://assets.publishing.service.gov.uk/media/6aff2a1e2c7ef31e8b2078cc/evci0401_2026-10_plug_in_and_battery_electric_vehicles_per_EV_chargers.ods",
+  "published": "2026-11-25",
+  "next_update": "February 2027",
+  "sources": [
+   "Zapmap (EV chargers)",
+   "Department for Transport, Driver and Vehicle Licensing Agency (number of licensed vehicles)"
+  ],
+  "notes": {
+   "1": "All figures in these tables are representative of the number of EV chargers reported operational at 00:00 on the reporting date.",
+   "2": "Vehicle figures are taken from the Driver and Vehicle Licensing Agency vehicle database at midnight on the last day of the month. EV charger figures reported for 00:00 on the 1st of the month are comparable with vehicle figures from midnight on the end of the previous month, as both represent the same point in time.",
+   "3": "Vehicle licensing data is sourced from VEH0141a from the Vehicle Licensing Statistics publication, which details the number of licensed Plug-in vehicles (PiVs) at the end of the quarter by body type and fuel type, Great Britain and United Kingdom from 2010 Q1 (end March).",
+   "4": "Licensed vehicles include vehicles that are licensed for use on UK roads, which typically requires paying Vehicle Excise Duty (VED). Vehicles that are not licensed should typically be given a Statutory Off Road Notification (SORN). The keeper can then re-license their vehicle at any time.",
+   "5": "This table includes only road-using vehicles. Road using vehicles would reasonably be expected to make significant use of the public highway and to be used as a mode of transport. A full list of vehicles not considered road using is available in the vehicle licensing statistics: notes and definitions, some examples are combine harvesters and tar sprayers.",
+   "6": "Battery electric vehicles (BEVs) are propelled by an electric motor only. The battery is charged by connecting to a mains electricity supply.",
+   "7": "Plug-in vehicles (PiVs) are road using vehicles that use a plug-in technology to connect to a source of electricity. This category includes battery electric vehicles.",
+   "8": "These statistics are presented at UK level only. Vehicle registrations are allocated to a geographic location using the postcode of the registered keeper. For privately owned vehicles this is the keeper's address, while for company-owned vehicles it is the company's registered address. The registered keeper's address does not necessarily reflect where a vehicle is normally located or used. This is particularly relevant for vehicles operated by large fleet, leasing and rental companies, where vehicles may be registered at a single address but used across a much wider geographic area. Changes in the registered address of these organisations can also result in substantial changes in vehicle counts for individual areas that do not reflect underlying changes in vehicle numbers or usage. In addition, a small proportion of vehicle registrations cannot be assigned to a geographic area because the postcode recorded is incomplete or invalid. Due to these limitations, the data is presented at UK level only and no further geographic breakdown is provided.",
+   "9": "Vehicles per EV charger is calculated by dividing the number of licensed vehicles by the number of public EV chargers reported operational. This measure is presented separately for battery electric vehicles (BEVs) and plug-in vehicles.",
+   "10": "More information around vehicle licensing statistics can be found on the Vehicles statistics: notes, definitions, and guidance page.",
+   "11": "One charge point operator (CPO) removed chargers that were previously reported in error from their publicly available open charging data feed which has been corrected in the statistics from July 2026 onwards.",
+   "12": "Data on number of vehicles for this period is not yet available. These figures will be available in a subsequent quarterly publication following the publication of vehicle licensing data. Dates of future releases will be advertised via the DfT statistical publications schedule."
+  },
+  "table_notes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "figures": [
+   {
+    "date": "2025-01-01",
+    "of": [
+     "Number of public EV chargers"
+    ],
+    "value": 102771.0,
+    "notes": []
+   },
+   {
+    "date": "2025-01-01",
+    "of": [
+     "Number of BEVs"
+    ],
+    "value": 1393770.0,
+    "notes": []
+   },
+   {
+    "date": "2025-01-01",
+    "of": [
+     "Number of PiVs"
+    ],
+    "value": 2094882.0,
+    "notes": []
+   },
+   {
+    "date": "2025-01-01",
+    "of": [
+     "BEVs per public EV charger"
+    ],
+    "value": 14.0,
+    "notes": []
+   },
+   {
+    "date": "2025-01-01",
+    "of": [
+     "PiVs per public EV charger"
+    ],
+    "value": 20.0,
+    "notes": []
+   },
+   {
+    "date": "2025-04-01",
+    "of": [
+     "Number of public EV chargers"
+    ],
+    "value": 105771.0,
+    "notes": []
+   },
+   {
+    "date": "2025-04-01",
+    "of": [
+     "Number of BEVs"
+    ],
+    "value": 1516389.0,
+    "notes": []
+   },
+   {
+    "date": "2025-04-01",
+    "of": [
+     "Number of PiVs"
+    ],
+    "value": 2268199.0,
+    "notes": []
+   },
+   {
+    "date": "2025-04-01",
+    "of": [
+     "BEVs per public EV charger"
+    ],
+    "value": 14.0,
+    "notes": []
+   },
+   {
+    "date": "2025-04-01",
+    "of": [
+     "PiVs per public EV charger"
+    ],
+    "value": 21.0,
+    "notes": []
+   },
+   {
+    "date": "2025-07-01",
+    "of": [
+     "Number of public EV chargers"
+    ],
+    "value": 110132.0,
+    "notes": []
+   },
+   {
+    "date": "2025-07-01",
+    "of": [
+     "Number of BEVs"
+    ],
+    "value": 1625100.0,
+    "notes": []
+   },
+   {
+    "date": "2025-07-01",
+    "of": [
+     "Number of PiVs"
+    ],
+    "value": 2429283.0,
+    "notes": []
+   },
+   {
+    "date": "2025-07-01",
+    "of": [
+     "BEVs per public EV charger"
+    ],
+    "value": 15.0,
+    "notes": []
+   },
+   {
+    "date": "2025-07-01",
+    "of": [
+     "PiVs per public EV charger"
+    ],
+    "value": 22.0,
+    "notes": []
+   },
+   {
+    "date": "2025-10-01",
+    "of": [
+     "Number of public EV chargers"
+    ],
+    "value": 114486.0,
+    "notes": []
+   },
+   {
+    "date": "2025-10-01",
+    "of": [
+     "Number of BEVs"
+    ],
+    "value": 1758426.0,
+    "notes": []
+   },
+   {
+    "date": "2025-10-01",
+    "of": [
+     "Number of PiVs"
+    ],
+    "value": 2624664.0,
+    "notes": []
+   },
+   {
+    "date": "2025-10-01",
+    "of": [
+     "BEVs per public EV charger"
+    ],
+    "value": 15.0,
+    "notes": []
+   },
+   {
+    "date": "2025-10-01",
+    "of": [
+     "PiVs per public EV charger"
+    ],
+    "value": 23.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "Number of public EV chargers"
+    ],
+    "value": 116052.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "Number of BEVs"
+    ],
+    "value": 1873559.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "Number of PiVs"
+    ],
+    "value": 2786527.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "BEVs per public EV charger"
+    ],
+    "value": 16.0,
+    "notes": []
+   },
+   {
+    "date": "2026-01-01",
+    "of": [
+     "PiVs per public EV charger"
+    ],
+    "value": 24.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Number of public EV chargers"
+    ],
+    "value": 119080.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Number of BEVs"
+    ],
+    "value": 2006948.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "Number of PiVs"
+    ],
+    "value": 2996785.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "BEVs per public EV charger"
+    ],
+    "value": 17.0,
+    "notes": []
+   },
+   {
+    "date": "2026-04-01",
+    "of": [
+     "PiVs per public EV charger"
+    ],
+    "value": 25.0,
+    "notes": []
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Number of public EV chargers"
+    ],
+    "value": 121171.0,
+    "notes": [
+     11
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Number of BEVs"
+    ],
+    "value": 2169425.0,
+    "notes": [
+     11
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "Number of PiVs"
+    ],
+    "value": 3226911.0,
+    "notes": [
+     11
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "BEVs per public EV charger"
+    ],
+    "value": 18.0,
+    "notes": [
+     11
+    ]
+   },
+   {
+    "date": "2026-07-01",
+    "of": [
+     "PiVs per public EV charger"
+    ],
+    "value": 27.0,
+    "notes": [
+     11
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Number of public EV chargers"
+    ],
+    "value": 124738.0,
+    "notes": [
+     12
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Number of BEVs"
+    ],
+    "value": null,
+    "notes": [
+     12
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "Number of PiVs"
+    ],
+    "value": null,
+    "notes": [
+     12
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "BEVs per public EV charger"
+    ],
+    "value": null,
+    "notes": [
+     12
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "PiVs per public EV charger"
+    ],
+    "value": null,
+    "notes": [
+     12
+    ]
+   }
+  ]
+ }
+}
