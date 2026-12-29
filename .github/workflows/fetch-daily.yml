@@ -173,6 +173,18 @@ jobs:
             exit "$code"
           fi
 
+      # DfT's own figures for the UK charging in numbers page (ADR 0045), from GOV.UK, which
+      # no operator uses. On most days this only asks whether there are newer tables. The
+      # page keeps the last copy, or the committed one, if this fails.
+      - name: Read DfT's newest statistics on public chargers
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          if ! uv run python -m pipeline.dft --previous previous/data/dft-statistics.json \
+            --out build/data/dft-statistics.json; then
+            echo "::warning::At least one of DfT's tables could not be read; the UK charging in numbers page keeps its last copy. See the log above."
+          fi
+
       - name: Read how the daily fetch started over the last 30 days
         env:
           GH_TOKEN: ${{ github.token }}

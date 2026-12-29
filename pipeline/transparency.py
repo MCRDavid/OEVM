@@ -143,6 +143,7 @@ FINDING_KINDS = {
 # request, 11 October 2026); pipeline/documents.py publishes the documents as pages.
 LINKS = (
     ("Prices by network", "../networks/"),
+    ("UK charging in numbers", "../uk-charging-in-numbers/"),
     ("Disclaimer", "../disclaimer/"),
     ("Data sources and licences", "../data-licences/"),
     ("Get the data", "../get-the-data/"),

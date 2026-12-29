@@ -1,0 +1,159 @@
+{
+ "base_path": "/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci",
+ "title": "Electric vehicle charging infrastructure statistics: data tables (EVCI)",
+ "public_updated_at": "2026-11-25T09:30:05+00:00",
+ "details": {
+  "attachments": [
+   {
+    "title": "On-Street Residential Chargepoint Scheme statistics: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdba65df17de35d3a44ee9/evci5001_2026-10_orcs_uk.ods",
+    "filename": "evci5001_2026-10_orcs_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Electric vehicle chargepoint grant for renters and flat owners statistics: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbbc7f24e0dfc46aa7fe9/evci5101_2026-10_evcg_flats_and_renters_uk.ods",
+    "filename": "evci5101_2026-10_evcg_flats_and_renters_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Electric vehicle chargepoint grant for households with on-street parking statistics: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbbc72a4ad73f14aa7ffd/evci5102_2026-10_xps_uk.ods",
+    "filename": "evci5102_2026-10_xps_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Workplace Charging Scheme statistics: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbbde2ee8ec8187b570a8/evci5201_2026-10_wcs_uk.ods",
+    "filename": "evci5201_2026-10_wcs_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Workplace Charging Scheme for state-funded education institutions statistics: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbbf5f24e0dfc46aa7fea/evci5202_2026-10_wcs_schools_uk.ods",
+    "filename": "evci5202_2026-10_wcs_schools_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "NHS Chargepoint Accelerator Scheme statistics: England, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbc09de9fa70eb8b57097/evci5301_2026-10_ncas_eng.ods",
+    "filename": "evci5301_2026-10_ncas_eng.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Domestic Recharge Scheme statistics: United Kingdom, 2014",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbc1cf24e0dfc46aa7fec/evci9501_archived_drs_uk.ods",
+    "filename": "evci9501_archived_drs_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Electric Vehicle Homecharge Scheme statistics: United Kingdom, April 2022",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbc31f24e0dfc46aa7fed/evci9502_archived_evhs_uk.ods",
+    "filename": "evci9502_archived_evhs_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Electric vehicle chargepoint grant for residential landlords statistics: United Kingdom, 1 July 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbc82f24e0dfc46aa7fee/evci5103_2026-10_evcg_residential_landlords_uk.ods",
+    "filename": "evci5103_2026-10_evcg_residential_landlords_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Electric vehicle infrastructure grant for staff and fleets statistics: United Kingdom, June 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbccede9fa70eb8b57098/evci9504_archived_evcg_staff_and_fleets_uk.ods",
+    "filename": "evci9504_archived_evcg_staff_and_fleets_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Electric vehicle chargepoint grant for commercial landlords statistics: United Kingdom, May 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbd2a2a4ad73f14aa7ffe/evci9505_archived_evcg_commercial_landlords_uk.ods",
+    "filename": "evci9505_archived_evcg_commercial_landlords_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Electric vehicle infrastructure grant for residential landlords statistics: United Kingdom, June 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6afdbd6ede9fa70eb8b5709d/evci9503_archived_evcg_residential_landlords_infrastructure_uk.ods",
+    "filename": "evci9503_archived_evcg_residential_landlords_infrastructure_uk.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Local Electric Vehicle Infrastructure (LEVI) Fund statistics: England, 1 July 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6b04336fa27065ce64b2468b/evci5002_2026-07_levi_eng.ods",
+    "filename": "evci5002_2026-07_levi_eng.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV charging devices: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6b044585129747e2b52cc245/evci9001_2026-10_EV_charging_devices_UK.ods",
+    "filename": "evci9001_2026-10_EV_charging_devices_UK.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Plug in and battery electric vehicles per EV charger: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff2a1e2c7ef31e8b2078cc/evci0401_2026-10_plug_in_and_battery_electric_vehicles_per_EV_chargers.ods",
+    "filename": "evci0401_2026-10_plug_in_and_battery_electric_vehicles_per_EV_chargers.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers by location classification: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff29d57139d256bd5d5062/evci0302_2026-10_EV_chargers_by_location_classification_UK.ods",
+    "filename": "evci0302_2026-10_EV_chargers_by_location_classification_UK.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers by location category: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff29a2b42780af162078e3/evci0301_2026-10_EV_chargers_by_location_category_UK.ods",
+    "filename": "evci0301_2026-10_EV_chargers_by_location_category_UK.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers by power band: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff2973e715e1cb9d5d5055/evci0201_2026-10_EV_chargers_by_power_band_UK.ods",
+    "filename": "evci0201_2026-10_EV_chargers_by_power_band_UK.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers by county council: England, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff28d5e715e1cb9d5d504d/evci0106_2026-10_EV_chargers_by_county_council_EN.ods",
+    "filename": "evci0106_2026-10_EV_chargers_by_county_council_EN.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers by combined authority: England, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff28922c7ef31e8b2078c3/evci0105_2026-10_EV_chargers_by_combined_authority_EN.ods",
+    "filename": "evci0105_2026-10_EV_chargers_by_combined_authority_EN.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers by rural urban classification: England and Wales, 1 October 2026 ",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff2839d367b3459e42402f/evci0104_2026-10_EV_chargers_by_rural_urban_classification_EW.ods",
+    "filename": "evci0104_2026-10_EV_chargers_by_rural_urban_classification_EW.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers by parliamentary constituency: United Kingdom, 1 October 2026 ",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff27ecccc4c5f2cd424050/evci0103_2026-10_EV_chargers_by_parliamentary_constituency_UK.ods",
+    "filename": "evci0103_2026-10_EV_chargers_by_parliamentary_constituency_UK.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers by local authority: United Kingdom, 1 October 2026 ",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff279ad367b3459e424029/evci0102_2026-10_EV_chargers_by_local_authority_UK.ods",
+    "filename": "evci0102_2026-10_EV_chargers_by_local_authority_UK.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers by country and region: United Kingdom, 1 October 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6aff272eb42780af162078d9/evci0101_2026-10_EV_chargers_by_region_and_country_UK.ods",
+    "filename": "evci0101_2026-10_EV_chargers_by_region_and_country_UK.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Public EV chargers within one mile of the Strategic Road Network",
+    "url": "https://assets.publishing.service.gov.uk/media/6b0445a2129747e2b52cc246/evci0303_2026-10_EV_chargers_by_1_mile_SRN_EN.ods",
+    "filename": "evci0303_2026-10_EV_chargers_by_1_mile_SRN_EN.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   }
+  ]
+ }
+}

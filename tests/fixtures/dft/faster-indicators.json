@@ -1,0 +1,51 @@
+{
+ "base_path": "/government/statistics/developing-faster-indicators-of-transport-activity",
+ "title": "Developing faster indicators of transport activity",
+ "public_updated_at": "2026-12-09T09:30:00+00:00",
+ "details": {
+  "attachments": [
+   {
+    "title": "Monthly public EV chargers by country and region: United Kingdom, 1 December 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6b17fe092272dd0224bc7f0b/Monthly_public_EV_chargers_by_region_and_country_UK.ods",
+    "filename": "Monthly_public_EV_chargers_by_region_and_country_UK.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Cars and light goods vehicles registered for the first time by body type and fuel type: November 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6b16af89682df405dfebdde0/VEH9902.ods",
+    "filename": "VEH9902.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Short-notice flight cancellations at UK airports, monthly: December 2026",
+    "url": "https://assets.publishing.service.gov.uk/media/6b17e5d78f1d95dc3c104151/Management_Information_-_Short-notice_flight_cancellations_at_UK_airports__monthly.ods",
+    "filename": "Management_Information_-_Short-notice_flight_cancellations_at_UK_airports__monthly.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Daily local bus passenger and trip statistics: April 2022 to March 2025",
+    "url": "https://assets.publishing.service.gov.uk/media/6852817a64cd9d9f5f1ec5e7/daily-local-bus-passenger-and-trip-statistics.ods",
+    "filename": "daily-local-bus-passenger-and-trip-statistics.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Large Goods Vehicle vocational testing, Great Britain: January 2019 to November 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/6759a64b4cbda57cacd346e6/large-goods-vehicle-vocational-testing-jan-2019-to-nov-2024.ods",
+    "filename": "large-goods-vehicle-vocational-testing-jan-2019-to-nov-2024.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Car practical test pass rates: January 2019 to November 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/6759a6389f669f2e28ce2b26/car-practical-test-pass-rates-jan-2019-to-nov-2024.ods",
+    "filename": "car-practical-test-pass-rates-jan-2019-to-nov-2024.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   },
+   {
+    "title": "Haulier coronavirus testing, Great Britain, January 2021 to March 2022",
+    "url": "https://assets.publishing.service.gov.uk/media/6227a17d8fa8f526d6df251a/weekly-haulier-testing.ods",
+    "filename": "weekly-haulier-testing.ods",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet"
+   }
+  ]
+ }
+}
