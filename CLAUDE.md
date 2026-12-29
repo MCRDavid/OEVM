@@ -24,6 +24,8 @@ decisions are in docs/adr/.
 - After changing a model: uv run python -m schema.export (CI runs it with --check)
 - After changing operators/*.yaml: uv run python -m pipeline.transparency (CI runs it with --check)
 - After changing the notice in docs/PRIVACY_AND_COOKIES.md: uv run python -m pipeline.privacy (CI runs it with --check)
+- When the search box's places are updated (by hand, never in a workflow): uv run python -m pipeline.places
+  --code-point <zip> --open-names <zip> --northern-ireland <geojson> --checked <date> (sources in DATA_LICENCES.md)
 - Secret scan and file checks: uv run pre-commit run --all-files
 - Dependency audit: see the pip-audit and npm audit steps in .github/workflows/ci.yml
 - Map page: npm ci, then uv run python -m pipeline.run --fixtures --publish build and
@@ -83,6 +85,9 @@ decisions are in docs/adr/.
   site/assets/js/plans.js and calculator.js: plans, the cheapest way to pay and the subscription
   calculator (ADR 0016); rates.js: a visitor's own rates; cards.js and cardform.js: a
   visitor's own cards, with prices or a percentage off per network (both ADR 0035).
+  site/assets/js/places.js and placesearch.js: the search box; postcodes and places are matched in
+  the page against site/assets/places.json (pipeline/places.py, ADR 0044), so what is typed is
+  never sent, stored or put in the address. Never swap it for an outside search service.
   site/assets/js/live.js: status counts on the details screen, and the status file read for the
   charger that was opened (data/live/, ADR 0032); the time shown is when the feed was read.
 - Statuses between daily fetches (ADR 0032: refreshed hourly, served from the site, shown on the
