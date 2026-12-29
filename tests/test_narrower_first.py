@@ -252,3 +252,65 @@ def test_recorded_tariffs_show_the_fee_after_a_set_time(network, text):
         key=run.FIXTURE_KEY,
     )
     assert any(t.narrower_first and text in describe_tariff(t).text for t in result.tariffs)
+
+
+# Repeats in tariffs with no decision on their order (ADR 0003, amended 29 December 2026).
+DAYS = ("MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY")
+
+
+def shown(parts: list[dict]) -> str:
+    return describe_tariff(read(parts, decided=False)[0]).text
+
+
+def test_one_price_given_day_by_day_is_said_once():
+    # Mer UK's shape: seven elements, one for each day, at one price.
+    whole = [
+        part(ALL_DAY | {"max_duration": 86400, "day_of_week": [day]}, kwh=0.475) for day in DAYS
+    ]
+    assert shown(whole) == "57p per kWh for the first 24 hours including VAT"
+    # Five days at one price are weekdays; another price at weekends stays apart.
+    weekend = [part({"max_duration": 86400, "day_of_week": [day]}, kwh=0.5) for day in DAYS[5:]]
+    assert shown(whole[:5] + weekend) == (
+        "57p per kWh on weekdays for the first 24 hours, "
+        "60p per kWh at weekends for the first 24 hours including VAT"
+    )
+
+
+def test_a_price_repeated_under_a_condition_is_said_once():
+    # ESB Energy's shapes: the same price again on Monday late in the session, and a fee.
+    day = {"start_time": "07:00", "end_time": "21:00"}
+    monday = {"start_time": "21:00", "end_time": "23:59", "day_of_week": ["MONDAY"]}
+    night_and_day = [
+        part(day, kwh=0.68),
+        part(day | {"min_duration": 36000}, time=45, kwh=0.68),
+        part(monday | {"min_duration": 38797}, kwh=0.41),
+        part(ALL_DAY, kwh=0.41),
+        part(ALL_DAY | {"min_duration": 36000}, time=45, kwh=0.41),
+    ]
+    text = shown(night_and_day)
+    assert text.startswith(
+        "Every day:\nmidnight to 07:00: 49p per kWh\n07:00 to 21:00: 82p per kWh"
+    )
+    assert text.count("per hour charging") == 1 and "seconds" not in text
+    # So the map can show the price for now.
+    assert week_prices(read(night_and_day, decided=False)[0]) is not None
+
+
+def test_equal_prices_never_leave_each_other_out():
+    twice = [part(kwh=0.5, flat=1), part(ALL_DAY, kwh=0.5, flat=1)]
+    assert len(without_repeats(elements(twice))) == 1
+    assert shown(twice) == "60p per kWh, plus £1.20 per session including VAT"
+
+
+def test_a_repeat_is_kept_where_another_price_comes_between():
+    # The evening price is first to apply, then the day's; the last one is not a repeat of
+    # the first, because the day's price stands between them.
+    parts = [
+        part({"min_duration": 3600, "start_time": "17:00", "end_time": "18:00"}, kwh=0.5),
+        part({"start_time": "16:00", "end_time": "20:00"}, kwh=0.4),
+        part(kwh=0.5),
+    ]
+    assert shown(parts) == (
+        "60p per kWh from 17:00 to 18:00 after 1 hour, 48p per kWh from 16:00 to 20:00, "
+        "otherwise 60p per kWh including VAT"
+    )

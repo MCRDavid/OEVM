@@ -14,7 +14,7 @@ third one, narrower than both, covers everything they share. A tariff with any o
 at different prices is not decided by width, and is read in the order the feed gives.
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import date
 from itertools import combinations
@@ -161,32 +161,77 @@ def narrower_first(elements: Sequence[TariffElement]) -> list[TariffElement]:
     return sorted(elements, key=key)
 
 
-def without_repeats(elements: Sequence[TariffElement]) -> list[TariffElement]:
-    """The elements, already narrower first, without the prices that change nothing: a price
-    is left out when a later element covering all its cases gives the same price for the same
-    kind of charge, and none between them that can apply at the same time gives another."""
-    reaches = [Reach.of(e) for e in elements]
+def _of_kind(element: TariffElement, kind: str) -> set[tuple]:
+    return {(c.price, c.vat, c.step_size) for c in element.price_components if c.type == kind}
+
+
+def _without(
+    elements: Sequence[TariffElement], repeats: Callable[..., bool]
+) -> list[TariffElement]:
+    # The elements without the price components for which repeats() is true, and without any
+    # element then left with none.
     kept = []
     for i, element in enumerate(elements):
-        components = []
-        for component in element.price_components:
-            price = (component.price, component.vat, component.step_size)
-            repeated = False
-            for j in range(i + 1, len(elements)):
-                later = {
-                    (c.price, c.vat, c.step_size)
-                    for c in elements[j].price_components
-                    if c.type == component.type
-                }
-                if not later or reaches[i].shared(reaches[j]) is None:
-                    continue
-                if later != {price}:
-                    break
-                if reaches[j].covers(reaches[i]):
-                    repeated = True
-                    break
-            if not repeated:
-                components.append(component)
+        components = [
+            c
+            for c in element.price_components
+            if not repeats(i, c.type, (c.price, c.vat, c.step_size))
+        ]
         if components:
             kept.append(element.model_copy(update={"price_components": components}))
     return kept
+
+
+def without_repeats(elements: Sequence[TariffElement]) -> list[TariffElement]:
+    """The elements, in the order they are read, without the prices that change nothing. A
+    price is left out when a later element covering all its cases gives the same price for
+    the same kind of charge, and none between them that can apply at the same time gives
+    another. It is also left out when an earlier one covering all its cases gives the same
+    price, because then it is never the first to apply."""
+    reaches = [Reach.of(e) for e in elements]
+
+    def said_later(i: int, kind: str, price: tuple) -> bool:
+        for j in range(i + 1, len(elements)):
+            later = _of_kind(elements[j], kind)
+            if not later or reaches[i].shared(reaches[j]) is None:
+                continue
+            if later != {price}:
+                return False
+            if reaches[j].covers(reaches[i]):
+                return True
+        return False
+
+    kept = _without(elements, said_later)
+    # What is left is looked at again, so two equal elements never leave each other out.
+    left = [Reach.of(e) for e in kept]
+
+    def said_before(i: int, kind: str, price: tuple) -> bool:
+        return any(_of_kind(kept[j], kind) == {price} and left[j].covers(left[i]) for j in range(i))
+
+    return _without(kept, said_before)
+
+
+def days_joined(elements: Sequence[TariffElement]) -> list[TariffElement]:
+    """The elements with neighbours that differ only in their days of the week made into one:
+    seven that give one price on Monday, on Tuesday and so on become one for every day."""
+    joined: list[TariffElement] = []
+    for element in elements:
+        last = joined[-1] if joined else None
+        if last is not None and _but_days(element) and _but_days(last) == _but_days(element):
+            days = {*(last.restrictions.day_of_week), *(element.restrictions.day_of_week)}
+            named = [] if days == set(WEEK) else [day for day in WEEK if day in days]
+            restrictions = last.restrictions.model_copy(update={"day_of_week": named})
+            joined[-1] = last.model_copy(update={"restrictions": restrictions})
+        else:
+            joined.append(element)
+    return joined
+
+
+def _but_days(element: TariffElement) -> tuple | None:
+    # What an element charges and when, apart from its days; None, which equals no other
+    # element's, when it names no days.
+    r = element.restrictions
+    if r is None or not r.day_of_week:
+        return None
+    prices = sorted(c.model_dump_json() for c in element.price_components)
+    return prices, r.model_copy(update={"day_of_week": []}).model_dump_json()

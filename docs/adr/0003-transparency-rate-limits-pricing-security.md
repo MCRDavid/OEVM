@@ -380,6 +380,29 @@ drivers the same price per kWh and per minute, and the same overnight cap, as th
   decision in the operator's row and in its "VAT in prices" section, and only the owner adds
   one.
 
+### Amendment, 29 December 2026: a price that changes nothing is said once
+
+The details of all 180 of Mer UK's sites gave one price seven times, once for each day of
+the week ("65p per kWh on Monday for the first 24 hours, 65p per kWh on Tuesday ..."), and
+ESB Energy's said "92p per kWh on Monday after 6397 seconds, otherwise 92p per kWh". This
+applies the owner's decision of 21 November 2026 (one price when every hour costs the same)
+to those shapes. It changes wording, never a price:
+
+- A price is left out when another part of the tariff covers every case it does at the same
+  price (amount, VAT figure and step size) and nothing at another price comes between them,
+  so the driver pays the same with or without it (`without_repeats` in
+  `schema/overlaps.py`, used until now only under ADR 0043).
+- Neighbouring parts that differ only in their days of the week are read as one part for all
+  of those days (`days_joined`).
+
+Mer UK's price then reads "65p per kWh for the first 24 hours including VAT", and an ESB
+Energy tariff with a day and a night price is laid out like opening hours, so its map label
+gives the price for now instead of "from". Two parts at different prices that contradict
+each other are still both said. In the site files of 28 December 2026 the wording changes at
+405 sites of five networks (Mer UK, ESB Energy, ESB ecars, Evolt and Pod), besides
+Shell Recharge tariffs that ADR 0043 already covers, and the lowest and highest price of
+every tariff stay the same. The tariffs are published unchanged.
+
 ## Security
 
 - `SECURITY.md` asks for private reports through GitHub's private vulnerability
