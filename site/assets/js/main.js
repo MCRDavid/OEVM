@@ -664,7 +664,7 @@ function toggleHideOut() {
 function privateText({ priv, taxi }) {
   return priv
     ? `Marked private or restricted: the operator's name for it includes "${priv}"`
-    : "Taxis only: the operator marks every charge point here for taxis only";
+    : "Taxis only: the operator marks every charger here for taxis only";
 }
 
 function detailOptions() {

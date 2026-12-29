@@ -286,7 +286,7 @@ def test_details_colour_charge_point_statuses_with_words_and_the_time_read(visit
     expect(page.locator("#list-items li")).to_have_count(SHOWN)
     _open_details_containing(page, "● ")  # a location with a charge point available
     summary = page.text_content("#detail-body .status-summary")
-    assert re.fullmatch(r"\d+ of \d+ charge points? available", summary)
+    assert re.fullmatch(r"\d+ of \d+ chargers? available", summary)
     chip = page.locator("#detail-body .status-chips .status-available")
     expect(chip).to_have_count(1)
     assert re.fullmatch(r"● \d+ available", chip.text_content())
@@ -807,10 +807,10 @@ def test_details_of_a_copy_an_operator_sent_give_its_date_and_no_status(visit):
     # about this data" (ADR 0029, amended 15 November 2026).
     short = body.locator(".copy-note")
     expect(short).to_contain_text("A copy Connekt Charging sent, made 26 Oct 2026")
-    expect(short).to_contain_text("not updated since. Charge point status is not shown.")
+    expect(short).to_contain_text("not updated since. Charger status is not shown.")
     note = body.locator(".sent-copy")
     expect(note).to_contain_text("Connekt sent this data by email on 26 October 2026")
-    expect(note).to_contain_text("charge point status is not shown")
+    expect(note).to_contain_text("charger status is not shown")
     expect(body.locator(".status-chips")).to_have_count(0)
     expect(body.locator(".charge-points .status")).to_have_count(0)
     expect(body).to_contain_text("Prices are as in the copy the operator sent")
@@ -990,7 +990,7 @@ def test_details_show_statuses_a_refresh_read_since_the_daily_fetch(visit):
     page = v.open(REFRESHED_LIST, map_ready=False)
     _open_details_of(page, REFRESHED)
     # The refresh's statuses, not the detail file's.
-    assert page.text_content("#detail-body .status-summary") == "0 of 6 charge points available"
+    assert page.text_content("#detail-body .status-summary") == "0 of 6 chargers available"
     chips = page.locator("#detail-body .status-chips > *").all_text_contents()
     assert chips == ["◐ 5 in use", "✕ 1 reported out of service"]
     statuses = page.locator("#detail-body .charge-points .status").all_text_contents()
@@ -1000,7 +1000,7 @@ def test_details_show_statuses_a_refresh_read_since_the_daily_fetch(visit):
     page.locator("#detail-body details.about summary").click()
     again = page.text_content("#status-read")
     read = re.fullmatch(
-        r"Charge point statuses were read from the operator's feed again (.+); "
+        r"Charger statuses were read from the operator's feed again (.+); "
         r"everything else is as fetched above\.",
         again,
     ).group(1)
@@ -1025,7 +1025,7 @@ def test_details_without_newer_statuses_keep_the_daily_fetch_and_say_nothing_mor
     assert page.locator("#status-read").count() == 0
     body = page.text_content("#detail-body")
     fetched = re.search(r"Fetched (.+?) from the operator's feed", body).group(1)
-    if "Charge point status" in body:
+    if "Charger status" in body:
         assert f"Status from the operator's feed, read {fetched}." in body
     assert v.errors == []
 
@@ -1038,7 +1038,7 @@ def test_details_still_open_when_the_status_file_cannot_be_read(visit):
     # The statuses of the daily fetch, with its time.
     assert page.locator("#status-read").count() == 0
     assert "Status from the operator's feed, read " in page.text_content("#detail-body")
-    assert page.text_content("#detail-body .status-summary") != "0 of 6 charge points available"
+    assert page.text_content("#detail-body .status-summary") != "0 of 6 chargers available"
     page.keyboard.press("Escape")
     v.page.unroute("**/data/live/*.json")
     v.page.route("**/data/live/*.json", lambda route: route.abort())
@@ -1482,8 +1482,8 @@ def test_details_list_each_charge_point_with_its_label_id_and_status(visit):
     expect(page.locator("#detail-heading")).to_be_focused()
     points = page.locator("#detail-body .charge-points > li")
     expect(points).to_have_count(6)
-    heading = page.locator("#detail-body h3", has_text="Charge points")
-    expect(heading).to_have_text("Charge points (6)")
+    heading = page.locator("#detail-body h3", has_text="Chargers")
+    expect(heading).to_have_text("Chargers (6)")
     # Charge points that offer the same are in one box, which names the connector once.
     group = page.locator("#detail-body .charge-point-groups > li").first
     expect(group.locator(".plug")).to_have_count(1)
@@ -1584,7 +1584,7 @@ def test_taxi_only_charge_points_are_hidden_until_asked_and_labelled(visit):
     assert TAXIS not in page.text_content("#list-items")
     page = v.open("?view=list&priv=1&op=pogo_charge", map_ready=False)
     expect(page.locator("#list-items li", has_text=TAXIS)).to_contain_text(
-        "Taxis only: the operator marks every charge point here for taxis only"
+        "Taxis only: the operator marks every charger here for taxis only"
     )
     page.locator("#list-items button", has_text=TAXIS).click()
     expect(page.locator("#detail-heading")).to_be_focused()

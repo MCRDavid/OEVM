@@ -25,7 +25,7 @@ What it does:
 - lists every tariff the operators publish, with fees for staying too long, and charging plans
   and roaming discounts whose terms allow it;
 - lets visitors add their own rates and charge cards, kept in their browser only;
-- shows each charge point's status, read from the operators' feeds about once an hour.
+- shows each charger's status, read from the operators' feeds about once an hour.
 
 What it does not do: take payments, carry driver reviews, or read prices more than once a day.
 

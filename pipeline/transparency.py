@@ -121,8 +121,8 @@ PRIVATE_RULE = {
     "phrases": [description for description, _ in PHRASES],
     "taxis": (
         "Separately, where the owner has decided so for an operator (see Sources above), a "
-        "location where the operator marks every charge point for taxis only is hidden in "
-        'the same way, and each such charge point is labelled "Taxis only".'
+        "location where the operator marks every charger for taxis only is hidden in "
+        'the same way, and each such charger is labelled "Taxis only".'
     ),
     "not_counted": (
         'Words that often name a place rather than a rule, such as "Fleet" in Fleetwood '
@@ -754,7 +754,7 @@ def _sources_table(data: dict) -> str:
             fetched = (
                 "No requests are made. The map shows a copy the operator sent"
                 f"{CHANNEL_WORDS[copy['channel']]} on {_e(copy['received'])}, made "
-                f"{_e(copy['made_at'])}, read as sent on every run, with every charge point "
+                f"{_e(copy['made_at'])}, read as sent on every run, with every charger "
                 f"status shown as unknown, by the owner's decision of {_e(copy['decided'])}: "
                 f"{_e(copy['basis'])} ({message} of the message; files: {files})"
             )
@@ -910,7 +910,7 @@ def _sources_table(data: dict) -> str:
         if op["enabled"] and from_connectors:
             fetched = fetched.rstrip(".")
             fetched += (
-                ". Where a charge point's status is not an OCPI 2.2.1 value, it is taken from "
+                ". Where a charger's status is not an OCPI 2.2.1 value, it is taken from "
                 "its connectors' status when they all give the same OCPI 2.2.1 status, and is "
                 "unknown otherwise, by the owner's decision of "
                 f"{_e(from_connectors['decided'])}: {_e(from_connectors['basis'])} "
@@ -920,7 +920,7 @@ def _sources_table(data: dict) -> str:
         if op["enabled"] and floor:
             fetched = fetched.rstrip(".")
             fetched += (
-                ". No floor level is shown for its charge points, by the owner's decision of "
+                ". No floor level is shown for its chargers, by the owner's decision of "
                 f"{_e(floor['decided'])}: {_e(floor['basis'])} "
                 f"({_link(floor['evidence_url'], 'evidence')})"
             )

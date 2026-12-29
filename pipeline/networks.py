@@ -107,6 +107,13 @@ SPEEDS = (
     Speed("150 kW or more (ultra-rapid)", 150, float("inf")),
 )
 
+# The names the Department for Transport uses in its charging statistics (ADR 0031).
+SPEED_NAMES = (
+    "<p>Rapid and ultra-rapid are the names the Department for Transport uses in its charging "
+    "statistics. It calls the chargers under 50 kW standard (under 8 kW) or standard plus "
+    "(8 kW or more).</p>"
+)
+
 # The lowest and highest price per kWh, in pence including VAT.
 Span = tuple[float, float]
 
@@ -499,6 +506,7 @@ publishes. Last put together on {_day(generated)}.</p>
 {summary}
 <h2>Every network</h2>
 <p>{MEASURE}</p>
+{SPEED_NAMES}
 {
         _table(
             "Price per kWh at a typical site",
@@ -597,7 +605,7 @@ def _speed_table(network: Network, sites: Sequence[Site]) -> str:
         )
     return _table(
         f"{_e(network.name)} prices per kWh, {network.with_vat}",
-        ("Charger speed", "Sites", "Charge points", "Typical site", "All sites"),
+        ("Charger speed", "Sites", "Chargers", "Typical site", "All sites"),
         rows,
         numbers=(1, 2),
     )
@@ -755,7 +763,7 @@ def _plugs_and_hours(sites: Sequence[Site]) -> str:
             plugs.update({PLUGS.get(c.standard, "Other") for c in evse.connectors})
     points = sum(len(site.detail.location.evses) for site in sites)
     items = [
-        f"<li>{_e(plug)}: {_count(number, 'charge point')} of {points:,}</li>"
+        f"<li>{_e(plug)}: {_count(number, 'charger')} of {points:,}</li>"
         for plug, number in plugs.most_common()
     ]
     hours = [site.detail.location.opening_hours for site in sites]
@@ -768,7 +776,7 @@ def _plugs_and_hours(sites: Sequence[Site]) -> str:
             + "</li>"
         )
     return (
-        "<h2>Plugs and opening hours</h2><p>As the feed states them. One charge point can have "
+        "<h2>Plugs and opening hours</h2><p>As the feed states them. One charger can have "
         f"more than one plug.</p><ul>{''.join(items)}</ul>"
     )
 
@@ -800,7 +808,7 @@ def _sites_table(network: Network, sites: Sequence[Site]) -> str:
         if timed:
             cells.append(_e(cheapest_time(site.week)) if site.week else "")
         rows.append([cell.replace("free at 1 site", "free") for cell in cells])
-    heads = ["Town", "Site", "Postcode", "Charge points", *(_e(s.name) for s in speeds)]
+    heads = ["Town", "Site", "Postcode", "Chargers", *(_e(s.name) for s in speeds)]
     return (
         f'<h2 id="sites">Every {_e(network.name)} site, by town</h2>'
         "<p>Names and towns are as the feed gives them. Each name opens the site on the map, "
@@ -857,7 +865,7 @@ def network_page(
     others = [_page_link(networks[i], pages, "../") for i in pages if i in networks]
     others = [link for i, link in zip(pages, others, strict=False) if i != network.id]
     licence = _link(entry.licence_url, entry.licence) if entry.licence_url else _e(entry.licence)
-    facts = f"{_count(len(sites), 'site')} and {_count(points, 'charge point')}"
+    facts = f"{_count(len(sites), 'site')} and {_count(points, 'charger')}"
     body = f"""{STYLE}
 <p class="lead">{name} has {facts} on OEVM&rsquo;s map of UK public chargers.
 {_e(_headline(network, network.with_vat))}</p>
@@ -866,6 +874,7 @@ def network_page(
 <a href="#sites">go to the list of sites</a>.</p>
 <h2>Prices by charger speed</h2>
 {_speed_table(network, sites)}
+{SPEED_NAMES}
 {_vat_notes([network])}
 <h2>Good to know</h2>
 {checked_notes}

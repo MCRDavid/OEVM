@@ -34,7 +34,7 @@ test("statuses fall in the agreed groups", () => {
   assert.equal(groupOf(undefined), "other");
 });
 
-test("charge points are counted by group", () => {
+test("chargers are counted by group", () => {
   assert.deepEqual(countByGroup(evses("available", "available", "charging", "out_of_order", "unknown")), {
     available: 2,
     in_use: 1,
@@ -56,13 +56,13 @@ test("charge points are counted by group", () => {
   assert.deepEqual(countByGroup(undefined), { available: 0, in_use: 0, out: 0, other: 0, unknown: 0, working: 0, total: 0 });
 });
 
-test("the summary line counts available charge points", () => {
-  assert.equal(summaryText(countByGroup(evses("available", "charging", "charging", "removed"))), "1 of 4 charge points available");
-  assert.equal(summaryText(countByGroup(evses("available"))), "1 of 1 charge point available");
-  assert.equal(summaryText(countByGroup(evses("unknown", "unknown"))), "Status unknown for 2 charge points");
-  assert.equal(summaryText(countByGroup(evses("unknown", "blocked"))), "0 of 2 charge points available");
-  assert.equal(summaryText(countByGroup(evses("blocked"))), "0 of 1 charge point available");
-  assert.equal(summaryText(countByGroup([])), "No charge points listed by the operator");
+test("the summary line counts available chargers", () => {
+  assert.equal(summaryText(countByGroup(evses("available", "charging", "charging", "removed"))), "1 of 4 chargers available");
+  assert.equal(summaryText(countByGroup(evses("available"))), "1 of 1 charger available");
+  assert.equal(summaryText(countByGroup(evses("unknown", "unknown"))), "Status unknown for 2 chargers");
+  assert.equal(summaryText(countByGroup(evses("unknown", "blocked"))), "0 of 2 chargers available");
+  assert.equal(summaryText(countByGroup(evses("blocked"))), "0 of 1 charger available");
+  assert.equal(summaryText(countByGroup([])), "No chargers listed by the operator");
 });
 
 test("chips leave out empty groups and carry text and a symbol as well as colour", () => {
@@ -137,7 +137,7 @@ test("a later refresh replaces statuses and their times, and nothing else", () =
   // The detail file itself is not changed.
   assert.equal(detail.location.evses[0].status, "available");
   assert.equal(detail.status_read_at, undefined);
-  assert.equal(summaryText(countByGroup(fresh.location.evses)), "1 of 2 charge points available");
+  assert.equal(summaryText(countByGroup(fresh.location.evses)), "1 of 2 chargers available");
 });
 
 test("a refresh that is not newer, or not this operator's, changes nothing", () => {
@@ -154,7 +154,7 @@ test("a refresh that is not newer, or not this operator's, changes nothing", () 
   assert.equal(withLiveStatuses(copy, entryOf(evses)), copy);
 });
 
-test("a charge point the refresh did not list is unknown, never an older status under a newer time", () => {
+test("a charger the refresh did not list is unknown, never an older status under a newer time", () => {
   const fresh = withLiveStatuses(detailOf(listed), entryOf([{ uid: "B", status: "available", status_at: READ }, { uid: "C", status: "available", status_at: READ }]));
   assert.deepEqual(
     fresh.location.evses.map((e) => [e.uid, e.status, e.status_at]),
@@ -165,10 +165,10 @@ test("a charge point the refresh did not list is unknown, never an older status 
   );
   const none = withLiveStatuses(detailOf(listed), entryOf([{ status: "available" }, null, "x"]));
   assert.deepEqual(none.location.evses.map((e) => e.status), ["unknown", "unknown"]);
-  assert.equal(summaryText(countByGroup(none.location.evses)), "Status unknown for 2 charge points");
+  assert.equal(summaryText(countByGroup(none.location.evses)), "Status unknown for 2 chargers");
 });
 
-test("two charge points with the same uid are matched by position, or not at all", () => {
+test("two chargers with the same uid are matched by position, or not at all", () => {
   const twins = [
     { uid: "A", status: "available", status_at: "2026-11-12T03:00:00Z" },
     { uid: "A", status: "charging", status_at: "2026-11-12T03:00:00Z" },
@@ -201,14 +201,14 @@ test("a status the map does not know is never shown as available", () => {
   assert.equal(groupOf("FREE"), "other");
 });
 
-test("charge points a feed reports only as working are never counted as available", () => {
+test("chargers a feed reports only as working are never counted as available", () => {
   const counts = countByGroup(evses("working", "working", "working"));
   assert.equal(counts.available, 0);
   assert.equal(counts.working, 3);
-  assert.equal(summaryText(counts), "3 of 3 charge points working (free or in use, not stated)");
-  assert.equal(summaryText(countByGroup(evses("working", "unknown"))), "1 of 2 charge points working (free or in use, not stated)");
-  assert.equal(summaryText(countByGroup(evses("working", "out_of_order"))), "1 of 2 charge points working (free or in use, not stated)");
-  assert.equal(summaryText(countByGroup(evses("working", "available"))), "1 of 2 charge points available");
+  assert.equal(summaryText(counts), "3 of 3 chargers working (free or in use, not stated)");
+  assert.equal(summaryText(countByGroup(evses("working", "unknown"))), "1 of 2 chargers working (free or in use, not stated)");
+  assert.equal(summaryText(countByGroup(evses("working", "out_of_order"))), "1 of 2 chargers working (free or in use, not stated)");
+  assert.equal(summaryText(countByGroup(evses("working", "available"))), "1 of 2 chargers available");
   assert.deepEqual(chips(countByGroup(evses("working", "working", "out_of_order", "unknown"))), [
     { group: "out", className: "status-chip status-out", symbol: "✕", text: "1 reported out of service" },
     { group: "other", className: "status-chip status-other", symbol: "?", text: "2 working (free or in use, not stated)" },
