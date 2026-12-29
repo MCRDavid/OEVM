@@ -230,6 +230,11 @@ def merge(*parts: OurStatistics) -> OurStatistics:
     return OurStatistics(names=names, days=tuple(days[day] for day in sorted(days)))
 
 
+def newest_copy(path: Path) -> OurStatistics:
+    """Every day in the build's own file, if it has one, and in the committed copy."""
+    return merge(load(COMMITTED), *([load(path)] if path.exists() else []))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline.our_statistics", description=__doc__)
     parser.add_argument("--map", type=Path, required=True, help="folder with today's map files")

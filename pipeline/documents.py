@@ -87,6 +87,7 @@ SITE_PAGES = (
     "status",
     "networks",
     "uk-charging-in-numbers",
+    "map-in-numbers",
     FINDINGS_FOLDER,
 )
 SITE_LINK = re.compile(r"^([a-z0-9-]+)/(?:[a-z0-9-]+/)?$")

@@ -13,7 +13,8 @@ names another organisation: facts only, nothing implied.
 
 - **One page, apart from the map.** `uk-charging-in-numbers/` shows DfT's figures and says first
   that they are DfT's and not this map's. They have their own file, `data/dft-statistics.json`.
-  They are never mixed with operator data, and the page does not compare the two counts.
+  They are never mixed with operator data, and the page does not compare the two counts. (Later
+  the same day the owner asked for a comparison: it has its own page, ADR 0046.)
 - **DfT's notes come with its figures.** They say, for example, that about 1,200 of the chargers
   added in November 2026 were a correction to one operator's data. Notes on the dates shown are
   always in view, word for word, in quotation marks and marked as DfT's. New notes appear with new

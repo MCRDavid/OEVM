@@ -11,7 +11,7 @@ import httpx
 import pytest
 from test_documents import loads_nothing_else, parse
 
-from pipeline import dft, seo, uk_numbers
+from pipeline import charts, dft, seo, uk_numbers
 from pipeline.project import SITE_URL
 from pipeline.registry import ROOT
 
@@ -350,7 +350,7 @@ def test_the_page_copes_with_falls_gaps_and_a_first_year(statistics):
 
 @pytest.mark.parametrize("largest", [900, 30_468, 86_900, 128_430, 131_000, 400_000, 1_000_000])
 def test_the_chart_leaves_room_above_its_last_point(largest):
-    ticks = uk_numbers._scale(largest)
+    ticks = charts.scale(largest)
     assert ticks[0] == 0 and ticks[-1] * 0.87 >= largest * 0.999 and len(ticks) <= 6
 
 
