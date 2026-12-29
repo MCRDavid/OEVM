@@ -57,6 +57,13 @@
 <a class="skip" href="#list">Skip to the list of chargers</a>
 <header class="top">
   <h1>UK public EV chargers</h1>
+  <form id="place-search" class="place-search" role="search">
+    <label for="place" class="visually-hidden">Find a postcode or place</label>
+    <input type="text" id="place" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="place-options" placeholder="Postcode or town" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60">
+    <button type="submit">Go</button>
+    <ul id="place-options" class="place-options" role="listbox" aria-label="Places that match" hidden></ul>
+    <p id="place-message" class="place-message" role="status"></p>
+  </form>
   <div class="views" role="group" aria-label="Show chargers as">
     <button type="button" id="show-map" aria-pressed="true">Map</button>
     <button type="button" id="show-list" aria-pressed="false">List</button>
@@ -291,6 +298,7 @@
   <details class="can-do">
     <summary>What this map does and does not do</summary>
     <ul>
+      <li><strong>Search by postcode or place.</strong> The map goes to the middle of that postcode area or place, not to an exact address. Northern Ireland postcodes are not open data, so type a town there. The search happens in your browser: what you type is not sent anywhere.</li>
       <li><strong>Prices by time of day.</strong> Where a network charges less at night or at weekends, the map shows the price for now. &ldquo;Prices at&rdquo; in the filters shows any other day and time.</li>
       <li><strong>Ways to pay less.</strong> A charger&rsquo;s details list every tariff the operator publishes there, plans and roaming discounts whose terms allow it, and, for some networks, a note that their own app is cheaper. You can add your own rates and cards.</li>
       <li><strong>Extra fees.</strong> Charges for staying too long, starting a session or parking are in the details when the operator&rsquo;s feed gives them.</li>
@@ -303,6 +311,7 @@
   <details>
     <summary>Data sources and credits</summary>
     <ul id="attribution"></ul>
+    <p>Postcode and place search: contains OS data &copy; Crown copyright and database rights 2026. Contains Royal Mail data &copy; Royal Mail copyright and database right 2026. Contains National Statistics data &copy; Crown copyright and database right 2026. Places in Northern Ireland: OSNI Open Data, Gazetteer, Place Names, Land &amp; Property Services. All under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
     <p>Background map: <a href="https://openfreemap.org/">OpenFreeMap</a>, &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Map software: <a href="vendor/maplibre-gl/LICENSE.txt">MapLibre GL JS</a> (<a href="vendor/maplibre-gl/THIRD_PARTY_NOTICES.txt">notices</a>).</p>
   </details>
   <ul class="links">

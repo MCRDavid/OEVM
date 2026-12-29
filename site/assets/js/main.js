@@ -11,6 +11,7 @@ import { h } from "./dom.js";
 import { allOut, formatKw, plugsSummary, powerBand } from "./format.js";
 import { labelPlans, priceLabel } from "./labels.js";
 import { liveEntry, liveUrl, withLiveStatuses } from "./live.js";
+import { setUpPlaceSearch } from "./placesearch.js";
 import { CURRENTS, cleanRates, ratePence, rateSummary } from "./rates.js";
 import { createSettings } from "./settings.js";
 import {
@@ -90,6 +91,7 @@ const app = {
   map: null,
   grouped: null, // whether the map's source currently groups points, once it exists
   area: null,
+  place: null, // a place picked in the search box that the map has not shown yet
   mapPending: false,
   lastTrigger: null,
   lastKey: null,
@@ -563,16 +565,16 @@ function mapArea() {
   const container = app.map?.getContainer();
   if (container && container.clientWidth > 0 && container.clientHeight > 0) {
     app.area = { bounds: app.map.getBounds(), centre: app.map.getCenter().toArray() };
-  }
+  } else if (app.place) return { bounds: null, centre: app.place.centre, near: app.place.label };
   return app.map ? app.area : null;
 }
 
-function listSummary(total, shown, inArea) {
+function listSummary(total, shown, area) {
   const verb = total === 1 ? "matches" : "match";
-  if (total === 0) return inArea ? "No chargers in the map area match your filters." : "No chargers match your filters.";
-  const where = inArea
+  if (total === 0) return area?.bounds ? "No chargers in the map area match your filters." : "No chargers match your filters.";
+  const where = area?.bounds
     ? `in the map area that ${verb} your filters, nearest the centre first`
-    : `that ${verb} your filters`;
+    : `that ${verb} your filters${area ? `, nearest to ${area.near} first` : ""}`;
   const more = total > shown ? ` Showing the first ${shown}; zoom in or filter to see others.` : "";
   return `${total} charger location${total === 1 ? "" : "s"} ${where}.${more}`;
 }
@@ -583,13 +585,13 @@ function renderList() {
   if (area) {
     const { bounds, centre } = area;
     candidates = candidates
-      .filter((f) => bounds.contains(f.geometry.coordinates))
+      .filter((f) => !bounds || bounds.contains(f.geometry.coordinates))
       .sort((a, b) => distance(a.geometry.coordinates, centre) - distance(b.geometry.coordinates, centre));
   } else {
     candidates = [...candidates].sort((a, b) => (a.properties.name ?? "").localeCompare(b.properties.name ?? ""));
   }
   const shown = candidates.slice(0, LIST_LIMIT);
-  $("list-summary").textContent = listSummary(candidates.length, shown.length, Boolean(area));
+  $("list-summary").textContent = listSummary(candidates.length, shown.length, area);
   const focusedKey = document.activeElement?.closest?.("#list-items")
     ? document.activeElement.dataset.key
     : null;
@@ -761,8 +763,26 @@ function setView(view, { focus = false } = {}) {
   $("show-map").setAttribute("aria-pressed", String(view === "map"));
   $("show-list").setAttribute("aria-pressed", String(view === "list"));
   if (view === "map") app.map?.resize();
+  showPlace();
   startPendingMap();
   if (focus && view === "list") $("list").focus();
+}
+
+// Moves the map to the place picked in the search box. A hidden map (the list view on a
+// small screen) or one that has not started moves there when it is first shown; until
+// then, and where there is no map at all, the list is in order of distance from the place.
+function showPlace() {
+  if (!app.place || !app.map || !mapVisible()) return;
+  const { centre, zoom } = app.place;
+  app.place = null;
+  // Straight there: flying across the country would fetch background map files on the way.
+  app.map.jumpTo({ center: centre, zoom });
+}
+
+function pickPlace(place) {
+  app.place = place;
+  showPlace();
+  if (app.place) renderList();
 }
 
 // A map started inside a hidden container has no size and opens at the wrong place, so on
@@ -833,6 +853,7 @@ async function startMap() {
   app.map.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
   addLocateControl(maplibre);
   addGroupControl();
+  showPlace();
   app.map.on("style.load", () => {
     styleLoaded = true;
     addChargerLayers();
@@ -1235,6 +1256,7 @@ function wireUp() {
     stateChanged();
   });
   $("filters").addEventListener("submit", (event) => event.preventDefault());
+  setUpPlaceSearch({ load: () => loadJson("assets/places.json"), onPick: pickPlace });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) timeMoved();
   });
@@ -1298,6 +1320,7 @@ function wireUp() {
   });
   WIDE.addEventListener("change", () => {
     startPendingMap();
+    showPlace();
     if (!$("detail").hidden) coverPage(true);
   });
 }

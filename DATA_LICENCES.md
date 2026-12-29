@@ -158,6 +158,19 @@ credits" and in every detail file.
 |---|---|---|---|
 | Land outlines of the UK and its neighbours (`pipeline/data/uk_and_neighbours.json`) | Natural Earth 1:10m Cultural Vectors, Admin 0 Countries, version 5.1.2, from https://github.com/nvkelso/natural-earth-vector, trimmed to the UK, Ireland, the Isle of Man, the Channel Islands, France, Belgium and the Netherlands near the UK | Public domain. Its licence file says "All versions of Natural Earth raster + vector map data found on this website are in the public domain" and "No permission is needed to use Natural Earth. Crediting the authors is unnecessary." (read 9 October 2026) | Made with Natural Earth. Used only to decide which charger locations are in the UK; nothing from it is shown on the map or added to charger records |
 
+## Postcodes and places in the search box
+
+`site/assets/places.json` is made by `pipeline/places.py` (ADR 0044). It only moves the map:
+nothing from it is added to charger records. Read on 29 December 2026.
+
+| Item | Source | Licence | Credit shown in the page footer |
+|---|---|---|---|
+| Middle points of postcode districts and sectors in Great Britain, worked out from the position of each postcode | Ordnance Survey, Code-Point Open, November 2026, from https://api.os.uk/downloads/v1/products/CodePointOpen | OGL v3.0 (https://www.ordnancesurvey.co.uk/opendata/licence) | Contains OS data © Crown copyright and database rights 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026. |
+| Cities, towns, suburbs and villages in Great Britain | Ordnance Survey, OS Open Names, October 2026, from https://api.os.uk/downloads/v1/products/OpenNames | OGL v3.0, as above | As above |
+| Towns and villages in Northern Ireland | Land & Property Services, OSNI Open Data, Gazetteer, Place Names, listed at https://www.data.gov.uk/dataset/4ad70f94-c874-452c-94ee-2b2c39f57006. The listing's own download links gave no file on 29 December 2026, so the names were read from a public copy on ArcGIS Online (item 7c096ad1390042f7b6e9884833dff29c) with the same number of places, 336. Who keeps that copy is not confirmed | OGL v3.0, as the listing says | Places in Northern Ireland: OSNI Open Data, Gazetteer, Place Names, Land & Property Services. |
+
+Northern Ireland postcodes are not open data, so none are included.
+
 ## Other material this repository quotes
 
 - **Legislation and government guidance:** short extracts from legislation.gov.uk and
