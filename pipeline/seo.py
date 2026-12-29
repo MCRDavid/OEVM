@@ -40,8 +40,8 @@ DESCRIPTION_LENGTH = 160
 
 MAP_TITLE = "UK public EV charger map with prices"
 MAP_DESCRIPTION = (
-    "Map of UK public EV chargers with prices per kWh, plug types and power, from the open "
-    "data operators publish under the Public Charge Point Regulations 2023."
+    "Map of UK public EV chargers with prices by time of day, plug types, power and hourly "
+    "status, from the open data operators must publish."
 )
 # Ownership tags for search engines' tools, by meta name, on the map page only. Google
 # Search Console: URL-prefix property for SITE_URL, tag given by the owner on 1 December 2026.
@@ -132,7 +132,8 @@ def dataset() -> dict:
         "description": (
             "Locations, plug types, power and prices of public electric vehicle charge points "
             "across the UK, read each day from the open data that charge point operators "
-            "publish under the Public Charge Point Regulations 2023. Each source keeps its own "
+            "publish under the Public Charge Point Regulations 2023. Prices that change by time "
+            "of day or day of the week are given for the whole week. Each source keeps its own "
             "licence and is credited on the data sources and licences page."
         ),
         "url": SITE_URL,
