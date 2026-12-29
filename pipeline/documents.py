@@ -86,6 +86,7 @@ SITE_PAGES = (
     "transparency",
     "status",
     "networks",
+    "areas",
     "uk-charging-in-numbers",
     FINDINGS_FOLDER,
 )

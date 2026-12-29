@@ -2,7 +2,7 @@
  "about": "Department for Transport statistics on public EV chargers in the UK, not this project's data. Compiled by Zapmap from charge point operators' data.",
  "licence": "Open Government Licence v3.0",
  "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
- "checked_at": "2026-12-29T01:21:15Z",
+ "checked_at": "2026-12-29T01:49:41Z",
  "monthly": {
   "title": "Monthly public EV chargers by country and region: United Kingdom, 1 December 2026",
   "page_url": "https://www.gov.uk/government/statistics/developing-faster-indicators-of-transport-activity",
@@ -2376,6 +2376,7249 @@
     "notes": [
      12
     ]
+   }
+  ]
+ },
+ "councils": {
+  "title": "Public electric vehicle chargers by local authority: United Kingdom, 1 October 2026",
+  "page_url": "https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci",
+  "file_url": "https://assets.publishing.service.gov.uk/media/6aff279ad367b3459e424029/evci0102_2026-10_EV_chargers_by_local_authority_UK.ods",
+  "published": "2026-11-25",
+  "next_update": "February 2027",
+  "sources": [
+   "Zapmap (EV chargers)",
+   "Office for National Statistics (population estimates)"
+  ],
+  "notes": {
+   "1": "All figures in these tables are representative of the number of EV chargers reported operational at 00:00 on the reporting date.",
+   "2": "Population estimates at Local Authority level are derived using ONS-sourced boundaries.",
+   "3": "The term \"50kW+\" refers to rapid and ultra-rapid chargers."
+  },
+  "table_notes": [
+   1,
+   2,
+   3
+  ],
+  "figures": [
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000223",
+     "Adur",
+     "EV chargers"
+    ],
+    "value": 114.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000223",
+     "Adur",
+     "50kW+ EV chargers"
+    ],
+    "value": 29.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000032",
+     "Amber Valley",
+     "EV chargers"
+    ],
+    "value": 92.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000032",
+     "Amber Valley",
+     "50kW+ EV chargers"
+    ],
+    "value": 30.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000224",
+     "Arun",
+     "EV chargers"
+    ],
+    "value": 310.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000224",
+     "Arun",
+     "50kW+ EV chargers"
+    ],
+    "value": 44.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000170",
+     "Ashfield",
+     "EV chargers"
+    ],
+    "value": 130.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000170",
+     "Ashfield",
+     "50kW+ EV chargers"
+    ],
+    "value": 47.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000105",
+     "Ashford",
+     "EV chargers"
+    ],
+    "value": 204.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000105",
+     "Ashford",
+     "50kW+ EV chargers"
+    ],
+    "value": 48.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000200",
+     "Babergh",
+     "EV chargers"
+    ],
+    "value": 189.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000200",
+     "Babergh",
+     "50kW+ EV chargers"
+    ],
+    "value": 47.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000002",
+     "Barking and Dagenham",
+     "EV chargers"
+    ],
+    "value": 273.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000002",
+     "Barking and Dagenham",
+     "50kW+ EV chargers"
+    ],
+    "value": 44.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000003",
+     "Barnet",
+     "EV chargers"
+    ],
+    "value": 1185.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000003",
+     "Barnet",
+     "50kW+ EV chargers"
+    ],
+    "value": 129.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000038",
+     "Barnsley",
+     "EV chargers"
+    ],
+    "value": 186.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000038",
+     "Barnsley",
+     "50kW+ EV chargers"
+    ],
+    "value": 54.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000066",
+     "Basildon",
+     "EV chargers"
+    ],
+    "value": 131.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000066",
+     "Basildon",
+     "50kW+ EV chargers"
+    ],
+    "value": 63.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000084",
+     "Basingstoke and Deane",
+     "EV chargers"
+    ],
+    "value": 290.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000084",
+     "Basingstoke and Deane",
+     "50kW+ EV chargers"
+    ],
+    "value": 78.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000171",
+     "Bassetlaw",
+     "EV chargers"
+    ],
+    "value": 184.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000171",
+     "Bassetlaw",
+     "50kW+ EV chargers"
+    ],
+    "value": 100.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000022",
+     "Bath and North East Somerset",
+     "EV chargers"
+    ],
+    "value": 152.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000022",
+     "Bath and North East Somerset",
+     "50kW+ EV chargers"
+    ],
+    "value": 25.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000055",
+     "Bedford",
+     "EV chargers"
+    ],
+    "value": 226.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000055",
+     "Bedford",
+     "50kW+ EV chargers"
+    ],
+    "value": 70.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000004",
+     "Bexley",
+     "EV chargers"
+    ],
+    "value": 691.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000004",
+     "Bexley",
+     "50kW+ EV chargers"
+    ],
+    "value": 93.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000025",
+     "Birmingham",
+     "EV chargers"
+    ],
+    "value": 1649.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000025",
+     "Birmingham",
+     "50kW+ EV chargers"
+    ],
+    "value": 450.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000129",
+     "Blaby",
+     "EV chargers"
+    ],
+    "value": 223.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000129",
+     "Blaby",
+     "50kW+ EV chargers"
+    ],
+    "value": 148.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000008",
+     "Blackburn with Darwen",
+     "EV chargers"
+    ],
+    "value": 133.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000008",
+     "Blackburn with Darwen",
+     "50kW+ EV chargers"
+    ],
+    "value": 45.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000009",
+     "Blackpool",
+     "EV chargers"
+    ],
+    "value": 156.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000009",
+     "Blackpool",
+     "50kW+ EV chargers"
+    ],
+    "value": 46.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000033",
+     "Bolsover",
+     "EV chargers"
+    ],
+    "value": 135.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000033",
+     "Bolsover",
+     "50kW+ EV chargers"
+    ],
+    "value": 68.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000001",
+     "Bolton",
+     "EV chargers"
+    ],
+    "value": 174.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000001",
+     "Bolton",
+     "50kW+ EV chargers"
+    ],
+    "value": 91.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000136",
+     "Boston",
+     "EV chargers"
+    ],
+    "value": 82.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000136",
+     "Boston",
+     "50kW+ EV chargers"
+    ],
+    "value": 55.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000058",
+     "Bournemouth, Christchurch and Poole",
+     "EV chargers"
+    ],
+    "value": 460.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000058",
+     "Bournemouth, Christchurch and Poole",
+     "50kW+ EV chargers"
+    ],
+    "value": 198.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000036",
+     "Bracknell Forest",
+     "EV chargers"
+    ],
+    "value": 229.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000036",
+     "Bracknell Forest",
+     "50kW+ EV chargers"
+    ],
+    "value": 68.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000032",
+     "Bradford",
+     "EV chargers"
+    ],
+    "value": 569.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000032",
+     "Bradford",
+     "50kW+ EV chargers"
+    ],
+    "value": 187.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000067",
+     "Braintree",
+     "EV chargers"
+    ],
+    "value": 156.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000067",
+     "Braintree",
+     "50kW+ EV chargers"
+    ],
+    "value": 58.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000143",
+     "Breckland",
+     "EV chargers"
+    ],
+    "value": 175.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000143",
+     "Breckland",
+     "50kW+ EV chargers"
+    ],
+    "value": 62.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000005",
+     "Brent",
+     "EV chargers"
+    ],
+    "value": 1293.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000005",
+     "Brent",
+     "50kW+ EV chargers"
+    ],
+    "value": 68.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000068",
+     "Brentwood",
+     "EV chargers"
+    ],
+    "value": 91.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000068",
+     "Brentwood",
+     "50kW+ EV chargers"
+    ],
+    "value": 37.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000043",
+     "Brighton and Hove",
+     "EV chargers"
+    ],
+    "value": 1149.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000043",
+     "Brighton and Hove",
+     "50kW+ EV chargers"
+    ],
+    "value": 28.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000023",
+     "Bristol, City of",
+     "EV chargers"
+    ],
+    "value": 431.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000023",
+     "Bristol, City of",
+     "50kW+ EV chargers"
+    ],
+    "value": 113.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000144",
+     "Broadland",
+     "EV chargers"
+    ],
+    "value": 178.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000144",
+     "Broadland",
+     "50kW+ EV chargers"
+    ],
+    "value": 61.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000006",
+     "Bromley",
+     "EV chargers"
+    ],
+    "value": 225.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000006",
+     "Bromley",
+     "50kW+ EV chargers"
+    ],
+    "value": 78.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000234",
+     "Bromsgrove",
+     "EV chargers"
+    ],
+    "value": 214.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000234",
+     "Bromsgrove",
+     "50kW+ EV chargers"
+    ],
+    "value": 175.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000095",
+     "Broxbourne",
+     "EV chargers"
+    ],
+    "value": 152.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000095",
+     "Broxbourne",
+     "50kW+ EV chargers"
+    ],
+    "value": 50.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000172",
+     "Broxtowe",
+     "EV chargers"
+    ],
+    "value": 156.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000172",
+     "Broxtowe",
+     "50kW+ EV chargers"
+    ],
+    "value": 84.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000060",
+     "Buckinghamshire",
+     "EV chargers"
+    ],
+    "value": 812.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000060",
+     "Buckinghamshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 148.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000117",
+     "Burnley",
+     "EV chargers"
+    ],
+    "value": 109.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000117",
+     "Burnley",
+     "50kW+ EV chargers"
+    ],
+    "value": 22.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000002",
+     "Bury",
+     "EV chargers"
+    ],
+    "value": 110.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000002",
+     "Bury",
+     "50kW+ EV chargers"
+    ],
+    "value": 53.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000033",
+     "Calderdale",
+     "EV chargers"
+    ],
+    "value": 221.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000033",
+     "Calderdale",
+     "50kW+ EV chargers"
+    ],
+    "value": 89.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000008",
+     "Cambridge",
+     "EV chargers"
+    ],
+    "value": 491.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000008",
+     "Cambridge",
+     "50kW+ EV chargers"
+    ],
+    "value": 78.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000007",
+     "Camden",
+     "EV chargers"
+    ],
+    "value": 817.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000007",
+     "Camden",
+     "50kW+ EV chargers"
+    ],
+    "value": 40.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000192",
+     "Cannock Chase",
+     "EV chargers"
+    ],
+    "value": 119.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000192",
+     "Cannock Chase",
+     "50kW+ EV chargers"
+    ],
+    "value": 88.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000106",
+     "Canterbury",
+     "EV chargers"
+    ],
+    "value": 253.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000106",
+     "Canterbury",
+     "50kW+ EV chargers"
+    ],
+    "value": 59.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000069",
+     "Castle Point",
+     "EV chargers"
+    ],
+    "value": 38.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000069",
+     "Castle Point",
+     "50kW+ EV chargers"
+    ],
+    "value": 26.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000056",
+     "Central Bedfordshire",
+     "EV chargers"
+    ],
+    "value": 527.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000056",
+     "Central Bedfordshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 203.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000130",
+     "Charnwood",
+     "EV chargers"
+    ],
+    "value": 156.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000130",
+     "Charnwood",
+     "50kW+ EV chargers"
+    ],
+    "value": 56.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000070",
+     "Chelmsford",
+     "EV chargers"
+    ],
+    "value": 223.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000070",
+     "Chelmsford",
+     "50kW+ EV chargers"
+    ],
+    "value": 84.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000078",
+     "Cheltenham",
+     "EV chargers"
+    ],
+    "value": 346.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000078",
+     "Cheltenham",
+     "50kW+ EV chargers"
+    ],
+    "value": 56.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000177",
+     "Cherwell",
+     "EV chargers"
+    ],
+    "value": 345.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000177",
+     "Cherwell",
+     "50kW+ EV chargers"
+    ],
+    "value": 133.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000049",
+     "Cheshire East",
+     "EV chargers"
+    ],
+    "value": 539.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000049",
+     "Cheshire East",
+     "50kW+ EV chargers"
+    ],
+    "value": 193.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000050",
+     "Cheshire West and Chester",
+     "EV chargers"
+    ],
+    "value": 426.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000050",
+     "Cheshire West and Chester",
+     "50kW+ EV chargers"
+    ],
+    "value": 113.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000034",
+     "Chesterfield",
+     "EV chargers"
+    ],
+    "value": 273.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000034",
+     "Chesterfield",
+     "50kW+ EV chargers"
+    ],
+    "value": 152.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000225",
+     "Chichester",
+     "EV chargers"
+    ],
+    "value": 241.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000225",
+     "Chichester",
+     "50kW+ EV chargers"
+    ],
+    "value": 36.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000118",
+     "Chorley",
+     "EV chargers"
+    ],
+    "value": 151.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000118",
+     "Chorley",
+     "50kW+ EV chargers"
+    ],
+    "value": 110.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000001",
+     "City of London",
+     "EV chargers"
+    ],
+    "value": 67.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000001",
+     "City of London",
+     "50kW+ EV chargers"
+    ],
+    "value": 7.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000071",
+     "Colchester",
+     "EV chargers"
+    ],
+    "value": 187.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000071",
+     "Colchester",
+     "50kW+ EV chargers"
+    ],
+    "value": 76.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000052",
+     "Cornwall",
+     "EV chargers"
+    ],
+    "value": 1416.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000052",
+     "Cornwall",
+     "50kW+ EV chargers"
+    ],
+    "value": 276.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000079",
+     "Cotswold",
+     "EV chargers"
+    ],
+    "value": 295.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000079",
+     "Cotswold",
+     "50kW+ EV chargers"
+    ],
+    "value": 41.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000047",
+     "County Durham",
+     "EV chargers"
+    ],
+    "value": 823.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000047",
+     "County Durham",
+     "50kW+ EV chargers"
+    ],
+    "value": 216.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000026",
+     "Coventry",
+     "EV chargers"
+    ],
+    "value": 2637.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000026",
+     "Coventry",
+     "50kW+ EV chargers"
+    ],
+    "value": 124.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000226",
+     "Crawley",
+     "EV chargers"
+    ],
+    "value": 302.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000226",
+     "Crawley",
+     "50kW+ EV chargers"
+    ],
+    "value": 73.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000008",
+     "Croydon",
+     "EV chargers"
+    ],
+    "value": 623.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000008",
+     "Croydon",
+     "50kW+ EV chargers"
+    ],
+    "value": 138.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000063",
+     "Cumberland",
+     "EV chargers"
+    ],
+    "value": 447.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000063",
+     "Cumberland",
+     "50kW+ EV chargers"
+    ],
+    "value": 132.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000096",
+     "Dacorum",
+     "EV chargers"
+    ],
+    "value": 273.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000096",
+     "Dacorum",
+     "50kW+ EV chargers"
+    ],
+    "value": 97.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000005",
+     "Darlington",
+     "EV chargers"
+    ],
+    "value": 160.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000005",
+     "Darlington",
+     "50kW+ EV chargers"
+    ],
+    "value": 28.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000107",
+     "Dartford",
+     "EV chargers"
+    ],
+    "value": 194.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000107",
+     "Dartford",
+     "50kW+ EV chargers"
+    ],
+    "value": 66.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000015",
+     "Derby",
+     "EV chargers"
+    ],
+    "value": 310.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000015",
+     "Derby",
+     "50kW+ EV chargers"
+    ],
+    "value": 163.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000035",
+     "Derbyshire Dales",
+     "EV chargers"
+    ],
+    "value": 134.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000035",
+     "Derbyshire Dales",
+     "50kW+ EV chargers"
+    ],
+    "value": 31.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000017",
+     "Doncaster",
+     "EV chargers"
+    ],
+    "value": 312.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000017",
+     "Doncaster",
+     "50kW+ EV chargers"
+    ],
+    "value": 135.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000059",
+     "Dorset",
+     "EV chargers"
+    ],
+    "value": 745.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000059",
+     "Dorset",
+     "50kW+ EV chargers"
+    ],
+    "value": 232.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000108",
+     "Dover",
+     "EV chargers"
+    ],
+    "value": 161.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000108",
+     "Dover",
+     "50kW+ EV chargers"
+    ],
+    "value": 73.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000027",
+     "Dudley",
+     "EV chargers"
+    ],
+    "value": 347.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000027",
+     "Dudley",
+     "50kW+ EV chargers"
+    ],
+    "value": 158.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000009",
+     "Ealing",
+     "EV chargers"
+    ],
+    "value": 1054.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000009",
+     "Ealing",
+     "50kW+ EV chargers"
+    ],
+    "value": 101.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000009",
+     "East Cambridgeshire",
+     "EV chargers"
+    ],
+    "value": 97.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000009",
+     "East Cambridgeshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 17.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000040",
+     "East Devon",
+     "EV chargers"
+    ],
+    "value": 313.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000040",
+     "East Devon",
+     "50kW+ EV chargers"
+    ],
+    "value": 90.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000085",
+     "East Hampshire",
+     "EV chargers"
+    ],
+    "value": 113.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000085",
+     "East Hampshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 53.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000242",
+     "East Hertfordshire",
+     "EV chargers"
+    ],
+    "value": 221.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000242",
+     "East Hertfordshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 30.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000137",
+     "East Lindsey",
+     "EV chargers"
+    ],
+    "value": 223.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000137",
+     "East Lindsey",
+     "50kW+ EV chargers"
+    ],
+    "value": 39.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000011",
+     "East Riding of Yorkshire",
+     "EV chargers"
+    ],
+    "value": 417.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000011",
+     "East Riding of Yorkshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 79.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000193",
+     "East Staffordshire",
+     "EV chargers"
+    ],
+    "value": 183.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000193",
+     "East Staffordshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 67.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000244",
+     "East Suffolk",
+     "EV chargers"
+    ],
+    "value": 380.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000244",
+     "East Suffolk",
+     "50kW+ EV chargers"
+    ],
+    "value": 116.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000061",
+     "Eastbourne",
+     "EV chargers"
+    ],
+    "value": 123.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000061",
+     "Eastbourne",
+     "50kW+ EV chargers"
+    ],
+    "value": 49.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000086",
+     "Eastleigh",
+     "EV chargers"
+    ],
+    "value": 193.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000086",
+     "Eastleigh",
+     "50kW+ EV chargers"
+    ],
+    "value": 43.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000207",
+     "Elmbridge",
+     "EV chargers"
+    ],
+    "value": 302.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000207",
+     "Elmbridge",
+     "50kW+ EV chargers"
+    ],
+    "value": 121.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000010",
+     "Enfield",
+     "EV chargers"
+    ],
+    "value": 512.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000010",
+     "Enfield",
+     "50kW+ EV chargers"
+    ],
+    "value": 117.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000072",
+     "Epping Forest",
+     "EV chargers"
+    ],
+    "value": 177.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000072",
+     "Epping Forest",
+     "50kW+ EV chargers"
+    ],
+    "value": 118.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000208",
+     "Epsom and Ewell",
+     "EV chargers"
+    ],
+    "value": 204.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000208",
+     "Epsom and Ewell",
+     "50kW+ EV chargers"
+    ],
+    "value": 14.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000036",
+     "Erewash",
+     "EV chargers"
+    ],
+    "value": 98.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000036",
+     "Erewash",
+     "50kW+ EV chargers"
+    ],
+    "value": 53.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000041",
+     "Exeter",
+     "EV chargers"
+    ],
+    "value": 374.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000041",
+     "Exeter",
+     "50kW+ EV chargers"
+    ],
+    "value": 182.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000087",
+     "Fareham",
+     "EV chargers"
+    ],
+    "value": 75.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000087",
+     "Fareham",
+     "50kW+ EV chargers"
+    ],
+    "value": 32.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000010",
+     "Fenland",
+     "EV chargers"
+    ],
+    "value": 59.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000010",
+     "Fenland",
+     "50kW+ EV chargers"
+    ],
+    "value": 12.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000112",
+     "Folkestone and Hythe",
+     "EV chargers"
+    ],
+    "value": 243.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000112",
+     "Folkestone and Hythe",
+     "50kW+ EV chargers"
+    ],
+    "value": 82.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000080",
+     "Forest of Dean",
+     "EV chargers"
+    ],
+    "value": 173.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000080",
+     "Forest of Dean",
+     "50kW+ EV chargers"
+    ],
+    "value": 25.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000119",
+     "Fylde",
+     "EV chargers"
+    ],
+    "value": 113.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000119",
+     "Fylde",
+     "50kW+ EV chargers"
+    ],
+    "value": 58.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000037",
+     "Gateshead",
+     "EV chargers"
+    ],
+    "value": 386.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000037",
+     "Gateshead",
+     "50kW+ EV chargers"
+    ],
+    "value": 165.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000173",
+     "Gedling",
+     "EV chargers"
+    ],
+    "value": 119.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000173",
+     "Gedling",
+     "50kW+ EV chargers"
+    ],
+    "value": 26.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000081",
+     "Gloucester",
+     "EV chargers"
+    ],
+    "value": 201.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000081",
+     "Gloucester",
+     "50kW+ EV chargers"
+    ],
+    "value": 48.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000088",
+     "Gosport",
+     "EV chargers"
+    ],
+    "value": 81.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000088",
+     "Gosport",
+     "50kW+ EV chargers"
+    ],
+    "value": 33.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000109",
+     "Gravesham",
+     "EV chargers"
+    ],
+    "value": 96.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000109",
+     "Gravesham",
+     "50kW+ EV chargers"
+    ],
+    "value": 28.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000145",
+     "Great Yarmouth",
+     "EV chargers"
+    ],
+    "value": 210.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000145",
+     "Great Yarmouth",
+     "50kW+ EV chargers"
+    ],
+    "value": 47.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000011",
+     "Greenwich",
+     "EV chargers"
+    ],
+    "value": 317.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000011",
+     "Greenwich",
+     "50kW+ EV chargers"
+    ],
+    "value": 123.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000209",
+     "Guildford",
+     "EV chargers"
+    ],
+    "value": 341.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000209",
+     "Guildford",
+     "50kW+ EV chargers"
+    ],
+    "value": 60.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000012",
+     "Hackney",
+     "EV chargers"
+    ],
+    "value": 1801.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000012",
+     "Hackney",
+     "50kW+ EV chargers"
+    ],
+    "value": 72.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000006",
+     "Halton",
+     "EV chargers"
+    ],
+    "value": 100.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000006",
+     "Halton",
+     "50kW+ EV chargers"
+    ],
+    "value": 11.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000013",
+     "Hammersmith and Fulham",
+     "EV chargers"
+    ],
+    "value": 2627.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000013",
+     "Hammersmith and Fulham",
+     "50kW+ EV chargers"
+    ],
+    "value": 90.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000131",
+     "Harborough",
+     "EV chargers"
+    ],
+    "value": 145.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000131",
+     "Harborough",
+     "50kW+ EV chargers"
+    ],
+    "value": 43.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000014",
+     "Haringey",
+     "EV chargers"
+    ],
+    "value": 357.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000014",
+     "Haringey",
+     "50kW+ EV chargers"
+    ],
+    "value": 68.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000073",
+     "Harlow",
+     "EV chargers"
+    ],
+    "value": 72.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000073",
+     "Harlow",
+     "50kW+ EV chargers"
+    ],
+    "value": 15.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000015",
+     "Harrow",
+     "EV chargers"
+    ],
+    "value": 338.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000015",
+     "Harrow",
+     "50kW+ EV chargers"
+    ],
+    "value": 53.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000089",
+     "Hart",
+     "EV chargers"
+    ],
+    "value": 253.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000089",
+     "Hart",
+     "50kW+ EV chargers"
+    ],
+    "value": 125.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000001",
+     "Hartlepool",
+     "EV chargers"
+    ],
+    "value": 90.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000001",
+     "Hartlepool",
+     "50kW+ EV chargers"
+    ],
+    "value": 20.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000062",
+     "Hastings",
+     "EV chargers"
+    ],
+    "value": 49.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000062",
+     "Hastings",
+     "50kW+ EV chargers"
+    ],
+    "value": 24.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000090",
+     "Havant",
+     "EV chargers"
+    ],
+    "value": 97.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000090",
+     "Havant",
+     "50kW+ EV chargers"
+    ],
+    "value": 47.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000016",
+     "Havering",
+     "EV chargers"
+    ],
+    "value": 292.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000016",
+     "Havering",
+     "50kW+ EV chargers"
+    ],
+    "value": 109.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000019",
+     "Herefordshire, County of",
+     "EV chargers"
+    ],
+    "value": 174.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000019",
+     "Herefordshire, County of",
+     "50kW+ EV chargers"
+    ],
+    "value": 34.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000098",
+     "Hertsmere",
+     "EV chargers"
+    ],
+    "value": 256.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000098",
+     "Hertsmere",
+     "50kW+ EV chargers"
+    ],
+    "value": 165.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000037",
+     "High Peak",
+     "EV chargers"
+    ],
+    "value": 97.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000037",
+     "High Peak",
+     "50kW+ EV chargers"
+    ],
+    "value": 26.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000017",
+     "Hillingdon",
+     "EV chargers"
+    ],
+    "value": 416.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000017",
+     "Hillingdon",
+     "50kW+ EV chargers"
+    ],
+    "value": 169.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000132",
+     "Hinckley and Bosworth",
+     "EV chargers"
+    ],
+    "value": 106.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000132",
+     "Hinckley and Bosworth",
+     "50kW+ EV chargers"
+    ],
+    "value": 20.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000227",
+     "Horsham",
+     "EV chargers"
+    ],
+    "value": 302.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000227",
+     "Horsham",
+     "50kW+ EV chargers"
+    ],
+    "value": 49.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000018",
+     "Hounslow",
+     "EV chargers"
+    ],
+    "value": 688.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000018",
+     "Hounslow",
+     "50kW+ EV chargers"
+    ],
+    "value": 157.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000011",
+     "Huntingdonshire",
+     "EV chargers"
+    ],
+    "value": 321.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000011",
+     "Huntingdonshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 182.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000120",
+     "Hyndburn",
+     "EV chargers"
+    ],
+    "value": 52.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000120",
+     "Hyndburn",
+     "50kW+ EV chargers"
+    ],
+    "value": 19.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000202",
+     "Ipswich",
+     "EV chargers"
+    ],
+    "value": 501.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000202",
+     "Ipswich",
+     "50kW+ EV chargers"
+    ],
+    "value": 86.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000046",
+     "Isle of Wight",
+     "EV chargers"
+    ],
+    "value": 188.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000046",
+     "Isle of Wight",
+     "50kW+ EV chargers"
+    ],
+    "value": 34.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000053",
+     "Isles of Scilly",
+     "EV chargers"
+    ],
+    "value": 16.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000053",
+     "Isles of Scilly",
+     "50kW+ EV chargers"
+    ],
+    "value": 0.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000019",
+     "Islington",
+     "EV chargers"
+    ],
+    "value": 866.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000019",
+     "Islington",
+     "50kW+ EV chargers"
+    ],
+    "value": 53.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000020",
+     "Kensington and Chelsea",
+     "EV chargers"
+    ],
+    "value": 929.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000020",
+     "Kensington and Chelsea",
+     "50kW+ EV chargers"
+    ],
+    "value": 7.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000146",
+     "King's Lynn and West Norfolk",
+     "EV chargers"
+    ],
+    "value": 287.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000146",
+     "King's Lynn and West Norfolk",
+     "50kW+ EV chargers"
+    ],
+    "value": 96.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000010",
+     "Kingston upon Hull, City of",
+     "EV chargers"
+    ],
+    "value": 245.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000010",
+     "Kingston upon Hull, City of",
+     "50kW+ EV chargers"
+    ],
+    "value": 81.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000021",
+     "Kingston upon Thames",
+     "EV chargers"
+    ],
+    "value": 420.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000021",
+     "Kingston upon Thames",
+     "50kW+ EV chargers"
+    ],
+    "value": 73.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000034",
+     "Kirklees",
+     "EV chargers"
+    ],
+    "value": 289.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000034",
+     "Kirklees",
+     "50kW+ EV chargers"
+    ],
+    "value": 119.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000011",
+     "Knowsley",
+     "EV chargers"
+    ],
+    "value": 90.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000011",
+     "Knowsley",
+     "50kW+ EV chargers"
+    ],
+    "value": 57.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000022",
+     "Lambeth",
+     "EV chargers"
+    ],
+    "value": 774.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000022",
+     "Lambeth",
+     "50kW+ EV chargers"
+    ],
+    "value": 63.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000121",
+     "Lancaster",
+     "EV chargers"
+    ],
+    "value": 203.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000121",
+     "Lancaster",
+     "50kW+ EV chargers"
+    ],
+    "value": 58.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000035",
+     "Leeds",
+     "EV chargers"
+    ],
+    "value": 1135.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000035",
+     "Leeds",
+     "50kW+ EV chargers"
+    ],
+    "value": 293.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000016",
+     "Leicester",
+     "EV chargers"
+    ],
+    "value": 344.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000016",
+     "Leicester",
+     "50kW+ EV chargers"
+    ],
+    "value": 100.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000063",
+     "Lewes",
+     "EV chargers"
+    ],
+    "value": 146.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000063",
+     "Lewes",
+     "50kW+ EV chargers"
+    ],
+    "value": 13.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000023",
+     "Lewisham",
+     "EV chargers"
+    ],
+    "value": 486.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000023",
+     "Lewisham",
+     "50kW+ EV chargers"
+    ],
+    "value": 104.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000194",
+     "Lichfield",
+     "EV chargers"
+    ],
+    "value": 96.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000194",
+     "Lichfield",
+     "50kW+ EV chargers"
+    ],
+    "value": 50.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000138",
+     "Lincoln",
+     "EV chargers"
+    ],
+    "value": 180.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000138",
+     "Lincoln",
+     "50kW+ EV chargers"
+    ],
+    "value": 49.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000012",
+     "Liverpool",
+     "EV chargers"
+    ],
+    "value": 1014.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000012",
+     "Liverpool",
+     "50kW+ EV chargers"
+    ],
+    "value": 104.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000032",
+     "Luton",
+     "EV chargers"
+    ],
+    "value": 182.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000032",
+     "Luton",
+     "50kW+ EV chargers"
+    ],
+    "value": 63.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000110",
+     "Maidstone",
+     "EV chargers"
+    ],
+    "value": 172.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000110",
+     "Maidstone",
+     "50kW+ EV chargers"
+    ],
+    "value": 88.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000074",
+     "Maldon",
+     "EV chargers"
+    ],
+    "value": 42.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000074",
+     "Maldon",
+     "50kW+ EV chargers"
+    ],
+    "value": 17.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000235",
+     "Malvern Hills",
+     "EV chargers"
+    ],
+    "value": 103.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000235",
+     "Malvern Hills",
+     "50kW+ EV chargers"
+    ],
+    "value": 11.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000003",
+     "Manchester",
+     "EV chargers"
+    ],
+    "value": 782.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000003",
+     "Manchester",
+     "50kW+ EV chargers"
+    ],
+    "value": 209.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000174",
+     "Mansfield",
+     "EV chargers"
+    ],
+    "value": 96.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000174",
+     "Mansfield",
+     "50kW+ EV chargers"
+    ],
+    "value": 68.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000035",
+     "Medway",
+     "EV chargers"
+    ],
+    "value": 246.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000035",
+     "Medway",
+     "50kW+ EV chargers"
+    ],
+    "value": 98.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000133",
+     "Melton",
+     "EV chargers"
+    ],
+    "value": 34.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000133",
+     "Melton",
+     "50kW+ EV chargers"
+    ],
+    "value": 6.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000024",
+     "Merton",
+     "EV chargers"
+    ],
+    "value": 960.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000024",
+     "Merton",
+     "50kW+ EV chargers"
+    ],
+    "value": 39.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000042",
+     "Mid Devon",
+     "EV chargers"
+    ],
+    "value": 77.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000042",
+     "Mid Devon",
+     "50kW+ EV chargers"
+    ],
+    "value": 37.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000203",
+     "Mid Suffolk",
+     "EV chargers"
+    ],
+    "value": 153.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000203",
+     "Mid Suffolk",
+     "50kW+ EV chargers"
+    ],
+    "value": 39.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000228",
+     "Mid Sussex",
+     "EV chargers"
+    ],
+    "value": 289.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000228",
+     "Mid Sussex",
+     "50kW+ EV chargers"
+    ],
+    "value": 54.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000002",
+     "Middlesbrough",
+     "EV chargers"
+    ],
+    "value": 142.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000002",
+     "Middlesbrough",
+     "50kW+ EV chargers"
+    ],
+    "value": 39.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000042",
+     "Milton Keynes",
+     "EV chargers"
+    ],
+    "value": 996.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000042",
+     "Milton Keynes",
+     "50kW+ EV chargers"
+    ],
+    "value": 314.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000210",
+     "Mole Valley",
+     "EV chargers"
+    ],
+    "value": 287.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000210",
+     "Mole Valley",
+     "50kW+ EV chargers"
+    ],
+    "value": 44.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000091",
+     "New Forest",
+     "EV chargers"
+    ],
+    "value": 312.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000091",
+     "New Forest",
+     "50kW+ EV chargers"
+    ],
+    "value": 123.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000175",
+     "Newark and Sherwood",
+     "EV chargers"
+    ],
+    "value": 165.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000175",
+     "Newark and Sherwood",
+     "50kW+ EV chargers"
+    ],
+    "value": 94.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000021",
+     "Newcastle upon Tyne",
+     "EV chargers"
+    ],
+    "value": 376.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000021",
+     "Newcastle upon Tyne",
+     "50kW+ EV chargers"
+    ],
+    "value": 89.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000195",
+     "Newcastle-under-Lyme",
+     "EV chargers"
+    ],
+    "value": 212.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000195",
+     "Newcastle-under-Lyme",
+     "50kW+ EV chargers"
+    ],
+    "value": 83.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000025",
+     "Newham",
+     "EV chargers"
+    ],
+    "value": 639.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000025",
+     "Newham",
+     "50kW+ EV chargers"
+    ],
+    "value": 54.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000043",
+     "North Devon",
+     "EV chargers"
+    ],
+    "value": 244.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000043",
+     "North Devon",
+     "50kW+ EV chargers"
+    ],
+    "value": 73.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000038",
+     "North East Derbyshire",
+     "EV chargers"
+    ],
+    "value": 42.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000038",
+     "North East Derbyshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 7.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000012",
+     "North East Lincolnshire",
+     "EV chargers"
+    ],
+    "value": 118.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000012",
+     "North East Lincolnshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 57.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000099",
+     "North Hertfordshire",
+     "EV chargers"
+    ],
+    "value": 177.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000099",
+     "North Hertfordshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 86.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000139",
+     "North Kesteven",
+     "EV chargers"
+    ],
+    "value": 124.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000139",
+     "North Kesteven",
+     "50kW+ EV chargers"
+    ],
+    "value": 65.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000013",
+     "North Lincolnshire",
+     "EV chargers"
+    ],
+    "value": 184.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000013",
+     "North Lincolnshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 56.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000147",
+     "North Norfolk",
+     "EV chargers"
+    ],
+    "value": 251.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000147",
+     "North Norfolk",
+     "50kW+ EV chargers"
+    ],
+    "value": 30.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000061",
+     "North Northamptonshire",
+     "EV chargers"
+    ],
+    "value": 493.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000061",
+     "North Northamptonshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 176.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000024",
+     "North Somerset",
+     "EV chargers"
+    ],
+    "value": 220.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000024",
+     "North Somerset",
+     "50kW+ EV chargers"
+    ],
+    "value": 67.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000022",
+     "North Tyneside",
+     "EV chargers"
+    ],
+    "value": 149.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000022",
+     "North Tyneside",
+     "50kW+ EV chargers"
+    ],
+    "value": 77.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000218",
+     "North Warwickshire",
+     "EV chargers"
+    ],
+    "value": 111.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000218",
+     "North Warwickshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 61.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000134",
+     "North West Leicestershire",
+     "EV chargers"
+    ],
+    "value": 173.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000134",
+     "North West Leicestershire",
+     "50kW+ EV chargers"
+    ],
+    "value": 48.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000065",
+     "North Yorkshire",
+     "EV chargers"
+    ],
+    "value": 1154.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000065",
+     "North Yorkshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 293.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000057",
+     "Northumberland",
+     "EV chargers"
+    ],
+    "value": 791.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000057",
+     "Northumberland",
+     "50kW+ EV chargers"
+    ],
+    "value": 164.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000148",
+     "Norwich",
+     "EV chargers"
+    ],
+    "value": 295.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000148",
+     "Norwich",
+     "50kW+ EV chargers"
+    ],
+    "value": 61.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000018",
+     "Nottingham",
+     "EV chargers"
+    ],
+    "value": 514.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000018",
+     "Nottingham",
+     "50kW+ EV chargers"
+    ],
+    "value": 169.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000219",
+     "Nuneaton and Bedworth",
+     "EV chargers"
+    ],
+    "value": 82.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000219",
+     "Nuneaton and Bedworth",
+     "50kW+ EV chargers"
+    ],
+    "value": 48.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000135",
+     "Oadby and Wigston",
+     "EV chargers"
+    ],
+    "value": 81.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000135",
+     "Oadby and Wigston",
+     "50kW+ EV chargers"
+    ],
+    "value": 13.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000004",
+     "Oldham",
+     "EV chargers"
+    ],
+    "value": 176.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000004",
+     "Oldham",
+     "50kW+ EV chargers"
+    ],
+    "value": 105.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000178",
+     "Oxford",
+     "EV chargers"
+    ],
+    "value": 262.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000178",
+     "Oxford",
+     "50kW+ EV chargers"
+    ],
+    "value": 53.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000122",
+     "Pendle",
+     "EV chargers"
+    ],
+    "value": 61.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000122",
+     "Pendle",
+     "50kW+ EV chargers"
+    ],
+    "value": 34.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000031",
+     "Peterborough",
+     "EV chargers"
+    ],
+    "value": 286.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000031",
+     "Peterborough",
+     "50kW+ EV chargers"
+    ],
+    "value": 96.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000026",
+     "Plymouth",
+     "EV chargers"
+    ],
+    "value": 479.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000026",
+     "Plymouth",
+     "50kW+ EV chargers"
+    ],
+    "value": 164.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000044",
+     "Portsmouth",
+     "EV chargers"
+    ],
+    "value": 428.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000044",
+     "Portsmouth",
+     "50kW+ EV chargers"
+    ],
+    "value": 51.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000123",
+     "Preston",
+     "EV chargers"
+    ],
+    "value": 125.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000123",
+     "Preston",
+     "50kW+ EV chargers"
+    ],
+    "value": 58.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000038",
+     "Reading",
+     "EV chargers"
+    ],
+    "value": 509.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000038",
+     "Reading",
+     "50kW+ EV chargers"
+    ],
+    "value": 66.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000026",
+     "Redbridge",
+     "EV chargers"
+    ],
+    "value": 635.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000026",
+     "Redbridge",
+     "50kW+ EV chargers"
+    ],
+    "value": 73.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000003",
+     "Redcar and Cleveland",
+     "EV chargers"
+    ],
+    "value": 150.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000003",
+     "Redcar and Cleveland",
+     "50kW+ EV chargers"
+    ],
+    "value": 33.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000236",
+     "Redditch",
+     "EV chargers"
+    ],
+    "value": 73.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000236",
+     "Redditch",
+     "50kW+ EV chargers"
+    ],
+    "value": 37.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000211",
+     "Reigate and Banstead",
+     "EV chargers"
+    ],
+    "value": 254.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000211",
+     "Reigate and Banstead",
+     "50kW+ EV chargers"
+    ],
+    "value": 35.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000124",
+     "Ribble Valley",
+     "EV chargers"
+    ],
+    "value": 90.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000124",
+     "Ribble Valley",
+     "50kW+ EV chargers"
+    ],
+    "value": 5.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000027",
+     "Richmond upon Thames",
+     "EV chargers"
+    ],
+    "value": 1298.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000027",
+     "Richmond upon Thames",
+     "50kW+ EV chargers"
+    ],
+    "value": 43.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000005",
+     "Rochdale",
+     "EV chargers"
+    ],
+    "value": 177.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000005",
+     "Rochdale",
+     "50kW+ EV chargers"
+    ],
+    "value": 120.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000075",
+     "Rochford",
+     "EV chargers"
+    ],
+    "value": 75.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000075",
+     "Rochford",
+     "50kW+ EV chargers"
+    ],
+    "value": 35.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000125",
+     "Rossendale",
+     "EV chargers"
+    ],
+    "value": 132.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000125",
+     "Rossendale",
+     "50kW+ EV chargers"
+    ],
+    "value": 47.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000064",
+     "Rother",
+     "EV chargers"
+    ],
+    "value": 66.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000064",
+     "Rother",
+     "50kW+ EV chargers"
+    ],
+    "value": 23.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000018",
+     "Rotherham",
+     "EV chargers"
+    ],
+    "value": 384.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000018",
+     "Rotherham",
+     "50kW+ EV chargers"
+    ],
+    "value": 155.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000220",
+     "Rugby",
+     "EV chargers"
+    ],
+    "value": 201.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000220",
+     "Rugby",
+     "50kW+ EV chargers"
+    ],
+    "value": 98.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000212",
+     "Runnymede",
+     "EV chargers"
+    ],
+    "value": 264.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000212",
+     "Runnymede",
+     "50kW+ EV chargers"
+    ],
+    "value": 27.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000176",
+     "Rushcliffe",
+     "EV chargers"
+    ],
+    "value": 194.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000176",
+     "Rushcliffe",
+     "50kW+ EV chargers"
+    ],
+    "value": 92.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000092",
+     "Rushmoor",
+     "EV chargers"
+    ],
+    "value": 167.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000092",
+     "Rushmoor",
+     "50kW+ EV chargers"
+    ],
+    "value": 36.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000017",
+     "Rutland",
+     "EV chargers"
+    ],
+    "value": 76.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000017",
+     "Rutland",
+     "50kW+ EV chargers"
+    ],
+    "value": 11.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000006",
+     "Salford",
+     "EV chargers"
+    ],
+    "value": 280.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000006",
+     "Salford",
+     "50kW+ EV chargers"
+    ],
+    "value": 65.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000028",
+     "Sandwell",
+     "EV chargers"
+    ],
+    "value": 327.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000028",
+     "Sandwell",
+     "50kW+ EV chargers"
+    ],
+    "value": 137.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000014",
+     "Sefton",
+     "EV chargers"
+    ],
+    "value": 177.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000014",
+     "Sefton",
+     "50kW+ EV chargers"
+    ],
+    "value": 83.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000111",
+     "Sevenoaks",
+     "EV chargers"
+    ],
+    "value": 123.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000111",
+     "Sevenoaks",
+     "50kW+ EV chargers"
+    ],
+    "value": 29.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000039",
+     "Sheffield",
+     "EV chargers"
+    ],
+    "value": 546.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000039",
+     "Sheffield",
+     "50kW+ EV chargers"
+    ],
+    "value": 197.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000051",
+     "Shropshire",
+     "EV chargers"
+    ],
+    "value": 545.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000051",
+     "Shropshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 127.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000039",
+     "Slough",
+     "EV chargers"
+    ],
+    "value": 153.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000039",
+     "Slough",
+     "50kW+ EV chargers"
+    ],
+    "value": 52.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000029",
+     "Solihull",
+     "EV chargers"
+    ],
+    "value": 570.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000029",
+     "Solihull",
+     "50kW+ EV chargers"
+    ],
+    "value": 147.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000066",
+     "Somerset",
+     "EV chargers"
+    ],
+    "value": 843.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000066",
+     "Somerset",
+     "50kW+ EV chargers"
+    ],
+    "value": 287.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000012",
+     "South Cambridgeshire",
+     "EV chargers"
+    ],
+    "value": 366.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000012",
+     "South Cambridgeshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 122.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000039",
+     "South Derbyshire",
+     "EV chargers"
+    ],
+    "value": 144.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000039",
+     "South Derbyshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 25.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000025",
+     "South Gloucestershire",
+     "EV chargers"
+    ],
+    "value": 369.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000025",
+     "South Gloucestershire",
+     "50kW+ EV chargers"
+    ],
+    "value": 250.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000044",
+     "South Hams",
+     "EV chargers"
+    ],
+    "value": 145.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000044",
+     "South Hams",
+     "50kW+ EV chargers"
+    ],
+    "value": 26.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000140",
+     "South Holland",
+     "EV chargers"
+    ],
+    "value": 76.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000140",
+     "South Holland",
+     "50kW+ EV chargers"
+    ],
+    "value": 17.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000141",
+     "South Kesteven",
+     "EV chargers"
+    ],
+    "value": 209.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000141",
+     "South Kesteven",
+     "50kW+ EV chargers"
+    ],
+    "value": 105.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000149",
+     "South Norfolk",
+     "EV chargers"
+    ],
+    "value": 197.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000149",
+     "South Norfolk",
+     "50kW+ EV chargers"
+    ],
+    "value": 32.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000179",
+     "South Oxfordshire",
+     "EV chargers"
+    ],
+    "value": 189.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000179",
+     "South Oxfordshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 38.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000126",
+     "South Ribble",
+     "EV chargers"
+    ],
+    "value": 198.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000126",
+     "South Ribble",
+     "50kW+ EV chargers"
+    ],
+    "value": 85.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000196",
+     "South Staffordshire",
+     "EV chargers"
+    ],
+    "value": 141.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000196",
+     "South Staffordshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 98.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000023",
+     "South Tyneside",
+     "EV chargers"
+    ],
+    "value": 287.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000023",
+     "South Tyneside",
+     "50kW+ EV chargers"
+    ],
+    "value": 37.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000045",
+     "Southampton",
+     "EV chargers"
+    ],
+    "value": 172.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000045",
+     "Southampton",
+     "50kW+ EV chargers"
+    ],
+    "value": 34.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000033",
+     "Southend-on-Sea",
+     "EV chargers"
+    ],
+    "value": 105.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000033",
+     "Southend-on-Sea",
+     "50kW+ EV chargers"
+    ],
+    "value": 51.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000028",
+     "Southwark",
+     "EV chargers"
+    ],
+    "value": 1949.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000028",
+     "Southwark",
+     "50kW+ EV chargers"
+    ],
+    "value": 75.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000213",
+     "Spelthorne",
+     "EV chargers"
+    ],
+    "value": 203.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000213",
+     "Spelthorne",
+     "50kW+ EV chargers"
+    ],
+    "value": 23.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000240",
+     "St Albans",
+     "EV chargers"
+    ],
+    "value": 167.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000240",
+     "St Albans",
+     "50kW+ EV chargers"
+    ],
+    "value": 71.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000013",
+     "St. Helens",
+     "EV chargers"
+    ],
+    "value": 143.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000013",
+     "St. Helens",
+     "50kW+ EV chargers"
+    ],
+    "value": 77.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000197",
+     "Stafford",
+     "EV chargers"
+    ],
+    "value": 211.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000197",
+     "Stafford",
+     "50kW+ EV chargers"
+    ],
+    "value": 122.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000198",
+     "Staffordshire Moorlands",
+     "EV chargers"
+    ],
+    "value": 107.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000198",
+     "Staffordshire Moorlands",
+     "50kW+ EV chargers"
+    ],
+    "value": 12.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000243",
+     "Stevenage",
+     "EV chargers"
+    ],
+    "value": 171.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000243",
+     "Stevenage",
+     "50kW+ EV chargers"
+    ],
+    "value": 69.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000007",
+     "Stockport",
+     "EV chargers"
+    ],
+    "value": 355.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000007",
+     "Stockport",
+     "50kW+ EV chargers"
+    ],
+    "value": 240.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000004",
+     "Stockton-on-Tees",
+     "EV chargers"
+    ],
+    "value": 285.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000004",
+     "Stockton-on-Tees",
+     "50kW+ EV chargers"
+    ],
+    "value": 67.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000021",
+     "Stoke-on-Trent",
+     "EV chargers"
+    ],
+    "value": 285.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000021",
+     "Stoke-on-Trent",
+     "50kW+ EV chargers"
+    ],
+    "value": 155.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000221",
+     "Stratford-on-Avon",
+     "EV chargers"
+    ],
+    "value": 302.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000221",
+     "Stratford-on-Avon",
+     "50kW+ EV chargers"
+    ],
+    "value": 105.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000082",
+     "Stroud",
+     "EV chargers"
+    ],
+    "value": 289.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000082",
+     "Stroud",
+     "50kW+ EV chargers"
+    ],
+    "value": 164.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000024",
+     "Sunderland",
+     "EV chargers"
+    ],
+    "value": 606.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000024",
+     "Sunderland",
+     "50kW+ EV chargers"
+    ],
+    "value": 148.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000214",
+     "Surrey Heath",
+     "EV chargers"
+    ],
+    "value": 231.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000214",
+     "Surrey Heath",
+     "50kW+ EV chargers"
+    ],
+    "value": 38.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000029",
+     "Sutton",
+     "EV chargers"
+    ],
+    "value": 253.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000029",
+     "Sutton",
+     "50kW+ EV chargers"
+    ],
+    "value": 78.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000113",
+     "Swale",
+     "EV chargers"
+    ],
+    "value": 169.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000113",
+     "Swale",
+     "50kW+ EV chargers"
+    ],
+    "value": 72.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000030",
+     "Swindon",
+     "EV chargers"
+    ],
+    "value": 335.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000030",
+     "Swindon",
+     "50kW+ EV chargers"
+    ],
+    "value": 140.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000008",
+     "Tameside",
+     "EV chargers"
+    ],
+    "value": 163.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000008",
+     "Tameside",
+     "50kW+ EV chargers"
+    ],
+    "value": 110.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000199",
+     "Tamworth",
+     "EV chargers"
+    ],
+    "value": 105.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000199",
+     "Tamworth",
+     "50kW+ EV chargers"
+    ],
+    "value": 78.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000215",
+     "Tandridge",
+     "EV chargers"
+    ],
+    "value": 128.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000215",
+     "Tandridge",
+     "50kW+ EV chargers"
+    ],
+    "value": 23.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000045",
+     "Teignbridge",
+     "EV chargers"
+    ],
+    "value": 210.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000045",
+     "Teignbridge",
+     "50kW+ EV chargers"
+    ],
+    "value": 68.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000020",
+     "Telford and Wrekin",
+     "EV chargers"
+    ],
+    "value": 304.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000020",
+     "Telford and Wrekin",
+     "50kW+ EV chargers"
+    ],
+    "value": 111.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000076",
+     "Tendring",
+     "EV chargers"
+    ],
+    "value": 139.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000076",
+     "Tendring",
+     "50kW+ EV chargers"
+    ],
+    "value": 97.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000093",
+     "Test Valley",
+     "EV chargers"
+    ],
+    "value": 163.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000093",
+     "Test Valley",
+     "50kW+ EV chargers"
+    ],
+    "value": 62.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000083",
+     "Tewkesbury",
+     "EV chargers"
+    ],
+    "value": 177.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000083",
+     "Tewkesbury",
+     "50kW+ EV chargers"
+    ],
+    "value": 45.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000114",
+     "Thanet",
+     "EV chargers"
+    ],
+    "value": 139.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000114",
+     "Thanet",
+     "50kW+ EV chargers"
+    ],
+    "value": 49.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000102",
+     "Three Rivers",
+     "EV chargers"
+    ],
+    "value": 160.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000102",
+     "Three Rivers",
+     "50kW+ EV chargers"
+    ],
+    "value": 28.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000034",
+     "Thurrock",
+     "EV chargers"
+    ],
+    "value": 208.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000034",
+     "Thurrock",
+     "50kW+ EV chargers"
+    ],
+    "value": 106.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000115",
+     "Tonbridge and Malling",
+     "EV chargers"
+    ],
+    "value": 185.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000115",
+     "Tonbridge and Malling",
+     "50kW+ EV chargers"
+    ],
+    "value": 55.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000027",
+     "Torbay",
+     "EV chargers"
+    ],
+    "value": 150.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000027",
+     "Torbay",
+     "50kW+ EV chargers"
+    ],
+    "value": 50.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000046",
+     "Torridge",
+     "EV chargers"
+    ],
+    "value": 90.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000046",
+     "Torridge",
+     "50kW+ EV chargers"
+    ],
+    "value": 11.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000030",
+     "Tower Hamlets",
+     "EV chargers"
+    ],
+    "value": 2583.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000030",
+     "Tower Hamlets",
+     "50kW+ EV chargers"
+    ],
+    "value": 92.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000009",
+     "Trafford",
+     "EV chargers"
+    ],
+    "value": 465.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000009",
+     "Trafford",
+     "50kW+ EV chargers"
+    ],
+    "value": 189.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000116",
+     "Tunbridge Wells",
+     "EV chargers"
+    ],
+    "value": 148.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000116",
+     "Tunbridge Wells",
+     "50kW+ EV chargers"
+    ],
+    "value": 61.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000077",
+     "Uttlesford",
+     "EV chargers"
+    ],
+    "value": 156.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000077",
+     "Uttlesford",
+     "50kW+ EV chargers"
+    ],
+    "value": 94.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000180",
+     "Vale of White Horse",
+     "EV chargers"
+    ],
+    "value": 276.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000180",
+     "Vale of White Horse",
+     "50kW+ EV chargers"
+    ],
+    "value": 64.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000036",
+     "Wakefield",
+     "EV chargers"
+    ],
+    "value": 387.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000036",
+     "Wakefield",
+     "50kW+ EV chargers"
+    ],
+    "value": 255.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000030",
+     "Walsall",
+     "EV chargers"
+    ],
+    "value": 189.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000030",
+     "Walsall",
+     "50kW+ EV chargers"
+    ],
+    "value": 58.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000031",
+     "Waltham Forest",
+     "EV chargers"
+    ],
+    "value": 1858.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000031",
+     "Waltham Forest",
+     "50kW+ EV chargers"
+    ],
+    "value": 68.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000032",
+     "Wandsworth",
+     "EV chargers"
+    ],
+    "value": 1804.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000032",
+     "Wandsworth",
+     "50kW+ EV chargers"
+    ],
+    "value": 67.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000007",
+     "Warrington",
+     "EV chargers"
+    ],
+    "value": 355.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000007",
+     "Warrington",
+     "50kW+ EV chargers"
+    ],
+    "value": 146.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000222",
+     "Warwick",
+     "EV chargers"
+    ],
+    "value": 316.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000222",
+     "Warwick",
+     "50kW+ EV chargers"
+    ],
+    "value": 66.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000103",
+     "Watford",
+     "EV chargers"
+    ],
+    "value": 621.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000103",
+     "Watford",
+     "50kW+ EV chargers"
+    ],
+    "value": 86.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000216",
+     "Waverley",
+     "EV chargers"
+    ],
+    "value": 250.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000216",
+     "Waverley",
+     "50kW+ EV chargers"
+    ],
+    "value": 36.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000065",
+     "Wealden",
+     "EV chargers"
+    ],
+    "value": 204.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000065",
+     "Wealden",
+     "50kW+ EV chargers"
+    ],
+    "value": 51.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000241",
+     "Welwyn Hatfield",
+     "EV chargers"
+    ],
+    "value": 423.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000241",
+     "Welwyn Hatfield",
+     "50kW+ EV chargers"
+    ],
+    "value": 46.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000037",
+     "West Berkshire",
+     "EV chargers"
+    ],
+    "value": 489.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000037",
+     "West Berkshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 194.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000047",
+     "West Devon",
+     "EV chargers"
+    ],
+    "value": 113.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000047",
+     "West Devon",
+     "50kW+ EV chargers"
+    ],
+    "value": 24.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000127",
+     "West Lancashire",
+     "EV chargers"
+    ],
+    "value": 96.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000127",
+     "West Lancashire",
+     "50kW+ EV chargers"
+    ],
+    "value": 39.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000142",
+     "West Lindsey",
+     "EV chargers"
+    ],
+    "value": 76.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000142",
+     "West Lindsey",
+     "50kW+ EV chargers"
+    ],
+    "value": 39.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000062",
+     "West Northamptonshire",
+     "EV chargers"
+    ],
+    "value": 655.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000062",
+     "West Northamptonshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 230.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000181",
+     "West Oxfordshire",
+     "EV chargers"
+    ],
+    "value": 231.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000181",
+     "West Oxfordshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 34.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000245",
+     "West Suffolk",
+     "EV chargers"
+    ],
+    "value": 470.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000245",
+     "West Suffolk",
+     "50kW+ EV chargers"
+    ],
+    "value": 106.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000033",
+     "Westminster",
+     "EV chargers"
+    ],
+    "value": 2858.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E09000033",
+     "Westminster",
+     "50kW+ EV chargers"
+    ],
+    "value": 92.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000064",
+     "Westmorland and Furness",
+     "EV chargers"
+    ],
+    "value": 661.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000064",
+     "Westmorland and Furness",
+     "50kW+ EV chargers"
+    ],
+    "value": 199.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000010",
+     "Wigan",
+     "EV chargers"
+    ],
+    "value": 258.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000010",
+     "Wigan",
+     "50kW+ EV chargers"
+    ],
+    "value": 111.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000054",
+     "Wiltshire",
+     "EV chargers"
+    ],
+    "value": 658.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000054",
+     "Wiltshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 243.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000094",
+     "Winchester",
+     "EV chargers"
+    ],
+    "value": 306.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000094",
+     "Winchester",
+     "50kW+ EV chargers"
+    ],
+    "value": 108.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000040",
+     "Windsor and Maidenhead",
+     "EV chargers"
+    ],
+    "value": 231.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000040",
+     "Windsor and Maidenhead",
+     "50kW+ EV chargers"
+    ],
+    "value": 24.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000015",
+     "Wirral",
+     "EV chargers"
+    ],
+    "value": 237.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000015",
+     "Wirral",
+     "50kW+ EV chargers"
+    ],
+    "value": 84.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000217",
+     "Woking",
+     "EV chargers"
+    ],
+    "value": 318.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000217",
+     "Woking",
+     "50kW+ EV chargers"
+    ],
+    "value": 24.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000041",
+     "Wokingham",
+     "EV chargers"
+    ],
+    "value": 309.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000041",
+     "Wokingham",
+     "50kW+ EV chargers"
+    ],
+    "value": 71.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000031",
+     "Wolverhampton",
+     "EV chargers"
+    ],
+    "value": 212.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E08000031",
+     "Wolverhampton",
+     "50kW+ EV chargers"
+    ],
+    "value": 99.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000237",
+     "Worcester",
+     "EV chargers"
+    ],
+    "value": 222.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000237",
+     "Worcester",
+     "50kW+ EV chargers"
+    ],
+    "value": 55.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000229",
+     "Worthing",
+     "EV chargers"
+    ],
+    "value": 320.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000229",
+     "Worthing",
+     "50kW+ EV chargers"
+    ],
+    "value": 30.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000238",
+     "Wychavon",
+     "EV chargers"
+    ],
+    "value": 210.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000238",
+     "Wychavon",
+     "50kW+ EV chargers"
+    ],
+    "value": 86.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000128",
+     "Wyre",
+     "EV chargers"
+    ],
+    "value": 154.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000128",
+     "Wyre",
+     "50kW+ EV chargers"
+    ],
+    "value": 57.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000239",
+     "Wyre Forest",
+     "EV chargers"
+    ],
+    "value": 80.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E07000239",
+     "Wyre Forest",
+     "50kW+ EV chargers"
+    ],
+    "value": 30.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000014",
+     "York",
+     "EV chargers"
+    ],
+    "value": 251.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "E06000014",
+     "York",
+     "50kW+ EV chargers"
+    ],
+    "value": 94.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000019",
+     "Blaenau Gwent",
+     "EV chargers"
+    ],
+    "value": 160.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000019",
+     "Blaenau Gwent",
+     "50kW+ EV chargers"
+    ],
+    "value": 35.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000013",
+     "Bridgend",
+     "EV chargers"
+    ],
+    "value": 221.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000013",
+     "Bridgend",
+     "50kW+ EV chargers"
+    ],
+    "value": 70.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000018",
+     "Caerphilly",
+     "EV chargers"
+    ],
+    "value": 196.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000018",
+     "Caerphilly",
+     "50kW+ EV chargers"
+    ],
+    "value": 34.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000015",
+     "Cardiff",
+     "EV chargers"
+    ],
+    "value": 564.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000015",
+     "Cardiff",
+     "50kW+ EV chargers"
+    ],
+    "value": 185.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000010",
+     "Carmarthenshire",
+     "EV chargers"
+    ],
+    "value": 415.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000010",
+     "Carmarthenshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 143.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000008",
+     "Ceredigion",
+     "EV chargers"
+    ],
+    "value": 211.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000008",
+     "Ceredigion",
+     "50kW+ EV chargers"
+    ],
+    "value": 42.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000003",
+     "Conwy",
+     "EV chargers"
+    ],
+    "value": 185.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000003",
+     "Conwy",
+     "50kW+ EV chargers"
+    ],
+    "value": 18.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000004",
+     "Denbighshire",
+     "EV chargers"
+    ],
+    "value": 184.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000004",
+     "Denbighshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 46.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000005",
+     "Flintshire",
+     "EV chargers"
+    ],
+    "value": 222.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000005",
+     "Flintshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 78.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000002",
+     "Gwynedd",
+     "EV chargers"
+    ],
+    "value": 507.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000002",
+     "Gwynedd",
+     "50kW+ EV chargers"
+    ],
+    "value": 55.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000001",
+     "Isle of Anglesey",
+     "EV chargers"
+    ],
+    "value": 166.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000001",
+     "Isle of Anglesey",
+     "50kW+ EV chargers"
+    ],
+    "value": 38.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000024",
+     "Merthyr Tydfil",
+     "EV chargers"
+    ],
+    "value": 88.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000024",
+     "Merthyr Tydfil",
+     "50kW+ EV chargers"
+    ],
+    "value": 12.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000021",
+     "Monmouthshire",
+     "EV chargers"
+    ],
+    "value": 265.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000021",
+     "Monmouthshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 79.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000012",
+     "Neath Port Talbot",
+     "EV chargers"
+    ],
+    "value": 110.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000012",
+     "Neath Port Talbot",
+     "50kW+ EV chargers"
+    ],
+    "value": 21.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000022",
+     "Newport",
+     "EV chargers"
+    ],
+    "value": 523.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000022",
+     "Newport",
+     "50kW+ EV chargers"
+    ],
+    "value": 116.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000009",
+     "Pembrokeshire",
+     "EV chargers"
+    ],
+    "value": 454.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000009",
+     "Pembrokeshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 65.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000023",
+     "Powys",
+     "EV chargers"
+    ],
+    "value": 387.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000023",
+     "Powys",
+     "50kW+ EV chargers"
+    ],
+    "value": 63.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000016",
+     "Rhondda Cynon Taf",
+     "EV chargers"
+    ],
+    "value": 296.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000016",
+     "Rhondda Cynon Taf",
+     "50kW+ EV chargers"
+    ],
+    "value": 49.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000011",
+     "Swansea",
+     "EV chargers"
+    ],
+    "value": 401.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000011",
+     "Swansea",
+     "50kW+ EV chargers"
+    ],
+    "value": 130.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000020",
+     "Torfaen",
+     "EV chargers"
+    ],
+    "value": 159.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000020",
+     "Torfaen",
+     "50kW+ EV chargers"
+    ],
+    "value": 30.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000014",
+     "Vale of Glamorgan",
+     "EV chargers"
+    ],
+    "value": 194.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000014",
+     "Vale of Glamorgan",
+     "50kW+ EV chargers"
+    ],
+    "value": 52.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000006",
+     "Wrexham",
+     "EV chargers"
+    ],
+    "value": 293.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "W06000006",
+     "Wrexham",
+     "50kW+ EV chargers"
+    ],
+    "value": 48.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000033",
+     "Aberdeen City",
+     "EV chargers"
+    ],
+    "value": 427.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000033",
+     "Aberdeen City",
+     "50kW+ EV chargers"
+    ],
+    "value": 147.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000034",
+     "Aberdeenshire",
+     "EV chargers"
+    ],
+    "value": 449.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000034",
+     "Aberdeenshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 124.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000041",
+     "Angus",
+     "EV chargers"
+    ],
+    "value": 251.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000041",
+     "Angus",
+     "50kW+ EV chargers"
+    ],
+    "value": 80.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000035",
+     "Argyll and Bute",
+     "EV chargers"
+    ],
+    "value": 353.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000035",
+     "Argyll and Bute",
+     "50kW+ EV chargers"
+    ],
+    "value": 60.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000036",
+     "City of Edinburgh",
+     "EV chargers"
+    ],
+    "value": 969.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000036",
+     "City of Edinburgh",
+     "50kW+ EV chargers"
+    ],
+    "value": 228.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000005",
+     "Clackmannanshire",
+     "EV chargers"
+    ],
+    "value": 104.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000005",
+     "Clackmannanshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 20.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000006",
+     "Dumfries and Galloway",
+     "EV chargers"
+    ],
+    "value": 834.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000006",
+     "Dumfries and Galloway",
+     "50kW+ EV chargers"
+    ],
+    "value": 148.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000042",
+     "Dundee City",
+     "EV chargers"
+    ],
+    "value": 684.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000042",
+     "Dundee City",
+     "50kW+ EV chargers"
+    ],
+    "value": 179.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000008",
+     "East Ayrshire",
+     "EV chargers"
+    ],
+    "value": 278.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000008",
+     "East Ayrshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 77.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000045",
+     "East Dunbartonshire",
+     "EV chargers"
+    ],
+    "value": 113.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000045",
+     "East Dunbartonshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 34.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000010",
+     "East Lothian",
+     "EV chargers"
+    ],
+    "value": 658.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000010",
+     "East Lothian",
+     "50kW+ EV chargers"
+    ],
+    "value": 48.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000011",
+     "East Renfrewshire",
+     "EV chargers"
+    ],
+    "value": 109.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000011",
+     "East Renfrewshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 26.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000014",
+     "Falkirk",
+     "EV chargers"
+    ],
+    "value": 260.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000014",
+     "Falkirk",
+     "50kW+ EV chargers"
+    ],
+    "value": 65.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000047",
+     "Fife",
+     "EV chargers"
+    ],
+    "value": 543.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000047",
+     "Fife",
+     "50kW+ EV chargers"
+    ],
+    "value": 128.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000049",
+     "Glasgow City",
+     "EV chargers"
+    ],
+    "value": 1190.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000049",
+     "Glasgow City",
+     "50kW+ EV chargers"
+    ],
+    "value": 339.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000017",
+     "Highland",
+     "EV chargers"
+    ],
+    "value": 955.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000017",
+     "Highland",
+     "50kW+ EV chargers"
+    ],
+    "value": 249.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000018",
+     "Inverclyde",
+     "EV chargers"
+    ],
+    "value": 185.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000018",
+     "Inverclyde",
+     "50kW+ EV chargers"
+    ],
+    "value": 78.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000019",
+     "Midlothian",
+     "EV chargers"
+    ],
+    "value": 214.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000019",
+     "Midlothian",
+     "50kW+ EV chargers"
+    ],
+    "value": 45.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000020",
+     "Moray",
+     "EV chargers"
+    ],
+    "value": 152.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000020",
+     "Moray",
+     "50kW+ EV chargers"
+    ],
+    "value": 30.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000013",
+     "Na h-Eileanan Siar",
+     "EV chargers"
+    ],
+    "value": 160.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000013",
+     "Na h-Eileanan Siar",
+     "50kW+ EV chargers"
+    ],
+    "value": 36.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000021",
+     "North Ayrshire",
+     "EV chargers"
+    ],
+    "value": 270.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000021",
+     "North Ayrshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 80.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000050",
+     "North Lanarkshire",
+     "EV chargers"
+    ],
+    "value": 588.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000050",
+     "North Lanarkshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 264.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000023",
+     "Orkney Islands",
+     "EV chargers"
+    ],
+    "value": 87.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000023",
+     "Orkney Islands",
+     "50kW+ EV chargers"
+    ],
+    "value": 17.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000048",
+     "Perth and Kinross",
+     "EV chargers"
+    ],
+    "value": 568.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000048",
+     "Perth and Kinross",
+     "50kW+ EV chargers"
+    ],
+    "value": 138.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000038",
+     "Renfrewshire",
+     "EV chargers"
+    ],
+    "value": 473.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000038",
+     "Renfrewshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 156.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000026",
+     "Scottish Borders",
+     "EV chargers"
+    ],
+    "value": 263.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000026",
+     "Scottish Borders",
+     "50kW+ EV chargers"
+    ],
+    "value": 57.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000027",
+     "Shetland Islands",
+     "EV chargers"
+    ],
+    "value": 69.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000027",
+     "Shetland Islands",
+     "50kW+ EV chargers"
+    ],
+    "value": 16.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000028",
+     "South Ayrshire",
+     "EV chargers"
+    ],
+    "value": 238.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000028",
+     "South Ayrshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 63.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000029",
+     "South Lanarkshire",
+     "EV chargers"
+    ],
+    "value": 637.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000029",
+     "South Lanarkshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 210.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000030",
+     "Stirling",
+     "EV chargers"
+    ],
+    "value": 492.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000030",
+     "Stirling",
+     "50kW+ EV chargers"
+    ],
+    "value": 105.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000039",
+     "West Dunbartonshire",
+     "EV chargers"
+    ],
+    "value": 184.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000039",
+     "West Dunbartonshire",
+     "50kW+ EV chargers"
+    ],
+    "value": 57.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000040",
+     "West Lothian",
+     "EV chargers"
+    ],
+    "value": 307.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "S12000040",
+     "West Lothian",
+     "50kW+ EV chargers"
+    ],
+    "value": 137.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000001",
+     "Antrim and Newtownabbey",
+     "EV chargers"
+    ],
+    "value": 94.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000001",
+     "Antrim and Newtownabbey",
+     "50kW+ EV chargers"
+    ],
+    "value": 34.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000011",
+     "Ards and North Down",
+     "EV chargers"
+    ],
+    "value": 83.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000011",
+     "Ards and North Down",
+     "50kW+ EV chargers"
+    ],
+    "value": 42.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000002",
+     "Armagh City, Banbridge and Craigavon",
+     "EV chargers"
+    ],
+    "value": 104.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000002",
+     "Armagh City, Banbridge and Craigavon",
+     "50kW+ EV chargers"
+    ],
+    "value": 30.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000003",
+     "Belfast",
+     "EV chargers"
+    ],
+    "value": 297.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000003",
+     "Belfast",
+     "50kW+ EV chargers"
+    ],
+    "value": 85.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000004",
+     "Causeway Coast and Glens",
+     "EV chargers"
+    ],
+    "value": 94.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000004",
+     "Causeway Coast and Glens",
+     "50kW+ EV chargers"
+    ],
+    "value": 32.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000005",
+     "Derry City and Strabane",
+     "EV chargers"
+    ],
+    "value": 64.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000005",
+     "Derry City and Strabane",
+     "50kW+ EV chargers"
+    ],
+    "value": 15.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000006",
+     "Fermanagh and Omagh",
+     "EV chargers"
+    ],
+    "value": 80.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000006",
+     "Fermanagh and Omagh",
+     "50kW+ EV chargers"
+    ],
+    "value": 12.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000007",
+     "Lisburn and Castlereagh",
+     "EV chargers"
+    ],
+    "value": 97.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000007",
+     "Lisburn and Castlereagh",
+     "50kW+ EV chargers"
+    ],
+    "value": 31.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000009",
+     "Mid Ulster",
+     "EV chargers"
+    ],
+    "value": 81.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000009",
+     "Mid Ulster",
+     "50kW+ EV chargers"
+    ],
+    "value": 25.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000008",
+     "Mid and East Antrim",
+     "EV chargers"
+    ],
+    "value": 87.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000008",
+     "Mid and East Antrim",
+     "50kW+ EV chargers"
+    ],
+    "value": 37.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000010",
+     "Newry, Mourne and Down",
+     "EV chargers"
+    ],
+    "value": 111.0,
+    "notes": []
+   },
+   {
+    "date": "2026-10-01",
+    "of": [
+     "N09000010",
+     "Newry, Mourne and Down",
+     "50kW+ EV chargers"
+    ],
+    "value": 25.0,
+    "notes": []
    }
   ]
  }

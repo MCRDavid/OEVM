@@ -1,7 +1,8 @@
 # DfT statistics fixtures
 
 Spreadsheets as DfT published them, and two answers from the GOV.UK Content API trimmed to
-the list of files, all fetched on 29 December 2026 for tests of `pipeline/dft.py`.
+the list of files, all fetched on 29 December 2026 for tests of `pipeline/dft.py`. The
+table by council area (EVCI0102) is cut to its machine-readable sheet and six areas.
 
 ## Source and licence
 

@@ -10,11 +10,12 @@ licence and the notices of the packages it bundles, and writes assets/config.jso
 also publishes the disclaimer, data licences, security policy, "Report a mistake" and
 findings pages (pipeline/documents.py), so the footer links stay on the site. Where the
 map files came with no status files (pipeline/live_site.py), it adds empty ones. From the
-map files it also makes the pages on each network's prices (pipeline/networks.py), and from
-DfT's statistics the UK charging in numbers page (pipeline/uk_numbers.py). Last, it
-writes sitemap.xml, listing every page in the build folder for search engines
-(pipeline/seo.py). The deploy workflow builds after the feed health page is in the build
-folder, so the sitemap lists it too.
+map files it also makes the pages on each network's prices (pipeline/networks.py) and on
+charging in a few council areas (pipeline/council_areas.py), and from DfT's statistics the
+UK charging in numbers page (pipeline/uk_numbers.py). Last, it writes
+sitemap.xml, listing every page in the build folder for search engines (pipeline/seo.py).
+The deploy workflow builds after the feed health page is in the build folder, so the
+sitemap lists it too.
 
 --offline-style points the map at a plain local style instead of the OpenFreeMap
 basemap. Tests and CI use it, because the basemap's terms forbid automated collection
@@ -28,7 +29,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from pipeline import dft, documents, networks, seo, uk_numbers
+from pipeline import council_areas, dft, documents, networks, seo, uk_numbers
 from pipeline.project import REPOSITORY_URL
 from pipeline.registry import ROOT, load_registry
 
@@ -185,6 +186,12 @@ def build(out: Path, *, offline_style: bool = False) -> list[str]:
         raise BuildError(str(exc)) from None
     if priced:
         lines.append(f"published networks/ and {len(priced) - 1} pages for single networks")
+    try:
+        areas = council_areas.write(out, load_registry())
+    except (council_areas.CouncilAreasError, dft.DftError) as exc:
+        raise BuildError(str(exc)) from None
+    if areas:
+        lines.append(f"published areas/ and {len(areas) - 1} pages for council areas")
     try:
         lines.append(f"published {uk_numbers.write(out).parent.relative_to(out)}/")
     except dft.DftError as exc:

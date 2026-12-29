@@ -28,6 +28,8 @@ from pipeline.dft import CHARGERS, PER_100K, RAPID_CHARGERS, UK, Statistics, Tab
 from pipeline.transparency import _e, _link
 
 FOLDER = "uk-charging-in-numbers"
+# The tables this page shows. DfT's count by council area is for pipeline/council_areas.py.
+TABLES = ("monthly", "speeds", "places", "roads", "vehicles")
 TITLE = "UK public EV charging in numbers"
 FAQ_URL = (
     "https://www.gov.uk/government/publications/"
@@ -462,7 +464,7 @@ def _vehicles(vehicles: Table) -> str:
 
 def _sources(statistics: Statistics) -> str:
     items = []
-    for name in dft.SPECS:
+    for name in TABLES:
         table: Table = getattr(statistics, name)
         planned = f", next one planned for {_e(table.next_update)}" if table.next_update else ""
         items.append(

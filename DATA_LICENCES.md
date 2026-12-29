@@ -162,11 +162,22 @@ credits" and in every detail file.
 
 The [UK charging in numbers page](uk-charging-in-numbers/) shows the Department for
 Transport's own figures (ADR 0045). They are kept in their own file, `data/dft-statistics.json`,
-and never mixed with the operator data on the map.
+and never mixed with the operator data on the map. Each [council area page](areas/) also shows
+DfT's count for that area beside this map's own, with the reasons they differ (ADR 0047).
 
 | Item | Source | Licence | Credit |
 |---|---|---|---|
-| Department for Transport (DfT) statistics on public EV chargers: monthly by country and region, and quarterly by power, kind of place, near England's main roads (EVCI0201, EVCI0301, EVCI0303) and electric vehicles per charger (EVCI0401) | Spreadsheets listed at https://www.gov.uk/government/statistics/developing-faster-indicators-of-transport-activity and https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci. DfT names Zapmap as the source of the charger figures, with the Office for National Statistics (population), Ordnance Survey and National Highways (roads) and the Driver and Vehicle Licensing Agency (vehicles) | OGL v3.0. GOV.UK says "All content is available under the Open Government Licence v3.0, except where otherwise stated", and the two pages and the spreadsheets state nothing else (read 29 December 2026) | Source: Department for Transport. Contains public sector information licensed under the Open Government Licence v3.0. The page names DfT and Zapmap, links to each table and quotes DfT's notes. Zapmap's own site is not read |
+| Department for Transport (DfT) statistics on public EV chargers: monthly by country and region, and quarterly by power, kind of place, near England's main roads (EVCI0201, EVCI0301, EVCI0303), by council area (EVCI0102) and electric vehicles per charger (EVCI0401) | Spreadsheets listed at https://www.gov.uk/government/statistics/developing-faster-indicators-of-transport-activity and https://www.gov.uk/government/statistical-data-sets/electric-vehicle-charging-infrastructure-statistics-data-tables-evci. DfT names Zapmap as the source of the charger figures, with the Office for National Statistics (population), Ordnance Survey and National Highways (roads) and the Driver and Vehicle Licensing Agency (vehicles) | OGL v3.0. GOV.UK says "All content is available under the Open Government Licence v3.0, except where otherwise stated", and the two pages and the spreadsheets state nothing else (read 29 December 2026) | Source: Department for Transport. Contains public sector information licensed under the Open Government Licence v3.0. The page names DfT and Zapmap, links to each table and quotes DfT's notes. Zapmap's own site is not read |
+
+## Council area boundaries
+
+`pipeline/data/council-areas.json` holds the boundaries of the council areas that have
+[a page](areas/), made by `pipeline/council_areas.py` (ADR 0047). They only decide which chargers a
+page counts: nothing from them is added to charger records. Read on 29 December 2026.
+
+| Item | Source | Licence | Credit |
+|---|---|---|---|
+| Local Authority Districts (May 2026) Boundaries UK BGC, generalised to 20 metres and clipped to the coast, trimmed to the areas with a page | Office for National Statistics (ONS), Open Geography, from https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BGC/FeatureServer/0 (asked for as GeoJSON with `outSR=4326`) | OGL v3.0. ONS says "Digital boundary products and reference maps are supplied under the Open Government Licence" (https://www.ons.gov.uk/methodology/geography/licences, read 29 December 2026) | Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2026. Shown on every council area page |
 
 ## Postcodes and places in the search box
 
