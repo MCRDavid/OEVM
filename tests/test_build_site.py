@@ -145,6 +145,20 @@ def test_the_map_page_says_in_words_what_it_shows():
     assert chr(0x2014) not in about.group(1)
 
 
+def test_the_map_page_says_in_words_what_it_does_and_does_not_do():
+    # Readers that never run the script, such as search engines, see only these words.
+    text = INDEX.read_text(encoding="utf-8")
+    words = re.search(r'<details class="can-do">(.+?)</details>', text, re.DOTALL)
+    assert words
+    for said in (
+        "Prices by time of day",
+        "read once a day",
+        "cannot pay here",
+        "no driver reviews",
+    ):
+        assert said in words.group(1)
+
+
 def test_the_link_preview_picture_is_a_png_of_the_stated_size():
     data = (ROOT / "site" / seo.SHARE_IMAGE).read_bytes()
     assert data[:8] == b"\x89PNG\r\n\x1a\n"

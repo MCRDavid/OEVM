@@ -757,6 +757,16 @@ body[data-view="list"] .map-view {
   cursor: pointer;
 }
 
+.bottom .can-do ul {
+  max-width: 70ch;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.bottom .can-do li {
+  margin-bottom: 0.4rem;
+}
+
 .bottom .links {
   display: flex;
   flex-wrap: wrap;
