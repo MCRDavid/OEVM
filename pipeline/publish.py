@@ -161,7 +161,7 @@ SENT_COPY_NOTE = (
     "{name} sent this data{how} on {received}, in files made {made}. This map shows that "
     "copy as sent, by the repository owner's decision of {decided}, while no address to "
     "fetch {name}'s data from is known. It is not updated, so details and prices may have "
-    "changed since, and charge point status is not shown."
+    "changed since, and charger status is not shown."
 )
 
 LICENCE_NOTE = (

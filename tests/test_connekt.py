@@ -171,7 +171,7 @@ def test_maps_details_and_manifest_say_the_data_is_a_copy(tmp_path):
         "Connekt sent this data by email on 26 October 2026, in files made at 14:22 UTC that "
         "day. This map shows that copy as sent, by the repository owner's decision of 29 "
         "October 2026, while no address to fetch Connekt's data from is known. It is not "
-        "updated, so details and prices may have changed since, and charge point status is "
+        "updated, so details and prices may have changed since, and charger status is "
         "not shown."
     )
     assert any(
@@ -204,7 +204,7 @@ def test_the_feed_health_page_shows_a_copy_in_yellow_and_says_it_is_not_fetched(
     assert status.colour(copy, MADE_AT) == status.YELLOW
     assert status.result_label(copy) == (
         "Not fetched: the map shows a copy the operator sent on 2026-10-26, made "
-        "2026-10-26 14:22 UTC, with charge point status unknown"
+        "2026-10-26 14:22 UTC, with charger status unknown"
     )
     # The same run without the note would be green on the day it was made.
     fetched = OperatorStatus(name="Connekt", latest=log, history=[])

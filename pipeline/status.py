@@ -233,7 +233,7 @@ def result_label(status: OperatorStatus) -> str:
         copy = status.sent_copy
         return (
             f"Not fetched: the map shows a copy the operator sent on {copy.received:%Y-%m-%d}, "
-            f"made {_time(copy.made_at)}, with charge point status unknown"
+            f"made {_time(copy.made_at)}, with charger status unknown"
         )
     return "Fetched" if run.complete else "Fetched, incomplete"
 
@@ -559,14 +559,14 @@ PrivateRow = tuple[str, str, str]
 
 def _why_hidden(priv: str | None, taxi: bool) -> str:
     reasons = [f"Its name includes \u201c{priv}\u201d" if priv else None]
-    reasons.append("every charge point is marked for taxis only" if taxi else None)
+    reasons.append("every charger is marked for taxis only" if taxi else None)
     text = "; ".join(r for r in reasons if r)
     return text[0].upper() + text[1:]
 
 
 def private_rows(layer: MapLayer, operators: dict[str, OperatorConfig]) -> list[PrivateRow]:
     """Every location in the map file that the map hides unless asked: marked private or
-    restricted by its name, or taxis only at every charge point, by network and name."""
+    restricted by its name, or taxis only at every charger, by network and name."""
     rows = [
         (
             operators[f.properties.op].display_name
@@ -584,7 +584,7 @@ def private_rows(layer: MapLayer, operators: dict[str, OperatorConfig]) -> list[
 def _private_section(rows: list[PrivateRow] | None) -> str:
     intro = (
         "<p>Locations whose name, as the operator published it, marks them private or "
-        "restricted, and locations where the operator marks every charge point for taxis "
+        "restricted, and locations where the operator marks every charger for taxis "
         "only. The map hides them unless a visitor ticks &ldquo;Show chargers marked "
         "private or restricted&rdquo;. The phrases looked for, and the owner&rsquo;s "
         'decisions on taxis, are on the <a href="../transparency/#private">transparency '
@@ -648,7 +648,7 @@ def _copies_section(rows: list[CopyRow] | None) -> str:
         "network&rsquo;s own country and party codes. Where the repository owner has "
         "decided so for a network, those copies are left off the map while the "
         "network&rsquo;s own feed is on it, so each site is shown once, from its own "
-        "operator. Where charge points have moved to another network, the old network&rsquo;s "
+        "operator. Where chargers have moved to another network, the old network&rsquo;s "
         "feed may still list them; where the owner has decided so, those older records, "
         "matched one by one to the new network&rsquo;s locations, are left off the same way. "
         'The decisions are on the <a href="../transparency/">transparency page</a>.</p>'
