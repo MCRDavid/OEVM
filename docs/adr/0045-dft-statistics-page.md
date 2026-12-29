@@ -1,6 +1,7 @@
 # 0045: A page of DfT's statistics on public chargers
 
-Date: 2026-12-29. Status: proposed, until the repository owner has seen the page.
+Date: 2026-12-29. Status: accepted. The repository owner approved the page on 29 December 2026, from a
+preview.
 
 On 29 December 2026 the repository owner asked for useful statistics from the government's pages
 on EV charging to be used on the site. The Department for Transport (DfT) publishes how many
