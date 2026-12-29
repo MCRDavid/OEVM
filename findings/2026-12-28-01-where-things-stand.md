@@ -6,6 +6,11 @@ government counts. Most networks gave access when asked, but there is still no p
 their data is. This post sums up what can be collected, what is missing and how much of it can be
 trusted.
 
+**Update, 29 December 2026:** the 91,874 chargers below include some that their operators mark as
+planned or removed. Without those the map had 89,875 on 28 December 2026, about 70% of the
+government's newer count of 128,430 for 1 December. See [the two counts
+compared](findings/two-counts-compared/).
+
 ## How much of the UK is covered
 
 | | On this map, 27 December 2026 | Government count, 1 October 2026 |
