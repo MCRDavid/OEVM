@@ -158,6 +158,12 @@ decisions are in docs/adr/.
 - Record every access request, follow-up, reply and check as a dated step in engagement.log
   (see operators/_template.yaml); saved replies go in evidence/<id>/ with names and addresses removed.
 
+## Words (ADR 0031, amended 29 December 2026)
+- Speeds: standard (3 to under 8 kW), standard plus (8 to under 50), rapid (50 to under 150),
+  ultra-rapid (150 or more). Never "slow" or "fast" as a name, except in a published tariff or plan name.
+- "Charger" for what charges one vehicle at a time (OCPI EVSE), "location" or "site" for the place.
+  Never count "charge points"; "charge point operator" and the regulations' name stay.
+
 ## Data licences (DATA_LICENCES.md)
 - Apache-2.0 covers our code only. Never apply it, or any other licence, to data. Data keeps its source's licence.
 - Every record keeps its provenance. Every source gets attribution and a row in DATA_LICENCES.md.

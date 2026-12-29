@@ -1,8 +1,8 @@
 // The details panel for one location, built from data/loc/<shard>/<key>.json.
 //
 // The panel says each thing once, in the order a driver needs it: where the charger is,
-// whether its charge points are free, the cheapest price, then each kind of charge point
-// with its price once and one line per charge point. What fewer people need (every
+// whether its chargers are free, the cheapest price, then each kind of charger
+// with its price once and one line per charger. What fewer people need (every
 // tariff, other ways to pay, where the data comes from, reference numbers) opens when
 // asked for. Nothing is left out of the data: the detail file is unchanged.
 
@@ -69,10 +69,10 @@ function priceFor(prices, evse, connector) {
 // this data".
 export function sentCopyText(detail) {
   const name = detail.location?.operator?.name ?? "the operator";
-  return `A copy ${name} sent, made ${formatDateTime(detail.fetched_at)} and not updated since. Charge point status is not shown.`;
+  return `A copy ${name} sent, made ${formatDateTime(detail.fetched_at)} and not updated since. Charger status is not shown.`;
 }
 
-// How many charge points are free, in use, out of service or unknown, coloured, and when
+// How many chargers are free, in use, out of service or unknown, coloured, and when
 // the operator's feed was read: at the daily fetch, or at a status refresh since
 // (detail.status_read_at, set by withLiveStatuses in live.js; ADR 0032).
 // Given onHideOut, the out of service count is a button that switches the map's "Hide out of service"
@@ -101,7 +101,7 @@ export function statusSection(detail, { hideOut = false, onHideOut = null } = {}
     );
   };
   return [
-    h("h3", { className: "visually-hidden", text: "Charge point status" }),
+    h("h3", { className: "visually-hidden", text: "Charger status" }),
     // The counts in words, for screen readers; the chips below say the same.
     h("p", { className: "visually-hidden status-summary", text: summaryText(counts) }),
     h("p", { className: "status-chips" }, all.map(chip)),
@@ -110,7 +110,7 @@ export function statusSection(detail, { hideOut = false, onHideOut = null } = {}
       ? h("p", {
           className: "hint",
           id: "status-filter-hint",
-          text: "Press \"reported out of service\" to hide or show such chargers on the map and in the list.",
+          text: "Press \"reported out of service\" to hide or show locations where every charger is out of service.",
         })
       : null,
   ].filter(Boolean);
@@ -147,7 +147,7 @@ export function parkingTypeName(location) {
   return PARKING_TYPES[location.parking_type] ?? null;
 }
 
-// OCPI 2.2.1 capabilities that say the charge point has a payment terminal, worded for
+// OCPI 2.2.1 capabilities that say the charger has a payment terminal, worded for
 // drivers (ADR 0030). Shown only as the operator's statement, and only when present: no
 // capability listed is not taken to mean no card payment.
 const PAYMENT = {
@@ -173,14 +173,14 @@ export function operatorSays({ parkingType = null, payment = null, floor = null 
   return said.length ? `The operator says: ${said.join("; ")}.` : null;
 }
 
-// A charge point's name: the label the operator says is on it (OCPI physical_reference),
+// A charger's name: the label the operator says is on it (OCPI physical_reference),
 // else its EVSE ID, else its place in the operator's list.
 export function chargePointName(evse, index) {
-  return evse.physical_reference || evse.evse_id || `Charge point ${index + 1}`;
+  return evse.physical_reference || evse.evse_id || `Charger ${index + 1}`;
 }
 
 // The operator's own notes (OCPI directions), such as parking rules or car park hours,
-// shown as text exactly as published (ADR 0030). A note that every charge point here has
+// shown as text exactly as published (ADR 0030). A note that every charger here has
 // is shown once, with the site's own.
 export function siteNotes(location) {
   const evses = location.evses ?? [];
@@ -198,14 +198,14 @@ function notesSection(notes) {
   ];
 }
 
-// What every charge point here has in common, said once with the site, or null where
+// What every charger here has in common, said once with the site, or null where
 // they differ or the feed gives nothing.
 function sharedBy(evses, read) {
   const values = new Set(evses.map(read));
   return values.size === 1 ? [...values][0] : null;
 }
 
-// What one charge point offers: its connectors, fastest first, each with its power and
+// What one charger offers: its connectors, fastest first, each with its power and
 // price, and what the operator says about parking, payment, floor and access there.
 // `shared` holds what is already said once for the whole site.
 function offerOf(evse, prices, shownNotes, shared) {
@@ -237,7 +237,7 @@ function offerOf(evse, prices, shownNotes, shared) {
 // number order, so "2" comes before "10" and "01-2" before "02-1".
 const byName = new Intl.Collator("en-GB", { numeric: true, sensitivity: "base" });
 
-// Charge points by their names as shown, then by EVSE ID, then in the operator's order.
+// Chargers by their names as shown, then by EVSE ID, then in the operator's order.
 function pointOrder(a, b) {
   return (
     byName.compare(chargePointName(a.evse, a.index), chargePointName(b.evse, b.index)) ||
@@ -246,11 +246,11 @@ function pointOrder(a, b) {
   );
 }
 
-// Charge points (OCPI EVSEs) that offer the same thing, kept together, so the connectors
-// and the price are said once and each charge point then has one line with its own name
-// and status. A charge point charges one vehicle at a time, whichever of its connectors
-// is used. Charge points are in order of their names (owner, 16 November 2026), and so
-// are the groups, by the first charge point in each.
+// Chargers (OCPI EVSEs) that offer the same thing, kept together, so the connectors
+// and the price are said once and each charger then has one line with its own name
+// and status. A charger charges one vehicle at a time, whichever of its connectors
+// is used. Chargers are in order of their names (owner, 16 November 2026), and so
+// are the groups, by the first charger in each.
 export function chargePointGroups(evses, prices, shownNotes = [], shared = {}) {
   const groups = new Map();
   (evses ?? []).forEach((evse, index) => {
@@ -264,9 +264,9 @@ export function chargePointGroups(evses, prices, shownNotes = [], shared = {}) {
   return sorted.sort((a, b) => pointOrder(a.points[0], b.points[0]));
 }
 
-// One line for a charge point: its name, its status in its group's colour with the group's
+// One line for a charger: its name, its status in its group's colour with the group's
 // symbol, so colour is never the only cue, and when the operator reported it.
-// Where two charge points in one box share a name, each also shows its EVSE ID, so they
+// Where two chargers in one box share a name, each also shows its EVSE ID, so they
 // can be told apart.
 function pointRow({ evse, index }, detail, repeated) {
   const label = chargePointName(evse, index);
@@ -298,7 +298,7 @@ function groupItem({ offer, points }, detail) {
   const priceLine = (c) =>
     h("p", { className: "price" }, c.price, c.reason ? h("span", { className: "hint", text: ` ${c.reason}` }) : null);
   const says = operatorSays({ payment: offer.payment, floor: offer.floor });
-  const each = points.length > 1 ? " on each charge point" : "";
+  const each = points.length > 1 ? " on each charger" : "";
   return h(
     "li",
     { className: "charge-point-group" },
@@ -318,13 +318,13 @@ function groupItem({ offer, points }, detail) {
     offer.note ? h("p", { className: "notes", text: `Operator's note: ${offer.note}` }) : null,
     h(
       "ul",
-      { className: "charge-points", "aria-label": `Charge points with ${offer.connectors.map((c) => c.plug).join(" and ") || "no connectors listed"}` },
+      { className: "charge-points", "aria-label": `Chargers with ${offer.connectors.map((c) => c.plug).join(" and ") || "no connectors listed"}` },
       points.map((point) => pointRow(point, detail, repeated)),
     ),
   );
 }
 
-// The operator's own references for the location, each charge point and each renamed
+// The operator's own references for the location, each charger and each renamed
 // tariff, to quote when reporting a fault or a mistake. Last under "More about this data".
 function referenceNote(detail) {
   const location = detail.location;
@@ -354,7 +354,7 @@ function referenceNote(detail) {
 }
 
 // Every tariff the site's connectors list, so people can compare them, opened when asked
-// for. Shown only when there is more than one: with a single tariff the charge points
+// for. Shown only when there is more than one: with a single tariff the chargers
 // already say it all. Every price is worded by the pipeline (pipeline/pricing.py), which
 // also puts them cheapest first.
 export function tariffSection(detail) {
@@ -648,7 +648,7 @@ function aboutSection(detail, { hasNotes }) {
           detail.status_read_at
             ? h("p", {
                 id: "status-read",
-                text: `Charge point statuses were read from the operator's feed again ${formatDateTime(detail.status_read_at)}; everything else is as fetched above.`,
+                text: `Charger statuses were read from the operator's feed again ${formatDateTime(detail.status_read_at)}; everything else is as fetched above.`,
               })
             : null,
         ]),
@@ -691,7 +691,7 @@ export function renderDetail(
   const location = detail.location;
   const evses = location.evses ?? [];
   const notes = siteNotes(location);
-  // What every charge point here shares is said once, with the site.
+  // What every charger here shares is said once, with the site.
   const shared = {
     parking: sharedBy(evses, parkingRules),
     payment: sharedBy(evses, paymentWays),
@@ -733,10 +733,10 @@ export function renderDetail(
     ...cheaper,
     ...ownRateSection(rate, { cards, op, cheaper: cheaper.length > 0, onEditRate, onEditCards }),
     ...notesSection(notes),
-    h("h3", { text: evses.length ? `Charge points (${evses.length})` : "Charge points" }),
+    h("h3", { text: evses.length ? `Chargers (${evses.length})` : "Chargers" }),
     groups.length
-      ? h("ul", { className: "charge-point-groups", "aria-label": "Charge points" }, groups.map((group) => groupItem(group, detail)))
-      : h("p", { text: "No charge points listed." }),
+      ? h("ul", { className: "charge-point-groups", "aria-label": "Chargers" }, groups.map((group) => groupItem(group, detail)))
+      : h("p", { text: "No chargers listed." }),
     // Prices with VAT this project added say "including VAT*"; one footnote says why
     // (worded by the pipeline, ADR 0003).
     detail.vat_note ? h("p", { className: "hint vat-note", text: detail.vat_note }) : null,

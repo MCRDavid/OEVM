@@ -32,7 +32,7 @@
       "\"staff car park\"",
       "\"taxi only\" or \"taxis only\", as in \"[E-TAXI ONLY]\""
     ],
-    "taxis": "Separately, where the owner has decided so for an operator (see Sources above), a location where the operator marks every charge point for taxis only is hidden in the same way, and each such charge point is labelled \"Taxis only\".",
+    "taxis": "Separately, where the owner has decided so for an operator (see Sources above), a location where the operator marks every charger for taxis only is hidden in the same way, and each such charger is labelled \"Taxis only\".",
     "not_counted": "Words that often name a place rather than a rule, such as \"Fleet\" in Fleetwood Road, \"Depot\", \"Residential\", \"Visitor Centre\" or \"Blue Badge holders only\", are not counted. A marked location is published unchanged: its details say which words were found, and the feed health page lists every location marked in the latest run."
   },
   "operators": [

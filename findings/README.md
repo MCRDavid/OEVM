@@ -18,8 +18,9 @@ behind them.
   for. [Why there is no list](findings/no-single-list/).
 - **Asking often works.** The map reads 52 networks. 21 need no key of your own, 29 gave the project
   a key, token or account, and 2 sent a copy by email. [Get the data yourself](get-the-data/).
-- **The map has about three quarters as many chargers as the government counts.** It shows 91,874.
-  The government counted 124,738 on 1 October 2026.
+- **The map has about 70% as many chargers as the government counts.** It had 89,875 on 28 December
+  2026. The government counted 128,430 on 1 December. [The two counts
+  compared](findings/two-counts-compared/).
 - **The government says most operators have a feed, but not where.** Its first figures say 95% of
   the operators inspected had one. [What the figures say](findings/government-figures-on-open-data/).
 - **Prices need care.** Some feeds leave out VAT without saying so, some give only the dearest way
@@ -33,7 +34,8 @@ behind them.
 ## Posts by subject
 
 - **Start here:** [where things stand](findings/where-things-stand/); [why there is no official
-  list](findings/no-single-list/); [what the feeds send](findings/what-the-feeds-send/).
+  list](findings/no-single-list/); [the official count and
+  ours](findings/two-counts-compared/); [what the feeds send](findings/what-the-feeds-send/).
 - **Finding the data and asking for it:** [what it takes to use the
   data](findings/open-but-not-easy/); [where the links are](findings/finding-the-data/); [small
   networks](findings/small-networks/); [Monta's emailed export](findings/monta-emailed-export/);

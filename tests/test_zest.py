@@ -147,7 +147,7 @@ def test_the_map_says_it_is_a_copy_and_shows_tariff_text_without_tags(tmp_path):
         "Zest sent this data by email on 28 October 2026, in files made on 26 October 2026 "
         "at 10:29 UTC. This map shows that copy as sent, by the repository owner's decision "
         "of 29 October 2026, while no address to fetch Zest's data from is known. It is not "
-        "updated, so details and prices may have changed since, and charge point status is "
+        "updated, so details and prices may have changed since, and charger status is "
         "not shown."
     )
     layer = json.loads((tmp_path / "data" / "locations.geojson").read_text(encoding="utf-8"))

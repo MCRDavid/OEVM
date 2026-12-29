@@ -87,7 +87,7 @@
       <option value="7">7 kW or more</option>
       <option value="11">11 kW or more</option>
       <option value="22">22 kW or more</option>
-      <option value="50">50 kW or more (rapid)</option>
+      <option value="50">50 kW or more (rapid and ultra-rapid)</option>
       <option value="100">100 kW or more</option>
       <option value="150">150 kW or more (ultra-rapid)</option>
       <option value="300">300 kW or more</option>
@@ -103,12 +103,12 @@
   <fieldset>
     <legend>Status</legend>
     <label><input type="checkbox" id="working" name="working" aria-describedby="working-hint"> Hide chargers reported out of service</label>
-    <p class="hint" id="working-hint">Hides a charger when every connector&rsquo;s charge point was reported out of order, inoperative, planned or removed in the operator&rsquo;s feed at the last daily fetch. Status changes often, so a charger shown here may still be out of use. The details give each status with its date.</p>
+    <p class="hint" id="working-hint">Hides a location when every charger there was reported out of order, inoperative, planned or removed in the operator&rsquo;s feed at the last daily fetch. Status changes often, so a charger shown here may still be out of use. The details give each status with its date.</p>
   </fieldset>
   <fieldset>
     <legend>Private and restricted</legend>
     <label><input type="checkbox" id="private" name="private" aria-describedby="private-hint"> Show chargers marked private or restricted</label>
-    <p class="hint" id="private-hint">Off unless you tick it. Hides a charger when the operator&rsquo;s name for it says it is not for public use, such as &ldquo;Private Use Only&rdquo;, &ldquo;Restricted access&rdquo; or &ldquo;Staff only&rdquo; (the feeds have no field that says so), or when the operator marks every charge point there for taxis only. The words looked for are on the <a href="transparency/#private">transparency page</a>, and the <a href="status/#private">feed health page</a> lists each charger hidden.</p>
+    <p class="hint" id="private-hint">Off unless you tick it. Hides a location when the operator&rsquo;s name for it says it is not for public use, such as &ldquo;Private Use Only&rdquo;, &ldquo;Restricted access&rdquo; or &ldquo;Staff only&rdquo; (the feeds have no field that says so), or when the operator marks every charger there for taxis only. The words looked for are on the <a href="transparency/#private">transparency page</a>, and the <a href="status/#private">feed health page</a> lists each location hidden.</p>
   </fieldset>
   <fieldset>
     <legend>Connector</legend>
@@ -249,15 +249,15 @@
       <p class="key-heading key-note">DC<svg class="current-symbol" viewBox="0 0 18 10" aria-hidden="true"><path d="M2 3h14M2 7.5h2.5M7.75 7.5h2.5M13.5 7.5H16"/></svg> diamonds</p>
       <ul>
         <li><i class="dot dc150" aria-hidden="true"></i> 150 kW or more (ultra-rapid)</li>
-        <li><i class="dot dc100" aria-hidden="true"></i> 100 to 149 kW</li>
+        <li><i class="dot dc100" aria-hidden="true"></i> 100 to 149 kW (rapid)</li>
         <li><i class="dot dc50" aria-hidden="true"></i> 50 to 99 kW (rapid)</li>
-        <li><i class="dot dc" aria-hidden="true"></i> Under 50 kW</li>
+        <li><i class="dot dc" aria-hidden="true"></i> Under 50 kW (standard plus)</li>
       </ul>
       <p class="key-heading key-note">AC<svg class="current-symbol" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5Q3.5 0 6 5T11 5T16 5"/></svg> circles</p>
       <ul>
-        <li><i class="dot ac11" aria-hidden="true"></i> 11 kW or more, usually 22 kW</li>
-        <li><i class="dot ac7" aria-hidden="true"></i> 6 to 10 kW, usually 7 kW</li>
-        <li><i class="dot ac" aria-hidden="true"></i> Under 6 kW, mostly lamp posts</li>
+        <li><i class="dot ac11" aria-hidden="true"></i> 11 kW or more, usually 22 kW (standard plus)</li>
+        <li><i class="dot ac7" aria-hidden="true"></i> 6 to 10 kW, usually 7 kW (standard)</li>
+        <li><i class="dot ac" aria-hidden="true"></i> Under 6 kW, mostly lamp posts (standard)</li>
       </ul>
       <ul>
         <li><i class="dot unknown" aria-hidden="true"></i> Power, or AC or DC, not stated</li>
@@ -294,7 +294,7 @@
 <noscript><p class="notice">This map needs JavaScript. The data it shows is published as files, listed on the <a href="transparency/">transparency page</a>.</p></noscript>
 
 <footer class="bottom">
-  <p class="about">This map shows public electric vehicle charge points across the UK, from the open data that charge point operators publish under the Public Charge Point Regulations 2023, read every day. For each charger it gives the location, plug types and power, prices per kWh from the published tariffs, and the latest reported status, checked every hour. Filter by power, AC or DC, connector, price or network, or switch to the list.</p>
+  <p class="about">This map shows public electric vehicle chargers across the UK, from the open data that charge point operators publish under the Public Charge Point Regulations 2023, read every day. For each one it gives the location, plug types and power, prices per kWh from the published tariffs, and the latest reported status, checked every hour. Filter by power, AC or DC, connector, price or network, or switch to the list.</p>
   <details class="can-do">
     <summary>What this map does and does not do</summary>
     <ul>
@@ -306,6 +306,19 @@
       <li><strong>You cannot pay here.</strong> Pay at the charger, or in the network&rsquo;s app or a roaming app. A roaming app can charge a different price, so check it before you start.</li>
       <li><strong>There are no driver reviews or photos.</strong> Whether a charger works is only what its operator reports.</li>
     </ul>
+  </details>
+  <details class="can-do" id="words">
+    <summary>What the charger words mean</summary>
+    <ul>
+      <li><strong>Charger:</strong> charges one vehicle at a time. One unit in a car park can hold two or more chargers, and one charger can have more than one plug.</li>
+      <li><strong>Charger location:</strong> a place with one or more chargers. Each point on the map is one.</li>
+      <li><strong>Standard:</strong> 3 kW to under 8 kW. The key also puts the few chargers under 3 kW here.</li>
+      <li><strong>Standard plus:</strong> 8 kW to under 50 kW.</li>
+      <li><strong>Rapid:</strong> 50 kW to under 150 kW.</li>
+      <li><strong>Ultra-rapid:</strong> 150 kW or more.</li>
+    </ul>
+    <p>The power is the most a charger can give. Your vehicle may take less.</p>
+    <p>These are the names the Department for Transport uses in <a href="https://www.gov.uk/government/publications/electric-vehicle-charging-device-statistics-information/electric-vehicle-charging-infrastructure-statistics-frequently-asked-questions">its charging statistics</a>. In 2026 it stopped using &ldquo;slow&rdquo; and &ldquo;fast&rdquo;, which it says can mislead. Networks choose their own names for tariffs and plans, so you may still see those words in a charger&rsquo;s details.</p>
   </details>
   <p class="note">OEVM is a personal, experimental project for learning about AI tools. Much of its code and text was written with an AI assistant, and it will contain mistakes. Charger data comes from the operators and other sources credited on every record, and remains their work. Everything is provided "as is", with no warranty or guarantee of any kind. Always check prices and availability at the charger.</p>
   <details>

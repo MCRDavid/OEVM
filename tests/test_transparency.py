@@ -398,7 +398,7 @@ def test_a_decision_not_to_read_floor_levels_is_shown(page):
     }
     text = " ".join(page.split())
     assert (
-        "No floor level is shown for its charge points, by the owner's decision of 2026-10-30"
+        "No floor level is shown for its chargers, by the owner's decision of 2026-10-30"
     ) in text
 
 
