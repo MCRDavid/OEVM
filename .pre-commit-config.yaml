@@ -16,8 +16,9 @@ repos:
     hooks:
       - id: detect-private-key
       - id: check-added-large-files
-        # The search box's places: one file on purpose (ADR 0044), checked by tests.
-        exclude: ^site/assets/places\.json$
+        # The search box's places (ADR 0044) and this map's own statistics (ADR 0046): one
+        # file each on purpose, checked by tests.
+        exclude: ^(site/assets/places|pipeline/data/our-statistics)\.json$
       - id: check-merge-conflict
       - id: check-yaml
       - id: check-json
