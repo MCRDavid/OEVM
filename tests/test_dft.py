@@ -274,7 +274,7 @@ def test_the_page_credits_dft_zapmap_and_the_licence(page, statistics):
         page
     )
     assert f'href="{statistics.licence_url}"' in page
-    for name in dft.SPECS:
+    for name in uk_numbers.TABLES:
         table = getattr(statistics, name)
         assert f'href="{table.file_url}"' in page and f'href="{table.page_url}"' in page
         for source in table.sources:

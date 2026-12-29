@@ -19,6 +19,8 @@ decisions are in docs/adr/.
 - Status refresh from fixtures (after the map files): uv run python -m pipeline.refresh --fixtures --map build --out build,
   then its status files for the site: uv run python -m pipeline.live_site --map build --live build
 - Daily run (workflows only, not locally): uv run python -m pipeline.run --live all --log-dir logs --publish build
+- After adding a council area's notes (areas/<name>.md): uv run python -m pipeline.council_areas
+  --boundaries <geojson> --checked <date> (source in DATA_LICENCES.md; by hand, never in a workflow)
 - DfT's statistics (the Fetch daily workflow only, or by hand to renew the committed copy): uv run python -m pipeline.dft --out pipeline/data/dft-statistics.json
 - Status refresh (the Refresh statuses workflow only, not locally): uv run python -m pipeline.refresh --live all
 - Believ's one-off map read (the Read Believ's map workflow only, not locally): uv run python -m pipeline.believ_map --out believ-copy
@@ -73,11 +75,16 @@ decisions are in docs/adr/.
   network with checked notes in networks/<operator id>.md, written by build_site from the map
   files (ADR 0042). Add a page by adding its notes, a few at a time, never one for every network
   at once; the owner reads each notes file before it is merged.
+- pipeline/council_areas.py: areas/ and a page for each council area with checked notes in
+  areas/<name>.md, written by build_site from the map files (ADR 0047). A charger is in an area by
+  its coordinates and pipeline/data/council-areas.json (ONS boundaries, made again by hand after
+  adding a notes file). A few areas at a time; the owner reads each notes file before it is merged.
+  Areas are never ranked, and DfT's count is shown beside ours with why they differ.
 - pipeline/dft.py: DfT's statistics on public chargers, read from GOV.UK once a day by fetch-daily
   (ADR 0045) into data/dft-statistics.json; the committed copy in pipeline/data/ is the last resort.
   read_ods, GovUk and Spec can read other DfT tables. pipeline/uk_numbers.py: the
-  uk-charging-in-numbers/ page. DfT's figures are never mixed or compared with operator data, and
-  its notes on them are always shown, word for word.
+  uk-charging-in-numbers/ page. DfT's figures are never mixed or compared with operator data,
+  except its count beside ours on each council area page (ADR 0047), and its notes on them are always shown, word for word.
 - pipeline/project.py: repository URL (also in site/index.html, site/.well-known/security.txt,
   .github/ISSUE_TEMPLATE, relay/worker.js and ocpi/worker.js).
 - pipeline/seo.py: what search engines and link previews read: each page's description, canonical
