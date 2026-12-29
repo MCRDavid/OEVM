@@ -77,8 +77,10 @@ decisions are in docs/adr/.
 - pipeline/dft.py: DfT's statistics on public chargers, read from GOV.UK once a day by fetch-daily
   (ADR 0045) into data/dft-statistics.json; the committed copy in pipeline/data/ is the last resort.
   read_ods, GovUk and Spec can read other DfT tables. pipeline/uk_numbers.py: the
-  uk-charging-in-numbers/ page. DfT's figures are never mixed or compared with operator data, and
-  its notes on them are always shown, word for word.
+  uk-charging-in-numbers/ page. DfT's figures are never mixed with operator data, and its notes on
+  them are always shown, word for word. pipeline/our_numbers.py: the map-in-numbers/ page, from this
+  map's own statistics, with DfT's totals beside them (ADR 0046): say why the two differ, never that
+  either is wrong. pipeline/charts.py: the charts and tables of both pages.
 - pipeline/our_statistics.py: this map's own statistics (ADR 0046): chargers, speeds, statuses and
   typical prices for each network, one record a day, added by fetch-daily to data/our-statistics.json.
   No day is ever dropped. The copy in pipeline/data/ is a safety copy: renew it now and then from

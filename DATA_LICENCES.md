@@ -160,9 +160,10 @@ credits" and in every detail file.
 
 ## Official statistics shown on their own page
 
-The [UK charging in numbers page](uk-charging-in-numbers/) shows the Department for
-Transport's own figures (ADR 0045). They are kept in their own file, `data/dft-statistics.json`,
-and never mixed with the operator data on the map.
+The [UK charging in numbers page](uk-charging-in-numbers/) and the comparison on [This map in
+numbers](map-in-numbers/) show the Department for Transport's own figures (ADR 0045). They are
+kept in their own file, `data/dft-statistics.json`, and never mixed with the operator data on the
+map.
 
 | Item | Source | Licence | Credit |
 |---|---|---|---|

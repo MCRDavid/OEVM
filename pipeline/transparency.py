@@ -144,6 +144,7 @@ FINDING_KINDS = {
 LINKS = (
     ("Prices by network", "../networks/"),
     ("UK charging in numbers", "../uk-charging-in-numbers/"),
+    ("This map in numbers", "../map-in-numbers/"),
     ("Disclaimer", "../disclaimer/"),
     ("Data sources and licences", "../data-licences/"),
     ("Get the data", "../get-the-data/"),

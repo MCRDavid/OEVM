@@ -26,6 +26,20 @@ each network, and GitHub keeps each run's files for 30 days, so older figures we
 - **The first 30 days were rebuilt** from the files of the daily runs of 29 November to 28 December
   2026, before GitHub deleted them, with the same counting code.
 
+## The page
+
+- **`map-in-numbers/` shows the record**: chargers day by day, by speed and by network
+  (`pipeline/our_numbers.py`). It says first that it counts this map and not the UK. Every day a
+  network is added or leaves, or changes by 500 chargers or more, is listed, because most changes
+  come from the data and not from new chargers.
+- **DfT's totals are set beside ours there**, date by date. DfT's figures are for the first of a
+  month, and each is paired with our record of that day, or the nearest within three days. Speeds
+  are quarterly, so until a date matches, our newest day is used and both dates are given.
+- **The words stay neutral.** The page says why the counts differ. It does not say that either is
+  wrong or work out what DfT's count would be missing. DfT's notes on the dates shown are quoted.
+- **Not shown yet:** statuses, which are one moment early each morning, and prices, which move when
+  a network is added. Both are saved, for when there is enough to show fairly.
+
 ## Where the record is kept
 
 Workflows here cannot write to the repository, on purpose, so the newest days are on the site and in

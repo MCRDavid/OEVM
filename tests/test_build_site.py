@@ -73,6 +73,7 @@ def test_the_map_page_links_to_the_required_documents(page):
     for path in (
         "networks/",
         "uk-charging-in-numbers/",
+        "map-in-numbers/",
         "disclaimer/",
         "data-licences/",
         "get-the-data/",
