@@ -77,8 +77,9 @@ for its charging statistics (updated 21 May 2026) says the data is "collated by 
 department's own account, its source covers most of the public network rather than all of it. The
 note does not say how that coverage is measured or which chargers make up the rest.
 
-The project owner reports having asked Zapmap to add public chargers that were missing from its map,
-and says they have not been added. We have not checked this ourselves.
+**Update, 29 December 2026:** a sentence here about chargers missing from another map was taken out,
+because we had not checked it. [The two counts compared](findings/two-counts-compared/) sets out what
+we have checked.
 
 ## How far this project has got
 
