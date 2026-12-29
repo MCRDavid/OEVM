@@ -73,8 +73,8 @@ gives taxi drivers as an example.
 **They still turn up in the data, marked in different ways.** OCPI 2.2.1 has no value for "taxis
 only" and no field that says a listed site is private. Some networks put it in the site's name, two
 use a code of their own, and some mention it only in a note. On 28 December 2026 our map had 97 such
-locations, out of 37,868: 66 for taxis and 31 marked private or restricted. We hide them unless a visitor asks. There may
-be others that we cannot recognise.
+locations, out of 37,868: 66 for taxis and 31 marked private or restricted. We hide them unless a
+visitor asks. There may be others that we cannot recognise.
 
 **Are they in the government's count?** Partly, from what the Department for Transport publishes:
 
