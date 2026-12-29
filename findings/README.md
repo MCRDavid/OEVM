@@ -12,6 +12,8 @@ map](https://mcrdavid.github.io/OEVM/). The posts below are what we learned on t
 As they stood on 28 December 2026. [Where things stand](findings/where-things-stand/) has the figures
 behind them.
 
+- **Open does not mean easy.** Finding, getting, reading and checking the data each take work. [What
+  it takes](findings/open-but-not-easy/).
 - **There is no public list of where the data is.** Each network's data has to be found or asked
   for. [Why there is no list](findings/no-single-list/).
 - **Asking often works.** The map reads 52 networks. 21 need no key of your own, 29 gave the project
@@ -34,7 +36,8 @@ behind them.
 - **Start here:** [where things stand](findings/where-things-stand/); [why there is no official
   list](findings/no-single-list/); [the official count and
   ours](findings/two-counts-compared/); [what the feeds send](findings/what-the-feeds-send/).
-- **Finding the data and asking for it:** [where the links are](findings/finding-the-data/); [small
+- **Finding the data and asking for it:** [what it takes to use the
+  data](findings/open-but-not-easy/); [where the links are](findings/finding-the-data/); [small
   networks](findings/small-networks/); [Monta's emailed export](findings/monta-emailed-export/);
   [three requests answered](findings/three-requests-answered/); [Go Zero, and networks with no data
   route](findings/go-zero-and-no-data-route/); [five networks in
