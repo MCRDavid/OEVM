@@ -316,7 +316,8 @@ def _speed_table(found: Found, every: Mapping[str, Network]) -> str:
         )
         + "<p>The typical site is the middle one when sites are put in order of price. Where two "
         "prices are shown, they are the lowest at any time or on any socket, and the highest for "
-        "paying at the charger. Free sites are not in the prices. A charger counts once, at the most power it can give"
+        "paying at the charger. Free sites are not in the prices. A charger counts once, at the "
+        "most power it can give"
         + (f"; the feeds give no power for {unknown:,} more" if unknown else "")
         + ".</p>"
     )
@@ -329,7 +330,7 @@ def _sent_copies(found: Found) -> str:
         return ""
     return (
         f"<p>The data for {_listed(copies)} comes from "
-        f"{'a copy it' if len(copies) == 1 else 'copies they'} sent, so its prices may have "
+        f"{'a copy it' if len(copies) == 1 else 'copies they'} sent, so the prices may have "
         "changed since. They are in the table of networks, with the date, but not in the other "
         "prices here.</p>"
     )
@@ -548,8 +549,8 @@ chargers are rapid or ultra-rapid (50 kW or more).</p>
 {_sent_copies(found)}
 {
         "<h2>Lowest prices</h2><p>The lowest price at any time, leaving out chargers reported out "
-        "of service. Some need the network&rsquo;s own app, and some sites are for customers only or "
-        "charge for parking. The map has the details for each one.</p>" + lowest
+        "of service. Some need the network&rsquo;s own app, and some sites are for customers only "
+        "or charge for parking. The map has the details for each one.</p>" + lowest
         if lowest
         else ""
     }
